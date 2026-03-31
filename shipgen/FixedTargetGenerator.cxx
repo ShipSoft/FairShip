@@ -12,6 +12,7 @@
 #include <cstdlib>
 #include <string>
 #include <vector>
+#include <memory>
 
 #include "BeamSmearingUtils.h"
 #include "FairMCEventHeader.h"
@@ -97,6 +98,7 @@ FixedTargetGenerator::FixedTargetGenerator() {
   Option = "Primary";
   wspill = 1.;  // event weight == 1 for primary events
   heartbeat = 1000;
+  Double_t fDx, fDy;
 }
 Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
                                                   Int_t nev, Double_t npot,
@@ -257,6 +259,38 @@ Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
 
   return kTRUE;
 }
+
+
+class ShipBeamShape : public Pythia8::BeamShape {
+public:
+  ShipBeamShape(Double_t* dx, Double_t* dy, Double_t mom, Double_t L)
+    : fdx(dx), fdy(dy), fMom(mom), fL(L) {}
+
+  void pick() override {
+    double currentDX = *fdx;
+    double currentDY = *fdy;
+    double r = std::sqrt(currentDX * currentDX + currentDY * currentDY) * 10;
+
+    // calculate angle based on displacement
+    double theta = std::atan2(r, fL);
+    double phi = std::atan2(currentDY, currentDX);
+
+    // apply momentum change
+    deltaPxA = fMom * sin(theta) * cos(phi);
+    deltaPyA = fMom * sin(theta) * sin(phi);
+    // keep total momentum = fMom
+    deltaPzA = fMom * (cos(theta) - 1.0);
+
+    vertexX = currentDX * 10;
+    vertexY = currentDY * 10;
+    vertexZ = 0.0;
+    vertexT = 0.0;
+  }
+private:
+  Double_t *fdx, *fdy;
+  Double_t fMom, fL;
+};
+
 // -----   Default Init   -------------------------------------------
 Bool_t FixedTargetGenerator::Init() {
   fPythiaP =
@@ -316,6 +350,11 @@ Bool_t FixedTargetGenerator::Init() {
         LOG(info) << "FixedTargetGenerator: using Pythia8 tune "
                   << fTune.Data();
       }
+      fPythia->readString("Beams:allowVertexSpread = on");
+      fPythia->readString("Beams:allowMomentumSpread = on");
+
+      // fPythia->setBeamShapePtr(new ShipBeamShape(&fDx, &fDy, fMom, 10000.0));
+      fPythia->setBeamShapePtr(std::make_shared<ShipBeamShape>(&fDx, &fDy, fMom, 100000.0));
     }
     if (JpsiMainly) {
       // use this for all onia productions
@@ -488,7 +527,53 @@ FixedTargetGenerator::~FixedTargetGenerator() = default;
 Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
   // Calculate beam smearing and painting
   auto [dx, dy] = CalculateBeamOffset(fsmearBeam, fPaintBeam);
-
+  fDx = dx;
+  fDy = dy;
+  Double_t zinter = 0;
+  Double_t ZoverA = 1.;
+  if (!targetName.IsNull()) {
+    // calculate primary proton interaction point:
+    // loop over trajectory between start and end to pick an interaction point,
+    // copied from GenieGenerator and adapted to hadrons
+    Double_t prob2int = -1.;
+    Double_t rndm = 0.;
+    Double_t sigma;
+    Double_t zinterStart = start[2];
+    if (Option == "charm" || Option == "beauty") {
+      // simulate more downstream interaction points for interactions down in
+      // the cascade
+      if (!(nTree->GetBranch("k"))) {
+        ck = 1;
+      }
+    } else {
+      ck = 1;
+    }
+    while (ck > 0.5) {
+      while (prob2int < rndm) {
+        // place x,y,z uniform along path
+        zinter = gRandom->Uniform(zinterStart, end[2]);
+        Double_t point[3] = {xOff, yOff, zinter};
+        bparam = shipgen::MeanMaterialBudget(start, point, mparam);
+        Double_t interLength = mparam[8];
+        TGeoNode* node = gGeoManager->FindNode(point[0], point[1], point[2]);
+        TGeoMaterial* mat = nullptr;
+        if (node && !gGeoManager->IsOutside()) {
+          mat = node->GetVolume()->GetMaterial();
+          Double_t n = mat->GetDensity() / mat->GetA();
+          ZoverA = mat->GetZ() / mat->GetA();
+          sigma = 1. / (n * mat->GetIntLen()) / mbarn;
+          prob2int = TMath::Exp(-interLength) * sigma / maxCrossSection;
+        } else {
+          prob2int = 0.;
+        }
+        rndm = gRandom->Uniform(0., 1.);
+      }
+      zinterStart = zinter;
+      ck -= 1;
+    }
+    zinter = zinter * cm;
+  }
+  Pythia8::Pythia* fPythia;
   if (G4only) {
     // Geant4 determines the primary interaction point, so skip the expensive
     // interaction-point sampling below (it would only be discarded).
@@ -628,7 +713,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       procID = kPPrimary;
     }
     cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
-                  (xOff + dx) * cm, (yOff + dy) * cm, zinter * cm, -1, kFALSE,
+                  xOff * cm, yOff * cm, zinter * cm, -1, kFALSE,
                   n_mE, 0., wspill, procID);
     IncrementCounter("stored_tracks");
     // the other heavy-flavour hadrons of the event
