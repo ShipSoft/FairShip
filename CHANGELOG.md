@@ -36,6 +36,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `ShipMCTrack::GetMass` and `GetEnergy` gave spacelike particles such as virtual photons their PDG mass and an energy equal to the momentum. They read every negative stored mass as "mass not stored", the marker for old files, although a negative mass also marks a spacelike particle. Only the default value, -1, now means "not stored"; other negative masses are returned as stored and the energy uses the negative m^2.
 
 ## 26.11 - 2026-11-26
 
