@@ -20,6 +20,7 @@ it in future.
 
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
+* The `shipVeto.Task` decisions (`SBT_decision`, `SBT_plastic_decision`, `SBT_liquid_decision`, `UBT_decision`, `Track_decision`) take the keyword-only arguments `only_track` and `exclude_track` instead of the signed `mcParticle`, which is removed. With `mcParticle`, track 0 (the primary, e.g. the incoming muon of muon DIS) could not be selected: `mcParticle=0` meant no filter, and excluding it would have needed -0. Replace `mcParticle=n` with `only_track=n` for n > 0 and with `exclude_track=-n` for n < 0.
 
 ### Removed
 
