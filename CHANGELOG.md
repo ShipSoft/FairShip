@@ -36,6 +36,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `run_fixedTarget.py` resolves relative `--TARGET_YAML` and `-I/--InputFile` paths against the directory it was started from. The script changes into its work directory before it reads the target configuration or opens the cascade input file, so a relative path such as `geometry/target_config.yaml` was not found. URLs given to `-I`, such as `root://` paths on EOS, are left as they are (#1360).
 
 ## 26.11 - 2026-11-26
 
