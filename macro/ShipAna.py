@@ -71,7 +71,6 @@ fgeo = ROOT.TFile(options.geoFile)
 
 # new geofile, load Shipgeo dictionary written by run_simScript.py
 ShipGeo = load_from_root_file(fgeo, "ShipGeo")
-dy = ShipGeo.Yheight / u.m
 
 # -----Create geometry----------------------------------------------
 import shipDet_conf
@@ -308,7 +307,7 @@ def checkHNLorigin(sTree) -> bool:
     return flag
 
 
-def checkFiducialVolume(sTree, tkey: int, dy) -> bool:
+def checkFiducialVolume(sTree, tkey: int) -> bool:
     # extrapolate track to middle of magnet and check if in decay volume
     inside = True
     if not fiducialCut:
@@ -606,7 +605,7 @@ def myEventLoop(n: int) -> None:
     for atrack in sTree.RecoTracks if actsMode else sTree.FitTracks:
         key += 1
         # kill tracks outside fiducial volume
-        if not checkFiducialVolume(sTree, key, dy):
+        if not checkFiducialVolume(sTree, key):
             continue
         info = track_info(atrack, actsMode)
         nmeas = info.ndf
@@ -677,7 +676,7 @@ def myEventLoop(n: int) -> None:
         daughters = list(HNL.GetDaughters())
         t1 = daughters[0]
         # kill tracks outside fiducial volume, if enabled
-        if not all(checkFiducialVolume(sTree, t, dy) for t in daughters):
+        if not all(checkFiducialVolume(sTree, t) for t in daughters):
             continue
         checkMeasurements = True
         # cut on nDOF
