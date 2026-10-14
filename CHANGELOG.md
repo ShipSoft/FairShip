@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* `exitHadronAbsorber` checks that the volumes it looks up by path exist. In a geometry without them it used the previous navigator state or a null node; now it logs an error and skips only the sensitive plane or the kaon and pion per-step splitting setup that needs the missing volume. A missing hadron absorber stays fatal when the plane position comes from it.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
