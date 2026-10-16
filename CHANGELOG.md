@@ -12,6 +12,11 @@ it in future.
 
 ## Unreleased
 
+
+### Added
+
+* The muon DIS chain in `newMuonDIS/` records where every interaction comes from. `prepareEvents.py` stores for each muon its input file (`muon_srcFile`, an index into the `FileSummary` key `inputFiles`), the entry of its event in that file's `cbmsim` tree, its track and the `RunID` and `EventID` of the event's `MCEventHeader` (`muon_srcEntry`, `muon_srcTrackID`, `muon_srcRunID`, `muon_srcEventID`), and for each interaction its position in that output (`mudis_DISgenIndex_<VOL>`), which `filterEvents.py` keeps. `run_simScript.py --NewMuDIS` writes them to each event as `muDIS_src*` and `muDIS_genIndex`. Both scripts write a `FileSummary` with the summaries of their inputs, the seed actually used (also when it came from the time), the entry range and their options; `MuDISFilter::GetPythiaDecaySeed` gives the Pythia8 decay seed. Files written before can still be filtered and replayed, with these values set to -1. `prepareEvents.py` reads the files of an input directory in sorted order.
+
 ### Changed
 
 * The `run_simScript.py` `FileSummary` also keeps the summary of each input file (`inputFileSummaries`, in the order of `inputFiles`), so the stages behind a file can be traced from the file alone, and records the run's `seed`, `firstEvent` and `nEvents`. Reading, merging and writing summaries moved to `python/file_summary.py`.
