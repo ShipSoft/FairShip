@@ -21,6 +21,7 @@ it in future.
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
 * With `--MuonBackFromOrigin`, `FollowAllParticles()` no longer restarts the scored tracks where they left the scoring plane: like the muons, they start again at their production vertex. Starting at the plane is what the default `--MuonBack` replay does.
+* The `run_simScript.py` `FileSummary` also keeps the summary of each input file (`inputFileSummaries`, in the order of `inputFiles`), so the stages behind a file can be traced from the file alone, and records the run's `seed`, `firstEvent` and `nEvents`. Reading, merging and writing summaries moved to `python/file_summary.py`.
 
 ### Removed
 
@@ -43,6 +44,7 @@ it in future.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
 * `DPPythia8Generator` in QCD mode (`-A qcd`) places the decay vertex along the dark photon copy that decays. Pythia's record holds the dark photon two or more times there, and one of the copies was picked at random (#1153), so in about 70 % of the events the vertex was on the beam axis and the decay products did not point back to it. The vessel acceptance now rejects about 50 % (2 GeV) and 37 % (4 GeV) of the Pythia events in QCD mode, where it rejected none. For anyone normalising QCD samples: `nrOfGeoRejections()` is no longer 0, and `nrOfDP()` now counts dark photons rather than copies. The stored mother of the dark photon in QCD mode is now the incoming parton, so each event holds one dark photon track.
+* `run_simScript.py` no longer fails at the very end of a run whose input has a `FileSummary` without `PoT`, `EnergyCut` or `prodSite`, or with `EnergyCut` or `prodSite` stored as lists, as `run_simScript.py` itself writes them. Merging such a summary raised `KeyError` or `TypeError` after the simulation had finished. Missing keys are now skipped and lists are merged.
 
 ## 26.11 - 2026-11-26
 
