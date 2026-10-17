@@ -27,6 +27,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* Pass the half-height of the analytic `ShipBellField` in cm in `shipDet_conf.py` and the event display. `Bfield.y` is already in cm, and multiplying it by `u.m` again made the field region 100 times too tall. The bell field is only used when no field map is configured.
 
 ## 26.11 - 2026-11-26
 
