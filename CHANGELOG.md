@@ -23,6 +23,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `EvtCalcGenerator` no longer adds the target position to the z of the EventCalc decay vertex. EventCalc measures z from the front face of the target, where FairShip also has z = 0 (`target.z0`). Since 26.10 the generator added the target centre (`target.z`, 79.32 cm), which put every decay 79 cm downstream of where EventCalc placed it and made the LLP momentum point back to 79 cm inside the target instead of to its front face. The impact parameter of the LLP to the target was off by the LLP angle times 79 cm, up to a few cm. `EvtCalcGenerator::SetPositions` is removed.
 
 ## 26.11 - 2026-11-26
 
