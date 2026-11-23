@@ -36,6 +36,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `newMuonDIS/prepareEvents.py` and `filterEvents.py` accept input files given as URLs, such as `root://eospublic.cern.ch//eos/...`, instead of rejecting them because they are not local files. ROOT opens them directly. A directory input still has to be on a local or mounted filesystem.
 
 ## 26.11 - 2026-11-26
 
