@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* `newMuonDIS/prepareEvents.py` and `filterEvents.py` accept input files given as URLs, such as `root://eospublic.cern.ch//eos/...`, instead of rejecting them because they are not local files. ROOT opens them directly. A directory input still has to be on a local or mounted filesystem.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
