@@ -37,6 +37,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `mc_truth.find_signal_track` without `pdg`, as used by `ShipAna.py` and `shipStrawTracking.py`, returns the signal also when its decay products decay further. It returned the last generator track with a daughter, which for hadronic dark photon decays is a quark or hadron of the decay chain, so the MC matching in `ShipAna.py` lost at least 19 % (1 GeV, pbrem) to 70 % (4 GeV, QCD) of the dark photon events. HNL samples were not affected.
 
 ## 26.11 - 2026-11-26
 
