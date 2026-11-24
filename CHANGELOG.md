@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Added
+
+* `macro/time_window_display.py` draws the straw tube hits of the time windows built by `macro/make_time_window.py`, colouring them by sub-event (`ShipMCTrack::GetEventID`) in z-x, z-y and x-y views, with the hit count per sub-event in a legend. All windows go to a PDF; `--event` shows one window interactively.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
