@@ -21,10 +21,13 @@ it in future.
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
 * With `--MuonBackFromOrigin`, `FollowAllParticles()` no longer restarts the scored tracks where they left the scoring plane: like the muons, they start again at their production vertex. Starting at the plane is what the default `--MuonBack` replay does.
+* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, like `--EvtGenDecayer`: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S). Geant4 decays charm hadrons with its own decay tables in both cases: `gMC->SetUserDecay` does not override them, and `gconfig/g4config.in` selects only J/psi for the external decayer.
+* FairShip no longer uses ROOT's `TPythia8` (libEGPythia8), so ROOT no longer needs to be built with Pythia8. `TEvtGenDecayer` and `macro/makeDecay.py` use Pythia8 directly, `python/PythiaList.py` the `pythia8` Python module. `TEvtGenDecayer::GetPythia8Decayer()` is replaced by `GetPythia()` and `ReadString()`. The decay products it hands to Geant4 have their vertices in cm and times in s, where they were in mm and mm/c; Geant4 does not use them.
 
 ### Removed
 
 * The unused copy of `makeProd` in `muonShieldOptimization/ana_ShipMuon.py`; `run_prod.makeProd` is the maintained one.
+* The external decayer configurations `gconfig/DecayConfigNuAge.C`, `DecayConfigPy8.C` and `DecayConfigPy6.C`. `DecayConfigNuAge.C` configured the shared `TPythia8::Instance()`, while `TPythia8Decayer` decays with its own `TPythia8`, so none of its settings were applied.
 
 ### Removed
 
@@ -43,6 +46,7 @@ it in future.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
 * `DPPythia8Generator` in QCD mode (`-A qcd`) places the decay vertex along the dark photon copy that decays. Pythia's record holds the dark photon two or more times there, and one of the copies was picked at random (#1153), so in about 70 % of the events the vertex was on the beam axis and the decay products did not point back to it. The vessel acceptance now rejects about 50 % (2 GeV) and 37 % (4 GeV) of the Pythia events in QCD mode, where it rejected none. For anyone normalising QCD samples: `nrOfGeoRejections()` is no longer 0, and `nrOfDP()` now counts dark photons rather than copies. The stored mother of the dark photon in QCD mode is now the incoming parton, so each event holds one dark photon track.
+* The Pythia8 decays of the external decayer (tau with `--EvtGenDecayer`, Genie and `--NuRadio`) now follow `--seed`. `TEvtGenDecayer` seeded `TPythia8::Instance()`, which `TPythia8Decayer` does not use, so every job decayed with Pythia8's default seed and drew the same sequence of random numbers: with seeds 42 and 43, 1992 of 2000 tau decayed into the same channel.
 
 ## 26.11 - 2026-11-26
 
