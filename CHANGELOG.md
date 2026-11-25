@@ -24,6 +24,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `macro/make_time_window.py` no longer shifts negative point track IDs (`-2` for tracks dropped from `MCTrack`) by the track offset of their sub-event. Such points used to point at a track of an earlier sub-event in the window.
 
 ## 26.11 - 2026-11-26
 
