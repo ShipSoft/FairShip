@@ -37,6 +37,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `macro/make_time_window.py` no longer shifts negative point track IDs (`-2` for tracks dropped from `MCTrack`) by the track offset of their sub-event. Such points used to point at a track of an earlier sub-event in the window.
 
 ## 26.11 - 2026-11-26
 
