@@ -37,7 +37,7 @@ it in future.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
 * `newMuonDIS/prepareEvents.py` and `filterEvents.py` accept input files given as URLs, such as `root://eospublic.cern.ch//eos/...`, instead of rejecting them because they are not local files. ROOT opens them directly. A directory input still has to be on a local or mounted filesystem.
-* `newMuonDIS/prepareEvents.py` exits with an error when it can't read its input or create its output file, instead of finishing with exit code 0 and no output. `MuDISProcessor::process_file` throws in these cases, as `MuDISFilter::process_file` already did, and a file without a `cbmsim` tree is now reported as such.
+* `newMuonDIS/prepareEvents.py` exits with an error when it can't read its input or create its output file, instead of finishing with exit code 0 and no output. `MuDISProcessor::process_file` throws in these cases, as `MuDISFilter::process_file` already did, and a file without a `cbmsim` tree is now reported as such. It also throws on an I/O error while reading an entry, where it used to skip the entry and write a partial output.
 
 ## 26.11 - 2026-11-26
 
