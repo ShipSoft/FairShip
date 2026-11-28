@@ -56,17 +56,45 @@ def input_muons(tree):
     return muons
 
 
-def check_from_origin(muons, tree) -> int:
-    """Every scored muon starts at its production vertex, and nothing at the plane."""
+def input_muon_origins(tree):
+    """Production vertex and momentum of every input muon, scored or not."""
+    return [
+        (trk.GetPdgCode(), (trk.GetStartX(), trk.GetStartY(), trk.GetStartZ()), (trk.GetPx(), trk.GetPy(), trk.GetPz()))
+        for ev in tree
+        for trk in ev.MCTrack
+        if abs(trk.GetPdgCode()) == 13
+    ]
+
+
+def check_from_origin(muons, origins, tree) -> int:
+    """Every replayed muon starts at its production vertex, and nothing at the plane.
+
+    Only the scored muons are tracked, so a muon whose mother is not a muon
+    is one of the replayed input tracks rather than a Geant4 secondary. The
+    stack drops scored muons without hits, so not every input muon appears.
+    """
     failures = []
     nmatched = 0
     for n, ev in enumerate(tree):
-        for j, trk in enumerate(ev.MCTrack):
+        tracks = ev.MCTrack
+        for j, trk in enumerate(tracks):
+            where = f"event {n}, track {j}"
             if trk.GetProcID() == ROOT.kPTransportation:
-                failures.append(f"event {n}, track {j}: plane copy in a from-origin replay")
+                failures.append(f"{where}: plane copy in a from-origin replay")
+                continue
+            if abs(trk.GetPdgCode()) != 13:
+                continue
+            mother = trk.GetMotherId()
+            if mother >= 0 and abs(tracks[mother].GetPdgCode()) == 13:
                 continue
             start = (trk.GetStartX(), trk.GetStartY(), trk.GetStartZ())
             mom = (trk.GetPx(), trk.GetPy(), trk.GetPz())
+            if not any(
+                pdg == trk.GetPdgCode() and close(start, origin) and close(mom, origin_mom)
+                for pdg, origin, origin_mom in origins
+            ):
+                failures.append(f"{where}: replayed muon starts at {start} with p = {mom}, not at an input vertex")
+                continue
             if any(
                 m["pdg"] == trk.GetPdgCode() and close(start, m["origin"]) and close(mom, m["origin_mom"])
                 for m in muons
@@ -97,7 +125,7 @@ def main() -> int:
     muons = input_muons(f1["cbmsim"])
     f2 = ROOT.TFile.Open(args.stage2)
     if args.from_origin:
-        return check_from_origin(muons, f2["cbmsim"])
+        return check_from_origin(muons, input_muon_origins(f1["cbmsim"]), f2["cbmsim"])
     nav = None
     if args.geo:
         ROOT.TGeoManager.Import(args.geo)
