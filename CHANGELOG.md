@@ -26,6 +26,10 @@ it in future.
 
 * The unused copy of `makeProd` in `muonShieldOptimization/ana_ShipMuon.py`; `run_prod.makeProd` is the maintained one.
 
+### Removed
+
+* The obsolete muon shield study scripts `muonShieldOptimization/study_GammaConv.py`, `study_muMSC.py` and `study_thinTarget.py`.
+
 ### Fixed
 
 * FairShip builds against EvtGen 3 again. Pythia 8.318's `Pythia8Plugins/EvtGen.h`, used by `FixedTargetGenerator`, only builds against EvtGen 2; conda-forge's pythia8 8.318 has the fix from build 2 on.
