@@ -118,7 +118,7 @@ class FixedTargetGenerator : public SHiP::Generator {
   Double_t fDy;
  protected:
   Double_t fMom;  // proton momentum
-  Double_t fBeamLeverArm;
+  Double_t fBeamLeverArm = 0.0;
   Bool_t fUseRandom1;  // flag to use TRandom1
   Bool_t fUseRandom3;  // flag to use TRandom3 (default)
   Double_t fSeed, EMax, fBoost, chicc, chibb, wspill, nrpotspill;

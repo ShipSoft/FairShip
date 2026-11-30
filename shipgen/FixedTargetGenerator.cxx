@@ -654,8 +654,6 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
   BeamTilt tilt;
   if (fBeamLeverArm > 0) {
     tilt = ComputeBeamTilt(dx, dy, zinter, start[2], fBeamLeverArm);
-  } else {
-    tilt = ComputeBeamTilt(dx, dy, zinter, start[2], 10000);
   }
 
   Pythia8::Pythia* fPythia;
@@ -719,6 +717,11 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     }
     fPythiaP->event.reset();
     Int_t nID1 = n_id;
+
+    if (fBeamLeverArm > 0) {
+      tilt.RotateMomentum(n_px, n_py, n_pz);
+    }
+
     fPythiaP->event.append(static_cast<int>(n_id), 1, 0, 0, n_px, n_py, n_pz,
                            n_E, n_M, 0., 9.);
     TMCProcess procID = kPTransportation;
