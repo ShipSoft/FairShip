@@ -250,6 +250,18 @@ ap.add_argument(
 ap.add_argument(
     "--beam-smear", type=float, dest="beam_smear", default=16.0, help="beam smearing for the FixedTargetGenerator [mm]"
 )
+
+ap.add_argument(
+    "--beam-lever-arm", type=float, dest="beam_lever_arm", default=10000, help="beam lever arm length for beam angle (requires AddBeamAngle to be set to True)"
+)
+
+ap.add_argument(
+    "--AddBeamAngle",
+    help="Use beam angle",
+    default=False,
+    action=argparse.BooleanOptionalAction,
+)
+
 ap.add_argument(
     "--beam-paint",
     type=float,
@@ -527,6 +539,8 @@ P8gen.SetXoffset(args.x_offset * u.mm)
 P8gen.SetYoffset(args.y_offset * u.mm)
 P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
+if args.AddBeamAngle:
+    P8gen.SetBeamLeverArm(args.beam_lever_arm * u.cm)
 # Use geometry constants instead of fragile TGeo navigation
 P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
 P8gen.SetMom(400.0 * u.GeV)
