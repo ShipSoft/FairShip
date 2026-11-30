@@ -23,6 +23,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `ShipMCTrack::GetMass` and `GetEnergy` gave spacelike particles such as virtual photons their PDG mass and an energy equal to the momentum. They read every negative stored mass as "mass not stored", the marker for old files, although a negative mass also marks a spacelike particle. Only the default value, -1, now means "not stored"; other negative masses are returned as stored and the energy uses the negative m^2.
 
 ## 26.11 - 2026-11-26
 
