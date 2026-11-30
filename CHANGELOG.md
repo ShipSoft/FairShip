@@ -23,6 +23,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `run_simScript.py --MuDIS` with `-i/--firstEvent` greater than 0 gave each event the cross section of the wrong DIS entry. The `CrossSection` branch was filled from the input DIS tree starting at entry 0, while `MuDISGenerator` starts at `--firstEvent` and starts again from entry 0 after the last one, so event `i` got the value of entry `i` instead of `(firstEvent + i) % n`, often that of another muon or of the other target (proton or neutron). The branch now comes from the entry the generator read, in the first input file, which is the only one the generator reads. Files made with `--firstEvent 0` are unaffected. The correct value is also stored as the weight of `MCTrack[1]`.
 
 ## 26.11 - 2026-11-26
 
