@@ -252,7 +252,11 @@ ap.add_argument(
 )
 
 ap.add_argument(
-    "--beam-lever-arm", type=float, dest="beam_lever_arm", default=10000, help="beam lever arm length for beam angle (requires AddBeamAngle to be set to True)"
+    "--beam-lever-arm",
+    type=float,
+    dest="beam_lever_arm",
+    default=10000,
+    help="beam lever arm length for beam angle (requires AddBeamAngle to be set to True)",
 )
 
 ap.add_argument(

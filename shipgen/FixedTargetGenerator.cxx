@@ -12,7 +12,6 @@
 #include <cstdlib>
 #include <string>
 #include <vector>
-#include <memory>
 
 #include "BeamSmearingUtils.h"
 #include "FairMCEventHeader.h"
@@ -282,14 +281,15 @@ Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
 }
 
 class ShipBeamShape : public Pythia8::BeamShape {
-public:
+ public:
   ShipBeamShape(Double_t* dx, Double_t* dy, Double_t mom, Double_t L)
-    : fdx(dx), fdy(dy), fMom(mom), fL(L) {}
+      : fdx(dx), fdy(dy), fMom(mom), fL(L) {}
 
   void pick() override {
     double currentDX = *fdx;
     double currentDY = *fdy;
-    double r = std::sqrt(currentDX * currentDX + currentDY * currentDY);  //  * 10;
+    double r =
+        std::sqrt(currentDX * currentDX + currentDY * currentDY);  //  * 10;
 
     // calculate angle based on displacement
     double theta = std::atan2(r, fL);
@@ -307,14 +307,14 @@ public:
     vertexZ = 0.0;
     vertexT = 0.0;
   }
-private:
+ private:
   Double_t *fdx, *fdy;
   Double_t fMom, fL;
 };
 
 
-BeamTilt ComputeBeamTilt(Double_t dx, Double_t dy, Double_t z,
-                         Double_t zStart, Double_t leverArm) {
+BeamTilt ComputeBeamTilt(Double_t dx, Double_t dy, Double_t z, Double_t zStart,
+                         Double_t leverArm) {
   BeamTilt tilt;
   Double_t r = std::hypot(dx, dy);
   if (leverArm > 0.0 && r > 0.0) {
@@ -392,7 +392,8 @@ Bool_t FixedTargetGenerator::Init() {
       if (fBeamLeverArm > 0) {
         fPythia->readString("Beams:allowVertexSpread = on");
         fPythia->readString("Beams:allowMomentumSpread = on");
-        fPythia->setBeamShapePtr(std::make_shared<ShipBeamShape>(&fDx, &fDy, fMom, fBeamLeverArm));
+        fPythia->setBeamShapePtr(
+            std::make_shared<ShipBeamShape>(&fDx, &fDy, fMom, fBeamLeverArm));
       }
     }
     if (JpsiMainly) {
@@ -578,13 +579,14 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
 
     Double_t px = 0., py = 0., pz = fMom;
     if (fBeamLeverArm > 0) {
-      BeamTilt tilt = ComputeBeamTilt(dx, dy, start[2], start[2], fBeamLeverArm);
+      BeamTilt tilt =
+          ComputeBeamTilt(dx, dy, start[2], start[2], fBeamLeverArm);
       tilt.RotateMomentum(px, py, pz);
       cpg->AddTrack(2212, px, py, pz, (xOff + tilt.dxAtZ) / cm,
-            (yOff + tilt.dyAtZ) / cm, start[2], -1, kTRUE, -1., 0., 1.);
+                    (yOff + tilt.dyAtZ) / cm, start[2], -1, kTRUE, -1., 0., 1.);
     } else {
       cpg->AddTrack(2212, px, py, pz, (xOff + dx) / cm,
-                  (yOff + dy) / cm, start[2], -1, kTRUE, -1., 0., 1.);
+                    (yOff + dy) / cm, start[2], -1, kTRUE, -1., 0., 1.);
     }
     return kTRUE;
   }
@@ -726,12 +728,12 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     if (fBeamLeverArm > 0) {
       tilt.RotateMomentum(n_mpx, n_mpy, n_mpz);
       cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
-                (xOff + tilt.dxAtZ) * cm, (yOff + tilt.dyAtZ) * cm, zinter * cm,
-                -1, kFALSE, n_mE, 0., wspill, procID);
+                    (xOff + tilt.dxAtZ) * cm, (yOff + tilt.dyAtZ) * cm,
+                    zinter * cm, -1, kFALSE, n_mE, 0., wspill, procID);
     } else {
       cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
-                (xOff + dx) * cm, (yOff + dy) * cm, zinter * cm,
-                -1, kFALSE, n_mE, 0., wspill, procID);
+                    (xOff + dx) * cm, (yOff + dy) * cm, zinter * cm, -1, kFALSE,
+                    n_mE, 0., wspill, procID);
     }
     IncrementCounter("stored_tracks");
     // the other heavy-flavour hadrons of the event
