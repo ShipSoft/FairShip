@@ -28,8 +28,6 @@
 #include "TMCProcess.h"
 #include "TMath.h"
 #include "TROOT.h"
-
-
 #include "TVector3.h"
 
 struct BeamTilt {
@@ -311,7 +309,6 @@ class ShipBeamShape : public Pythia8::BeamShape {
   Double_t *fdx, *fdy;
   Double_t fMom, fL;
 };
-
 
 BeamTilt ComputeBeamTilt(Double_t dx, Double_t dy, Double_t z, Double_t zStart,
                          Double_t leverArm) {

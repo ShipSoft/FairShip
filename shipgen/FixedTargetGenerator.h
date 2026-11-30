@@ -116,6 +116,7 @@ class FixedTargetGenerator : public SHiP::Generator {
   std::shared_ptr<Pythia8::RndmEngine> fRandomEngine;  //!
   Double_t fDx;
   Double_t fDy;
+
  protected:
   Double_t fMom;  // proton momentum
   Double_t fBeamLeverArm = 0.0;
