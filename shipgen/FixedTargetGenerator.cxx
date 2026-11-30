@@ -305,6 +305,7 @@ class ShipBeamShape : public Pythia8::BeamShape {
     vertexZ = 0.0;
     vertexT = 0.0;
   }
+
  private:
   Double_t *fdx, *fdy;
   Double_t fMom, fL;
