@@ -23,6 +23,7 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `run_fixedTarget.py` resolves relative `--TARGET_YAML` and `-I/--InputFile` paths against the directory it was started from. The script changes into its work directory before it reads the target configuration or opens the cascade input file, so a relative path such as `geometry/target_config.yaml` was not found. URLs given to `-I`, such as `root://` paths on EOS, are left as they are (#1360).
 
 ## 26.11 - 2026-11-26
 
