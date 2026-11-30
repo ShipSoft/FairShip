@@ -541,6 +541,8 @@ P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
 if args.AddBeamAngle:
     P8gen.SetBeamLeverArm(args.beam_lever_arm * u.cm)
+else:
+    P8gen.SetBeamLeverArm(-1)
 # Use geometry constants instead of fragile TGeo navigation
 P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
 P8gen.SetMom(400.0 * u.GeV)
