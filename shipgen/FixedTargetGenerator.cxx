@@ -585,8 +585,8 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       cpg->AddTrack(2212, px, py, pz, (xOff + tilt.dxAtZ) / cm,
                     (yOff + tilt.dyAtZ) / cm, start[2], -1, kTRUE, -1., 0., 1.);
     } else {
-      cpg->AddTrack(2212, px, py, pz, (xOff + dx) / cm,
-                    (yOff + dy) / cm, start[2], -1, kTRUE, -1., 0., 1.);
+      cpg->AddTrack(2212, px, py, pz, (xOff + dx) / cm, (yOff + dy) / cm,
+                    start[2], -1, kTRUE, -1., 0., 1.);
     }
     return kTRUE;
   }

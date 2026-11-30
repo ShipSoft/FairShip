@@ -44,7 +44,7 @@ class FixedTargetGenerator : public SHiP::Generator {
                               Double_t npots = 5E13, Int_t nStart = 0);
 
   void SetMom(Double_t mom) { fMom = mom; };
-  void SetBeamLeverArm(Double_t beamLeverArm=0) {
+  void SetBeamLeverArm(Double_t beamLeverArm = 0.0) {
     fBeamLeverArm = beamLeverArm;
   };
   void UseRandom1() {
