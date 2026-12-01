@@ -269,7 +269,9 @@ ap.add_argument(
     type=int,
     dest="beam_particle",
     default=2212,
-    help="beam particle for the FixedTargetGenerator, as a PDG code (default 2212, proton)",
+    help="beam particle for the FixedTargetGenerator, as a PDG code (default 2212, proton). Pythia8 primary "
+    "interactions need a hadron beam, and their interaction point is sampled with nucleon interaction lengths; "
+    "use --G4only for other particles, such as muons",
 )
 ap.add_argument(
     "--TARGET_YAML",
@@ -297,10 +299,6 @@ if args.kaon_pion_splits < 0:
     ap.error("--kaon-pion-splits must be >= 0")
 if args.pythia8_tune != "default" and (args.charm or args.beauty or args.G4only):
     ap.error("--pythia8-tune only affects the Pythia8 primary interaction, which --charm/--beauty/--G4only do not run")
-if (args.beam_energy != 400.0 or args.beam_particle != 2212) and (args.charm or args.beauty):
-    ap.error("--beam-energy and --beam-particle only affect the primary interaction, which --charm/--beauty do not run")
-if not args.beam_energy > 0:
-    ap.error("--beam-energy must be > 0")
 if args.multiple_kpi_splits and (args.kaon_pion_splits < 1 or args.intermediate_kaon_pion_splits < 1):
     ap.error("--multiple-kpi-splits requires --kaon-pion-splits and --intermediate-kaon-pion-splits to be positive")
 if not args.kaon_pion_lifetime_factor > 0:
@@ -341,6 +339,10 @@ elif args.pythiaDecay:
 else:
     withEvtGen = True
     logger.info("use EvtGen as primary decayer")
+# after the --G4only normalisation above, which drops --charm/--beauty
+default_beam = (ap.get_default("beam_energy"), ap.get_default("beam_particle"))
+if (args.beam_energy, args.beam_particle) != default_beam and (args.charm or args.beauty):
+    ap.error("--beam-energy and --beam-particle only affect the primary interaction, which --charm/--beauty do not run")
 # withEvtGen = args.withEvtGen
 if args.charm and args.beauty:
     logger.warning("charm and beauty decays are set! Beauty gets priority")

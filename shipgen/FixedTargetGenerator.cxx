@@ -270,20 +270,36 @@ Bool_t FixedTargetGenerator::Init() {
     return kFALSE;
   }
   // fMom is the total beam energy (Pythia8 Beams:eA); the G4only primary needs
-  // the momentum
+  // the momentum. FairPrimaryGenerator ignores the return value of Init(), so
+  // configuration errors are fatal.
   if (Option == "Primary") {
     if (!fPythiaP->particleData.isParticle(fBeamPDG)) {
       LOG(fatal) << "FixedTargetGenerator: unknown beam particle " << fBeamPDG;
-      return kFALSE;
     }
     const Double_t mBeam = fPythiaP->particleData.m0(fBeamPDG);
     if (fMom <= mBeam) {
       LOG(fatal) << "FixedTargetGenerator: beam energy " << fMom
                  << " GeV is not above the mass of beam particle " << fBeamPDG
                  << " (" << mBeam << " GeV)";
-      return kFALSE;
     }
     fBeamMom = TMath::Sqrt(fMom * fMom - mBeam * mBeam);
+    if (!G4only) {
+      // Pythia8 segfaults in init() for lepton beams on a nucleon target
+      if (!fPythiaP->particleData.isHadron(fBeamPDG)) {
+        LOG(fatal) << "FixedTargetGenerator: beam particle " << fBeamPDG
+                   << " is not a hadron, which Pythia8 primary interactions "
+                   << "need; use G4only for other beam particles";
+      }
+      if (fBeamPDG != 2212 && fBeamPDG != 2112) {
+        LOG(warning)
+            << "FixedTargetGenerator: beam particle " << fBeamPDG
+            << " is not a nucleon. The interaction point is sampled with "
+            << "nucleon interaction lengths, which are too short for this "
+            << "beam (by about 14% in W and Mo for pions, more for kaons), "
+            << "and PhotonCollision:gmgm2mumu needs a beam PDF with a photon, "
+            << "which e.g. the pion PDF does not have";
+      }
+    }
   }
   if (fUseRandom1) fRandomEngine = std::make_shared<PyTr1Rng>();
   if (fUseRandom3) fRandomEngine = std::make_shared<PyTr3Rng>();
@@ -416,8 +432,10 @@ Bool_t FixedTargetGenerator::Init() {
     }
     if (!fPythia->init()) {
       LOG(fatal) << "FixedTargetGenerator: Pythia8 initialisation failed for "
-                 << "beam particle " << fBeamPDG << " at " << fMom << " GeV";
-      return kFALSE;
+                 << "beam particle " << fBeamPDG << " at " << fMom << " GeV"
+                 << (PhotonCollision ? " (PhotonCollision needs a beam PDF "
+                                       "with a photon, e.g. a nucleon beam)"
+                                     : "");
     }
   }
   // Initialize EvtGen.
