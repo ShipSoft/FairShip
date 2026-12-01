@@ -269,6 +269,19 @@ Bool_t FixedTargetGenerator::Init() {
     LOG(error) << "Option not known " << Option.Data() << ", abort";
     return kFALSE;
   }
+  if (fAngantyr) {
+    if (Option != "Primary" || G4only || withNtuple || DrellYan ||
+        PhotonCollision) {
+      LOG(fatal) << "FixedTargetGenerator: Angantyr is only available for "
+                    "minimum-bias primary collisions";
+    }
+    if (fBeamPDG != 2212 && fBeamPDG != 2112) {
+      LOG(fatal) << "FixedTargetGenerator: Angantyr needs a proton or neutron "
+                    "beam, not "
+                 << fBeamPDG;
+    }
+    fPythiaA = new Pythia8::Pythia();
+  }
   // fMom is the total beam energy (Pythia8 Beams:eA); the G4only primary needs
   // the momentum. FairPrimaryGenerator ignores the return value of Init(), so
   // configuration errors are fatal.
@@ -325,7 +338,10 @@ Bool_t FixedTargetGenerator::Init() {
   } else {
     fPythiaP->readString("ProcessLevel:all = off");
   }
-  std::array<Pythia8::Pythia*, 2> plist = {fPythiaP, fPythiaN};
+  std::vector<Pythia8::Pythia*> plist = {fPythiaP, fPythiaN};
+  if (fPythiaA) {
+    plist.push_back(fPythiaA);
+  }
   Int_t pcount = 0;
   for (const auto& fPythia : plist) {
     if (pcount > 0 && (Option != "Primary" || G4only)) {
@@ -335,7 +351,36 @@ Bool_t FixedTargetGenerator::Init() {
     fPythia->setRndmEnginePtr(fRandomEngine);
     fPythia->settings.mode("Random:seed", fSeed);
     fPythia->settings.mode("Next:numberCount", heartbeat);
-    if (Option == "Primary") {
+    if (Option == "Primary" && fPythia == fPythiaA) {
+      // Angantyr: beam on the nucleus, generated in the nucleon-nucleon CM
+      // frame (the fixed-target frame failed in tests with Pythia 8.312) and
+      // boosted to the lab event by event in ReadEvent
+      const Int_t nucleus = 1000000000 + 10000 * fAngZ + 10 * fAngA;
+      if (!fPythia->particleData.isParticle(nucleus)) {
+        // e.g. W184 is missing from the Pythia 8.312 particle table
+        fPythia->readString(Form("%d:all = A%dZ%d void 0 0 0 %.4f", nucleus,
+                                 fAngA, fAngZ, fAngA * 0.931494));
+      }
+      const Double_t mN = fPythia->particleData.m0(2212);
+      const Double_t mBeam = fPythia->particleData.m0(fBeamPDG);
+      fPythia->settings.mode("HeavyIon:mode", 1);
+      fPythia->settings.mode("Beams:idA", fBeamPDG);
+      fPythia->settings.mode("Beams:idB", nucleus);
+      fPythia->settings.mode("Beams:frameType", 1);
+      fPythia->settings.parm(  // codespell:ignore parm
+          "Beams:eCM", TMath::Sqrt(2. * fMom * mN + mN * mN + mBeam * mBeam));
+      fAngBeta = fBeamMom / (fMom + mN);
+      LOG(info) << "FixedTargetGenerator: Angantyr, beam " << fBeamPDG
+                << " on nucleus " << nucleus << ", sqrt(s_NN) "
+                << fPythia->settings.parm("Beams:eCM")  // codespell:ignore parm
+                << " GeV, boost to the lab beta " << fAngBeta;
+      if (fTune == "FTFT") {
+        if (!fPythia->readFile(ftftTuneFile.Data())) {
+          LOG(fatal) << "FixedTargetGenerator: Pythia8 could not read tune "
+                     << "settings from " << ftftTuneFile.Data();
+        }
+      }
+    } else if (Option == "Primary") {
       fPythia->settings.mode("Beams:idA", fBeamPDG);
       fPythia->settings.mode("Beams:frameType", 2);
       fPythia->settings.parm("Beams:eA", fMom);  // codespell:ignore parm
@@ -376,7 +421,12 @@ Bool_t FixedTargetGenerator::Init() {
     if (PhotonCollision) {
       fPythia->readString("PhotonCollision:gmgm2mumu = on");
     }
-    if (!DrellYan && !PhotonCollision) {
+    if (!DrellYan && !PhotonCollision && fPythia == fPythiaA) {
+      // Angantyr turns any other process into a signal sub-collision; the
+      // photon, prompt-photon and weak processes of the p / n instances have
+      // negligible cross sections, so minimum bias is the inelastic part only
+      fPythia->readString("SoftQCD:inelastic = on");
+    } else if (!DrellYan && !PhotonCollision) {
       fPythia->readString("SoftQCD:inelastic = on");
       fPythia->readString("PhotonCollision:gmgm2mumu = on");
       fPythia->readString("PromptPhoton:all = on");
@@ -461,6 +511,10 @@ Bool_t FixedTargetGenerator::Init() {
     if (Option == "Primary") {
       evtgenN =
           new Pythia8::EvtGenDecays(fPythiaN, DecayFile.Data(), "", extPtr);
+    }
+    if (fPythiaA) {
+      evtgenA =
+          new Pythia8::EvtGenDecays(fPythiaA, DecayFile.Data(), "", extPtr);
     }
   }
   if (targetFromGeometry) {
@@ -557,6 +611,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
 
   Double_t zinter = 0;
   Double_t ZoverA = 1.;
+  Double_t matZ = 0.;  // Z of the material at the interaction point
   if (!targetName.IsNull()) {
     // Interaction point, sampled along the beam line from the interaction
     // probability in the material (copied from GenieGenerator and adapted to
@@ -584,6 +639,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
         if (node && !gGeoManager->IsOutside()) {
           mat = node->GetVolume()->GetMaterial();
           ZoverA = mat->GetZ() / mat->GetA();
+          matZ = mat->GetZ();
           sigma = shipgen::NuclearCrossSection_mbarn(*mat);
           prob2int = TMath::Exp(-interLength) * sigma / maxCrossSection;
         } else {
@@ -603,7 +659,40 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
   Pythia8::Pythia* fPythia;
   if (Option == "Primary") {
     constexpr int kMaxPythiaRetries = 100;
-    if (gRandom->Uniform(0., 1.) < ZoverA) {
+    // Angantyr where the material is the chosen nucleus, beam + p / beam + n
+    // elsewhere (e.g. the He gaps between the tungsten blocks)
+    const Bool_t useAngantyr = fPythiaA && TMath::Nint(matZ) == fAngZ;
+    if (fPythiaA && !useAngantyr) {
+      IncrementCounter("angantyr_other_material_events");
+    }
+    if (useAngantyr) {
+      int retries = 0;
+      while (!fPythiaA->next()) {
+        if (++retries >= kMaxPythiaRetries) {
+          LOG(error) << "PythiaA (Angantyr) failed to generate an event after "
+                     << kMaxPythiaRetries << " retries";
+          return kFALSE;
+        }
+        LOG(warning) << "PythiaA (Angantyr) failed to generate event, retry "
+                     << retries;
+      }
+      // from the nucleon-nucleon CM frame to the lab (nucleus at rest),
+      // production vertices included
+      for (Int_t ii = 0; ii < fPythiaA->event.size(); ++ii) {
+        Pythia8::Particle& part = fPythiaA->event[ii];
+        Pythia8::Vec4 p = part.p();
+        p.bst(0., 0., fAngBeta);
+        part.p(p);
+        Pythia8::Vec4 v = part.vProd();
+        v.bst(0., 0., fAngBeta);
+        part.vProd(v);
+      }
+      if (withEvtGen) {
+        evtgenA->decay();
+      }
+      IncrementCounter("angantyr_events");
+      fPythia = fPythiaA;
+    } else if (gRandom->Uniform(0., 1.) < ZoverA) {
       int retries = 0;
       while (!fPythiaP->next()) {
         if (++retries >= kMaxPythiaRetries) {
@@ -692,7 +781,25 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     fPythia->event.list();
   }
   TMCProcess procID;
+  // Angantyr events: the target nucleus and the nuclear remnants (PDG codes
+  // above 1e9) have no Geant4 definition and are not put on the stack; the
+  // stack index of every other entry, and of its mother, skips them
+  const Bool_t angantyrEvent = fPythiaA && fPythia == fPythiaA;
+  std::vector<Int_t> stackIndex;
+  if (angantyrEvent) {
+    stackIndex.assign(fPythia->event.size(), -1);
+    Int_t next = 0;
+    for (Int_t ii = 1; ii < fPythia->event.size(); ii++) {
+      if (std::abs(fPythia->event[ii].id()) < 1000000000) {
+        stackIndex[ii] = next++;
+      }
+    }
+  }
   for (Int_t ii = 1; ii < fPythia->event.size(); ii++) {
+    if (angantyrEvent && stackIndex[ii] < 0) {
+      IncrementCounter("angantyr_nuclei_not_stored");
+      continue;
+    }
     Double_t e = fPythia->event[ii].e();
     Double_t m = fPythia->event[ii].m();
     Double_t pz = fPythia->event[ii].pz();
@@ -721,6 +828,13 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       if (ii == 1) {
         procID = kPHadronic;
       }
+    } else if (angantyrEvent) {
+      // nearest stored ancestor; the beam particle (entry 1) has none
+      Int_t m = fPythia->event[ii].mother1();
+      while (m > 0 && stackIndex[m] < 0) {
+        m = fPythia->event[m].mother1();
+      }
+      im = m > 0 ? stackIndex[m] : -1;
     } else {
       if (ii < 3) {
         im = -1;
