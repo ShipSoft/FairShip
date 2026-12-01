@@ -143,11 +143,11 @@ class FixedTargetGenerator : public SHiP::Generator {
   Pythia8::EvtGenDecays* evtgenP;  //!
   // Angantyr primary collisions (SetAngantyr)
   Bool_t fAngantyr = kFALSE;
-  Int_t fAngZ = 74;   // target nucleus
-  Int_t fAngA = 184;  //
+  Int_t fAngZ = 74;        // target nucleus
+  Int_t fAngA = 184;       //
   Double_t fAngBeta = 0.;  // boost from the nucleon-nucleon CM frame to the lab
-  Pythia8::Pythia* fPythiaA = nullptr;          //!
-  Pythia8::EvtGenDecays* evtgenA = nullptr;     //!
+  Pythia8::Pythia* fPythiaA = nullptr;       //!
+  Pythia8::EvtGenDecays* evtgenA = nullptr;  //!
   Bool_t withNtuple;  //! special option for Dark Photon physics studies
   TNtuple* fNtuple;   //!
   TString targetName, Option;
