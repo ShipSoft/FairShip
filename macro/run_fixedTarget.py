@@ -261,6 +261,33 @@ ap.add_argument(
     action=argparse.BooleanOptionalAction,
 )
 
+# Beam tilt from the extraction optics (linear optics, target front face; F. Stummer, Dec 2026):
+#   x' = x_c / L_sweep,x + k_x * (x - x_c), same for y,
+# (x_c, y_c) on the painting circle, (x - x_c) the Gaussian smearing. Defaults: dilution sweep of
+# +-0.414 mrad (x) and +-0.438 mrad (y) at the 50 mm sweep radius, divergence 0.145 / 0.110 mrad rms
+# fully correlated with the offset from the spot centre (16 mm rms): 9.06 / 6.875 urad/mm.
+ap.add_argument(
+    "--BeamOpticsTilt",
+    action="store_true",
+    help="Tilt the beam proton from the extraction optics (dilution sweep + correlated divergence)",
+)
+ap.add_argument(
+    "--sweep-lever-arm-x", type=float, dest="sweep_lever_arm_x", default=120.77,
+    help="distance of the horizontal dilution dipoles from the target front face [m] (BeamOpticsTilt)",
+)
+ap.add_argument(
+    "--sweep-lever-arm-y", type=float, dest="sweep_lever_arm_y", default=114.16,
+    help="distance of the vertical dilution dipoles from the target front face [m] (BeamOpticsTilt)",
+)
+ap.add_argument(
+    "--div-slope-x", type=float, dest="div_slope_x", default=0.145 / 16.0 * 1000,
+    help="beam divergence per offset from the spot centre in x [urad/mm] (BeamOpticsTilt)",
+)
+ap.add_argument(
+    "--div-slope-y", type=float, dest="div_slope_y", default=0.110 / 16.0 * 1000,
+    help="beam divergence per offset from the spot centre in y [urad/mm] (BeamOpticsTilt)",
+)
+
 ap.add_argument(
     "--beam-paint",
     type=float,
@@ -538,8 +565,17 @@ P8gen.SetXoffset(args.x_offset * u.mm)
 P8gen.SetYoffset(args.y_offset * u.mm)
 P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
+if args.AddBeamAngle and args.BeamOpticsTilt:
+    ap.error("--AddBeamAngle and --BeamOpticsTilt are two models of the same tilt: use one")
 if args.AddBeamAngle:
     P8gen.SetBeamLeverArm(args.beam_lever_arm * u.cm)
+if args.BeamOpticsTilt:
+    P8gen.SetBeamOptics(
+        args.sweep_lever_arm_x * u.m,
+        args.sweep_lever_arm_y * u.m,
+        args.div_slope_x * 1e-6 / u.mm,
+        args.div_slope_y * 1e-6 / u.mm,
+    )
 # Use geometry constants instead of fragile TGeo navigation
 P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
 P8gen.SetMom(400.0 * u.GeV)

@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "BeamSmearingUtils.h"
@@ -31,17 +32,19 @@
 #include "TVector3.h"
 
 struct BeamTilt {
-  Double_t theta = 0.0;
-  Double_t phi = 0.0;
-  Double_t dxAtZ = 0.0;
+  Double_t xp = 0.0;  // slopes dx/dz, dy/dz of the beam proton
+  Double_t yp = 0.0;
+  Double_t dxAtZ = 0.0;  // offset at the interaction point
   Double_t dyAtZ = 0.0;
+  TVector3 dir{0., 0., 1.};
 
+  // rotate a vector given along the beam axis onto the beam proton direction
+  // (minimal rotation, no twist about the beam axis)
   template <typename T>
   void RotateMomentum(T& px, T& py, T& pz) const {
-    if (theta == 0.0) return;
+    if (xp == 0.0 && yp == 0.0) return;
     TVector3 p(px, py, pz);
-    p.RotateY(theta);
-    p.RotateZ(phi);
+    p.RotateUz(dir);
     px = static_cast<T>(p.X());
     py = static_cast<T>(p.Y());
     pz = static_cast<T>(p.Z());
@@ -116,7 +119,6 @@ FixedTargetGenerator::FixedTargetGenerator() {
   Option = "Primary";
   wspill = 1.;  // event weight == 1 for primary events
   heartbeat = 1000;
-  Double_t fDx, fDy;
 }
 Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
                                                   Int_t nev, Double_t npot,
@@ -278,53 +280,58 @@ Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
   return kTRUE;
 }
 
+// Pythia8 beam shape: gives beam A the direction of the current event's proton
+// (|p| unchanged). The vertex is left at the origin; ReadEvent places it.
 class ShipBeamShape : public Pythia8::BeamShape {
  public:
-  ShipBeamShape(Double_t* dx, Double_t* dy, Double_t mom, Double_t L)
-      : fdx(dx), fdy(dy), fMom(mom), fL(L) {}
+  ShipBeamShape(const Double_t* dir, Double_t mom) : fDir(dir), fMom(mom) {}
 
   void pick() override {
-    double currentDX = *fdx;
-    double currentDY = *fdy;
-    double r =
-        std::sqrt(currentDX * currentDX + currentDY * currentDY);  //  * 10;
-
-    // calculate angle based on displacement
-    double theta = std::atan2(r, fL);
-    double phi = std::atan2(currentDY, currentDX);
-
-    // apply momentum change
-    deltaPxA = fMom * sin(theta) * cos(phi);
-    deltaPyA = fMom * sin(theta) * sin(phi);
-    // keep total momentum = fMom
-    deltaPzA = fMom * (cos(theta) - 1.0);
-
-    // Keep vertex at origin; FixedTargetGenerator adds (xOff + dx) afterward
-    vertexX = 0.0;  // currentDX * 10;
-    vertexY = 0.0;  // currentDY * 10;
-    vertexZ = 0.0;
-    vertexT = 0.0;
+    deltaPxA = fMom * fDir[0];
+    deltaPyA = fMom * fDir[1];
+    deltaPzA = fMom * (fDir[2] - 1.0);
+    deltaPxB = deltaPyB = deltaPzB = 0.0;
+    vertexX = vertexY = vertexZ = vertexT = 0.0;
   }
 
  private:
-  Double_t *fdx, *fdy;
-  Double_t fMom, fL;
+  const Double_t* fDir;
+  Double_t fMom;
 };
 
-BeamTilt ComputeBeamTilt(Double_t dx, Double_t dy, Double_t z, Double_t zStart,
-                         Double_t leverArm) {
-  BeamTilt tilt;
-  Double_t r = std::hypot(dx, dy);
-  if (leverArm > 0.0 && r > 0.0) {
-    tilt.theta = std::atan2(r, leverArm);
-    tilt.phi = std::atan2(dy, dx);
-    Double_t scale = 1.0 + (z - zStart) / leverArm;
-    tilt.dxAtZ = dx * scale;
-    tilt.dyAtZ = dy * scale;
-  } else {
-    tilt.dxAtZ = dx;
-    tilt.dyAtZ = dy;
+namespace {
+// Beam offset split into the dilution sweep centre (painting circle) and the
+// Gaussian smearing around it. Draws the random numbers in the same order as
+// CalculateBeamOffset, so the offsets equal those of a run without tilt.
+struct BeamOffset {
+  Double_t cx = 0., cy = 0.;  // sweep centre
+  Double_t gx = 0., gy = 0.;  // smearing
+};
+BeamOffset SampleBeamOffset(Double_t smearBeam, Double_t paintBeam) {
+  BeamOffset o;
+  if (smearBeam > 0) {
+    o.gx = gRandom->Gaus(0, smearBeam);
+    o.gy = gRandom->Gaus(0, smearBeam);
   }
+  if (paintBeam > 0) {
+    Double_t phi = gRandom->Uniform(0., 2 * TMath::Pi());
+    o.cx = paintBeam * TMath::Cos(phi);
+    o.cy = paintBeam * TMath::Sin(phi);
+  }
+  return o;
+}
+}  // namespace
+
+BeamTilt ComputeBeamTilt(const BeamOffset& o, Double_t z, Double_t zStart,
+                         Double_t sweepLX, Double_t sweepLY, Double_t kx,
+                         Double_t ky) {
+  BeamTilt tilt;
+  tilt.xp = (sweepLX > 0 ? o.cx / sweepLX : 0.) + kx * o.gx;
+  tilt.yp = (sweepLY > 0 ? o.cy / sweepLY : 0.) + ky * o.gy;
+  tilt.dir = TVector3(tilt.xp, tilt.yp, 1.).Unit();
+  // (dx, dy) is the offset at the target front face zStart
+  tilt.dxAtZ = o.cx + o.gx + tilt.xp * (z - zStart);
+  tilt.dyAtZ = o.cy + o.gy + tilt.yp * (z - zStart);
   return tilt;
 }
 // -----   Default Init   -------------------------------------------
@@ -387,11 +394,14 @@ Bool_t FixedTargetGenerator::Init() {
                   << fTune.Data();
       }
 
-      if (fBeamLeverArm > 0) {
-        fPythia->readString("Beams:allowVertexSpread = on");
+      if (fBeamTilt) {
         fPythia->readString("Beams:allowMomentumSpread = on");
         fPythia->setBeamShapePtr(
-            std::make_shared<ShipBeamShape>(&fDx, &fDy, fMom, fBeamLeverArm));
+            std::make_shared<ShipBeamShape>(fBeamDir, fMom));
+        LOG(info) << "FixedTargetGenerator: beam tilt on, sweep lever arms "
+                  << fSweepLeverArmX << ", " << fSweepLeverArmY
+                  << " cm, divergence slopes " << fDivSlopeX << ", "
+                  << fDivSlopeY << " rad/cm";
       }
     }
     if (JpsiMainly) {
@@ -564,9 +574,15 @@ FixedTargetGenerator::~FixedTargetGenerator() = default;
 // -----   Passing the event   ---------------------------------------------
 Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
   // Calculate beam smearing and painting
-  auto [dx, dy] = CalculateBeamOffset(fsmearBeam, fPaintBeam);
-  fDx = dx;
-  fDy = dy;
+  Double_t dx, dy;
+  BeamOffset offset;
+  if (fBeamTilt) {
+    offset = SampleBeamOffset(fsmearBeam, fPaintBeam);
+    dx = offset.cx + offset.gx;
+    dy = offset.cy + offset.gy;
+  } else {
+    std::tie(dx, dy) = CalculateBeamOffset(fsmearBeam, fPaintBeam);
+  }
 
   if (G4only) {
     // Geant4 determines the primary interaction point, so skip the expensive
@@ -576,9 +592,10 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     IncrementCounter("stored_tracks");
 
     Double_t px = 0., py = 0., pz = fMom;
-    if (fBeamLeverArm > 0) {
+    if (fBeamTilt) {
       BeamTilt tilt =
-          ComputeBeamTilt(dx, dy, start[2], start[2], fBeamLeverArm);
+          ComputeBeamTilt(offset, start[2], start[2], fSweepLeverArmX,
+                          fSweepLeverArmY, fDivSlopeX, fDivSlopeY);
       tilt.RotateMomentum(px, py, pz);
       cpg->AddTrack(2212, px, py, pz, (xOff + tilt.dxAtZ) / cm,
                     (yOff + tilt.dyAtZ) / cm, start[2], -1, kTRUE, -1., 0., 1.);
@@ -650,8 +667,12 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     zinter = zinter * cm;
   }
   BeamTilt tilt;
-  if (fBeamLeverArm > 0) {
-    tilt = ComputeBeamTilt(dx, dy, zinter, start[2], fBeamLeverArm);
+  if (fBeamTilt) {
+    tilt = ComputeBeamTilt(offset, zinter, start[2], fSweepLeverArmX,
+                           fSweepLeverArmY, fDivSlopeX, fDivSlopeY);
+    fBeamDir[0] = tilt.dir.X();
+    fBeamDir[1] = tilt.dir.Y();
+    fBeamDir[2] = tilt.dir.Z();
   }
 
   Pythia8::Pythia* fPythia;
@@ -716,7 +737,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     fPythiaP->event.reset();
     Int_t nID1 = n_id;
 
-    if (fBeamLeverArm > 0) {
+    if (fBeamTilt) {
       tilt.RotateMomentum(n_px, n_py, n_pz);
     }
 
@@ -726,7 +747,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     if (isPrimary) {
       procID = kPPrimary;
     }
-    if (fBeamLeverArm > 0) {
+    if (fBeamTilt) {
       tilt.RotateMomentum(n_mpx, n_mpy, n_mpz);
       cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
                     (xOff + tilt.dxAtZ) * cm, (yOff + tilt.dyAtZ) * cm,
@@ -745,7 +766,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
                   << n_id;
       }
       nEntry += 1;
-      if (fBeamLeverArm > 0) {
+      if (fBeamTilt) {
         tilt.RotateMomentum(n_px, n_py, n_pz);
       }
       fPythiaP->event.append(static_cast<int>(n_id), 1, 0, 0, n_px, n_py, n_pz,
@@ -779,7 +800,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     Double_t z = fPythia->event[ii].zProd() * mm + zinter * cm;
     Double_t x;
     Double_t y;
-    if (fBeamLeverArm > 0) {
+    if (fBeamTilt) {
       x = fPythia->event[ii].xProd() * mm + xOff * cm + tilt.dxAtZ * cm;
       y = fPythia->event[ii].yProd() * mm + yOff * cm + tilt.dyAtZ * cm;
     } else {
