@@ -22,7 +22,7 @@
 
 // basic helium for Decay Volume; June 2025
 //T = 20 C = 293.15 K; P = 1.02 bar = 1.02e+5 J/m3
-helium			1  4.0026    2    1.675e-4
+helium			1  4.0026    2    1.664e-4
 			0  1  30.  .001
 			0
 
