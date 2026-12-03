@@ -19,7 +19,8 @@ it in future.
 ### Changed
 
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
-* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, like `--EvtGenDecayer`: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S). Geant4 decays charm hadrons with its own decay tables in both cases: `gMC->SetUserDecay` does not override them, and `gconfig/g4config.in` selects only J/psi for the external decayer.
+* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, like `--EvtGenDecayer`: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S).
+* `run_simScript.py` and `run_fixedTarget.py` always use `TEvtGenDecayer` as external decayer. `--EvtGenDecayer` is deprecated and has no effect. `run_fixedTarget.py` uses it without EvtGen (`gconfig/DecayConfigPythia8.C`), as `FixedTargetGenerator` sets up EvtGen itself and EvtGen can be set up only once per process.
 * FairShip no longer uses ROOT's `TPythia8` (libEGPythia8), so ROOT no longer needs to be built with Pythia8. `TEvtGenDecayer` and `macro/makeDecay.py` use Pythia8 directly, `python/PythiaList.py` the `pythia8` Python module. `TEvtGenDecayer::GetPythia8Decayer()` is replaced by `GetPythia()` and `ReadString()`. The decay products it hands to Geant4 have their vertices in cm and times in s, where they were in mm and mm/c; Geant4 does not use them.
 
 ### Removed
@@ -29,6 +30,8 @@ it in future.
 ### Fixed
 
 * The Pythia8 decays of the external decayer (tau with `--EvtGenDecayer`, Genie and `--NuRadio`) now follow `--seed`. `TEvtGenDecayer` seeded `TPythia8::Instance()`, which `TPythia8Decayer` does not use, so every job decayed with Pythia8's default seed and drew the same sequence of random numbers: with seeds 42 and 43, 1992 of 2000 tau decayed into the same channel.
+* Charm and bottom hadrons that reach Geant4 (from GENIE, particle guns or Geant4's own hadronic interactions) decayed with Geant4's placeholder decay tables: one hadronic channel with a branching ratio of 1, decayed by phase space (D+ always to K- pi+ pi+, D0 to K- pi+ pi0), so never semileptonically. Geant4 builds these tables (`G4HadronicBuilder::BuildDecayTableForBCHadrons`) while constructing the physics, after FairRoot has run `DecayConfig()`, so the `gMC->SetUserDecay` calls for charm hadrons in the decay configurations had no effect. `python/external_decays.py` now removes the tables after `run.Init()`, and Pythia8 decays these hadrons (EvtGen J/psi and Upsilon(1S)).
+* Pythia8 in `TEvtGenDecayer` decayed the whole decay chain, so K0S, Lambda and other long-lived products, and tau from D_s, decayed at the point where the parent decayed. Products with c tau0 above 1 um now go back to Geant4, which transports and decays them; Pythia8 still does the strong and electromagnetic decays (pi0, eta, rho, K*).
 
 ## 26.11 - 2026-11-26
 
