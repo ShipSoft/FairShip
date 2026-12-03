@@ -2,8 +2,11 @@
 // SPDX-FileCopyrightText: Copyright CERN for the benefit of the SHiP
 // Collaboration
 
-// Pythia8 path of TEvtGenDecayer, the external decayer handed to Geant4:
-// decay records, units, branching fractions and seeding.
+// Tests TEvtGenDecayer without EvtGen decay files, so that every decay goes
+// through its Pythia8 fallback. Checks that the decay records are complete
+// and conserve four-momentum, that D+ -> K- X matches the decay table, that
+// vertices and times are in cm and s, and that the decays follow gRandom's
+// seed.
 
 #include <TClonesArray.h>
 #include <TLorentzVector.h>
@@ -68,8 +71,22 @@ int main() {
   decayer.Init();
   TClonesArray record("TParticle");
 
-  // Records of a few particles the simulation hands to the decayer.
-  for (int pdg : {411, -421, 4122, 431, 15, -15}) {
+  // In production, Geant4 hands J/psi (g4config.in) and tau to the external
+  // decayer. The charm hadrons cover what else it may be given. Both charge
+  // states of each, to check charge-conjugate records too.
+  for (int pdg : {
+           443,    // J/psi
+           15,     // tau-
+           -15,    // tau+
+           411,    // D+
+           -411,   // D-
+           421,    // D0
+           -421,   // anti-D0
+           431,    // D_s+
+           -431,   // D_s-
+           4122,   // Lambda_c+
+           -4122,  // anti-Lambda_c-
+       }) {
     for (double pz : {0., 50.}) {
       for (int i = 0; i < 100; i++) {
         const int n = DecayOnce(decayer, record, pdg, pz);
