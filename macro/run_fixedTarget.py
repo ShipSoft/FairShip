@@ -258,6 +258,29 @@ ap.add_argument(
     help="beam painting radius for the FixedTargetGenerator [mm]",
 )
 ap.add_argument(
+    "--beam-energy",
+    type=float,
+    dest="beam_energy",
+    default=400.0,
+    help="total beam energy for the FixedTargetGenerator [GeV] (Pythia8 Beams:eA; must exceed the beam particle mass)",
+)
+ap.add_argument(
+    "--beam-particle",
+    type=int,
+    dest="beam_particle",
+    default=2212,
+    help="beam particle for the FixedTargetGenerator, as a PDG code (default 2212, proton). Pythia8 primary "
+    "interactions need a hadron beam, and their interaction point is sampled with nucleon interaction lengths; "
+    "use --G4only for other particles, such as muons",
+)
+ap.add_argument(
+    "--angantyr",
+    action="store_true",
+    help="primary collisions on the tungsten nucleus with Pythia8 Angantyr (beam + W184) instead of beam + p / "
+    "beam + n; interactions in other materials (He gaps) stay beam + p / beam + n. Minimum bias only: only the "
+    "inelastic soft-QCD processes are switched on in the Angantyr instance",
+)
+ap.add_argument(
     "--TARGET_YAML",
     dest="TARGET_YAML",
     help="File for target configuration",
@@ -283,6 +306,10 @@ if args.kaon_pion_splits < 0:
     ap.error("--kaon-pion-splits must be >= 0")
 if args.pythia8_tune != "default" and (args.charm or args.beauty or args.G4only):
     ap.error("--pythia8-tune only affects the Pythia8 primary interaction, which --charm/--beauty/--G4only do not run")
+if args.angantyr and (args.charm or args.beauty or args.G4only or args.JpsiMainly or args.tauOnly):
+    ap.error("--angantyr only applies to minimum-bias primary collisions (no --charm/--beauty/--G4only/-J/-t)")
+if args.angantyr and args.beam_particle not in (2212, 2112):
+    ap.error("--angantyr needs a proton or neutron beam")
 if args.multiple_kpi_splits and (args.kaon_pion_splits < 1 or args.intermediate_kaon_pion_splits < 1):
     ap.error("--multiple-kpi-splits requires --kaon-pion-splits and --intermediate-kaon-pion-splits to be positive")
 if not args.kaon_pion_lifetime_factor > 0:
@@ -323,6 +350,10 @@ elif args.pythiaDecay:
 else:
     withEvtGen = True
     logger.info("use EvtGen as primary decayer")
+# after the --G4only normalisation above, which drops --charm/--beauty
+default_beam = (ap.get_default("beam_energy"), ap.get_default("beam_particle"))
+if (args.beam_energy, args.beam_particle) != default_beam and (args.charm or args.beauty):
+    ap.error("--beam-energy and --beam-particle only affect the primary interaction, which --charm/--beauty do not run")
 # withEvtGen = args.withEvtGen
 if args.charm and args.beauty:
     logger.warning("charm and beauty decays are set! Beauty gets priority")
@@ -529,7 +560,10 @@ P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
 # Use geometry constants instead of fragile TGeo navigation
 P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
-P8gen.SetMom(400.0 * u.GeV)
+P8gen.SetMom(args.beam_energy * u.GeV)
+P8gen.SetBeamParticle(args.beam_particle)
+if args.angantyr:
+    P8gen.SetAngantyr(74, 184)
 P8gen.SetEnergyCut(args.ecut * u.GeV)
 P8gen.SetDebug(args.debug)
 P8gen.SetHeartBeat(100000)
@@ -638,6 +672,12 @@ timer.Stop()
 rtime = timer.RealTime()
 ctime = timer.CpuTime()
 print(" ")
+if args.angantyr:
+    print(
+        f"Angantyr: {P8gen.GetCounter('angantyr_events')} events on the nucleus, "
+        f"{P8gen.GetCounter('angantyr_other_material_events')} in other materials (beam + p / n), "
+        f"{P8gen.GetCounter('angantyr_nuclei_not_stored')} nuclei left off the stack"
+    )
 print("Macro finished successfully.")
 print(f"Output file is {outFile}")
 if not args.reproducible:
@@ -663,6 +703,8 @@ else:
 conditions = " with ecut=" + str(args.ecut)
 if args.pythia8_tune != "default":
     conditions += " " + args.pythia8_tune
+if args.angantyr:
+    conditions += " Angantyr"
 if args.JpsiMainly:
     conditions += " J"
 if args.tauOnly:
