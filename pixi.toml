@@ -74,9 +74,6 @@ libboost-devel = "*"
 clang = "*"
 clang-tools = "*"  # provides clang-tidy
 
-[pypi-dependencies]
-pyrefly = "*"
-
 [activation]
 scripts = ["activate.sh"]
 env = { FAIRROOTPATH = "$CONDA_PREFIX", ROOT_INCLUDE_PATH = "$CONDA_PREFIX/include:$CONDA_PREFIX/include/geant4vmc:$CONDA_PREFIX/include/Geant4:$CONDA_PREFIX/include/vmc:$CONDA_PREFIX/include/GENIE" }
@@ -177,18 +174,14 @@ args = [{ arg = "reference" }, { arg = "new" }]
 cmd = "ship-metrics-compare {{ reference }} {{ new }} --config .github/scripts/metrics_config.yaml"
 
 # --- CI static analysis tasks ---
-# clang-tidy and pyrefly take file lists via the CPP_FILES / PY_FILES env vars
-# so the workflow can pass them in without fighting pixi's positional-args
-# expansion.
+# clang-tidy takes its file list via the CPP_FILES env var so the workflow can
+# pass it in without fighting pixi's positional-args expansion.
 
 # CMake leaves -I$CONDA_PREFIX/include out of compile_commands.json because it
 # is already in the conda gcc's implicit include path. It is not in clang's, so
 # clang-tidy fails to find the FairRoot headers when it replays those commands.
 [tasks.ci-clang-tidy]
 cmd = "bash -c 'set -o pipefail; echo $CPP_FILES | xargs -P $(nproc) -n 4 clang-tidy -p build/ --extra-arg=-isystem$CONDA_PREFIX/include 2>&1 | python .github/scripts/annotate_build.py'"
-
-[tasks.ci-pyrefly]
-cmd = "pyrefly check --output-format=github $PY_FILES"
 
 # Linting / formatting toolchain. prek orchestrates the hooks; the tools come
 # from this environment so versions are tracked in pixi.lock and run identically
@@ -203,7 +196,6 @@ codespell = "*"
 reuse = "*"
 cffconvert = "*"
 pyupgrade = "*"
-mypy = "*"
 yamlfmt = "*"
 pre-commit-hooks = "*"  # provides the `check-ast` entry point
 commitizen = "*"
@@ -213,13 +205,11 @@ commitizen = "*"
 #    maintained cpplint/cpplint fork lives on PyPI.
 #  - conda-forge's gersemi (0.24.0) lags the repo's 0.27.7 and would reflow
 #    CMake files.
-# mypy stubs are pinned to match the previous additional_dependencies.
+#  - pyrefly was already a PyPI dependency before it moved to this feature.
 [feature.lint.pypi-dependencies]
 cpplint = "==2.0.2"
 gersemi = "==0.29.2"
-types-PyYAML = "*"
-types-tabulate = "*"
-typing-extensions = ">=4.8"
+pyrefly = "*"
 
 [feature.lint.tasks]
 lint = "prek run --all-files"
