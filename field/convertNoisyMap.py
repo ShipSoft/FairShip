@@ -143,25 +143,24 @@ def createRootMap(inFileName, rootFileName, cmScale, storeCoords) -> None:
     inData = pd.read_csv(inFileName, sep=r"\s+", header=None)
     inData.columns = ["x", "y", "z", "bx", "by", "bz"]
     inData = inData.sort_values(by=["x", "y", "z"])
-    inData = inData.astype(float)
 
     count = 0.0
     data_shape = float(inData.shape[0])
-    for row in inData.itertuples():
-        if row.Index / data_shape >= count:
+    for i, (x, y, z, bx, by, bz) in enumerate(inData.to_numpy(dtype=float)):
+        if i / data_shape >= count:
             print(f"Processed: {count * 100} %")
             count += 0.1
 
         # Bin centre coordinates with origin shift (all in cm)
         if storeCoords is True:
-            dStruct.x = row.x * cmScale - x0
-            dStruct.y = row.y * cmScale - y0
-            dStruct.z = row.z * cmScale - z0
+            dStruct.x = x * cmScale - x0
+            dStruct.y = y * cmScale - y0
+            dStruct.z = z * cmScale - z0
 
         # B field components (Tesla)
-        dStruct.Bx = row.bx
-        dStruct.By = row.by
-        dStruct.Bz = row.bz
+        dStruct.Bx = bx
+        dStruct.By = by
+        dStruct.Bz = bz
 
         dataTree.Fill()
 
