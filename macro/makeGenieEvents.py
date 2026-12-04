@@ -38,7 +38,7 @@ import os
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-import ROOT  # type: ignore
+import ROOT
 import shipRoot_conf
 from genie_interface import (
     add_hists,

@@ -603,7 +603,7 @@ s0:s1:s2:s3:s4:s5:s6:s7:s8:s9:s10:s11:s12:s13:s14:s15:n_hadrons",
     # cross section per nucleon [mb] this file was generated with, read back by run_fixedTarget.py to
     # scale chicc/chibb, so that the normalisation follows the beam energy, tune and target of the file
     # hadd adds TParameters by default; keep the value of the first file when cascade files are merged
-    sigma_parameter = ROOT.TParameter("double")("sigma_QQ", sigma_QQ)  # type: ignore[missing-attribute]
+    sigma_parameter = ROOT.TParameter("double")("sigma_QQ", sigma_QQ)
     sigma_parameter.SetMergeMode("f")
     sigma_parameter.Write()
 
@@ -626,13 +626,13 @@ s0:s1:s2:s3:s4:s5:s6:s7:s8:s9:s10:s11:s12:s13:s14:s15:n_hadrons",
                     code, hadrons = inclusive_events.next(beam_id, i_nucleon, px, py, pz)
                 else:
                     code, hadrons = signal_events.next(beam_id, nucleon_id, p)
-                boost = (beam + ROOT.TLorentzVector(0, 0, 0, mass(nucleon_id))).BoostVector()  # type: ignore[missing-attribute]
+                boost = (beam + ROOT.TLorentzVector(0, 0, 0, mass(nucleon_id))).BoostVector()
                 n_processes = min(depth - 1, 15)
                 for hadron_id, *p4, hadron_mass in hadrons:
                     hadron = ROOT.TLorentzVector(*p4)
                     if inclusive_events is None:  # forced events are generated in the CM frame
-                        hadron.RotateUz(beam.Vect().Unit())  # type: ignore[missing-attribute]
-                        hadron.Boost(boost)  # type: ignore[missing-attribute]
+                        hadron.RotateUz(beam.Vect().Unit())
+                        hadron.Boost(boost)
                     row = [hadron_id, hadron.Px(), hadron.Py(), hadron.Pz(), hadron.E(), hadron_mass]
                     row += [beam_id, px, py, pz, beam.E(), beam_mass, depth]
                     row += ancestors[:16] + processes[:n_processes] + [code] + (15 - n_processes) * [0]

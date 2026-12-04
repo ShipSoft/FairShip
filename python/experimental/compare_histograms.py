@@ -16,8 +16,8 @@ def histograms_identical(hist1: ROOT.TH1, hist2: ROOT.TH1) -> bool:
     a content-based comparison is required. ``GetNcells`` covers the under- and
     overflow bins and works for 1/2/3-D histograms alike.
     """
-    ncells = hist1.GetNcells()  # type: ignore[attr-defined]
-    if ncells != hist2.GetNcells():  # type: ignore[attr-defined]
+    ncells = hist1.GetNcells()
+    if ncells != hist2.GetNcells():
         return False
     for i in range(ncells):
         if hist1.GetBinContent(i) != hist2.GetBinContent(i):
