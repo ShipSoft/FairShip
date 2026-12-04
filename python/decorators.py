@@ -101,16 +101,14 @@ def apply_decorators() -> None:
     Call this function after ROOT libraries are fully loaded to enable
     enhanced string representations for ROOT objects.
     """
-    # Method-replacement is the whole point of this function; mypy flags
-    # each line with [method-assign] regardless.
-    ROOT.FairMCPoint.__repr__ = MCPointPrintOut  # type: ignore[method-assign]
-    ROOT.ShipMCTrack.__repr__ = MCTrackPrintOut  # type: ignore[method-assign]
-    ROOT.genfit.Track.__repr__ = FitTrackPrintOut  # type: ignore[method-assign]
-    ROOT.TClonesArray.Dump = Dump  # type: ignore[method-assign]
-    ROOT.TVector3.__repr__ = TVector3PrintOut  # type: ignore[method-assign]
-    ROOT.TParticle.__repr__ = TParticlePrintOut  # type: ignore[method-assign]
-    ROOT.ShipParticle.__repr__ = ShipParticlePrintOut  # type: ignore[method-assign]
-    ROOT.TEvePointSet.__repr__ = TEvePointSetPrintOut  # type: ignore[method-assign]
-    ROOT.vetoHit.__repr__ = vetoHitPrintOut  # type: ignore[method-assign]
-    ROOT.TimeDetHit.__repr__ = TimeDetHitPrintOut  # type: ignore[method-assign]
-    ROOT.TLorentzVector.__repr__ = TLorentzVectorPrintOut  # type: ignore[method-assign]
+    ROOT.FairMCPoint.__repr__ = MCPointPrintOut
+    ROOT.ShipMCTrack.__repr__ = MCTrackPrintOut
+    ROOT.genfit.Track.__repr__ = FitTrackPrintOut
+    ROOT.TClonesArray.Dump = Dump
+    ROOT.TVector3.__repr__ = TVector3PrintOut
+    ROOT.TParticle.__repr__ = TParticlePrintOut
+    ROOT.ShipParticle.__repr__ = ShipParticlePrintOut
+    ROOT.TEvePointSet.__repr__ = TEvePointSetPrintOut
+    ROOT.vetoHit.__repr__ = vetoHitPrintOut
+    ROOT.TimeDetHit.__repr__ = TimeDetHitPrintOut
+    ROOT.TLorentzVector.__repr__ = TLorentzVectorPrintOut

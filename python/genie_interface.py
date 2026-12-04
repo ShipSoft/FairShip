@@ -41,7 +41,7 @@ import shlex
 import subprocess
 from collections.abc import Mapping, Sequence
 
-import ROOT  # type: ignore
+import ROOT
 
 __all__ = [
     "_run",
