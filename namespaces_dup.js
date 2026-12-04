@@ -1013,9 +1013,8 @@ var namespaces_dup =
       [ "sigmaRatio", "namespaceproton__bremsstrahlung.html#a6d26ae53f2d9569530430a1b66b1a085", null ],
       [ "wba", "namespaceproton__bremsstrahlung.html#a695ec6be4f232306b1c304ab8bfc2eef", null ],
       [ "zeta", "namespaceproton__bremsstrahlung.html#ac8d68997530cee631a8f823867dd96ce", null ],
-      [ "mProton", "namespaceproton__bremsstrahlung.html#ae3b95b849d91a62e6d5819f662a86f2b", null ],
-      [ "protonEnergy", "namespaceproton__bremsstrahlung.html#a97876c92837019c17bb67ac9ac1ad120", null ],
-      [ "protonMomentum", "namespaceproton__bremsstrahlung.html#a47e461cd92265e129840b8b3f5e64edb", null ]
+      [ "mProton", "namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d", null ],
+      [ "protonMomentum", "namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659", null ]
     ] ],
     [ "Pythia8", "namespacePythia8.html", null ],
     [ "pythia8_conf", "namespacepythia8__conf.html", [
@@ -1047,11 +1046,7 @@ var namespaces_dup =
     [ "pythia8darkphoton_conf", "namespacepythia8darkphoton__conf.html", [
       [ "addDPtoROOT", "namespacepythia8darkphoton__conf.html#a2d210c1850611efa3f2d94cfed4a549d", null ],
       [ "configure", "namespacepythia8darkphoton__conf.html#acd520394960a5dfa80c744de77b559f4", null ],
-      [ "manipulatePhysics", "namespacepythia8darkphoton__conf.html#a7aa8f7540430e7572460a9e92b5082e3", null ],
-      [ "eta1mass", "namespacepythia8darkphoton__conf.html#a7ce8c8aa53e93dfe5afaa43e2f0901b6", null ],
-      [ "etamass", "namespacepythia8darkphoton__conf.html#a4e665f9019e795ebc2533973bbe5a2a1", null ],
-      [ "omegamass", "namespacepythia8darkphoton__conf.html#abf09dd3a8d5afdafed0abf06741d1fed", null ],
-      [ "pi0mass", "namespacepythia8darkphoton__conf.html#a30ec2a38b1c060549969ba2c6703c113", null ]
+      [ "manipulatePhysics", "namespacepythia8darkphoton__conf.html#a7aa8f7540430e7572460a9e92b5082e3", null ]
     ] ],
     [ "PythiaList", "namespacePythiaList.html", [
       [ "id", "namespacePythiaList.html#a9c4dcba5de0e5687d6d032e471c97779", null ],
@@ -1495,7 +1490,7 @@ var namespaces_dup =
       [ "debugging", "namespacerunPythia8.html#a6790ed3261cc0c5b3db0280d05f32ac2", null ],
       [ "muflux", "namespacerunPythia8.html#a7e4ed622839ca085a33ce945da6312b8", null ],
       [ "na50", "namespacerunPythia8.html#aee8ad9ec7b436a89728d499ec2bfe518", null ],
-      [ "yBeam", "namespacerunPythia8.html#a0773b179ce66354584f56325e5da1bc0", null ],
+      [ "yBeam", "namespacerunPythia8.html#a9591bdd98941e97adc6c4d508933d39c", null ],
       [ "A", "namespacerunPythia8.html#a527266378c7f0299bad9b3c32d02d15b", null ],
       [ "action", "namespacerunPythia8.html#ad69d0c69790bfb569c4217571c0807e6", null ],
       [ "cosCS", "namespacerunPythia8.html#a54c0517d8b951828c7d0b1842d8961b2", null ],

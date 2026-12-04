@@ -1,7 +1,7 @@
 var darkphoton_8py =
 [
     [ "darkphoton.DarkPhoton", "classdarkphoton_1_1DarkPhoton.html", "classdarkphoton_1_1DarkPhoton" ],
-    [ "darkphoton.alphaQED", "namespacedarkphoton.html#aaff20617f561cada0fe782ae6f410a6d", null ],
-    [ "darkphoton.ccm", "namespacedarkphoton.html#a09d687685de120a436ddf0b20835d4ca", null ],
-    [ "darkphoton.hGeV", "namespacedarkphoton.html#aa9a7ae7611093f1a0d1188bee9d843df", null ]
+    [ "darkphoton.alphaQED", "namespacedarkphoton.html#a532653f284387fb0d9912ad3011ebfe4", null ],
+    [ "darkphoton.ccm", "namespacedarkphoton.html#adb2ed662a7054c8de79ff05d772a18de", null ],
+    [ "darkphoton.hGeV", "namespacedarkphoton.html#ad1f26a08b84f728e04f99b0fea857074", null ]
 ];

@@ -103,35 +103,19 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aaff20617f561cada0fe782ae6f410a6d" id="r_aaff20617f561cada0fe782ae6f410a6d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaff20617f561cada0fe782ae6f410a6d">alphaQED</a> = 1.0 / 137.0</td></tr>
-<tr class="memitem:a09d687685de120a436ddf0b20835d4ca" id="r_a09d687685de120a436ddf0b20835d4ca"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09d687685de120a436ddf0b20835d4ca">ccm</a> = 2.99792458e10</td></tr>
-<tr class="memitem:aa9a7ae7611093f1a0d1188bee9d843df" id="r_aa9a7ae7611093f1a0d1188bee9d843df"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9a7ae7611093f1a0d1188bee9d843df">hGeV</a> = 6.58211928 * pow(10.0, -16) * pow(10.0, -9)</td></tr>
+<tr class="memitem:a532653f284387fb0d9912ad3011ebfe4" id="r_a532653f284387fb0d9912ad3011ebfe4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a532653f284387fb0d9912ad3011ebfe4">alphaQED</a> = constants.fine_structure</td></tr>
+<tr class="memitem:adb2ed662a7054c8de79ff05d772a18de" id="r_adb2ed662a7054c8de79ff05d772a18de"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb2ed662a7054c8de79ff05d772a18de">ccm</a> = constants.c * 100</td></tr>
+<tr class="memitem:ad1f26a08b84f728e04f99b0fea857074" id="r_ad1f26a08b84f728e04f99b0fea857074"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1f26a08b84f728e04f99b0fea857074">hGeV</a> = constants.physical_constants[&quot;reduced Planck constant in eV s&quot;][0] * 1e-9</td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="aaff20617f561cada0fe782ae6f410a6d" name="aaff20617f561cada0fe782ae6f410a6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaff20617f561cada0fe782ae6f410a6d">&#9670;&#160;</a></span>alphaQED</h2>
+<a id="a532653f284387fb0d9912ad3011ebfe4" name="a532653f284387fb0d9912ad3011ebfe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a532653f284387fb0d9912ad3011ebfe4">&#9670;&#160;</a></span>alphaQED</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float darkphoton.alphaQED = 1.0 / 137.0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="darkphoton_8py_source.html#l00014">14</a> of file <a class="el" href="darkphoton_8py_source.html">darkphoton.py</a>.</p>
-
-</div>
-</div>
-<a id="a09d687685de120a436ddf0b20835d4ca" name="a09d687685de120a436ddf0b20835d4ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09d687685de120a436ddf0b20835d4ca">&#9670;&#160;</a></span>ccm</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">float darkphoton.ccm = 2.99792458e10</td>
+          <td class="memname">darkphoton.alphaQED = constants.fine_structure</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -140,19 +124,35 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aa9a7ae7611093f1a0d1188bee9d843df" name="aa9a7ae7611093f1a0d1188bee9d843df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9a7ae7611093f1a0d1188bee9d843df">&#9670;&#160;</a></span>hGeV</h2>
+<a id="adb2ed662a7054c8de79ff05d772a18de" name="adb2ed662a7054c8de79ff05d772a18de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb2ed662a7054c8de79ff05d772a18de">&#9670;&#160;</a></span>ccm</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float darkphoton.hGeV = 6.58211928 * pow(10.0, -16) * pow(10.0, -9)</td>
+          <td class="memname">int darkphoton.ccm = constants.c * 100</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="darkphoton_8py_source.html#l00016">16</a> of file <a class="el" href="darkphoton_8py_source.html">darkphoton.py</a>.</p>
+
+</div>
+</div>
+<a id="ad1f26a08b84f728e04f99b0fea857074" name="ad1f26a08b84f728e04f99b0fea857074"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1f26a08b84f728e04f99b0fea857074">&#9670;&#160;</a></span>hGeV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int darkphoton.hGeV = constants.physical_constants[&quot;reduced Planck constant in eV s&quot;][0] * 1e-9</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="darkphoton_8py_source.html#l00017">17</a> of file <a class="el" href="darkphoton_8py_source.html">darkphoton.py</a>.</p>
 
 </div>
 </div>

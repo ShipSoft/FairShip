@@ -159,16 +159,16 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <pre class="fragment">Read particle lifetime from PDG database
 </pre> 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00064">64</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   64</span><span class="keyword">def </span>lifetime(particle):</div>
-<div class="line"><span class="lineno">   65</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   66</span><span class="stringliteral">    Read particle lifetime from PDG database</span></div>
-<div class="line"><span class="lineno">   67</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   68</span>    particle = PDGname(particle)</div>
-<div class="line"><span class="lineno">   69</span>    tPart = get_particle(particle)</div>
-<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">return</span> tPart.Lifetime()</div>
-<div class="line"><span class="lineno">   71</span> </div>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00065">65</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   65</span><span class="keyword">def </span>lifetime(particle):</div>
+<div class="line"><span class="lineno">   66</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   67</span><span class="stringliteral">    Read particle lifetime from PDG database</span></div>
+<div class="line"><span class="lineno">   68</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   69</span>    particle = PDGname(particle)</div>
+<div class="line"><span class="lineno">   70</span>    tPart = get_particle(particle)</div>
+<div class="line"><span class="lineno">   71</span>    <span class="keywordflow">return</span> tPart.Lifetime()</div>
 <div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -188,16 +188,16 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <pre class="fragment">Read particle mass from PDG database
 </pre> 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00055">55</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   55</span><span class="keyword">def </span>mass(particle: str | <span class="keywordtype">None</span>):</div>
-<div class="line"><span class="lineno">   56</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   57</span><span class="stringliteral">    Read particle mass from PDG database</span></div>
-<div class="line"><span class="lineno">   58</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   59</span>    particle = PDGname(particle)</div>
-<div class="line"><span class="lineno">   60</span>    tPart = get_particle(particle)</div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">return</span> tPart.Mass()</div>
-<div class="line"><span class="lineno">   62</span> </div>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00056">56</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   56</span><span class="keyword">def </span>mass(particle: str | <span class="keywordtype">None</span>):</div>
+<div class="line"><span class="lineno">   57</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   58</span><span class="stringliteral">    Read particle mass from PDG database</span></div>
+<div class="line"><span class="lineno">   59</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   60</span>    particle = PDGname(particle)</div>
+<div class="line"><span class="lineno">   61</span>    tPart = get_particle(particle)</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">return</span> tPart.Mass()</div>
 <div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -217,18 +217,18 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <pre class="fragment">Change particle name for use with the PDG database
 </pre> 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00044">44</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   44</span><span class="keyword">def </span>PDGname(particle):</div>
-<div class="line"><span class="lineno">   45</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   46</span><span class="stringliteral">    Change particle name for use with the PDG database</span></div>
-<div class="line"><span class="lineno">   47</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">if</span> <span class="stringliteral">&quot;1&quot;</span> <span class="keywordflow">in</span> particle:</div>
-<div class="line"><span class="lineno">   49</span>        particle = particle.replace(<span class="stringliteral">&quot;1&quot;</span>, <span class="stringliteral">&quot;&#39;&quot;</span>)</div>
-<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">if</span> particle == <span class="stringliteral">&quot;nu&quot;</span>:</div>
-<div class="line"><span class="lineno">   51</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;nu_e&quot;</span>  <span class="comment"># simple workaround to handle 3nu channel</span></div>
-<div class="line"><span class="lineno">   52</span>    <span class="keywordflow">return</span> particle</div>
-<div class="line"><span class="lineno">   53</span> </div>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00045">45</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span><span class="keyword">def </span>PDGname(particle):</div>
+<div class="line"><span class="lineno">   46</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   47</span><span class="stringliteral">    Change particle name for use with the PDG database</span></div>
+<div class="line"><span class="lineno">   48</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">if</span> <span class="stringliteral">&quot;1&quot;</span> <span class="keywordflow">in</span> particle:</div>
+<div class="line"><span class="lineno">   50</span>        particle = particle.replace(<span class="stringliteral">&quot;1&quot;</span>, <span class="stringliteral">&quot;&#39;&quot;</span>)</div>
+<div class="line"><span class="lineno">   51</span>    <span class="keywordflow">if</span> particle == <span class="stringliteral">&quot;nu&quot;</span>:</div>
+<div class="line"><span class="lineno">   52</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;nu_e&quot;</span>  <span class="comment"># simple workaround to handle 3nu channel</span></div>
+<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">return</span> particle</div>
 <div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -245,7 +245,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00116">116</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00118">118</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>
@@ -261,7 +261,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00041">41</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00042">42</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>

@@ -20,7 +20,6 @@ var proton__bremsstrahlung_8py =
     [ "proton_bremsstrahlung.sigmaRatio", "namespaceproton__bremsstrahlung.html#a6d26ae53f2d9569530430a1b66b1a085", null ],
     [ "proton_bremsstrahlung.wba", "namespaceproton__bremsstrahlung.html#a695ec6be4f232306b1c304ab8bfc2eef", null ],
     [ "proton_bremsstrahlung.zeta", "namespaceproton__bremsstrahlung.html#ac8d68997530cee631a8f823867dd96ce", null ],
-    [ "proton_bremsstrahlung.mProton", "namespaceproton__bremsstrahlung.html#ae3b95b849d91a62e6d5819f662a86f2b", null ],
-    [ "proton_bremsstrahlung.protonEnergy", "namespaceproton__bremsstrahlung.html#a97876c92837019c17bb67ac9ac1ad120", null ],
-    [ "proton_bremsstrahlung.protonMomentum", "namespaceproton__bremsstrahlung.html#a47e461cd92265e129840b8b3f5e64edb", null ]
+    [ "proton_bremsstrahlung.mProton", "namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d", null ],
+    [ "proton_bremsstrahlung.protonMomentum", "namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659", null ]
 ];

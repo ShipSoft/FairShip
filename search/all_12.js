@@ -288,7 +288,7 @@ var searchData=
   ['motherpy_285',['MotherPy',['../classEvtCalcGenerator.html#a36d472ee9187a325919b0d50d9e3dd46a6c174ce4ce602eed8326ed0ef77bd60a',1,'EvtCalcGenerator']]],
   ['motherpz_286',['MotherPz',['../classEvtCalcGenerator.html#a36d472ee9187a325919b0d50d9e3dd46afe2baf1b099de589869020c159bbf875',1,'EvtCalcGenerator']]],
   ['mparam_287',['mparam',['../classFixedTargetGenerator.html#a6cea4d6180ac40f839d81f66db73569a',1,'FixedTargetGenerator::mparam'],['../classPythia8Generator.html#a115f4c756a4644f7ad98d3d4bd4c97fd',1,'Pythia8Generator::mparam']]],
-  ['mproton_288',['mProton',['../namespaceproton__bremsstrahlung.html#ae3b95b849d91a62e6d5819f662a86f2b',1,'proton_bremsstrahlung']]],
+  ['mproton_288',['mProton',['../namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d',1,'proton_bremsstrahlung']]],
   ['mpx_289',['mpx',['../classHNLPythia8Generator.html#ae6077b561cf008d7847497ab4d0b4282',1,'HNLPythia8Generator::mpx'],['../classPythia8Generator.html#a595517ad652ff2458e863287770cdbf0',1,'Pythia8Generator::mpx']]],
   ['mpy_290',['mpy',['../classHNLPythia8Generator.html#a2285f1abc4eecc67be0712a5f3f25975',1,'HNLPythia8Generator::mpy'],['../classPythia8Generator.html#ae127d6b028a354ae4837892d67281948',1,'Pythia8Generator::mpy']]],
   ['mpz_291',['mpz',['../classHNLPythia8Generator.html#a70feb7848811e1cbf8cb9c6da36252ca',1,'HNLPythia8Generator::mpz'],['../classPythia8Generator.html#a4293febece9d96d1df5abd7742647d98',1,'Pythia8Generator::mpz']]],

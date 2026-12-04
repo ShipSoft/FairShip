@@ -3,7 +3,7 @@ var runPythia8_8py =
     [ "runPythia8.debugging", "namespacerunPythia8.html#a6790ed3261cc0c5b3db0280d05f32ac2", null ],
     [ "runPythia8.muflux", "namespacerunPythia8.html#a7e4ed622839ca085a33ce945da6312b8", null ],
     [ "runPythia8.na50", "namespacerunPythia8.html#aee8ad9ec7b436a89728d499ec2bfe518", null ],
-    [ "runPythia8.yBeam", "namespacerunPythia8.html#a0773b179ce66354584f56325e5da1bc0", null ],
+    [ "runPythia8.yBeam", "namespacerunPythia8.html#a9591bdd98941e97adc6c4d508933d39c", null ],
     [ "runPythia8.A", "namespacerunPythia8.html#a527266378c7f0299bad9b3c32d02d15b", null ],
     [ "runPythia8.action", "namespacerunPythia8.html#ad69d0c69790bfb569c4217571c0807e6", null ],
     [ "runPythia8.cosCS", "namespacerunPythia8.html#a54c0517d8b951828c7d0b1842d8961b2", null ],

@@ -106,13 +106,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a217c91c1b726ca23c2b4f24148cdda8d" id="r_a217c91c1b726ca23c2b4f24148cdda8d"><td class="memItemLeft" align="right" valign="top">dict&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a217c91c1b726ca23c2b4f24148cdda8d">decayConstant</a></td></tr>
 <tr class="memitem:a2bbea9d5ad67928e213b2e9803c1d548" id="r_a2bbea9d5ad67928e213b2e9803c1d548"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bbea9d5ad67928e213b2e9803c1d548">GF</a> = 1.166379e-05 / (u.GeV * u.GeV)</td></tr>
 <tr class="memitem:a511873972cac8c6485217cc4ea18f64d" id="r_a511873972cac8c6485217cc4ea18f64d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a511873972cac8c6485217cc4ea18f64d">s2thetaw</a> = 0.23126</td></tr>
-<tr class="memitem:a89267effe44623480d70e08bda288b65" id="r_a89267effe44623480d70e08bda288b65"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89267effe44623480d70e08bda288b65">heV</a> = 6.58211928 * pow(10.0, -16)</td></tr>
-<tr class="memitem:a53d559c000279b77d9db5a53aecd8f6f" id="r_a53d559c000279b77d9db5a53aecd8f6f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53d559c000279b77d9db5a53aecd8f6f">hGeV</a> = self.heV * pow(10.0, -9)</td></tr>
+<tr class="memitem:a3538c30764e5d58eebf8b2dc58ccf7cc" id="r_a3538c30764e5d58eebf8b2dc58ccf7cc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3538c30764e5d58eebf8b2dc58ccf7cc">heV</a> = physical_constants[&quot;reduced Planck constant in eV s&quot;][0]</td></tr>
+<tr class="memitem:a530ccda5e114430a7489f784bfc42f99" id="r_a530ccda5e114430a7489f784bfc42f99"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a530ccda5e114430a7489f784bfc42f99">hGeV</a> = self.heV * 1e-9</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">Store some constants useful for HNL physics
 </pre> 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00090">90</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00091">91</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8e672f568684abe2bce4e2e10c0efded" name="a8e672f568684abe2bce4e2e10c0efded"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e672f568684abe2bce4e2e10c0efded">&#9670;&#160;</a></span>__init__()</h2>
@@ -129,28 +129,29 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00095">95</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   95</span>    <span class="keyword">def </span>__init__(self) -&gt; None:</div>
-<div class="line"><span class="lineno">   96</span>        self.decayConstant = {</div>
-<div class="line"><span class="lineno">   97</span>            <span class="stringliteral">&quot;pi+&quot;</span>: 0.130 * u.GeV,</div>
-<div class="line"><span class="lineno">   98</span>            <span class="stringliteral">&quot;pi0&quot;</span>: 0.130 * u.GeV,</div>
-<div class="line"><span class="lineno">   99</span>            <span class="stringliteral">&quot;eta&quot;</span>: 1.2 * 0.130 * u.GeV,</div>
-<div class="line"><span class="lineno">  100</span>            <span class="stringliteral">&quot;eta1&quot;</span>: 0.152 * u.GeV,</div>
-<div class="line"><span class="lineno">  101</span>            <span class="stringliteral">&quot;eta_c&quot;</span>: 0.335 * u.GeV,</div>
-<div class="line"><span class="lineno">  102</span>            <span class="stringliteral">&quot;rho+&quot;</span>: 0.209 * u.GeV,</div>
-<div class="line"><span class="lineno">  103</span>            <span class="stringliteral">&quot;rho0&quot;</span>: 0.209 * u.GeV,</div>
-<div class="line"><span class="lineno">  104</span>            <span class="stringliteral">&quot;omega&quot;</span>: 0.195 * u.GeV,</div>
-<div class="line"><span class="lineno">  105</span>            <span class="stringliteral">&quot;phi&quot;</span>: 0.229 * u.GeV,</div>
-<div class="line"><span class="lineno">  106</span>            <span class="stringliteral">&quot;D_s+&quot;</span>: 0.249 * u.GeV,</div>
-<div class="line"><span class="lineno">  107</span>            <span class="stringliteral">&quot;D*_s+&quot;</span>: 0.315 * u.GeV,</div>
-<div class="line"><span class="lineno">  108</span>        }  <span class="comment"># decay constants f_h of pseudoscalar and vector mesons</span></div>
-<div class="line"><span class="lineno">  109</span>        self.GF = 1.166379e-05 / (u.GeV * u.GeV)  <span class="comment"># Fermi&#39;s constant (GeV^-2)</span></div>
-<div class="line"><span class="lineno">  110</span>        self.s2thetaw = 0.23126  <span class="comment"># square sine of the Weinberg angle</span></div>
-<div class="line"><span class="lineno">  111</span>        self.heV = 6.58211928 * pow(10.0, -16)  <span class="comment"># no units or it messes up!!</span></div>
-<div class="line"><span class="lineno">  112</span>        self.hGeV = self.heV * pow(10.0, -9)  <span class="comment"># no units or it messes up!!</span></div>
-<div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span> </div>
-<div class="line"><span class="lineno">  115</span><span class="comment"># Load some useful constants</span></div>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00096">96</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   96</span>    <span class="keyword">def </span>__init__(self) -&gt; None:</div>
+<div class="line"><span class="lineno">   97</span>        self.decayConstant = {</div>
+<div class="line"><span class="lineno">   98</span>            <span class="stringliteral">&quot;pi+&quot;</span>: 0.130 * u.GeV,</div>
+<div class="line"><span class="lineno">   99</span>            <span class="stringliteral">&quot;pi0&quot;</span>: 0.130 * u.GeV,</div>
+<div class="line"><span class="lineno">  100</span>            <span class="stringliteral">&quot;eta&quot;</span>: 1.2 * 0.130 * u.GeV,</div>
+<div class="line"><span class="lineno">  101</span>            <span class="stringliteral">&quot;eta1&quot;</span>: 0.152 * u.GeV,</div>
+<div class="line"><span class="lineno">  102</span>            <span class="stringliteral">&quot;eta_c&quot;</span>: 0.335 * u.GeV,</div>
+<div class="line"><span class="lineno">  103</span>            <span class="stringliteral">&quot;rho+&quot;</span>: 0.209 * u.GeV,</div>
+<div class="line"><span class="lineno">  104</span>            <span class="stringliteral">&quot;rho0&quot;</span>: 0.209 * u.GeV,</div>
+<div class="line"><span class="lineno">  105</span>            <span class="stringliteral">&quot;omega&quot;</span>: 0.195 * u.GeV,</div>
+<div class="line"><span class="lineno">  106</span>            <span class="stringliteral">&quot;phi&quot;</span>: 0.229 * u.GeV,</div>
+<div class="line"><span class="lineno">  107</span>            <span class="stringliteral">&quot;D_s+&quot;</span>: 0.249 * u.GeV,</div>
+<div class="line"><span class="lineno">  108</span>            <span class="stringliteral">&quot;D*_s+&quot;</span>: 0.315 * u.GeV,</div>
+<div class="line"><span class="lineno">  109</span>        }  <span class="comment"># decay constants f_h of pseudoscalar and vector mesons</span></div>
+<div class="line"><span class="lineno">  110</span>        self.GF = 1.166379e-05 / (u.GeV * u.GeV)  <span class="comment"># Fermi&#39;s constant (GeV^-2)</span></div>
+<div class="line"><span class="lineno">  111</span>        self.s2thetaw = 0.23126  <span class="comment"># square sine of the Weinberg angle</span></div>
+<div class="line"><span class="lineno">  112</span>        <span class="comment"># reduced Planck constant in eV s and GeV s, without shipunit units</span></div>
+<div class="line"><span class="lineno">  113</span>        self.heV = physical_constants[<span class="stringliteral">&quot;reduced Planck constant in eV s&quot;</span>][0]</div>
+<div class="line"><span class="lineno">  114</span>        self.hGeV = self.heV * 1e-9</div>
+<div class="line"><span class="lineno">  115</span> </div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span><span class="comment"># Load some useful constants</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -180,7 +181,7 @@ Public Attributes</h2></td></tr>
 <div class="line">            <span class="stringliteral">&quot;D*_s+&quot;</span>: 0.315 * u.GeV,</div>
 <div class="line">        }</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00096">96</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00097">97</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>
@@ -196,39 +197,39 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00109">109</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00110">110</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>
-<a id="a89267effe44623480d70e08bda288b65" name="a89267effe44623480d70e08bda288b65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89267effe44623480d70e08bda288b65">&#9670;&#160;</a></span>heV</h2>
+<a id="a3538c30764e5d58eebf8b2dc58ccf7cc" name="a3538c30764e5d58eebf8b2dc58ccf7cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3538c30764e5d58eebf8b2dc58ccf7cc">&#9670;&#160;</a></span>heV</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float hnl.constants.heV = 6.58211928 * pow(10.0, -16)</td>
+          <td class="memname">hnl.constants.heV = physical_constants[&quot;reduced Planck constant in eV s&quot;][0]</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00111">111</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00113">113</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>
-<a id="a53d559c000279b77d9db5a53aecd8f6f" name="a53d559c000279b77d9db5a53aecd8f6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53d559c000279b77d9db5a53aecd8f6f">&#9670;&#160;</a></span>hGeV</h2>
+<a id="a530ccda5e114430a7489f784bfc42f99" name="a530ccda5e114430a7489f784bfc42f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a530ccda5e114430a7489f784bfc42f99">&#9670;&#160;</a></span>hGeV</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float hnl.constants.hGeV = self.heV * pow(10.0, -9)</td>
+          <td class="memname">int hnl.constants.hGeV = self.heV * 1e-9</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00112">112</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00114">114</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>
@@ -244,7 +245,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00110">110</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hnl_8py_source.html#l00111">111</a> of file <a class="el" href="hnl_8py_source.html">hnl.py</a>.</p>
 
 </div>
 </div>

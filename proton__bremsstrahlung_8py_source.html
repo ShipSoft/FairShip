@@ -105,12 +105,12 @@ $(function(){initNavTree('proton__bremsstrahlung_8py_source.html','',''); });
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> numpy <span class="keyword">as</span> np</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> ROOT <span class="keyword">as</span> r</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">from</span> darkphoton <span class="keyword">import</span> alphaQED</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">from</span> scipy.integrate <span class="keyword">import</span> dblquad</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"># proton mass</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespaceproton__bremsstrahlung.html#ae3b95b849d91a62e6d5819f662a86f2b">   13</a></span>mProton = 0.938272081  <span class="comment"># GeV/c - PDG2016</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespaceproton__bremsstrahlung.html#a97876c92837019c17bb67ac9ac1ad120">   14</a></span>protonEnergy = 400.0  <span class="comment"># GeV/c</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespaceproton__bremsstrahlung.html#a47e461cd92265e129840b8b3f5e64edb">   15</a></span>protonMomentum = math.sqrt(protonEnergy * protonEnergy - mProton * mProton)</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">from</span> rootUtils <span class="keyword">import</span> get_particle</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">from</span> scipy.integrate <span class="keyword">import</span> dblquad</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d">   13</a></span>mProton = get_particle(2212).Mass()  <span class="comment"># GeV/c^2</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"># beam momentum, as given to the generators with SetMom(400 * u.GeV)</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659">   15</a></span>protonMomentum = 400.0  <span class="comment"># GeV/c</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"># VDM FORM FACTOR</span></div>

@@ -249,5 +249,5 @@ var NAVTREEINDEX24 =
 "namespaceproton__bremsstrahlung.html#a346de5637f6811443ef313e5b10ef9bc":[5,0,70,4],
 "namespaceproton__bremsstrahlung.html#a3482a5300d8f420ddc9befd32ec770f7":[5,0,70,13],
 "namespaceproton__bremsstrahlung.html#a3779ff27265babd92dc0a1c43321ba08":[5,0,70,11],
-"namespaceproton__bremsstrahlung.html#a47e461cd92265e129840b8b3f5e64edb":[5,0,70,22]
+"namespaceproton__bremsstrahlung.html#a4a7ab8940c1a8fe1f2e16c15c5d57e40":[5,0,70,14]
 };
