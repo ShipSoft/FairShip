@@ -23,6 +23,8 @@ it in future.
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
+* `newMuonDIS/prepareEvents.py` and `filterEvents.py` accept input files given as URLs, such as `root://eospublic.cern.ch//eos/...`, instead of rejecting them because they are not local files. ROOT opens them directly. A directory input still has to be on a local or mounted filesystem.
+* `newMuonDIS/prepareEvents.py` exits with an error when it can't read its input or create its output file, instead of finishing with exit code 0 and no output. `MuDISProcessor::process_file` throws in these cases, as `MuDISFilter::process_file` already did, and a file without a `cbmsim` tree is now reported as such. It also throws on an I/O error while reading an entry, where it used to skip the entry and write a partial output.
 
 ## 26.11 - 2026-11-26
 
