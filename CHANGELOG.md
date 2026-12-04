@@ -20,9 +20,11 @@ it in future.
 
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
+* Removed Mypy and made pyrefly the only type checker. It runs as a prek hook on every Python file, locally and in the Lint workflow. pyrefly has moved from the default pixi environment to the `lint` one, and the `ci-pyrefly` task and the pyrefly steps of the static-analysis jobs have been removed.
 
 ### Fixed
 
+* Script `field/convertNoisyMap.py` made pandas 3 compliant - it passed `delim_whitespace` to `read_csv`, which pandas no longer accepts.
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
 * `hnl.py`, `rpvsusy.py` and `darkphoton.py` take the reduced Planck constant, the speed of light and the fine-structure constant from `scipy.constants` instead of writing them out. `darkphoton.py` used alpha = 1/137, so the dark-photon widths and the proton bremsstrahlung rate change by 2.6e-4; the HNL and RPV lifetimes change by 4e-8 (from the CODATA 2010 value of hbar).
 * `pythia8darkphoton_conf.py` compares the dark-photon mass with the meson masses of Pythia8, which decays the mesons, instead of masses written into the file. `proton_bremsstrahlung.py` and `runPythia8.py` take the proton mass from `TDatabasePDG`, and `proton_bremsstrahlung.py` treats 400 GeV as the beam momentum, as the generators do, instead of the beam energy.

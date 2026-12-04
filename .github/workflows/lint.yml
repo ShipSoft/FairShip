@@ -18,9 +18,6 @@ jobs:
       contents: read
       pull-requests: write # let prek post its output as a PR comment on failure
     uses: ShipSoft/.github/.github/workflows/prek.yml@main
-    with:
-      # mypy was skipped on pre-commit.ci; keep it local-only for now.
-      extra-args: --skip mypy
   commit-check:
     name: Commit messages (commitizen)
     permissions:
