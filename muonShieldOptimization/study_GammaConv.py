@@ -102,7 +102,7 @@ class Block(ROOT.pyFairModule):
         if self.sensPlane:
             self.sensPlane.AddSensitiveVolume(aBox)
 
-    def InitParContainers() -> None:
+    def InitParContainers(self) -> None:
         print("not implemented!")
 
     def makeSensitive(self, sensPlane) -> None:

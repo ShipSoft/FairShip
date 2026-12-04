@@ -94,7 +94,7 @@ class Block(ROOT.pyFairModule):
         aBox = ROOT.gGeoManager.MakeBox("target", W, 100.0 * u.cm, 100.0 * u.cm, thickness)
         top.AddNode(aBox, 1, ROOT.TGeoTranslation(0, 0, 0))
 
-    def InitParContainers() -> None:
+    def InitParContainers(self) -> None:
         print("not implemented!")
 
 
