@@ -51,9 +51,3 @@ ignore-missing-imports = [
 
 [tool.pyrefly.errors]
 missing-import = false
-
-[tool.mypy]
-python_version = "3.13"
-mypy_path = ["stubs", "python"]
-ignore_missing_imports = true
-explicit_package_bases = true
