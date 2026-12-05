@@ -1,4 +1,4 @@
-FROM ghcr.io/prefix-dev/pixi:0.85.0-noble
+FROM ghcr.io/prefix-dev/pixi:0.86.0-noble
 
 WORKDIR /FairShip
 
