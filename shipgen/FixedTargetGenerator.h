@@ -43,7 +43,19 @@ class FixedTargetGenerator : public SHiP::Generator {
   Bool_t InitForCharmOrBeauty(const TString& fInName, Int_t nev,
                               Double_t npots = 5E13, Int_t nStart = 0);
 
+  // total beam energy [GeV] (Pythia8 Beams:eA; the G4only primary gets the
+  // corresponding momentum)
   void SetMom(Double_t mom) { fMom = mom; };
+  // beam particle, PDG code (default 2212, proton)
+  void SetBeamParticle(Int_t pdg) { fBeamPDG = pdg; };
+  // primary collisions on the target nucleus (Z, A) with Pythia8 Angantyr
+  // instead of beam + p / beam + n, wherever the interaction point lies in a
+  // material with this Z; elsewhere beam + p / beam + n as before
+  void SetAngantyr(Int_t Z = 74, Int_t A = 184) {
+    fAngantyr = kTRUE;
+    fAngZ = Z;
+    fAngA = A;
+  }
   void UseRandom1() {
     fUseRandom1 = kTRUE;
     fUseRandom3 = kFALSE;
@@ -108,12 +120,15 @@ class FixedTargetGenerator : public SHiP::Generator {
   Double_t GetPotForCharm() { return nrpotspill / wspill; }
   Pythia8::Pythia* GetPythia() { return fPythiaP; }
   Pythia8::Pythia* GetPythiaN() { return fPythiaN; }
+  Pythia8::Pythia* GetPythiaA() { return fPythiaA; }
 
  private:
   std::shared_ptr<Pythia8::RndmEngine> fRandomEngine;  //!
 
  protected:
-  Double_t fMom;       // proton momentum
+  Double_t fMom;       // total beam energy [GeV]
+  Double_t fBeamMom;   // beam momentum [GeV], from fMom and the beam mass
+  Int_t fBeamPDG;      // beam particle, PDG code
   Bool_t fUseRandom1;  // flag to use TRandom1
   Bool_t fUseRandom3;  // flag to use TRandom3 (default)
   Double_t fSeed, EMax, fBoost, chicc, chibb, wspill, nrpotspill;
@@ -126,6 +141,13 @@ class FixedTargetGenerator : public SHiP::Generator {
   Pythia8::Pythia* fPythiaP;  //!
   Pythia8::EvtGenDecays* evtgenN;  //!
   Pythia8::EvtGenDecays* evtgenP;  //!
+  // Angantyr primary collisions (SetAngantyr)
+  Bool_t fAngantyr = kFALSE;
+  Int_t fAngZ = 74;        // target nucleus
+  Int_t fAngA = 184;       //
+  Double_t fAngBeta = 0.;  // boost from the nucleon-nucleon CM frame to the lab
+  Pythia8::Pythia* fPythiaA = nullptr;       //!
+  Pythia8::EvtGenDecays* evtgenA = nullptr;  //!
   Bool_t withNtuple;  //! special option for Dark Photon physics studies
   TNtuple* fNtuple;   //!
   TString targetName, Option;
