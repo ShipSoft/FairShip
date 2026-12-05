@@ -20,9 +20,9 @@
 // M = 4.0026 g/mol (from https://pdg.lbl.gov/2013/AtomicNuclearProperties/HTML_PAGES/002.html)
 // R = 8.314463 J/(mol*K);
 
-// basic helium for Decay Volume; June 2025
-//T = 20 C = 293.15 K; P = 1.02 bar = 1.02e+5 J/m3
-helium			1  4.0026    2    1.675e-4
+// basic helium for Decay Volume; June 2025, fixed density December 2026
+//T = 20 C = 293.15 K; P = 1.00 atm
+helium			1  4.0026    2    1.664e-4
 			0  1  30.  .001
 			0
 
