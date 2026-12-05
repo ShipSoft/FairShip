@@ -19,6 +19,7 @@ it in future.
 ### Changed
 
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
+* The DSST frames have the approximated design with effective widths of I-beams. #1576
 
 ### Fixed
 
