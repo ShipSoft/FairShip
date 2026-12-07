@@ -235,6 +235,15 @@ def configure_strawtubes(yaml_file: str, ship_geo) -> None:
     elif ship_geo.strawDesign == 10:
         ship_geo.strawtubes_geo.frame_material = "steel"
 
+    # Straw space reservation in z is 40 cm:
+    strawtubes_space_z = (
+        3 * ship_geo.strawtubes_geo.delta_z_view
+        + ship_geo.strawtubes_geo.delta_z_layer
+        + ship_geo.strawtubes_geo.outer_straw_diameter
+    )
+    if strawtubes_space_z > 40:
+        raise ValueError(f"SST views need {strawtubes_space_z} cm in z, but only 40 cm is reserved")
+
     strawtubes = ROOT.strawtubes(ship_geo.strawtubes_geo.medium)
     strawtubes.SetzPositions(
         ship_geo.TrackStation1.z,
