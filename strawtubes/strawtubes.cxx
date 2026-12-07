@@ -213,10 +213,13 @@ void strawtubes::ConstructGeometry() {
   Double_t straw_length = f_aperture_width;
   // Size of frame: standard HEA 500 I-beam
   Double_t beam_depth = 490.0 * ShipUnit::mm;
+  Double_t beam_width = 300.0 * ShipUnit::mm;
   Double_t beam_area = 19754 * ShipUnit::mm * ShipUnit::mm;
-  Double_t beam_width = beam_area / beam_depth;  // effective width
+  Double_t beam_effective_width = beam_area / beam_depth;  // effective width
   // Offset due to floor space limitation
   Double_t floor_offset = 14 * ShipUnit::cm;
+  // Straw space reservation in z
+  Double_t straw_space_z = 40 * ShipUnit::cm;
 
   Double_t rmin, rmax, T_station_z;
 
@@ -224,10 +227,10 @@ void strawtubes::ConstructGeometry() {
   [[maybe_unused]] TGeoBBox* frame_outer_shape =
       new TGeoBBox("frame_outer_shape", f_aperture_width + beam_depth,
                    f_aperture_height + beam_depth - floor_offset / 2.,
-                   beam_width / 2.);
+                   beam_effective_width / 2.);
   [[maybe_unused]] TGeoBBox* carve_out =
       new TGeoBBox("carve_out", f_aperture_width + eps, f_aperture_height + eps,
-                   beam_width / 2. + eps);
+                   beam_effective_width / 2. + eps);
   // Moving up due to floor space limitation
   TGeoTranslation* move_up =
       new TGeoTranslation("move_up", 0, floor_offset / 2., 0);
@@ -236,17 +239,6 @@ void strawtubes::ConstructGeometry() {
   // Composite shape to create frame structure
   [[maybe_unused]] TGeoCompositeShape* frame_part = new TGeoCompositeShape(
       "frame_part", "(frame_outer_shape:move_up)-carve_out");
-
-  // Combine two frame parts
-  TGeoTranslation* move_forward = new TGeoTranslation(
-      "move_forward", 0, 0,
-      -beam_width / 2. - 20.);  // leave space for straws (40 cm wide)
-  TGeoTranslation* move_backward =
-      new TGeoTranslation("move_backward", 0, 0, beam_width / 2. + 20.);
-  move_forward->RegisterYourself();
-  move_backward->RegisterYourself();
-  TGeoCompositeShape* frame = new TGeoCompositeShape(
-      "frame", "(frame_part:move_forward)+(frame_part:move_backward)");
 
   // Volume: straw
   rmin = f_inner_straw_diameter / 2.;
@@ -313,12 +305,19 @@ void strawtubes::ConstructGeometry() {
     top->AddNode(vol, statnb,
                  new TGeoTranslation(0, floor_offset / 2., T_station_z));
 
-    // Use approximated station frame
-    TGeoVolume* statframe =
-        new TGeoVolume(nmstation + "_frame", frame, FrameMatPtr);
-    vol->AddNode(statframe, statnb * 1e6,
-                 new TGeoTranslation(0, -floor_offset / 2., 0));
-    statframe->SetLineColor(kRed);
+    // Place one station frame slab upstream and one downstream
+    Double_t move_slab = straw_space_z / 2. + beam_width / 2.;
+    TGeoVolume* statframe_1 =
+        new TGeoVolume(nmstation + "_frame_1", frame_part, FrameMatPtr);
+    vol->AddNode(statframe_1, statnb * 1e6,
+                 new TGeoTranslation(0, -floor_offset / 2., -move_slab));
+    statframe_1->SetLineColor(kRed);
+
+    TGeoVolume* statframe_2 =
+        new TGeoVolume(nmstation + "_frame_2", frame_part, FrameMatPtr);
+    vol->AddNode(statframe_2, statnb * 1e6 + 1,
+                 new TGeoTranslation(0, -floor_offset / 2., move_slab));
+    statframe_2->SetLineColor(kRed);
 
     for (Int_t vnb = 0; vnb < 4; vnb++) {
       // View loop
