@@ -21,6 +21,8 @@ it in future.
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
 
+* Add concrete floor blocks under the muon shield magnets: `shield_db` lists `floor_blocks` as `[magnet row, floor gap]` pairs (M2 to M7 for `TRY_2026`). Each block has the magnet width and length and fills the space from the floor gap above the cavern floor to 30 cm below the magnet, split where the floor steps down from TCC8 to ECN3; no block is built over the stair step. M5 keeps 1 m of air above the ECN3 floor for electronics. The blocks are named `FloorBlock_M<n>_<i>`, without `Magn`, so newMuonDIS does not count them as muon shield. Geometry files made before it do not build them.
+
 ### Fixed
 
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
