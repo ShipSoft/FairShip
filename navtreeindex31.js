@@ -1,7 +1,5 @@
 var NAVTREEINDEX31 =
 {
-"structShipMuDIS_1_1MuonDISBranches.html#a891df17158893e8bc6c96223d420be83":[5,0,100,0,12],
-"structShipMuDIS_1_1MuonDISBranches.html#a891df17158893e8bc6c96223d420be83":[6,0,19,0,12],
 "structShipMuDIS_1_1MuonDISBranches.html#a8b3544b06eeec31252371f9b355584af":[5,0,100,0,1],
 "structShipMuDIS_1_1MuonDISBranches.html#a8b3544b06eeec31252371f9b355584af":[6,0,19,0,1],
 "structShipMuDIS_1_1MuonDISBranches.html#a937e357d0af267830636862d493f1faf":[5,0,100,0,6],

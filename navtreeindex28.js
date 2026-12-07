@@ -1,7 +1,5 @@
 var NAVTREEINDEX28 =
 {
-"namespacesplit__provenance.html":[5,0,113],
-"namespacesplit__provenance.html#a79c6cca28d689774c2e7325fd275cf76":[5,0,113,4],
 "namespacesplit__provenance.html#a923a394472b1c5f34efa9c2dc040edf0":[5,0,113,6],
 "namespacesplit__provenance.html#aa42583a6a649ee65f68ef1993ae832aa":[5,0,113,3],
 "namespacesplit__provenance.html#aad3c2a1ec4e81f048f4009acd8f8e3b2":[5,0,113,5],
@@ -249,5 +247,7 @@ var NAVTREEINDEX28 =
 "namespacetest__mudis__postprocessing.html#aca93e5793acf393b05a7f37d4ae31132":[5,0,126,10],
 "namespacetest__mudis__postprocessing.html#acf8965596c1fc710bc339a49e18385d5":[5,0,126,15],
 "namespacetest__mudis__postprocessing.html#aeac00b42f415e69b3317995b0eff3419":[5,0,126,7],
-"namespacetest__signal__particle.html":[5,0,127]
+"namespacetest__signal__particle.html":[5,0,127],
+"namespacetest__signal__particle.html#a00f00fe4ccdcbb26177174e5db0516d4":[5,0,127,8],
+"namespacetest__signal__particle.html#a145f98cf6451c34a3611b56be703b860":[5,0,127,1]
 };

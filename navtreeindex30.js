@@ -1,7 +1,5 @@
 var NAVTREEINDEX30 =
 {
-"structSHiP_1_1ActsStrawTracker_1_1Impl.html#a3a7cf2085f115a745bf93d602a578a4e":[6,0,16,3,0,4],
-"structSHiP_1_1ActsStrawTracker_1_1Impl.html#a3fc72f4dd2046b4ad4f02e5cc7220521":[5,0,92,4,0,29],
 "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a3fc72f4dd2046b4ad4f02e5cc7220521":[6,0,16,3,0,29],
 "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a4c6caa7a9ce37fe529254a423b6ea266":[5,0,92,4,0,21],
 "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a4c6caa7a9ce37fe529254a423b6ea266":[6,0,16,3,0,21],
@@ -249,5 +247,7 @@ var NAVTREEINDEX30 =
 "structShipMuDIS_1_1MuonDISBranches.html#a70b796c9e598b937f8b0fcc86e499c80":[5,0,100,0,0],
 "structShipMuDIS_1_1MuonDISBranches.html#a70b796c9e598b937f8b0fcc86e499c80":[6,0,19,0,0],
 "structShipMuDIS_1_1MuonDISBranches.html#a7bc1f372d1b42057bb629f620dcc5c45":[5,0,100,0,5],
-"structShipMuDIS_1_1MuonDISBranches.html#a7bc1f372d1b42057bb629f620dcc5c45":[6,0,19,0,5]
+"structShipMuDIS_1_1MuonDISBranches.html#a7bc1f372d1b42057bb629f620dcc5c45":[6,0,19,0,5],
+"structShipMuDIS_1_1MuonDISBranches.html#a891df17158893e8bc6c96223d420be83":[5,0,100,0,12],
+"structShipMuDIS_1_1MuonDISBranches.html#a891df17158893e8bc6c96223d420be83":[6,0,19,0,12]
 };
