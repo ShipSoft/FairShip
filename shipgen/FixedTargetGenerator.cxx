@@ -44,7 +44,11 @@ struct BeamTilt {
   void RotateMomentum(T& px, T& py, T& pz) const {
     if (xp == 0.0 && yp == 0.0) return;
     TVector3 p(px, py, pz);
-    p.RotateUz(dir);
+    // TVector3::RotateUz is Rz(phi)Ry(theta): it also turns the vector by the azimuth phi about the beam axis.
+    // Rotate instead about the axis z x dir by the polar angle of dir (Rz(phi)Ry(theta)Rz(-phi)).
+    const TVector3 axis = TVector3(0., 0., 1.).Cross(dir);
+    const Double_t s = axis.Mag();
+    if (s > 0.) p.Rotate(std::atan2(s, dir.Z()), axis);
     px = static_cast<T>(p.X());
     py = static_cast<T>(p.Y());
     pz = static_cast<T>(p.Z());
