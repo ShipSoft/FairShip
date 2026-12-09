@@ -248,7 +248,10 @@ Please see the wiki for [FAQ](https://github.com/ShipSoft/FairShip/wiki/FAQ-and-
 
 ## Documentation
 
-An [automatic class reference](https://shipsoft.github.io/FairShip/) is built using Doxygen from comments in the C++ code. Improving the comments will improve this documentation.
+- User documentation is in the [FairShip section](https://shipsoft.github.io/Documentation/fairship/) of the SHiP
+  software documentation, including [installation](https://shipsoft.github.io/Documentation/fairship/installation/),
+  [running](https://shipsoft.github.io/Documentation/fairship/running/) and an [FAQ](https://shipsoft.github.io/Documentation/fairship/faq/).
+- An [automatic class reference](https://shipsoft.github.io/FairShip/) is built using Doxygen from comments in the C++ code. Improving the comments will improve this documentation.
 
 ## License
 
