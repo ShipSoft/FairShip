@@ -278,7 +278,7 @@ Public Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  397</span>            zEx = 10 * u.m</div>
 <div class="line"><span class="lineno">  398</span>            <span class="keywordflow">if</span> evVx:</div>
 <div class="line"><span class="lineno">  399</span>                zEx = -10 * u.m</div>
-<div class="line"><span class="lineno">  400</span>            lam = (zEx + fPos.Z()) / fMom.Z()</div>
+<div class="line"><span class="lineno">  400</span>            lam = zEx / fMom.Z()</div>
 <div class="line"><span class="lineno">  401</span>            DTrack.SetNextPoint(fPos.X() + lam * fMom.X(), fPos.Y() + lam * fMom.Y(), zEx + fPos.Z())</div>
 <div class="line"><span class="lineno">  402</span>        c = ROOT.kYellow</div>
 <div class="line"><span class="lineno">  403</span>        DTrack.SetMainColor(c)</div>
@@ -382,7 +382,7 @@ Public Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  478</span>                    <span class="keywordflow">else</span>:</div>
 <div class="line"><span class="lineno">  479</span>                        zEx = 10 * u.m</div>
 <div class="line"><span class="lineno">  480</span>                        fT.GetMomentum(fMom)</div>
-<div class="line"><span class="lineno">  481</span>                        lam = (zEx + fPos.Z()) / fMom.Z()</div>
+<div class="line"><span class="lineno">  481</span>                        lam = zEx / fMom.Z()</div>
 <div class="line"><span class="lineno">  482</span>                        hitlist[zEx + fPos.Z()] = [</div>
 <div class="line"><span class="lineno">  483</span>                            fPos.X() + lam * fMom.X(),</div>
 <div class="line"><span class="lineno">  484</span>                            fPos.Y() + lam * fMom.Y(),</div>

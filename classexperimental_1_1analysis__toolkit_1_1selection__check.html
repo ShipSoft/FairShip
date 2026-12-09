@@ -376,7 +376,7 @@ momentum cut.
 <div class="line"><span class="lineno">  110</span>        min_distance = float(<span class="stringliteral">&quot;inf&quot;</span>)</div>
 <div class="line"><span class="lineno">  111</span> </div>
 <div class="line"><span class="lineno">  112</span>        node = self.geometry_manager.FindNode(*position)</div>
-<div class="line"><span class="lineno">  113</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> node:</div>
+<div class="line"><span class="lineno">  113</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> node <span class="keywordflow">or</span> <span class="keywordflow">not</span> node.GetName().startswith(<span class="stringliteral">&quot;decay_medium&quot;</span>):</div>
 <div class="line"><span class="lineno">  114</span>            <span class="keywordflow">return</span> 0  <span class="comment"># is outside the decay volume</span></div>
 <div class="line"><span class="lineno">  115</span> </div>
 <div class="line"><span class="lineno">  116</span>        <span class="comment"># Loop over directions in the XY plane</span></div>

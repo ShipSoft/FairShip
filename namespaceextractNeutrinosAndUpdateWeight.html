@@ -143,22 +143,22 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="extractNeutrinosAndUpdateWeight_8py_source.html#l00139">139</a> of file <a class="el" href="extractNeutrinosAndUpdateWeight_8py_source.html">extractNeutrinosAndUpdateWeight.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  139</span><span class="keyword">def </span>finalResult() -&gt; None:</div>
-<div class="line"><span class="lineno">  140</span>    h10 = {}</div>
-<div class="line"><span class="lineno">  141</span>    ut.readHists(h10, <span class="stringliteral">&quot;pythia8_Geant4_10.0_c0-67000_nu.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  142</span>    h1 = {}</div>
-<div class="line"><span class="lineno">  143</span>    ut.readHists(h1, <span class="stringliteral">&quot;pythia8_Geant4_1.0_c0-19000_nu.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  144</span>    c10 = {}</div>
-<div class="line"><span class="lineno">  145</span>    ut.readHists(c10, <span class="stringliteral">&quot;pythia8_Geant4_charm_10.0_nu.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  146</span>    c1 = {}</div>
-<div class="line"><span class="lineno">  147</span>    ut.readHists(c1, <span class="stringliteral">&quot;pythia8_Geant4_charm_1.0_nu.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  148</span>    cmd = <span class="stringliteral">&quot;hadd pythia8_Geant4_10.0_withCharm_nu.root pythia8_Geant4_10.0_c0-67000_nu.root pythia8_Geant4_charm_10.0_nu.root&quot;</span></div>
-<div class="line"><span class="lineno">  149</span>    os.system(cmd)</div>
-<div class="line"><span class="lineno">  150</span>    cmd = (</div>
-<div class="line"><span class="lineno">  151</span>        <span class="stringliteral">&quot;hadd pythia8_Geant4_1.0_withCharm_nu.root pythia8_Geant4_1.0_c0-19000_nu.root pythia8_Geant4_charm_1.0_nu.root&quot;</span></div>
-<div class="line"><span class="lineno">  152</span>    )</div>
-<div class="line"><span class="lineno">  153</span>    os.system(cmd)</div>
+<p class="definition">Definition at line <a class="el" href="extractNeutrinosAndUpdateWeight_8py_source.html#l00133">133</a> of file <a class="el" href="extractNeutrinosAndUpdateWeight_8py_source.html">extractNeutrinosAndUpdateWeight.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  133</span><span class="keyword">def </span>finalResult() -&gt; None:</div>
+<div class="line"><span class="lineno">  134</span>    h10 = {}</div>
+<div class="line"><span class="lineno">  135</span>    ut.readHists(h10, <span class="stringliteral">&quot;pythia8_Geant4_10.0_c0-67000_nu.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  136</span>    h1 = {}</div>
+<div class="line"><span class="lineno">  137</span>    ut.readHists(h1, <span class="stringliteral">&quot;pythia8_Geant4_1.0_c0-19000_nu.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  138</span>    c10 = {}</div>
+<div class="line"><span class="lineno">  139</span>    ut.readHists(c10, <span class="stringliteral">&quot;pythia8_Geant4_charm_10.0_nu.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  140</span>    c1 = {}</div>
+<div class="line"><span class="lineno">  141</span>    ut.readHists(c1, <span class="stringliteral">&quot;pythia8_Geant4_charm_1.0_nu.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  142</span>    cmd = <span class="stringliteral">&quot;hadd pythia8_Geant4_10.0_withCharm_nu.root pythia8_Geant4_10.0_c0-67000_nu.root pythia8_Geant4_charm_10.0_nu.root&quot;</span></div>
+<div class="line"><span class="lineno">  143</span>    os.system(cmd)</div>
+<div class="line"><span class="lineno">  144</span>    cmd = (</div>
+<div class="line"><span class="lineno">  145</span>        <span class="stringliteral">&quot;hadd pythia8_Geant4_1.0_withCharm_nu.root pythia8_Geant4_1.0_c0-19000_nu.root pythia8_Geant4_charm_1.0_nu.root&quot;</span></div>
+<div class="line"><span class="lineno">  146</span>    )</div>
+<div class="line"><span class="lineno">  147</span>    os.system(cmd)</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -289,16 +289,10 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  126</span>    <span class="keyword">global</span> weight</div>
 <div class="line"><span class="lineno">  127</span>    weight = weightBeauty</div>
 <div class="line"><span class="lineno">  128</span>    fname = <span class="stringliteral">&quot;pythia8_Geant4_beauty_5336B_10.0.root&quot;</span></div>
-<div class="line"><span class="lineno">  129</span>    rc = processFile(fname, <span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">if</span> rc == 0:</div>
-<div class="line"><span class="lineno">  131</span>        fmu = fname.replace(<span class="stringliteral">&quot;.root&quot;</span>, <span class="stringliteral">&quot;_mu.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  132</span>        rc = os.system(<span class="stringliteral">&quot;xrdcp &quot;</span> + fmu + <span class="stringliteral">&quot; $EOSSHIP/eos/experiment/ship/data/Mbias/background-prod-2018/&quot;</span> + fmu)</div>
-<div class="line"><span class="lineno">  133</span>        <span class="keywordflow">if</span> rc != 0:</div>
-<div class="line"><span class="lineno">  134</span>            print(<span class="stringliteral">&quot;copy to EOS failed, stop&quot;</span>, fmu)</div>
-<div class="line"><span class="lineno">  135</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  136</span>            rc = os.system(<span class="stringliteral">&quot;rm &quot;</span> + fmu)</div>
-<div class="line"><span class="lineno">  137</span> </div>
-<div class="line"><span class="lineno">  138</span> </div>
+<div class="line"><span class="lineno">  129</span>    processFile(fname, <span class="keyword">False</span>)</div>
+<div class="line"><span class="lineno">  130</span>    ut.writeHists(h, <span class="stringliteral">&quot;pythia8_Geant4_beauty_10.0_nu.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span> </div>
 </div><!-- fragment -->
 </div>
 </div>

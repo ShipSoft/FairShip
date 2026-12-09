@@ -36,7 +36,7 @@ var searchData=
   ['makeperevent_33',['MakePerEvent',['../classEventHistogram.html#a38be3295ae01cd277b14b155bc3ebc3f',1,'EventHistogram']]],
   ['makeplots_34',['makePlots',['../namespaceShipAna.html#a1ed05d17b9b3ae35de0634df939a1e6c',1,'ShipAna.makePlots()'],['../namespaceana__ShipMuon.html#a3cd7ba816c370cc7e1155c8449d64d0b',1,'ana_ShipMuon.makePlots()'],['../namespacemuDIS__mergeFiles.html#aec573fccfc6fe0a2450b5d41ae58767a',1,'muDIS_mergeFiles.makePlots()']]],
   ['makeprintout_35',['makePrintout',['../namespacecompactingBackgroundProduction.html#a44f50e507aa7624414498ebce7cab133',1,'compactingBackgroundProduction']]],
-  ['makeprod_36',['makeProd',['../namespaceana__ShipMuon.html#a96d3303f21edf513f3ae3d141d7a6fd3',1,'ana_ShipMuon.makeProd()'],['../namespacerun__prod.html#a6bce3580c3094f821b27822a0625baaf',1,'run_prod.makeProd()']]],
+  ['makeprod_36',['makeProd',['../namespacerun__prod.html#a6bce3580c3094f821b27822a0625baaf',1,'run_prod']]],
   ['makeresult_37',['MakeResult',['../classEventHistogram.html#a4d93228e783f808630d301bac70025df',1,'EventHistogram']]],
   ['makesensitive_38',['makeSensitive',['../classstudy__GammaConv_1_1Block.html#a9bb0a63d2b184a328fa73f9c88a37a94',1,'study_GammaConv::Block']]],
   ['manipulatephysics_39',['manipulatePhysics',['../namespacepythia8darkphoton__conf.html#a7aa8f7540430e7572460a9e92b5082e3',1,'pythia8darkphoton_conf']]],

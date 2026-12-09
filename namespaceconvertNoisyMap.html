@@ -218,7 +218,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  140</span> </div>
 <div class="line"><span class="lineno">  141</span>    <span class="comment"># Reopen the file and store the information in the ROOT file</span></div>
 <div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>    inData = pd.read_csv(inFileName, delim_whitespace=<span class="keyword">True</span>, header=<span class="keywordtype">None</span>)</div>
+<div class="line"><span class="lineno">  143</span>    inData = pd.read_csv(inFileName, sep=<span class="stringliteral">r&quot;\s+&quot;</span>, header=<span class="keywordtype">None</span>)</div>
 <div class="line"><span class="lineno">  144</span>    inData.columns = [<span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;y&quot;</span>, <span class="stringliteral">&quot;z&quot;</span>, <span class="stringliteral">&quot;bx&quot;</span>, <span class="stringliteral">&quot;by&quot;</span>, <span class="stringliteral">&quot;bz&quot;</span>]</div>
 <div class="line"><span class="lineno">  145</span>    inData = inData.sort_values(by=[<span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;y&quot;</span>, <span class="stringliteral">&quot;z&quot;</span>])</div>
 <div class="line"><span class="lineno">  146</span>    inData = inData.astype(float)</div>

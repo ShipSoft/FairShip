@@ -16,7 +16,6 @@ var ana__ShipMuon_8py =
     [ "ana_ShipMuon.fitSingleGauss", "namespaceana__ShipMuon.html#a3e768c35214212fdf6fc9d7213a5e5a0", null ],
     [ "ana_ShipMuon.makeNicePrintout", "namespaceana__ShipMuon.html#aceb4435527f3eb61a1f396363700023f", null ],
     [ "ana_ShipMuon.makePlots", "namespaceana__ShipMuon.html#a3cd7ba816c370cc7e1155c8449d64d0b", null ],
-    [ "ana_ShipMuon.makeProd", "namespaceana__ShipMuon.html#a96d3303f21edf513f3ae3d141d7a6fd3", null ],
     [ "ana_ShipMuon.MergeRareEvents", "namespaceana__ShipMuon.html#a3a447f71694142541532694fca732361", null ],
     [ "ana_ShipMuon.muDISntuple", "namespaceana__ShipMuon.html#afb4c16b8c54b5f5830f52012d9f0027f", null ],
     [ "ana_ShipMuon.origin", "namespaceana__ShipMuon.html#a05e83c6aa9234009f5e43dda6be3e5f6", null ],

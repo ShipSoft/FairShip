@@ -218,7 +218,7 @@ $(function(){initNavTree('analysis__toolkit_8py_source.html','',''); });
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        min_distance = float(<span class="stringliteral">&quot;inf&quot;</span>)</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        node = self.<a class="code hl_variable" href="classexperimental_1_1analysis__toolkit_1_1selection__check.html#a19fbb7aa2b7a1698c34572a5093131cd">geometry_manager</a>.FindNode(*position)</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> node:</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> node <span class="keywordflow">or</span> <span class="keywordflow">not</span> node.GetName().startswith(<span class="stringliteral">&quot;decay_medium&quot;</span>):</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            <span class="keywordflow">return</span> 0  <span class="comment"># is outside the decay volume</span></div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="comment"># Loop over directions in the XY plane</span></div>
