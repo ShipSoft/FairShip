@@ -44,6 +44,9 @@ class strawtubes : public SHiP::Detector<strawtubesPoint> {
   void SetFrameMaterial(TString frame_material);
   void SetDeltazView(Double_t delta_z_view);
   void SetStationEnvelope(Double_t x, Double_t y, Double_t z);
+  /// Plate between the two layers of each view, which the straws of both
+  /// layers are glued to; no plate if thickness <= 0
+  void SetSupportPlate(Double_t thickness, TString material);
   static std::array<Int_t, 4> StrawDecode(Int_t detID);
   static void StrawEndPoints(Int_t detID, TVector3& bot, TVector3& top);
   // for the digitizing step
@@ -79,6 +82,8 @@ class strawtubes : public SHiP::Detector<strawtubesPoint> {
   Double_t f_station_width;         //!  Station envelope width (x)
   Double_t f_station_height;        //!  Station envelope height (y)
   Double_t f_station_length;        //!  Station envelope length (z)
+  Double_t f_plate_thickness = 0.;  //!  Support plate thickness (z)
+  TString f_plate_material;         //!  Support plate material
   Double_t v_drift;                 //! drift velocity
   Double_t sigma_spatial;           //! spatial resolution
   std::string fMedium;              //! vacuum box medium
