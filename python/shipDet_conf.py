@@ -680,7 +680,7 @@ def configure(run, ship_geo, geofile: str | None = None):
     )
 
     configure_strawtubes(
-        os.path.join(os.environ["FAIRSHIP"], "geometry", "strawtubes_config.yaml"),
+        os.path.expandvars(ship_geo.get("strawtubes_yaml", "$FAIRSHIP/geometry/strawtubes_config.yaml")),
         ship_geo,
     )
 

@@ -130,6 +130,7 @@ def create_config(
     SND: bool = True,
     SND_design=None,
     TARGET_YAML=None,
+    STRAWTUBES_YAML=None,
 ):
     """
     Create geometry configuration with specified parameters.
@@ -143,6 +144,8 @@ def create_config(
         SND: Enable SND detector, default: True
         SND_design: SND design options (list of design numbers), default: [2]
         TARGET_YAML: Path to target YAML configuration file, default: "$FAIRSHIP/geometry/target_config.yaml"
+        STRAWTUBES_YAML: Path to strawtubes YAML configuration file,
+            default: "$FAIRSHIP/geometry/strawtubes_config.yaml"
 
     Returns:
         Config: Geometry configuration object
@@ -152,6 +155,8 @@ def create_config(
         SND_design = [2]
     if TARGET_YAML is None:
         TARGET_YAML = os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml")
+    if STRAWTUBES_YAML is None:
+        STRAWTUBES_YAML = os.path.expandvars("$FAIRSHIP/geometry/strawtubes_config.yaml")
 
     # Create configuration object
     c = Config()
@@ -163,6 +168,7 @@ def create_config(
     c.SND_design = SND_design
     c.target_yaml = TARGET_YAML
     print("Info: Target using configuration:", c.target_yaml)
+    c.strawtubes_yaml = STRAWTUBES_YAML
 
     if not shieldName:
         raise ValueError("shieldName must not be empty!")
