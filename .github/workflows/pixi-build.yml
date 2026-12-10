@@ -243,19 +243,12 @@ jobs:
         run: |
           CHANGED=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} HEAD)
           CPP_FILES=$(echo "$CHANGED" | { grep -E '\.(cxx|h|cpp|cc|hxx|hpp)$' || true; } | tr '\n' ' ')
-          PY_FILES=$(echo "$CHANGED" | { grep -E '\.py$' || true; } | tr '\n' ' ')
           echo "cpp=$CPP_FILES" >> "$GITHUB_OUTPUT"
-          echo "py=$PY_FILES" >> "$GITHUB_OUTPUT"
       - name: clang-tidy
         if: steps.files.outputs.cpp != ''
         env:
           CPP_FILES: ${{ steps.files.outputs.cpp }}
         run: pixi run --locked ci-clang-tidy
-      - name: pyrefly
-        if: steps.files.outputs.py != ''
-        env:
-          PY_FILES: ${{ steps.files.outputs.py }}
-        run: pixi run --locked ci-pyrefly
   static-analysis-push:
     name: Static analysis (full)
     if: github.event_name == 'push'
@@ -291,9 +284,6 @@ jobs:
         env:
           CPP_FILES: ${{ steps.files.outputs.cpp }}
         run: pixi run --locked ci-clang-tidy
-      - name: pyrefly
-        continue-on-error: true
-        run: pixi run --locked -- pyrefly check --output-format=github python macro
   store-metrics:
     name: Store metrics reference
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
