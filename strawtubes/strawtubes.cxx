@@ -3,8 +3,6 @@
 // Collaboration
 
 // Construction of SST tracker stations
-// Last update: 3 Dec 2026
-// Contact: W.-C. Marty Lee <wei-chieh.lee@desy.de>
 
 #include "strawtubes.h"
 
