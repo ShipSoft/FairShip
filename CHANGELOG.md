@@ -36,6 +36,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `EvtCalcGenerator` no longer adds the target position to the z of the EventCalc decay vertex. EventCalc measures z from the front face of the target, where FairShip also has z = 0 (`target.z0`). Since 26.10 the generator added the target centre (`target.z`, 79.32 cm), which put every decay 79 cm downstream of where EventCalc placed it and made the LLP momentum point back to 79 cm inside the target instead of to its front face. The impact parameter of the LLP to the target was off by the LLP angle times 79 cm, up to a few cm. `EvtCalcGenerator::SetPositions` is removed.
 
 ## 26.11 - 2026-11-26
 
