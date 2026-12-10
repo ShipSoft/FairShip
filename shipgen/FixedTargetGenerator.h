@@ -51,26 +51,27 @@ class FixedTargetGenerator : public SHiP::Generator {
       LOG(fatal) << "FixedTargetGenerator: beam lever arm must be > 0, got "
                  << beamLeverArm;
     }
-    SetBeamOptics(beamLeverArm, beamLeverArm, 1. / beamLeverArm,
-                  1. / beamLeverArm);
+    SetBeamOptics(beamLeverArm, beamLeverArm, beamLeverArm, beamLeverArm);
   };
   /// Beam tilt from the extraction optics at the target front face:
-  ///   x' = x_c / sweepLeverArmX + divSlopeX * (x - x_c)   (same for y)
+  ///   x' = x_c / sweepLeverArmX + (x - x_c) / divLeverArmX   (same for y)
   /// (x_c, y_c) is the dilution sweep centre on the painting circle, (x - x_c)
   /// the Gaussian smearing around it. sweepLeverArm = distance of the dilution
-  /// dipoles [cm]; divSlope = beam divergence per unit offset from the spot
-  /// centre [rad/cm] (divergence fully correlated with position).
+  /// dipoles; divLeverArm = spot rms / divergence rms (divergence fully
+  /// correlated with position; infinity switches it off). All lengths [cm].
   void SetBeamOptics(Double_t sweepLeverArmX, Double_t sweepLeverArmY,
-                     Double_t divSlopeX, Double_t divSlopeY) {
-    if (sweepLeverArmX <= 0.0 || sweepLeverArmY <= 0.0) {
-      LOG(fatal) << "FixedTargetGenerator: sweep lever arms must be > 0, got "
-                 << sweepLeverArmX << ", " << sweepLeverArmY;
+                     Double_t divLeverArmX, Double_t divLeverArmY) {
+    if (sweepLeverArmX <= 0.0 || sweepLeverArmY <= 0.0 || divLeverArmX <= 0.0 ||
+        divLeverArmY <= 0.0) {
+      LOG(fatal) << "FixedTargetGenerator: beam lever arms must be > 0, got "
+                 << sweepLeverArmX << ", " << sweepLeverArmY << ", "
+                 << divLeverArmX << ", " << divLeverArmY;
     }
     fBeamTilt = kTRUE;
     fSweepLeverArmX = sweepLeverArmX;
     fSweepLeverArmY = sweepLeverArmY;
-    fDivSlopeX = divSlopeX;
-    fDivSlopeY = divSlopeY;
+    fDivSlopeX = 1. / divLeverArmX;
+    fDivSlopeY = 1. / divLeverArmY;
   };
   void UseRandom1() {
     fUseRandom1 = kTRUE;
