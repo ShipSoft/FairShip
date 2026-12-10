@@ -20,7 +20,7 @@ var searchData=
   ['verbose_5f_17',['verbose_',['../classShipFieldMaker.html#aa6ea6ea385a201195ce579e19175072a',1,'ShipFieldMaker']]],
   ['version_18',['Version',['../LGPL-3_80-or-later_8txt.html#a956344f548ba7529fd443d1bd393940b',1,'LGPL-3.0-or-later.txt']]],
   ['versionfromheader_19',['versionFromHeader',['../namespacesaveBasicParameters.html#a6cc190ef1600d8c0aec3ea3a7d8e055e',1,'saveBasicParameters']]],
-  ['vertex_20',['vertex',['../structMuDISFilter_1_1FilterCandidate.html#af427ed482edd9588a7918de9daf7c40c',1,'MuDISFilter::FilterCandidate']]],
+  ['vertex_20',['vertex',['../structMuDISFilter_1_1FilterCandidate.html#af427ed482edd9588a7918de9daf7c40c',1,'MuDISFilter::FilterCandidate::vertex'],['../classtest__analysis__toolkit_1_1FakeCandidate.html#ad3732d5c5ba6058ff140f82861c67449',1,'test_analysis_toolkit.FakeCandidate.vertex']]],
   ['vertex_5fpars_21',['vertex_pars',['../namespacerun__simScript.html#a8b2637a9a889581a8e226b0d24177fc6',1,'run_simScript']]],
   ['vertexerror_22',['VertexError',['../classshipVertex_1_1Task.html#aa67a3ef5247c7f98bdffc19c1de28248',1,'shipVertex.Task.VertexError()'],['../namespaceShipAna.html#a199566e2c0d9990d581ac26bbb87cbad',1,'ShipAna.VertexError()']]],
   ['vertexing_23',['Vertexing',['../classshipDigiReco_1_1ShipDigiReco.html#a6d1eda59c9098b43bb73cf17cc0877c1',1,'shipDigiReco::ShipDigiReco']]],

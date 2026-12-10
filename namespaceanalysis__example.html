@@ -166,72 +166,77 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   59</span>        100,</div>
 <div class="line"><span class="lineno">   60</span>    )</div>
 <div class="line"><span class="lineno">   61</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;impact_parameter&quot;</span>, <span class="stringliteral">&quot;Impact parameter; cm&quot;</span>, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   62</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;dist_to_innerwall&quot;</span>, <span class="stringliteral">&quot;Distance to inner wall; cm&quot;</span>, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   63</span>    ut.bookHist(</div>
-<div class="line"><span class="lineno">   64</span>        hist_dict,</div>
-<div class="line"><span class="lineno">   65</span>        <span class="stringliteral">&quot;dist_to_vesselentrance&quot;</span>,</div>
-<div class="line"><span class="lineno">   66</span>        <span class="stringliteral">&quot;Distance to Decay Vessel Entrance; cm&quot;</span>,</div>
-<div class="line"><span class="lineno">   67</span>        200,</div>
-<div class="line"><span class="lineno">   68</span>        100,</div>
-<div class="line"><span class="lineno">   69</span>        100,</div>
-<div class="line"><span class="lineno">   70</span>    )</div>
-<div class="line"><span class="lineno">   71</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;inv_mass&quot;</span>, <span class="stringliteral">&quot;Invariant mass; GeV&quot;</span>, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   72</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;DOCA&quot;</span>, <span class="stringliteral">&quot;Distance of closest approach; cm&quot;</span>, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   73</span>    ut.bookHist(</div>
-<div class="line"><span class="lineno">   74</span>        hist_dict,</div>
-<div class="line"><span class="lineno">   75</span>        <span class="stringliteral">&quot;len_Particles&quot;</span>,</div>
-<div class="line"><span class="lineno">   76</span>        <span class="stringliteral">&quot;len(tree.Particles); Number of candidates per event&quot;</span>,</div>
-<div class="line"><span class="lineno">   77</span>        200,</div>
-<div class="line"><span class="lineno">   78</span>        100,</div>
-<div class="line"><span class="lineno">   79</span>        100,</div>
-<div class="line"><span class="lineno">   80</span>    )</div>
-<div class="line"><span class="lineno">   81</span>    ut.bookHist(</div>
-<div class="line"><span class="lineno">   82</span>        hist_dict,</div>
-<div class="line"><span class="lineno">   83</span>        <span class="stringliteral">&quot;d_mom&quot;</span>,</div>
-<div class="line"><span class="lineno">   84</span>        <span class="stringliteral">&quot;momentum of daughters; d1 (GeV); d2 (GeV)&quot;</span>,</div>
-<div class="line"><span class="lineno">   85</span>        200,</div>
-<div class="line"><span class="lineno">   86</span>        100,</div>
-<div class="line"><span class="lineno">   87</span>        100,</div>
-<div class="line"><span class="lineno">   88</span>        200,</div>
+<div class="line"><span class="lineno">   62</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;impact_parameter_x&quot;</span>, <span class="stringliteral">&quot;Impact parameter, x component; cm&quot;</span>, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   63</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;impact_parameter_y&quot;</span>, <span class="stringliteral">&quot;Impact parameter, y component; cm&quot;</span>, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   64</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;dist_to_innerwall&quot;</span>, <span class="stringliteral">&quot;Distance to inner wall; cm&quot;</span>, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   65</span>    ut.bookHist(</div>
+<div class="line"><span class="lineno">   66</span>        hist_dict,</div>
+<div class="line"><span class="lineno">   67</span>        <span class="stringliteral">&quot;dist_to_vesselentrance&quot;</span>,</div>
+<div class="line"><span class="lineno">   68</span>        <span class="stringliteral">&quot;Distance to Decay Vessel Entrance; cm&quot;</span>,</div>
+<div class="line"><span class="lineno">   69</span>        200,</div>
+<div class="line"><span class="lineno">   70</span>        100,</div>
+<div class="line"><span class="lineno">   71</span>        100,</div>
+<div class="line"><span class="lineno">   72</span>    )</div>
+<div class="line"><span class="lineno">   73</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;inv_mass&quot;</span>, <span class="stringliteral">&quot;Invariant mass; GeV&quot;</span>, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   74</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;DOCA&quot;</span>, <span class="stringliteral">&quot;Distance of closest approach; cm&quot;</span>, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   75</span>    ut.bookHist(</div>
+<div class="line"><span class="lineno">   76</span>        hist_dict,</div>
+<div class="line"><span class="lineno">   77</span>        <span class="stringliteral">&quot;len_Particles&quot;</span>,</div>
+<div class="line"><span class="lineno">   78</span>        <span class="stringliteral">&quot;len(tree.Particles); Number of candidates per event&quot;</span>,</div>
+<div class="line"><span class="lineno">   79</span>        200,</div>
+<div class="line"><span class="lineno">   80</span>        100,</div>
+<div class="line"><span class="lineno">   81</span>        100,</div>
+<div class="line"><span class="lineno">   82</span>    )</div>
+<div class="line"><span class="lineno">   83</span>    ut.bookHist(</div>
+<div class="line"><span class="lineno">   84</span>        hist_dict,</div>
+<div class="line"><span class="lineno">   85</span>        <span class="stringliteral">&quot;d_mom&quot;</span>,</div>
+<div class="line"><span class="lineno">   86</span>        <span class="stringliteral">&quot;momentum of daughters; d1 (GeV); d2 (GeV)&quot;</span>,</div>
+<div class="line"><span class="lineno">   87</span>        200,</div>
+<div class="line"><span class="lineno">   88</span>        100,</div>
 <div class="line"><span class="lineno">   89</span>        100,</div>
-<div class="line"><span class="lineno">   90</span>        100,</div>
-<div class="line"><span class="lineno">   91</span>    )</div>
-<div class="line"><span class="lineno">   92</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;nDOF&quot;</span>, <span class="stringliteral">&quot;nDOF; d1; d2&quot;</span>, 200, 100, 100, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   93</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;chi2nDOF&quot;</span>, <span class="stringliteral">&quot;chi2nDOF; d1; d2&quot;</span>, 200, 100, 100, 200, 100, 100)</div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">for</span> event_nr, event <span class="keywordflow">in</span> enumerate(tree):</div>
-<div class="line"><span class="lineno">   96</span>        selection.access_event(event)</div>
-<div class="line"><span class="lineno">   97</span>        <span class="keywordflow">if</span> len(event.Particles) == 0:</div>
-<div class="line"><span class="lineno">   98</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>        print(f<span class="stringliteral">&quot;Event{event_nr}:&quot;</span>)</div>
-<div class="line"><span class="lineno">  101</span>        inspector.dump_event(event, mom_threshold=0.5)  <span class="comment"># in GeV</span></div>
-<div class="line"><span class="lineno">  102</span> </div>
-<div class="line"><span class="lineno">  103</span>        event_weight = signal_weight(event.MCTrack)</div>
+<div class="line"><span class="lineno">   90</span>        200,</div>
+<div class="line"><span class="lineno">   91</span>        100,</div>
+<div class="line"><span class="lineno">   92</span>        100,</div>
+<div class="line"><span class="lineno">   93</span>    )</div>
+<div class="line"><span class="lineno">   94</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;nDOF&quot;</span>, <span class="stringliteral">&quot;nDOF; d1; d2&quot;</span>, 200, 100, 100, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   95</span>    ut.bookHist(hist_dict, <span class="stringliteral">&quot;chi2nDOF&quot;</span>, <span class="stringliteral">&quot;chi2nDOF; d1; d2&quot;</span>, 200, 100, 100, 200, 100, 100)</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span>    <span class="keywordflow">for</span> event_nr, event <span class="keywordflow">in</span> enumerate(tree):</div>
+<div class="line"><span class="lineno">   98</span>        selection.access_event(event)</div>
+<div class="line"><span class="lineno">   99</span>        <span class="keywordflow">if</span> len(event.Particles) == 0:</div>
+<div class="line"><span class="lineno">  100</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>        print(f<span class="stringliteral">&quot;Event{event_nr}:&quot;</span>)</div>
+<div class="line"><span class="lineno">  103</span>        inspector.dump_event(event, mom_threshold=0.5)  <span class="comment"># in GeV</span></div>
 <div class="line"><span class="lineno">  104</span> </div>
-<div class="line"><span class="lineno">  105</span>        hist_dict[<span class="stringliteral">&quot;event_weight&quot;</span>].Fill(event_weight)</div>
+<div class="line"><span class="lineno">  105</span>        event_weight = signal_weight(event.MCTrack)</div>
 <div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>        <span class="keywordflow">for</span> candidate_id_in_event, signal <span class="keywordflow">in</span> enumerate(event.Particles):</div>
-<div class="line"><span class="lineno">  108</span>            hist_dict[<span class="stringliteral">&quot;candidate_time&quot;</span>].Fill(selection.define_candidate_time(signal))</div>
-<div class="line"><span class="lineno">  109</span>            hist_dict[<span class="stringliteral">&quot;impact_parameter&quot;</span>].Fill(selection.impact_parameter(signal))</div>
-<div class="line"><span class="lineno">  110</span>            hist_dict[<span class="stringliteral">&quot;dist_to_innerwall&quot;</span>].Fill(selection.dist_to_innerwall(signal))</div>
-<div class="line"><span class="lineno">  111</span>            hist_dict[<span class="stringliteral">&quot;dist_to_vesselentrance&quot;</span>].Fill(selection.dist_to_vesselentrance(signal))</div>
-<div class="line"><span class="lineno">  112</span>            hist_dict[<span class="stringliteral">&quot;DOCA&quot;</span>].Fill(selection.DOCA(signal))</div>
-<div class="line"><span class="lineno">  113</span>            hist_dict[<span class="stringliteral">&quot;inv_mass&quot;</span>].Fill(selection.invariant_mass(signal))</div>
-<div class="line"><span class="lineno">  114</span>            hist_dict[<span class="stringliteral">&quot;len_Particles&quot;</span>].Fill(len(tree.Particles))</div>
-<div class="line"><span class="lineno">  115</span>            hist_dict[<span class="stringliteral">&quot;d_mom&quot;</span>].Fill(*selection.daughtermomentum(signal))</div>
-<div class="line"><span class="lineno">  116</span>            hist_dict[<span class="stringliteral">&quot;nDOF&quot;</span>].Fill(*selection.nDOF(signal))</div>
-<div class="line"><span class="lineno">  117</span>            hist_dict[<span class="stringliteral">&quot;chi2nDOF&quot;</span>].Fill(*selection.chi2nDOF(signal))</div>
-<div class="line"><span class="lineno">  118</span> </div>
-<div class="line"><span class="lineno">  119</span>            IP_cut = 250</div>
-<div class="line"><span class="lineno">  120</span>            preselection_flag = selection.preselection_cut(signal, IP_cut=IP_cut, show_table=<span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  121</span> </div>
-<div class="line"><span class="lineno">  122</span>            <span class="keywordflow">if</span> preselection_flag:</div>
-<div class="line"><span class="lineno">  123</span>                print(f<span class="stringliteral">&quot;Event:{event_nr} Candidate_index: {candidate_id_in_event} &lt;--passes the pre-selection\n\n&quot;</span>)</div>
-<div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>    ut.writeHists(hist_dict, <span class="stringliteral">&quot;preselectionparameters.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  107</span>        hist_dict[<span class="stringliteral">&quot;event_weight&quot;</span>].Fill(event_weight)</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">for</span> candidate_id_in_event, signal <span class="keywordflow">in</span> enumerate(event.Particles):</div>
+<div class="line"><span class="lineno">  110</span>            hist_dict[<span class="stringliteral">&quot;candidate_time&quot;</span>].Fill(selection.define_candidate_time(signal))</div>
+<div class="line"><span class="lineno">  111</span>            hist_dict[<span class="stringliteral">&quot;impact_parameter&quot;</span>].Fill(selection.impact_parameter(signal))</div>
+<div class="line"><span class="lineno">  112</span>            ip_x, ip_y = selection.impact_parameter_xy(signal)</div>
+<div class="line"><span class="lineno">  113</span>            hist_dict[<span class="stringliteral">&quot;impact_parameter_x&quot;</span>].Fill(ip_x)</div>
+<div class="line"><span class="lineno">  114</span>            hist_dict[<span class="stringliteral">&quot;impact_parameter_y&quot;</span>].Fill(ip_y)</div>
+<div class="line"><span class="lineno">  115</span>            hist_dict[<span class="stringliteral">&quot;dist_to_innerwall&quot;</span>].Fill(selection.dist_to_innerwall(signal))</div>
+<div class="line"><span class="lineno">  116</span>            hist_dict[<span class="stringliteral">&quot;dist_to_vesselentrance&quot;</span>].Fill(selection.dist_to_vesselentrance(signal))</div>
+<div class="line"><span class="lineno">  117</span>            hist_dict[<span class="stringliteral">&quot;DOCA&quot;</span>].Fill(selection.DOCA(signal))</div>
+<div class="line"><span class="lineno">  118</span>            hist_dict[<span class="stringliteral">&quot;inv_mass&quot;</span>].Fill(selection.invariant_mass(signal))</div>
+<div class="line"><span class="lineno">  119</span>            hist_dict[<span class="stringliteral">&quot;len_Particles&quot;</span>].Fill(len(tree.Particles))</div>
+<div class="line"><span class="lineno">  120</span>            hist_dict[<span class="stringliteral">&quot;d_mom&quot;</span>].Fill(*selection.daughtermomentum(signal))</div>
+<div class="line"><span class="lineno">  121</span>            hist_dict[<span class="stringliteral">&quot;nDOF&quot;</span>].Fill(*selection.nDOF(signal))</div>
+<div class="line"><span class="lineno">  122</span>            hist_dict[<span class="stringliteral">&quot;chi2nDOF&quot;</span>].Fill(*selection.chi2nDOF(signal))</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>            IP_cut = 250</div>
+<div class="line"><span class="lineno">  125</span>            preselection_flag = selection.preselection_cut(signal, IP_cut=IP_cut, show_table=<span class="keyword">False</span>)</div>
 <div class="line"><span class="lineno">  126</span> </div>
-<div class="line"><span class="lineno">  127</span> </div>
+<div class="line"><span class="lineno">  127</span>            <span class="keywordflow">if</span> preselection_flag:</div>
+<div class="line"><span class="lineno">  128</span>                print(f<span class="stringliteral">&quot;Event:{event_nr} Candidate_index: {candidate_id_in_event} &lt;--passes the pre-selection\n\n&quot;</span>)</div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>    ut.writeHists(hist_dict, <span class="stringliteral">&quot;preselectionparameters.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span> </div>
 <div class="ttc" id="atest__acts__straw__geometry_8cxx_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="test__acts__straw__geometry_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Definition</b> <a href="test__acts__straw__geometry_8cxx_source.html#l00114">test_acts_straw_geometry.cxx:114</a></div></div>
 </div><!-- fragment -->
 </div>

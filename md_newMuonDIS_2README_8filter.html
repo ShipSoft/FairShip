@@ -137,16 +137,14 @@ Filtering prepared DIS events</h1>
 Custom selections</h2>
 <p>For other selections, supply a C++ predicate (it replaces the default cut):</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classMuDISFilter.html">MuDISFilter</a> selection;</div>
-<div class="line">selection.<a class="code hl_function" href="classMuDISFilter.html#a1b16228db635c7f207c2f1f77335f094">SetFilter</a>([](<span class="keyword">const</span> std::vector&lt;DISparticle&gt;&amp; daughters) {</div>
+<div class="line">selection.SetFilter([](<span class="keyword">const</span> std::vector&lt;DISparticle&gt;&amp; daughters) {</div>
 <div class="line">  <span class="keywordtype">unsigned</span> energetic = 0;</div>
 <div class="line">  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; p : daughters)</div>
 <div class="line">    <span class="keywordflow">if</span> (std::abs(p.pid) == 211 &amp;&amp; p.E &gt; 1.) ++energetic;</div>
 <div class="line">  <span class="keywordflow">return</span> energetic &gt;= 2;</div>
 <div class="line">});</div>
-<div class="line">selection.<a class="code hl_function" href="classMuDISFilter.html#ab9b7c80400f6e91c6b19f710b3ac68ba">process_file</a>(<span class="stringliteral">&quot;prepared.root&quot;</span>, <span class="stringliteral">&quot;selected.root&quot;</span>);</div>
+<div class="line">selection.process_file(<span class="stringliteral">&quot;prepared.root&quot;</span>, <span class="stringliteral">&quot;selected.root&quot;</span>);</div>
 <div class="ttc" id="aclassMuDISFilter_html"><div class="ttname"><a href="classMuDISFilter.html">MuDISFilter</a></div><div class="ttdef"><b>Definition</b> <a href="MuDISFilter_8h_source.html#l00054">MuDISFilter.h:54</a></div></div>
-<div class="ttc" id="aclassMuDISFilter_html_a1b16228db635c7f207c2f1f77335f094"><div class="ttname"><a href="classMuDISFilter.html#a1b16228db635c7f207c2f1f77335f094">MuDISFilter::SetFilter</a></div><div class="ttdeci">void SetFilter(Filter filter)</div><div class="ttdef"><b>Definition</b> <a href="MuDISFilter_8h_source.html#l00066">MuDISFilter.h:66</a></div></div>
-<div class="ttc" id="aclassMuDISFilter_html_ab9b7c80400f6e91c6b19f710b3ac68ba"><div class="ttname"><a href="classMuDISFilter.html#ab9b7c80400f6e91c6b19f710b3ac68ba">MuDISFilter::process_file</a></div><div class="ttdeci">void process_file(const std::string &amp;input, const std::string &amp;output)</div><div class="ttdef"><b>Definition</b> <a href="MuDISFilter_8cxx_source.html#l00386">MuDISFilter.cxx:386</a></div></div>
 </div><!-- fragment --><p><span class="tt">SetFilter({})</span> restores the default multiplicity and detector-acceptance cut. The predicate receives all daughters of a single interaction. It can also be declared via <span class="tt">ROOT.gInterpreter.Declare</span> when steering from Python.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 Reusable magnetic propagation</h2>
@@ -164,16 +162,15 @@ Reusable magnetic propagation</h2>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_class" href="classMuDISFilter.html">MuDISFilter</a> selection;</div>
-<div class="line">selection.<a class="code hl_function" href="classMuDISFilter.html#a7570dae0e6fbcfd7ef7ec29e56c0f83c">SetDetectorAcceptance</a>(&amp;field, gGeoManager);  <span class="comment">// optional third argument: plane z</span></div>
-<div class="line">selection.<a class="code hl_function" href="classMuDISFilter.html#ab9b7c80400f6e91c6b19f710b3ac68ba">process_file</a>(<span class="stringliteral">&quot;prepared.root&quot;</span>, <span class="stringliteral">&quot;selected.root&quot;</span>);</div>
+<div class="line">selection.SetDetectorAcceptance(&amp;field, gGeoManager);  <span class="comment">// optional third argument: plane z</span></div>
+<div class="line">selection.process_file(<span class="stringliteral">&quot;prepared.root&quot;</span>, <span class="stringliteral">&quot;selected.root&quot;</span>);</div>
 <div class="ttc" id="aclassMagneticTrackPropagator_html"><div class="ttname"><a href="classMagneticTrackPropagator.html">MagneticTrackPropagator</a></div><div class="ttdef"><b>Definition</b> <a href="MagneticTrackPropagator_8h_source.html#l00022">MagneticTrackPropagator.h:22</a></div></div>
-<div class="ttc" id="aclassMuDISFilter_html_a7570dae0e6fbcfd7ef7ec29e56c0f83c"><div class="ttname"><a href="classMuDISFilter.html#a7570dae0e6fbcfd7ef7ec29e56c0f83c">MuDISFilter::SetDetectorAcceptance</a></div><div class="ttdeci">void SetDetectorAcceptance(ShipBFieldMap *field, TGeoManager *geometry, double z=std::numeric_limits&lt; double &gt;::quiet_NaN(), ShipBFieldMap *muonShieldField=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="MuDISFilter_8cxx_source.html#l00806">MuDISFilter.cxx:806</a></div></div>
 <div class="ttc" id="aclassShipBFieldMap_html"><div class="ttname"><a href="classShipBFieldMap.html">ShipBFieldMap</a></div><div class="ttdoc">Class that defines a (3d) magnetic field map (distances in cm, fields in tesla).</div><div class="ttdef"><b>Definition</b> <a href="ShipBFieldMap_8h_source.html#l00023">ShipBFieldMap.h:23</a></div></div>
 </div><!-- fragment --><p>To include a shield map already loaded and positioned by the caller:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classMagneticTrackPropagator.html">MagneticTrackPropagator</a> transport(&amp;field, gGeoManager, shieldField);</div>
 <div class="line"><span class="keyword">auto</span> shieldZ = transport.GetMuonShieldZRange();</div>
 <div class="line"><a class="code hl_class" href="classMuDISFilter.html">MuDISFilter</a> selection;</div>
-<div class="line">selection.<a class="code hl_function" href="classMuDISFilter.html#a7570dae0e6fbcfd7ef7ec29e56c0f83c">SetDetectorAcceptance</a>(&amp;field, gGeoManager,</div>
+<div class="line">selection.SetDetectorAcceptance(&amp;field, gGeoManager,</div>
 <div class="line">                               std::numeric_limits&lt;double&gt;::quiet_NaN(), shieldField);</div>
 </div><!-- fragment --><p>The shield map requires a placed <span class="tt">MuonShieldArea</span> volume in the geometry. The NaN detector z keeps the default <span class="tt">Tr1</span> plane; a finite z overrides it. Existing SST-only calls remain supported.</p>
 <p><span class="tt">GetVolumeZRange(name)</span> returns the global front/back bounds of a placed volume. <span class="tt">IntersectsBox(charge, position, momentum, minimum, maximum)</span> tests whether a forward trajectory enters an axis-aligned box. It stops at the first hit, so a later turning point does not undo a hit. Charged segments use cubic Hermite interpolation and side-face crossings, with the same numerical accuracy limits as the propagator; neutral or entirely field-free tracks use exact ray/box intersection. Charged trajectories that turn in z before any hit remain outside the supported monotonic-z transport model.</p>

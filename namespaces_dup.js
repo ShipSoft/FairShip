@@ -1542,6 +1542,7 @@ var namespaces_dup =
     [ "SciFiMapping", "namespaceSciFiMapping.html", "namespaceSciFiMapping" ],
     [ "SHiP", "namespaceSHiP.html", "namespaceSHiP" ],
     [ "ShipAna", "namespaceShipAna.html", [
+      [ "_vect3", "namespaceShipAna.html#ac1efa50dae64dae3979da5f05ef83b9b", null ],
       [ "access2SmearedHits", "namespaceShipAna.html#a10c3eb01a16ffd19be976f81ba358ef5", null ],
       [ "checkFiducialVolume", "namespaceShipAna.html#a97bfebdc239f62e34eb996a51c0a04ec", null ],
       [ "checkHNLorigin", "namespaceShipAna.html#a4c1c4e01ebaf63f5f6e25eba557eea8b", null ],
@@ -1550,6 +1551,7 @@ var namespaces_dup =
       [ "getPtruthFirst", "namespaceShipAna.html#a49a051b5e84990d6249dd8f23d7c99b7", null ],
       [ "HNLKinematics", "namespaceShipAna.html#a5c2b78f43eecd0a4f18e5828ebd0aeb8", null ],
       [ "ImpactParameter", "namespaceShipAna.html#a9fd214635803d1754bb70d65b6c28665", null ],
+      [ "ImpactParameterVector", "namespaceShipAna.html#ae7b5e64de8bbdc15b517271afec89f3e", null ],
       [ "isInFiducial", "namespaceShipAna.html#af21cccbd48480f3b1d8f0b63da03502f", null ],
       [ "makePlots", "namespaceShipAna.html#a1ed05d17b9b3ae35de0634df939a1e6c", null ],
       [ "match2HNL", "namespaceShipAna.html#a68e11b162bfe00be318b9bc149895b93", null ],
@@ -1920,6 +1922,7 @@ var namespaces_dup =
     [ "study_GammaConv", "namespacestudy__GammaConv.html", "namespacestudy__GammaConv" ],
     [ "study_muMSC", "namespacestudy__muMSC.html", "namespacestudy__muMSC" ],
     [ "study_thinTarget", "namespacestudy__thinTarget.html", "namespacestudy__thinTarget" ],
+    [ "test_analysis_toolkit", "namespacetest__analysis__toolkit.html", "namespacetest__analysis__toolkit" ],
     [ "test_caloScoringPlanePID", "namespacetest__caloScoringPlanePID.html", [
       [ "config", "namespacetest__caloScoringPlanePID.html#aa4f431aa09983a937e2ac803986da45c", null ],
       [ "ROOT", "namespacetest__caloScoringPlanePID.html#aa228b22955f0fd8ddd006ed1da44feb9", null ],

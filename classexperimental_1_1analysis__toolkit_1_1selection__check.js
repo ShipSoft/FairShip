@@ -9,6 +9,8 @@ var classexperimental_1_1analysis__toolkit_1_1selection__check =
     [ "dist_to_vesselentrance", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a08a71857fb4dbc68f7a4152d1c578ca8", null ],
     [ "DOCA", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a4c53d11817cd58716a5e7e9f150f4ee5", null ],
     [ "impact_parameter", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a14d5648e5aae48e935c11a7b6bc07444", null ],
+    [ "impact_parameter_vector", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a37761ef1e63bec2a2f12ce01fde68925", null ],
+    [ "impact_parameter_xy", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a9b2001d1516639607d1fb86679b7ba9b", null ],
     [ "invariant_mass", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a1b44c5a3487117700806ea6f8c6a1531", null ],
     [ "is_in_fiducial", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a74355151673b9c782178b27063ebf304", null ],
     [ "nDOF", "classexperimental_1_1analysis__toolkit_1_1selection__check.html#a59129329627f6852632978e880978706", null ],

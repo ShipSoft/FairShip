@@ -131,6 +131,9 @@ var annotated_dup =
     [ "study_thinTarget", "namespacestudy__thinTarget.html", [
       [ "Block", "classstudy__thinTarget_1_1Block.html", "classstudy__thinTarget_1_1Block" ]
     ] ],
+    [ "test_analysis_toolkit", "namespacetest__analysis__toolkit.html", [
+      [ "FakeCandidate", "classtest__analysis__toolkit_1_1FakeCandidate.html", "classtest__analysis__toolkit_1_1FakeCandidate" ]
+    ] ],
     [ "test_signal_particle", "namespacetest__signal__particle.html", [
       [ "FakeTrack", "classtest__signal__particle_1_1FakeTrack.html", "classtest__signal__particle_1_1FakeTrack" ]
     ] ],

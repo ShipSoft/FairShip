@@ -139,6 +139,7 @@ Fixed</h2>
 Added</h2>
 <ul>
 <li>GENIE (pythia8 build) is now a pixi dependency, so <span class="tt"><a class="el" href="makeGenieEvents_8py.html">macro/makeGenieEvents.py</a></span> can run <span class="tt">gmkspl</span>, <span class="tt">gevgen</span> and <span class="tt">gntpc</span> in the pixi environment without a separate GENIE installation.</li>
+<li>Add the x and y components of the impact parameter to the target: <span class="tt">selection_check.impact_parameter_xy</span> and <span class="tt">impact_parameter_vector</span> in <span class="tt"><a class="el" href="analysis__toolkit_8py.html">experimental/analysis_toolkit.py</a></span>, and the <span class="tt">IP0x</span> and <span class="tt">IP0y</span> histograms in <span class="tt"><a class="el" href="ShipAna_8py.html">ShipAna.py</a></span>. They are the components of the vector from the candidate's line of flight to the target point at closest approach, so they combine with its small z component to give the impact parameter (#527).</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Changed</h2>

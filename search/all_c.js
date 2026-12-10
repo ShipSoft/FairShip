@@ -318,7 +318,7 @@ var searchData=
   ['getubtposition_315',['GetUBTPosition',['../classSHiP_1_1RecoTrack.html#a133a78df0797a8d19be5a3253d0b2dac',1,'SHiP::RecoTrack']]],
   ['getusesupport_316',['GetUseSupport',['../classveto.html#af8a387bf000115714b4b1e4711da7d9c',1,'veto']]],
   ['getvar_317',['GetVar',['../classParticleGunGenerator.html#a9e582c58c1d2102d4c512f739b5fda85',1,'ParticleGunGenerator']]],
-  ['getvertex_318',['GetVertex',['../classMuGeoProcessor.html#a514eb16d854d408e87c975f6fb583d5d',1,'MuGeoProcessor::GetVertex()'],['../classShipParticle.html#a0b17c85a0384847890b0aca50bc21bbd',1,'ShipParticle::GetVertex(TVector3 &amp;vertex) const'],['../classShipParticle.html#a82db60bdece33726b1181d18447b50fc',1,'ShipParticle::GetVertex() const']]],
+  ['getvertex_318',['GetVertex',['../classMuGeoProcessor.html#a514eb16d854d408e87c975f6fb583d5d',1,'MuGeoProcessor::GetVertex()'],['../classShipParticle.html#a0b17c85a0384847890b0aca50bc21bbd',1,'ShipParticle::GetVertex(TVector3 &amp;vertex) const'],['../classShipParticle.html#a82db60bdece33726b1181d18447b50fc',1,'ShipParticle::GetVertex() const'],['../classtest__analysis__toolkit_1_1FakeCandidate.html#a8cf4b781f2e67aeaaa087598bea0d508',1,'test_analysis_toolkit.FakeCandidate.GetVertex()']]],
   ['getviewnumber_319',['GetViewNumber',['../classstrawtubesHit.html#ab5a765173620300a0b191268f5fcb3c1',1,'strawtubesHit']]],
   ['getvolumeexitfacexy_320',['GetVolumeExitFaceXY',['../classMagneticTrackPropagator.html#a98e062473402cf3804565a79ae794e21',1,'MagneticTrackPropagator']]],
   ['getvolumefield_321',['getVolumeField',['../classShipFieldMaker.html#a899a97b15a3d1fd31046b37894ff2ea2',1,'ShipFieldMaker']]],

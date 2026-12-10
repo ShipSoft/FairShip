@@ -150,6 +150,7 @@ var hierarchy =
       [ "eventDisplay.EventLoop", "classeventDisplay_1_1EventLoop.html", null ],
       [ "eventDisplay.Rulers", "classeventDisplay_1_1Rulers.html", null ]
     ] ],
+    [ "test_analysis_toolkit.FakeCandidate", "classtest__analysis__toolkit_1_1FakeCandidate.html", null ],
     [ "test_signal_particle.FakeTrack", "classtest__signal__particle_1_1FakeTrack.html", null ],
     [ "test_straw_reco.FakeTrack", "classtest__straw__reco_1_1FakeTrack.html", null ],
     [ "test_straw_reco.FakeTracker", "classtest__straw__reco_1_1FakeTracker.html", null ],
