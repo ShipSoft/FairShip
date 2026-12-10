@@ -145,14 +145,14 @@ class FixedTargetGenerator : public SHiP::Generator {
   Double_t fBeamDir[3] = {0., 0., 1.};  //!
 
  protected:
-  Double_t fMom;  // proton momentum
+  Double_t fMom;                  // proton momentum
   Bool_t fBeamTilt = kFALSE;      // tilt the beam proton (see SetBeamOptics)
   Double_t fSweepLeverArmX = 0.;  // [cm]
   Double_t fSweepLeverArmY = 0.;  // [cm]
   Double_t fDivSlopeX = 0.;       // [rad/cm]
   Double_t fDivSlopeY = 0.;       // [rad/cm]
-  Bool_t fUseRandom1;  // flag to use TRandom1
-  Bool_t fUseRandom3;  // flag to use TRandom3 (default)
+  Bool_t fUseRandom1;             // flag to use TRandom1
+  Bool_t fUseRandom3;             // flag to use TRandom3 (default)
   Double_t fSeed, EMax, fBoost, chicc, chibb, wspill, nrpotspill;
   Double_t pot;  // proton-on-target counter, incremented by 0.5 per signal
   Int_t nEvents, nEntry, nDsprim, ntotprim;

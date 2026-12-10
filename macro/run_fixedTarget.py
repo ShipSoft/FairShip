@@ -268,19 +268,31 @@ ap.add_argument(
 # fully correlated with the offset from the spot centre (16 mm rms): L_div = 16 mm / divergence rms.
 # All lever arms in m; --beam-angle lever is the special case L_sweep = L_div = L.
 ap.add_argument(
-    "--sweep-lever-arm-x", type=float, dest="sweep_lever_arm_x", default=120.77,
+    "--sweep-lever-arm-x",
+    type=float,
+    dest="sweep_lever_arm_x",
+    default=120.77,
     help="distance of the horizontal dilution dipoles from the target front face [m] (--beam-angle optics)",
 )
 ap.add_argument(
-    "--sweep-lever-arm-y", type=float, dest="sweep_lever_arm_y", default=114.16,
+    "--sweep-lever-arm-y",
+    type=float,
+    dest="sweep_lever_arm_y",
+    default=114.16,
     help="distance of the vertical dilution dipoles from the target front face [m] (--beam-angle optics)",
 )
 ap.add_argument(
-    "--div-lever-arm-x", type=float, dest="div_lever_arm_x", default=16.0 / 0.145,
+    "--div-lever-arm-x",
+    type=float,
+    dest="div_lever_arm_x",
+    default=16.0 / 0.145,
     help="spot rms / divergence rms in x [m], inf for no correlated divergence (--beam-angle optics)",
 )
 ap.add_argument(
-    "--div-lever-arm-y", type=float, dest="div_lever_arm_y", default=16.0 / 0.110,
+    "--div-lever-arm-y",
+    type=float,
+    dest="div_lever_arm_y",
+    default=16.0 / 0.110,
     help="spot rms / divergence rms in y [m], inf for no correlated divergence (--beam-angle optics)",
 )
 
