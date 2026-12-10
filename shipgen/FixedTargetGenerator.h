@@ -46,8 +46,11 @@ class FixedTargetGenerator : public SHiP::Generator {
   void SetMom(Double_t mom) { fMom = mom; };
   /// Beam tilt with one lever arm L for everything (PR #1572 model): the
   /// proton passes through its offset (dx, dy) with slopes (dx, dy) / L.
-  void SetBeamLeverArm(Double_t beamLeverArm = 0.0) {
-    if (beamLeverArm <= 0.0) return;
+  void SetBeamLeverArm(Double_t beamLeverArm) {
+    if (beamLeverArm <= 0.0) {
+      LOG(fatal) << "FixedTargetGenerator: beam lever arm must be > 0, got "
+                 << beamLeverArm;
+    }
     SetBeamOptics(beamLeverArm, beamLeverArm, 1. / beamLeverArm,
                   1. / beamLeverArm);
   };
@@ -59,6 +62,10 @@ class FixedTargetGenerator : public SHiP::Generator {
   /// centre [rad/cm] (divergence fully correlated with position).
   void SetBeamOptics(Double_t sweepLeverArmX, Double_t sweepLeverArmY,
                      Double_t divSlopeX, Double_t divSlopeY) {
+    if (sweepLeverArmX <= 0.0 || sweepLeverArmY <= 0.0) {
+      LOG(fatal) << "FixedTargetGenerator: sweep lever arms must be > 0, got "
+                 << sweepLeverArmX << ", " << sweepLeverArmY;
+    }
     fBeamTilt = kTRUE;
     fSweepLeverArmX = sweepLeverArmX;
     fSweepLeverArmY = sweepLeverArmY;

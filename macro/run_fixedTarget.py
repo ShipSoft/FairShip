@@ -561,8 +561,12 @@ P8gen.SetYoffset(args.y_offset * u.mm)
 P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
 if args.beam_angle == "lever":
+    if args.beam_lever_arm <= 0:
+        ap.error(f"--beam-lever-arm must be > 0, got {args.beam_lever_arm}")
     P8gen.SetBeamLeverArm(args.beam_lever_arm * u.cm)
 elif args.beam_angle == "optics":
+    if args.sweep_lever_arm_x <= 0 or args.sweep_lever_arm_y <= 0:
+        ap.error("--sweep-lever-arm-x/-y must be > 0")
     P8gen.SetBeamOptics(
         args.sweep_lever_arm_x * u.m,
         args.sweep_lever_arm_y * u.m,
