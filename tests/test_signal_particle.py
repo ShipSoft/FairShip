@@ -2,17 +2,27 @@
 # SPDX-FileCopyrightText: Copyright CERN for the benefit of the SHiP Collaboration
 
 import pytest
-from mc_truth import PRIMARY_PROCESS, find_signal_track, is_signal_product, signal_weight
+from mc_truth import PRIMARY_PROCESS, descends_from, find_signal_track, is_signal_product, signal_weight
 
 
 class FakeTrack:
     """Minimal stand-in for ShipMCTrack, so the tests need no ROOT."""
 
-    def __init__(self, pdg, mother, process=PRIMARY_PROCESS, weight=1.0):
+    def __init__(self, pdg, mother, process=PRIMARY_PROCESS, weight=1.0, start=(0.0, 0.0, 0.0)):
         self.pdg = pdg
         self.mother = mother
         self.process = process
         self.weight = weight
+        self.start = start
+
+    def GetStartX(self):
+        return self.start[0]
+
+    def GetStartY(self):
+        return self.start[1]
+
+    def GetStartZ(self):
+        return self.start[2]
 
     def GetPdgCode(self):
         return self.pdg
@@ -213,3 +223,87 @@ def test_signal_products_of_a_two_body_decay():
     """For an HNL the decay products are the direct daughters, as before."""
     tracks, signal = LAYOUTS["hnl_external_charm_file"]
     assert [i for i in range(len(tracks)) if is_signal_product(tracks, i, signal)] == [3, 4]
+
+
+# Start points [cm] of a dark photon event: produced at the target, decaying
+# in the decay volume.
+TARGET = (0.3, -0.2, -0.5)
+NEAR_TARGET = (0.3, -0.2, 1.2)  # the meson's decay point
+DECAY_VERTEX = (12.0, -35.0, 4100.0)
+
+
+def test_single_daughter_that_radiates_is_a_decay_product():
+    """Only the electron and its radiation copy are stored (2 GeV QCD).
+
+    The electron starts at the decay vertex, far from where the dark photon
+    started, so it is a decay product and not the next member of the
+    production chain.
+    """
+    tracks = [
+        FakeTrack(2212, -1, start=TARGET),
+        FakeTrack(4900023, 0, start=TARGET),  # earlier copy
+        FakeTrack(4900023, 1, start=TARGET),  # signal
+        FakeTrack(11, 2, start=DECAY_VERTEX),
+        FakeTrack(11, 3, start=DECAY_VERTEX),  # radiation copy
+    ]
+    assert find_signal_track(tracks) == 2
+
+
+def test_single_daughter_that_decays_is_a_decay_product():
+    """A' -> tau with only the tau stored, and the tau decaying in Pythia."""
+    tracks = [
+        FakeTrack(4900023, -1, start=TARGET),  # signal
+        FakeTrack(15, 0, start=DECAY_VERTEX),
+        FakeTrack(16, 1, start=DECAY_VERTEX),
+        FakeTrack(-211, 1, start=DECAY_VERTEX),
+    ]
+    assert find_signal_track(tracks) == 0
+
+
+def test_production_chain_with_start_points():
+    """Beam nucleon, meson and signal start within centimetres: the walk goes through them."""
+    tracks = [
+        FakeTrack(2212, -1, start=TARGET),
+        FakeTrack(221, 0, start=TARGET),  # eta
+        FakeTrack(4900023, 1, start=NEAR_TARGET),  # signal
+        FakeTrack(11, 2, start=DECAY_VERTEX),
+        FakeTrack(11, 3, start=DECAY_VERTEX),  # radiation copy
+    ]
+    assert find_signal_track(tracks) == 2
+
+
+def test_single_decaying_daughter_without_start_points_is_ambiguous():
+    """Pins the limit of the lookup: with no gap between the start points, a
+    single daughter that radiates looks like the next member of the production
+    chain, and the lookup returns it. Generators that store the signal at its
+    decay vertex (EvtCalcGenerator) store no decay chain, so they do not hit this.
+    """
+    tracks = [
+        FakeTrack(4900023, -1),  # signal
+        FakeTrack(11, 0),
+        FakeTrack(11, 1),  # radiation copy
+    ]
+    assert find_signal_track(tracks) == 1
+
+
+def test_geant_decay_products_are_not_signal_products():
+    """Pythia leaves K0S undecayed; the pions of its Geant decay do not come from the signal vertex."""
+    tracks = [
+        FakeTrack(4900023, -1, start=TARGET),  # signal
+        FakeTrack(310, 0, start=DECAY_VERTEX),  # K0S
+        FakeTrack(-321, 0, start=DECAY_VERTEX),
+        FakeTrack(211, 1, process="Decay"),
+        FakeTrack(-211, 1, process="Decay"),
+    ]
+    assert find_signal_track(tracks) == 0
+    assert is_signal_product(tracks, 1, 0)
+    assert not is_signal_product(tracks, 3, 0)
+    assert descends_from(tracks, 3, 0)  # what ShipAna's match2HNL accepts
+
+
+def test_descends_from_out_of_range():
+    tracks = [FakeTrack(9900015, -1), FakeTrack(13, 0), FakeTrack(-13, 0)]
+    assert descends_from(tracks, 1, 0)
+    assert not descends_from(tracks, 0, 0)  # a track does not descend from itself
+    assert not descends_from(tracks, -1, 0)  # unmatched reconstructed track
+    assert not descends_from(tracks, 7, 0)
