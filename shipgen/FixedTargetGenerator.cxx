@@ -21,6 +21,7 @@
 #include "Pythia8Plugins/EvtGen.h"
 #include "PythiaUnits.h"
 #include "ShipUnit.h"
+#include "TDatabasePDG.h"
 #include "TGeoBBox.h"
 #include "TGeoNode.h"
 #include "TGeoVolume.h"
@@ -28,8 +29,28 @@
 #include "TMCProcess.h"
 #include "TMath.h"
 #include "TROOT.h"
+#include "TString.h"
 
 namespace {
+// Add a nucleus (PDG 100ZZZAAAI) unknown to ROOT to TDatabasePDG, so that
+// FairPrimaryGenerator and TParticle find it. Remnants of Pythia8 Angantyr
+// (isomer level 9) are named NucRem_Z<Z>_A<A>, other nuclei nucleus_Z<Z>_A<A>.
+void RegisterNucleus(Int_t pdg, Double_t mass) {
+  auto* db = TDatabasePDG::Instance();
+  if (db->GetParticle(pdg)) {
+    return;
+  }
+  const Int_t code = std::abs(pdg);
+  const Int_t z = (code / 10000) % 1000;
+  const Int_t a = (code / 10) % 1000;
+  const Bool_t remnant = code % 10 == 9;
+  const TString name = Form("%s%s_Z%d_A%d", pdg < 0 ? "anti_" : "",
+                            remnant ? "NucRem" : "nucleus", z, a);
+  db->AddParticle(name.Data(),
+                  remnant ? "nuclear remnant (Pythia8 Angantyr)" : "nucleus",
+                  mass, kTRUE, 0., (pdg < 0 ? -3. : 3.) * z, "Ion", pdg);
+}
+
 // B(D_s+ -> tau+ nu_tau), world average (PDG 2024)
 constexpr double kDsToTauNuBR = 0.0536;
 
@@ -781,25 +802,7 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     fPythia->event.list();
   }
   TMCProcess procID;
-  // Angantyr events: the target nucleus and the nuclear remnants (PDG codes
-  // above 1e9) have no Geant4 definition and are not put on the stack; the
-  // stack index of every other entry, and of its mother, skips them
-  const Bool_t angantyrEvent = fPythiaA && fPythia == fPythiaA;
-  std::vector<Int_t> stackIndex;
-  if (angantyrEvent) {
-    stackIndex.assign(fPythia->event.size(), -1);
-    Int_t next = 0;
-    for (Int_t ii = 1; ii < fPythia->event.size(); ii++) {
-      if (std::abs(fPythia->event[ii].id()) < 1000000000) {
-        stackIndex[ii] = next++;
-      }
-    }
-  }
   for (Int_t ii = 1; ii < fPythia->event.size(); ii++) {
-    if (angantyrEvent && stackIndex[ii] < 0) {
-      IncrementCounter("angantyr_nuclei_not_stored");
-      continue;
-    }
     Double_t e = fPythia->event[ii].e();
     Double_t m = fPythia->event[ii].m();
     Double_t pz = fPythia->event[ii].pz();
@@ -813,6 +816,17 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       if (fabs(id) != 13) {
         wanttracking = kFALSE;
       }
+    }
+    // nuclei (PDG 100ZZZAAAI): in Angantyr events the target nucleus and the
+    // remnants Pythia builds from the non-interacting nucleons (100ZZZAAA9).
+    // Registered in TDatabasePDG, always written to MCTrack (KeepLastTrack
+    // below), never tracked: Pythia gives the remnants no nuclear
+    // de-excitation, and Geant4 is only handed particles with tracking on.
+    const Bool_t isNucleus = std::abs(id) >= 1000000000;
+    if (isNucleus) {
+      wanttracking = kFALSE;
+      RegisterNucleus(id, m);
+      IncrementCounter("stored_nuclei");
     }
     Double_t z = fPythia->event[ii].zProd() * mm + zinter * cm;
     Double_t x = fPythia->event[ii].xProd() * mm + xOff * cm + dx * cm;
@@ -828,13 +842,6 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       if (ii == 1) {
         procID = kPHadronic;
       }
-    } else if (angantyrEvent) {
-      // nearest stored ancestor; the beam particle (entry 1) has none
-      Int_t m = fPythia->event[ii].mother1();
-      while (m > 0 && stackIndex[m] < 0) {
-        m = fPythia->event[m].mother1();
-      }
-      im = m > 0 ? stackIndex[m] : -1;
     } else {
       if (ii < 3) {
         im = -1;
@@ -848,6 +855,9 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     }
     cpg->AddTrack(id, px, py, pz, x * cm, y * cm, z * cm, im, wanttracking, e,
                   tof, wspill, procID);
+    if (isNucleus) {
+      KeepLastTrack();
+    }
     if (withNtuple) {
       int idabs = TMath::Abs(id);
       if (idabs < 10) {

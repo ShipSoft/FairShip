@@ -680,7 +680,7 @@ if args.angantyr:
     print(
         f"Angantyr: {P8gen.GetCounter('angantyr_events')} events on the nucleus, "
         f"{P8gen.GetCounter('angantyr_other_material_events')} in other materials (beam + p / n), "
-        f"{P8gen.GetCounter('angantyr_nuclei_not_stored')} nuclei left off the stack"
+        f"{P8gen.GetCounter('stored_nuclei')} nuclei written to MCTrack, not tracked (target nucleus and remnants)"
     )
 print("Macro finished successfully.")
 print(f"Output file is {outFile}")
