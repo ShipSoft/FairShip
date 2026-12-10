@@ -261,7 +261,11 @@ ap.add_argument(
     help="beam lever arm length for the beam angle [m] (--beam-angle lever)",
 )
 
-# Beam tilt from the extraction optics (linear optics, target front face; F. Stummer, Dec 2026):
+# Beam tilt from the extraction optics (linear optics, target front face; F. Stummer, Dec 2026).
+# Reference: beam distribution at the BDF target, EDMS 3374114 v3.0, https://edms.cern.ch/document/3374114/3.0
+# (beam files with dilution on, e.g. 2026-11-25-p42-postls3-ship-v23-sps-beam-full-collimation-with-dilution.root).
+# The numbers below are implicit in those beam files; an explicit description is to be added to the document.
+# Model:
 #   x' = x_c / L_sweep,x + (x - x_c) / L_div,x, same for y,
 # (x_c, y_c) on the painting circle, (x - x_c) the Gaussian smearing. Defaults: dilution sweep of
 # +-0.414 mrad (x) and +-0.438 mrad (y) at the 50 mm sweep radius; divergence 0.145 / 0.110 mrad rms
