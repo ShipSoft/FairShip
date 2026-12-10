@@ -210,13 +210,14 @@ momentum p.</pre>
 <div class="line"><span class="lineno">  374</span>                    event[i] <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(event.size()) <span class="keywordflow">if</span> event[i].idAbs() <span class="keywordflow">in</span> self.signal_ids <span class="keywordflow">and</span> event[i].isFinal()</div>
 <div class="line"><span class="lineno">  375</span>                ]</div>
 <div class="line"><span class="lineno">  376</span>                buffer.append(</div>
-<div class="line"><span class="lineno">  377</span>                    (pythia.infoPython().code(), [(h.id(), h.px(), h.py(), h.pz(), h.e(), h.m()) <span class="keywordflow">for</span> h <span class="keywordflow">in</span> hadrons])</div>
+<div class="line"><span class="lineno">  377</span>                    (pythia.infoPython().<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a>(), [(h.id(), h.px(), h.py(), h.pz(), h.e(), h.m()) <span class="keywordflow">for</span> h <span class="keywordflow">in</span> hadrons])</div>
 <div class="line"><span class="lineno">  378</span>                )</div>
 <div class="line"><span class="lineno">  379</span>        <span class="keywordflow">return</span> buffer.pop()</div>
 <div class="line"><span class="lineno">  380</span> </div>
 <div class="line"><span class="lineno">  381</span> </div>
 <div class="line"><span class="lineno">  382</span><span class="comment"># safety limit on the inclusive events tried for one charm signal event; near the 34 GeV threshold</span></div>
 <div class="line"><span class="lineno">  383</span><span class="comment"># about 1 in 3e5 inelastic events contains charm</span></div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a4500bda60fd970febcfda1cfe47aa0bd"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a></div><div class="ttdeci">b Accompany it with a written valid for at least three to give any third for a charge no more than your cost of physically performing source a complete machine readable copy of the corresponding source code</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00055">GPL-2.0-or-later.txt:55</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

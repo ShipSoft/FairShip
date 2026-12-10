@@ -216,7 +216,7 @@ time spent on events without one.</pre>
 <div class="line"><span class="lineno">  411</span>            next_event(pythia)</div>
 <div class="line"><span class="lineno">  412</span>            self.n_tried += 1</div>
 <div class="line"><span class="lineno">  413</span>            event = pythia.event</div>
-<div class="line"><span class="lineno">  414</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> any(event[i].idAbs() == self.heavy_quark <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(event.size())):</div>
+<div class="line"><span class="lineno">  414</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(event[i].idAbs() == self.heavy_quark <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(event.size())):</div>
 <div class="line"><span class="lineno">  415</span>                <span class="keywordflow">continue</span></div>
 <div class="line"><span class="lineno">  416</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> pythia.forceHadronLevel():</div>
 <div class="line"><span class="lineno">  417</span>                <span class="keywordflow">continue</span></div>
@@ -225,13 +225,15 @@ time spent on events without one.</pre>
 <div class="line"><span class="lineno">  420</span>                event[i] <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(event.size()) <span class="keywordflow">if</span> event[i].idAbs() <span class="keywordflow">in</span> self.signal_ids <span class="keywordflow">and</span> event[i].isFinal()</div>
 <div class="line"><span class="lineno">  421</span>            ]</div>
 <div class="line"><span class="lineno">  422</span>            <span class="keywordflow">if</span> hadrons:</div>
-<div class="line"><span class="lineno">  423</span>                <span class="keywordflow">return</span> pythia.infoPython().code(), [(h.id(), h.px(), h.py(), h.pz(), h.e(), h.m()) <span class="keywordflow">for</span> h <span class="keywordflow">in</span> hadrons]</div>
+<div class="line"><span class="lineno">  423</span>                <span class="keywordflow">return</span> pythia.infoPython().<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a>(), [(h.id(), h.px(), h.py(), h.pz(), h.e(), h.m()) <span class="keywordflow">for</span> h <span class="keywordflow">in</span> hadrons]</div>
 <div class="line"><span class="lineno">  424</span>        <span class="keywordflow">raise</span> RuntimeError(</div>
 <div class="line"><span class="lineno">  425</span>            f<span class="stringliteral">&quot;no charm in {MAX_INCLUSIVE_TRIES} inclusive events of {beam_id} on {TARGET_NUCLEONS[i_nucleon]}&quot;</span></div>
 <div class="line"><span class="lineno">  426</span>            f<span class="stringliteral">&quot; at p = ({px:.1f}, {py:.1f}, {pz:.1f}) GeV&quot;</span></div>
 <div class="line"><span class="lineno">  427</span>        )</div>
 <div class="line"><span class="lineno">  428</span> </div>
 <div class="line"><span class="lineno">  429</span> </div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a14f7a5fc774783e1a1333a0f555a30ec"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a></div><div class="ttdeci">they could even be mouse clicks or menu items whatever suits your program You should also get your if any</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:113</a></div></div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a4500bda60fd970febcfda1cfe47aa0bd"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a></div><div class="ttdeci">b Accompany it with a written valid for at least three to give any third for a charge no more than your cost of physically performing source a complete machine readable copy of the corresponding source code</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00055">GPL-2.0-or-later.txt:55</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

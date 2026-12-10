@@ -157,7 +157,7 @@ Using the pre-built package</h2>
 <div class="line">pixi run python macro/run_simScript.py --tag my-simulation</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 On lxplus (AFS)</h2>
-<p>A plain <span class="tt">pixi run build</span> installs the whole environment into <span class="tt">.pixi/</span> inside your clone, which is enough to exceed a typical AFS quota. On lxplus, use the pixi build published on CVMFS together with the <span class="tt">pixi cvmfs</span> extension instead, which keeps the environment out of your AFS area.</p>
+<p>A plain <span class="tt">pixi <a class="el" href="GPL-2_80-or-later_8txt.html#a270e4c5a81c591679922ac2a49b89216">run</a> build</span> installs the whole environment into <span class="tt">.pixi/</span> inside your clone, which is enough to exceed a typical AFS quota. On lxplus, use the pixi build published on CVMFS together with the <span class="tt">pixi cvmfs</span> extension instead, which keeps the environment out of your AFS area.</p>
 <p>Start from a clean shell and a FairShip clone without an old <span class="tt">build/</span> directory, then:</p>
 <div class="fragment"><div class="line">export PATH=/cvmfs/ship-nightlies.cern.ch/pixi/0.72.0-rattlerfs-layers-d5a7568/bin:$PATH</div>
 <div class="line">cd /path/to/FairShip</div>
@@ -184,7 +184,7 @@ On lxplus (AFS)</h2>
 Run instructions</h1>
 <p>Start a shell with the FairShip environment activated:</p>
 <div class="fragment"><div class="line">pixi shell</div>
-</div><!-- fragment --><p>(Or prefix individual commands with <span class="tt">pixi run</span>.) Then you can simulate some events, run reconstruction and analysis:</p>
+</div><!-- fragment --><p>(Or prefix individual commands with <span class="tt">pixi <a class="el" href="GPL-2_80-or-later_8txt.html#a270e4c5a81c591679922ac2a49b89216">run</a></span>.) Then you can simulate some events, run reconstruction and analysis:</p>
 <div class="fragment"><div class="line">python $FAIRSHIP/macro/run_simScript.py --tag my-simulation</div>
 <div class="line">&gt;&gt; [...]</div>
 <div class="line">&gt;&gt; Macro finished successfully.</div>

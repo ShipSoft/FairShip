@@ -1,7 +1,7 @@
 var searchData=
 [
   ['identify_0',['Identify',['../classCaloScoringPlanePID.html#adfe006c07da8024d9155881b18b94f6f',1,'CaloScoringPlanePID::Identify(Int_t pdg, Double_t energy, Double_t u) const'],['../classCaloScoringPlanePID.html#a56fb726afc32098eb4f0c2029cc250af',1,'CaloScoringPlanePID::Identify(Int_t pdg, Double_t energy, TRandom &amp;rng) const'],['../classCaloScoringPlanePID.html#a3c3f4d65ee2e8d5dfc5b74e512abc0c8',1,'CaloScoringPlanePID::Identify(const CaloScoringPlanePoint &amp;point, TRandom &amp;rng) const']]],
-  ['if_1',['if',['../CMakeLists_8txt.html#ae8b0a475e97263c5c960adf255ce96dc',1,'CMakeLists.txt']]],
+  ['if_1',['if',['../CMakeLists_8txt.html#ae8b0a475e97263c5c960adf255ce96dc',1,'if(FAIRSHIP_VERSION_TWEAK) set(PROJECT_VERSION_TWEAK $:&#160;CMakeLists.txt'],['../GPL-2_80-or-later_8txt.html#ae8b0a475e97263c5c960adf255ce96dc',1,'if(FAIRSHIP_VERSION_TWEAK) set(PROJECT_VERSION_TWEAK $:&#160;CMakeLists.txt'],['../GPL-2_80-or-later_8txt.html#ae8b0a475e97263c5c960adf255ce96dc',1,'if(FAIRSHIP_VERSION_TWEAK) set(PROJECT_VERSION_TWEAK $:&#160;CMakeLists.txt']]],
   ['impact_5fparameter_2',['impact_parameter',['../classexperimental_1_1analysis__toolkit_1_1selection__check.html#a14d5648e5aae48e935c11a7b6bc07444',1,'experimental::analysis_toolkit::selection_check']]],
   ['impact_5fparameter_5fvector_3',['impact_parameter_vector',['../classexperimental_1_1analysis__toolkit_1_1selection__check.html#a37761ef1e63bec2a2f12ce01fde68925',1,'experimental::analysis_toolkit::selection_check']]],
   ['impact_5fparameter_5fxy_4',['impact_parameter_xy',['../classexperimental_1_1analysis__toolkit_1_1selection__check.html#a9b2001d1516639607d1fb86679b7ba9b',1,'experimental::analysis_toolkit::selection_check']]],

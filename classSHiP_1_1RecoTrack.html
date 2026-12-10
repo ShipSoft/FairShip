@@ -138,9 +138,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab4506aeca96958a48174bfd63238a519" id="r_ab4506aeca96958a48174bfd63238a519"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; Double_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4506aeca96958a48174bfd63238a519">GetPulls</a> () const</td></tr>
 <tr class="memitem:a5f0b1622f48356b217b9ec9e4f75bfdf" id="r_a5f0b1622f48356b217b9ec9e4f75bfdf"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; Double_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f0b1622f48356b217b9ec9e4f75bfdf">GetCovarianceElements</a> () const</td></tr>
 <tr class="memitem:aa0f5fc6c4814615935db2c83ff7d87bd" id="r_aa0f5fc6c4814615935db2c83ff7d87bd"><td class="memItemLeft" align="right" valign="top">Bool_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0f5fc6c4814615935db2c83ff7d87bd">ExtrapolateToZ</a> (Double_t <a class="el" href="#ac165f98128fbd9f9f65babb26f6e7e1a">z</a>, TVector3 &amp;position) const</td></tr>
-<tr class="memitem:a734cd919b6347b1a5e4dd1ed6b168469" id="r_a734cd919b6347b1a5e4dd1ed6b168469"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a734cd919b6347b1a5e4dd1ed6b168469">SetUBTExtrapolation</a> (const TVector3 &amp;position, const TVector3 &amp;momentum, const std::vector&lt; Double_t &gt; &amp;covariance, Double_t pathLength)</td></tr>
-<tr class="memitem:ac966d9cbcba2d4aa38b1a2c95085979e" id="r_ac966d9cbcba2d4aa38b1a2c95085979e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac966d9cbcba2d4aa38b1a2c95085979e">SetTDExtrapolation</a> (const TVector3 &amp;position, const TVector3 &amp;momentum, const std::vector&lt; Double_t &gt; &amp;covariance, Double_t pathLength)</td></tr>
-<tr class="memitem:a2d5aea4fc76313c331e4189f1449f886" id="r_a2d5aea4fc76313c331e4189f1449f886"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d5aea4fc76313c331e4189f1449f886">SetTrackLength</a> (Double_t length)</td></tr>
+<tr class="memitem:a734cd919b6347b1a5e4dd1ed6b168469" id="r_a734cd919b6347b1a5e4dd1ed6b168469"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a734cd919b6347b1a5e4dd1ed6b168469">SetUBTExtrapolation</a> (const TVector3 &amp;position, const TVector3 &amp;momentum, const std::vector&lt; Double_t &gt; &amp;covariance, Double_t pathLength)</td></tr>
+<tr class="memitem:ac966d9cbcba2d4aa38b1a2c95085979e" id="r_ac966d9cbcba2d4aa38b1a2c95085979e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac966d9cbcba2d4aa38b1a2c95085979e">SetTDExtrapolation</a> (const TVector3 &amp;position, const TVector3 &amp;momentum, const std::vector&lt; Double_t &gt; &amp;covariance, Double_t pathLength)</td></tr>
+<tr class="memitem:a2d5aea4fc76313c331e4189f1449f886" id="r_a2d5aea4fc76313c331e4189f1449f886"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d5aea4fc76313c331e4189f1449f886">SetTrackLength</a> (Double_t length)</td></tr>
 <tr class="memitem:ab216d8cc16cf5d4d499a5fe229f6b9bd" id="r_ab216d8cc16cf5d4d499a5fe229f6b9bd"><td class="memItemLeft" align="right" valign="top">Bool_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab216d8cc16cf5d4d499a5fe229f6b9bd">HasUBTExtrapolation</a> () const</td></tr>
 <tr class="memdesc:ab216d8cc16cf5d4d499a5fe229f6b9bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the extrapolations were stored (they are NaN otherwise).  <br /></td></tr>
 <tr class="memitem:a57c147621487c761974335f522422dc6" id="r_a57c147621487c761974335f522422dc6"><td class="memItemLeft" align="right" valign="top">Bool_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57c147621487c761974335f522422dc6">HasTDExtrapolation</a> () const</td></tr>
@@ -1334,7 +1334,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void SHiP::RecoTrack::SetTDExtrapolation </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> SHiP::RecoTrack::SetTDExtrapolation </td>
           <td>(</td>
           <td class="paramtype">const TVector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
         </tr>
@@ -1376,7 +1376,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SHiP::RecoTrack::SetTrackLength </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> SHiP::RecoTrack::SetTrackLength </td>
           <td>(</td>
           <td class="paramtype">Double_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span></td><td>)</td>
           <td></td>
@@ -1402,7 +1402,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void SHiP::RecoTrack::SetUBTExtrapolation </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> SHiP::RecoTrack::SetUBTExtrapolation </td>
           <td>(</td>
           <td class="paramtype">const TVector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
         </tr>

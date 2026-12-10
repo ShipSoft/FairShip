@@ -322,7 +322,7 @@ load_pid() does both for a file.
 <div class="line"><span class="lineno">   77</span>            <span class="keywordflow">raise</span> PIDConfigError(f<span class="stringliteral">&quot;{source}: {where} must have exactly the keys &#39;energy&#39; and &#39;matrix&#39;&quot;</span>)</div>
 <div class="line"><span class="lineno">   78</span>        energies.append(_number(point[<span class="stringliteral">&quot;energy&quot;</span>], f<span class="stringliteral">&quot;{where}.energy&quot;</span>, source))</div>
 <div class="line"><span class="lineno">   79</span>        rows = point[<span class="stringliteral">&quot;matrix&quot;</span>]</div>
-<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(rows, list) <span class="keywordflow">or</span> len(rows) != 3 <span class="keywordflow">or</span> any(<span class="keywordflow">not</span> isinstance(r, list) <span class="keywordflow">or</span> len(r) != 3 <span class="keywordflow">for</span> r <span class="keywordflow">in</span> rows):</div>
+<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(rows, list) <span class="keywordflow">or</span> len(rows) != 3 <span class="keywordflow">or</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(<span class="keywordflow">not</span> isinstance(r, list) <span class="keywordflow">or</span> len(r) != 3 <span class="keywordflow">for</span> r <span class="keywordflow">in</span> rows):</div>
 <div class="line"><span class="lineno">   81</span>            <span class="keywordflow">raise</span> PIDConfigError(f<span class="stringliteral">&quot;{source}: {where}.matrix must be 3 rows of 3 numbers&quot;</span>)</div>
 <div class="line"><span class="lineno">   82</span>        matrix = [0.0] * 9</div>
 <div class="line"><span class="lineno">   83</span>        <span class="keywordflow">for</span> i, row <span class="keywordflow">in</span> enumerate(rows):</div>
@@ -348,6 +348,7 @@ load_pid() does both for a file.
 <div class="line"><span class="lineno">  103</span>    <span class="keywordflow">return</span> PIDModel(energies, matrices, overrides, interpolation == <span class="stringliteral">&quot;log&quot;</span>)</div>
 <div class="line"><span class="lineno">  104</span> </div>
 <div class="line"><span class="lineno">  105</span> </div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a14f7a5fc774783e1a1333a0f555a30ec"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a></div><div class="ttdeci">they could even be mouse clicks or menu items whatever suits your program You should also get your if any</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:113</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

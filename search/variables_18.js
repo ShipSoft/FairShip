@@ -19,5 +19,6 @@ var searchData=
   ['xrange_5f_16',['xRange_',['../classShipBFieldMap.html#aabcbe3429ca9391b96a87e131d6affdc',1,'ShipBFieldMap']]],
   ['xspace_17',['xSpace',['../namespaceadd__noise__to__field.html#ac0ccac9074ea58e6b1bd65830caa940f',1,'add_noise_to_field']]],
   ['xvessel_18',['Xvessel',['../classGenieGenerator.html#a40473bbcd7e3415ac5cf48c15ae86bfb',1,'GenieGenerator']]],
-  ['xx_19',['xx',['../namespaceana__ShipMuon.html#a04fe6357d90a9e3df96d89802a6959c4',1,'ana_ShipMuon.xx'],['../namespacerun__reco.html#a7e74d79c29b7ed5cbb9ac5c9787a66dc',1,'run_reco.xx']]]
+  ['xx_19',['xx',['../namespaceana__ShipMuon.html#a04fe6357d90a9e3df96d89802a6959c4',1,'ana_ShipMuon.xx'],['../namespacerun__reco.html#a7e74d79c29b7ed5cbb9ac5c9787a66dc',1,'run_reco.xx']]],
+  ['xymax_20',['xyMax',['../classPythia8_1_1EvtGenDecays.html#a50a983d1beb0733c0252cb95f23026ef',1,'Pythia8::EvtGenDecays']]]
 ];

@@ -1,33 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,344,115,372"/>
-<area shape="rect" id="Node000001" href="$classSHiP_1_1Generator.html" title=" " alt="" coords="163,344,287,372"/>
-<area shape="poly" id="edge57_Node000000_Node000001" title=" " alt="" coords="129,356,165,356,160,359,132,360"/>
-<area shape="rect" id="Node000002" href="$classCosmicsGenerator.html" title=" " alt="" coords="346,5,487,33"/>
-<area shape="poly" id="edge58_Node000001_Node000002" title=" " alt="" coords="225,328,233,269,251,193,265,153,283,114,305,77,333,44,354,32,351,36,337,48,310,80,287,116,270,155,256,195,238,270,231,329"/>
-<area shape="rect" id="Node000003" href="$classDPPythia8Generator.html" title=" " alt="" coords="340,57,493,85"/>
-<area shape="poly" id="edge59_Node000001_Node000003" title=" " alt="" coords="228,328,238,278,258,216,289,152,309,122,333,96,355,84,352,88,337,100,313,126,293,155,263,218,244,280,233,330"/>
-<area shape="rect" id="Node000004" href="$classEvtCalcGenerator.html" title=" " alt="" coords="348,109,484,137"/>
-<area shape="poly" id="edge60_Node000001_Node000004" title=" " alt="" coords="231,328,245,288,266,240,295,190,333,148,356,136,353,140,337,152,299,194,270,242,250,290,236,330"/>
-<area shape="rect" id="Node000005" href="$classFixedTargetGenerator.html" title=" " alt="" coords="336,161,496,189"/>
-<area shape="poly" id="edge61_Node000001_Node000005" title=" " alt="" coords="237,328,274,264,301,229,333,200,359,188,355,191,337,204,305,233,278,267,241,331"/>
-<area shape="rect" id="Node000006" href="$classGenieGenerator.html" title=" " alt="" coords="354,213,478,241"/>
-<area shape="poly" id="edge62_Node000001_Node000006" title=" " alt="" coords="245,331,284,290,334,252,363,240,359,243,336,256,287,294,249,334"/>
-<area shape="rect" id="Node000007" href="$classHNLPythia8Generator.html" title=" " alt="" coords="335,265,497,293"/>
-<area shape="poly" id="edge63_Node000001_Node000007" title=" " alt="" coords="266,334,334,303,371,292,366,295,336,308,269,339"/>
-<area shape="rect" id="Node000008" href="$classMuDISGenerator.html" title=" " alt="" coords="352,317,480,345"/>
-<area shape="poly" id="edge64_Node000001_Node000008" title=" " alt="" coords="301,345,354,339,350,341,303,349"/>
-<area shape="rect" id="Node000009" href="$classMuonBackGenerator.html" title=" " alt="" coords="339,369,493,397"/>
-<area shape="poly" id="edge65_Node000001_Node000009" title=" " alt="" coords="302,366,341,372,336,374,303,371"/>
-<area shape="rect" id="Node000010" href="$classNewMuDISGenerator.html" title=" " alt="" coords="338,421,495,449"/>
-<area shape="poly" id="edge66_Node000001_Node000010" title=" " alt="" coords="268,376,336,406,371,420,366,421,334,411,269,382"/>
-<area shape="rect" id="Node000011" href="$classNtupleGenerator.html" title=" " alt="" coords="352,473,481,501"/>
-<area shape="poly" id="edge67_Node000001_Node000011" title=" " alt="" coords="248,381,288,421,336,458,364,472,358,473,334,463,284,425,248,386"/>
-<area shape="rect" id="Node000012" href="$classParticleGunGenerator.html" title=" " alt="" coords="336,525,496,553"/>
-<area shape="poly" id="edge68_Node000001_Node000012" title=" " alt="" coords="239,383,279,448,305,481,337,510,359,525,354,525,333,515,301,485,274,451,238,388"/>
-<area shape="rect" id="Node000013" href="$classPythia8Generator.html" title=" " alt="" coords="348,577,484,605"/>
-<area shape="poly" id="edge69_Node000001_Node000013" title=" " alt="" coords="234,384,250,425,270,473,299,521,337,562,357,577,352,577,333,567,295,524,266,475,245,427,233,389"/>
-<area shape="rect" id="Node000014" href="$classSHiP_1_1TTreeGenerator.html" title="A FairRoot generator that reads particle data from ROOT TTrees." alt="" coords="336,629,496,657"/>
-<area shape="poly" id="edge70_Node000001_Node000014" title=" " alt="" coords="231,384,244,436,263,497,293,560,313,589,337,614,356,629,351,628,333,619,309,592,289,563,258,499,238,437,230,389"/>
-<area shape="rect" id="Node000015" href="$classtPythia6Generator.html" title=" " alt="" coords="346,681,486,709"/>
-<area shape="poly" id="edge71_Node000001_Node000015" title=" " alt="" coords="229,385,238,445,256,520,270,560,288,599,310,635,337,667,355,681,350,680,333,670,305,638,283,601,265,562,251,522,233,446,227,390"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,128,33"/>
+<area shape="rect" id="Node000001" href="$classShipFieldCreator.html" title=" " alt="" coords="176,5,304,33"/>
+<area shape="poly" id="edge57_Node000000_Node000001" title=" " alt="" coords="143,17,178,19,173,19,143,22"/>
 </map>

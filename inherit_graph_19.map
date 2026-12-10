@@ -1,7 +1,65 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,32,81,60"/>
-<area shape="rect" id="Node000001" href="$classShipBellField.html" title=" " alt="" coords="135,5,240,33"/>
-<area shape="poly" id="edge54_Node000000_Node000001" title=" " alt="" coords="95,34,137,28,132,30,97,39"/>
-<area shape="rect" id="Node000002" href="$classShipConstField.html" title=" " alt="" coords="129,57,246,85"/>
-<area shape="poly" id="edge55_Node000000_Node000002" title=" " alt="" coords="96,52,131,60,126,61,96,58"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="27,272,128,300"/>
+<area shape="rect" id="Node000001" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="211,5,418,50"/>
+<area shape="poly" id="edge19_Node000000_Node000001" title=" " alt="" coords="84,257,98,213,121,160,153,107,173,82,196,60,217,48,214,53,199,64,177,86,158,110,126,163,103,215,89,258"/>
+<area shape="rect" id="Node000005" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="200,74,430,102"/>
+<area shape="poly" id="edge22_Node000000_Node000005" title=" " alt="" coords="88,257,104,223,128,183,159,144,196,111,220,100,217,104,199,115,162,147,132,186,109,225,93,259"/>
+<area shape="rect" id="Node000007" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="208,125,422,170"/>
+<area shape="poly" id="edge24_Node000000_Node000007" title=" " alt="" coords="99,259,142,219,196,180,225,169,221,173,199,185,146,223,104,262"/>
+<area shape="rect" id="Node000009" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="206,194,424,222"/>
+<area shape="poly" id="edge26_Node000000_Node000009" title=" " alt="" coords="120,263,197,232,243,220,239,224,199,237,123,267"/>
+<area shape="rect" id="Node000011" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="218,246,412,274"/>
+<area shape="poly" id="edge28_Node000000_Node000011" title=" " alt="" coords="142,277,219,269,215,272,145,281"/>
+<area shape="rect" id="Node000013" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="198,298,432,326"/>
+<area shape="poly" id="edge30_Node000000_Node000013" title=" " alt="" coords="142,291,199,298,195,301,144,296"/>
+<area shape="rect" id="Node000015" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="218,349,412,394"/>
+<area shape="poly" id="edge32_Node000000_Node000015" title=" " alt="" coords="132,304,151,311,199,335,233,348,228,350,197,339,149,315,134,309"/>
+<area shape="rect" id="Node000017" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="218,419,412,463"/>
+<area shape="poly" id="edge34_Node000000_Node000017" title=" " alt="" coords="141,304,152,311,169,335,176,359,182,382,199,404,220,419,215,420,196,408,178,385,171,361,164,338,148,315,142,309"/>
+<area shape="rect" id="Node000020" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="211,487,418,515"/>
+<area shape="poly" id="edge37_Node000000_Node000020" title=" " alt="" coords="140,303,152,311,167,333,174,354,175,396,177,436,184,455,199,474,216,486,211,487,196,478,180,458,171,437,170,396,168,355,162,335,148,315,142,308"/>
+<area shape="rect" id="Node000023" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="214,539,416,583"/>
+<area shape="poly" id="edge40_Node000000_Node000023" title=" " alt="" coords="141,303,152,311,170,339,177,367,178,394,175,421,173,447,174,473,182,499,200,525,216,539,211,539,196,528,177,501,169,474,168,447,170,420,173,394,172,368,165,341,148,315,142,308"/>
+<area shape="rect" id="Node000025" href="$classSHiP_1_1Detector.html" title=" " alt="" coords="211,607,419,635"/>
+<area shape="poly" id="edge42_Node000000_Node000025" title=" " alt="" coords="141,302,152,311,174,349,182,385,180,422,174,457,168,492,167,526,176,560,200,594,214,607,209,606,196,597,171,562,162,527,163,491,168,456,175,421,176,386,169,351,148,315,142,308"/>
+<area shape="rect" id="Node000002" href="$classSHiP_1_1ScoringPlane.html" title=" " alt="" coords="501,5,698,50"/>
+<area shape="poly" id="edge20_Node000001_Node000002" title=" " alt="" coords="433,25,503,26,498,29,435,30"/>
+<area shape="rect" id="Node000003" href="$classCaloScoringPlane.html" title="Ideal scoring plane downstream of the timing detector." alt="" coords="806,14,941,42"/>
+<area shape="poly" id="edge21_Node000002_Node000003" title=" " alt="" coords="713,25,808,27,803,29,715,30"/>
+<area shape="rect" id="Node000006" href="$classMTCDetector.html" title=" " alt="" coords="547,74,652,102"/>
+<area shape="poly" id="edge23_Node000005_Node000006" title=" " alt="" coords="444,85,549,86,544,89,446,90"/>
+<area shape="rect" id="Node000008" href="$classSiliconTarget.html" title=" " alt="" coords="548,134,652,162"/>
+<area shape="poly" id="edge25_Node000007_Node000008" title=" " alt="" coords="436,145,549,146,545,149,438,150"/>
+<area shape="rect" id="Node000010" href="$classTarget.html" title=" " alt="" coords="569,194,630,222"/>
+<area shape="poly" id="edge27_Node000009_Node000010" title=" " alt="" coords="438,205,571,206,566,209,440,210"/>
+<area shape="rect" id="Node000012" href="$classTargetTracker.html" title=" " alt="" coords="546,246,653,274"/>
+<area shape="poly" id="edge29_Node000011_Node000012" title=" " alt="" coords="427,257,548,258,543,261,428,262"/>
+<area shape="rect" id="Node000014" href="$classTimeDet.html" title=" " alt="" coords="561,298,638,326"/>
+<area shape="poly" id="edge31_Node000013_Node000014" title=" " alt="" coords="447,309,563,311,558,313,448,314"/>
+<area shape="rect" id="Node000016" href="$classUpstreamTagger.html" title="Upstream Background Tagger (UBT) detector." alt="" coords="536,354,664,382"/>
+<area shape="poly" id="edge33_Node000015_Node000016" title=" " alt="" coords="427,367,538,368,533,370,428,373"/>
+<area shape="rect" id="Node000018" href="$classSHiP_1_1ScoringPlane.html" title=" " alt="" coords="480,405,719,450"/>
+<area shape="poly" id="edge35_Node000017_Node000018" title=" " alt="" coords="427,433,482,432,477,434,428,438"/>
+<area shape="rect" id="Node000019" href="$classUpstreamTaggerScoringPlane.html" title="Thin vacuum scoring planes around the UBT." alt="" coords="767,414,980,442"/>
+<area shape="poly" id="edge36_Node000018_Node000019" title=" " alt="" coords="735,425,770,427,764,428,735,430"/>
+<area shape="rect" id="Node000021" href="$classexitHadronAbsorber.html" title=" " alt="" coords="524,474,675,502"/>
+<area shape="poly" id="edge38_Node000020_Node000021" title=" " alt="" coords="434,493,526,491,521,492,435,498"/>
+<area shape="rect" id="Node000022" href="$classveto.html" title=" " alt="" coords="574,526,625,554"/>
+<area shape="poly" id="edge39_Node000020_Node000022" title=" " alt="" coords="434,514,577,536,572,537,434,520"/>
+<area shape="rect" id="Node000024" href="$classstrawtubes.html" title=" " alt="" coords="553,578,646,606"/>
+<area shape="poly" id="edge41_Node000023_Node000024" title=" " alt="" coords="431,571,555,586,550,587,431,576"/>
+<area shape="rect" id="Node000026" href="$classSHiP_1_1ScoringPlane.html" title="Thin vacuum planes that record every track entering them." alt="" coords="528,629,671,674"/>
+<area shape="poly" id="edge43_Node000025_Node000026" title=" " alt="" coords="435,631,530,644,525,644,434,637"/>
+<area shape="rect" id="Node000004" href="$classISTLPointContainer.html" title="Interface for detectors using STL containers (std::vector) for MC points." alt="" coords="5,324,150,352"/>
+<area shape="poly" id="edge44_Node000004_Node000001" title=" " alt="" coords="145,313,148,310,167,279,175,248,174,217,170,186,166,155,166,124,174,92,196,61,213,48,210,53,200,64,179,95,171,125,171,155,175,186,180,217,180,248,172,281,152,313,149,316"/>
+<area shape="poly" id="edge45_Node000004_Node000005" title=" " alt="" coords="144,314,148,310,164,285,171,260,172,236,169,211,167,186,169,161,177,136,196,111,214,100,211,104,200,115,182,138,174,162,172,186,175,210,177,236,176,261,169,287,152,313,148,317"/>
+<area shape="poly" id="edge46_Node000004_Node000007" title=" " alt="" coords="143,314,148,310,160,294,167,278,170,246,175,213,182,197,196,180,215,168,212,173,200,184,187,200,180,215,176,247,172,280,165,297,152,313,147,317"/>
+<area shape="poly" id="edge47_Node000004_Node000009" title=" " alt="" coords="141,315,148,310,163,291,171,271,178,251,196,232,222,220,218,224,199,236,183,254,176,273,168,293,151,314,145,318"/>
+<area shape="poly" id="edge48_Node000004_Node000011" title=" " alt="" coords="132,317,148,309,172,296,197,284,240,272,236,276,199,289,175,301,151,314,136,320"/>
+<area shape="poly" id="edge49_Node000004_Node000013" title=" " alt="" coords="164,326,199,323,195,327,166,331"/>
+<area shape="poly" id="edge50_Node000004_Node000015" title=" " alt="" coords="164,348,219,357,215,359,166,353"/>
+<area shape="poly" id="edge51_Node000004_Node000017" title=" " alt="" coords="112,358,154,382,199,404,231,417,226,419,197,409,152,386,114,363"/>
+<area shape="poly" id="edge52_Node000004_Node000020" title=" " alt="" coords="95,363,139,421,167,449,199,473,224,486,218,487,196,478,163,453,134,424,95,368"/>
+<area shape="poly" id="edge53_Node000004_Node000023" title=" " alt="" coords="89,364,108,402,131,445,162,488,199,524,219,538,214,538,196,528,158,491,126,447,103,404,89,369"/>
+<area shape="poly" id="edge54_Node000004_Node000025" title=" " alt="" coords="84,365,98,417,119,479,153,541,174,569,199,594,218,607,212,606,196,598,170,573,148,544,115,481,93,419,83,370"/>
 </map>

@@ -147,10 +147,10 @@ $(function(){initNavTree('CosmicsGenerator_8cxx_source.html','',''); });
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            gamma -</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        offset);</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">double</span> c = -0.3516 / 1000 * theta * theta + 0.8861 / 100 * theta - 2.5985 -</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a> = -0.3516 / 1000 * theta * theta + 0.8861 / 100 * theta - 2.5985 -</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>               0.8745 / 100000 * TMath::Exp(0.1457 * theta);</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">double</span> scale = 0.5 * TMath::Sqrt(TMath::Pi()) / gamma *</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                   TMath::Power(10, (-0.25 / a * btilde * btilde + c));</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                   TMath::Power(10, (-0.25 / a * btilde * btilde + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>));</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> scale * norm;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  }</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
@@ -301,6 +301,7 @@ $(function(){initNavTree('CosmicsGenerator_8cxx_source.html','',''); });
 </div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">// ---------------------------------------------------------------------</span></div>
 <div class="ttc" id="aCosmicsGenerator_8h_html"><div class="ttname"><a href="CosmicsGenerator_8h.html">CosmicsGenerator.h</a></div></div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a052453a4f8c7149c6f5505aca1ca78c2"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a></div><div class="ttdeci">type show c for details The hypothetical commands show w and show c should show the appropriate parts of the General Public License Of the commands you use may be called something other than show w and show c</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00111">GPL-2.0-or-later.txt:111</a></div></div>
 <div class="ttc" id="aclassCo3Rng_html"><div class="ttname"><a href="classCo3Rng.html">Co3Rng</a></div><div class="ttdef"><b>Definition</b> <a href="CosmicsGenerator_8h_source.html#l00024">CosmicsGenerator.h:24</a></div></div>
 <div class="ttc" id="aclassCo3Rng_html_a0f0dc53f94daac34c87b9707d143f74d"><div class="ttname"><a href="classCo3Rng.html#a0f0dc53f94daac34c87b9707d143f74d">Co3Rng::fSpectrumL</a></div><div class="ttdeci">double fSpectrumL(double theta, double minE, Bool_t generateP)</div><div class="ttdef"><b>Definition</b> <a href="#l00022">CosmicsGenerator.cxx:22</a></div></div>
 <div class="ttc" id="aclassCo3Rng_html_a541c87d453d6c814306faff157d5cfc2"><div class="ttname"><a href="classCo3Rng.html#a541c87d453d6c814306faff157d5cfc2">Co3Rng::rng</a></div><div class="ttdeci">TRandom3 * rng</div><div class="ttdef"><b>Definition</b> <a href="CosmicsGenerator_8h_source.html#l00045">CosmicsGenerator.h:45</a></div></div>

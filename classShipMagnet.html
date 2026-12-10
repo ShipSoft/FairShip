@@ -111,10 +111,10 @@ Collaboration diagram for ShipMagnet:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:afc771e59dbad7503a644c8cc41f788f0" id="r_afc771e59dbad7503a644c8cc41f788f0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc771e59dbad7503a644c8cc41f788f0">ShipMagnet</a> (const char *name, const char *Title=&quot;SHiP Magnet&quot;, Double_t z=2018., Int_t c=2, Double_t dx=3, Double_t dy=5, Double_t fl=2, Double_t YW=1., Double_t YD=1., Double_t CT=1.)</td></tr>
+<tr class="memitem:afc771e59dbad7503a644c8cc41f788f0" id="r_afc771e59dbad7503a644c8cc41f788f0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc771e59dbad7503a644c8cc41f788f0">ShipMagnet</a> (const char *name, const char *Title=&quot;SHiP Magnet&quot;, Double_t z=2018., Int_t <a class="el" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>=2, Double_t dx=3, Double_t dy=5, Double_t fl=2, Double_t YW=1., Double_t YD=1., Double_t CT=1.)</td></tr>
 <tr class="memitem:a550f388f5bfcdc4d743b0eb34476be16" id="r_a550f388f5bfcdc4d743b0eb34476be16"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a550f388f5bfcdc4d743b0eb34476be16">ShipMagnet</a> ()</td></tr>
 <tr class="memitem:a819ce5141475a7b8c483ebe40e9a5fa9" id="r_a819ce5141475a7b8c483ebe40e9a5fa9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a819ce5141475a7b8c483ebe40e9a5fa9">~ShipMagnet</a> () override</td></tr>
-<tr class="memitem:a5bce708273c4bb9acc9dd9b27ee7f4e5" id="r_a5bce708273c4bb9acc9dd9b27ee7f4e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bce708273c4bb9acc9dd9b27ee7f4e5">ConstructGeometry</a> () override</td></tr>
+<tr class="memitem:a5bce708273c4bb9acc9dd9b27ee7f4e5" id="r_a5bce708273c4bb9acc9dd9b27ee7f4e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bce708273c4bb9acc9dd9b27ee7f4e5">ConstructGeometry</a> () override</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -204,7 +204,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ShipMagnet_8cxx_source.html#l00034">34</a> of file <a class="el" href="ShipMagnet_8cxx_source.html">ShipMagnet.cxx</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   37</span>    : FairModule(name, Title) {</div>
-<div class="line"><span class="lineno">   38</span>  <a class="code hl_variable" href="#add634272870a10c6bbf9baa3f4191564">fDesign</a> = <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>;</div>
+<div class="line"><span class="lineno">   38</span>  <a class="code hl_variable" href="#add634272870a10c6bbf9baa3f4191564">fDesign</a> = <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>;</div>
 <div class="line"><span class="lineno">   39</span>  <a class="code hl_variable" href="#a401093cbfac9751d3ea1a4851be82983">fSpecMagz</a> = <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a>;</div>
 <div class="line"><span class="lineno">   40</span>  <a class="code hl_variable" href="#a7870fe90a770109100735cbec7cb946d">fDy</a> = <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a>;</div>
 <div class="line"><span class="lineno">   41</span>  <a class="code hl_variable" href="#a91b20d6375a19395285636a34e8977b8">fDx</a> = dx;</div>
@@ -213,6 +213,7 @@ Protected Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   44</span>  <a class="code hl_variable" href="#adf872166e610c6e8e9a1852213cba89c">YokeDepth</a> = YD;</div>
 <div class="line"><span class="lineno">   45</span>  <a class="code hl_variable" href="#ac73d1bd95af9b753dde2dac5eb4a3ee0">CoilThick</a> = CT;</div>
 <div class="line"><span class="lineno">   46</span>}</div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a052453a4f8c7149c6f5505aca1ca78c2"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a></div><div class="ttdeci">type show c for details The hypothetical commands show w and show c should show the appropriate parts of the General Public License Of the commands you use may be called something other than show w and show c</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00111">GPL-2.0-or-later.txt:111</a></div></div>
 <div class="ttc" id="aclassShipMagnet_html_a1be7d95feae98eb5777a949b56def8ff"><div class="ttname"><a href="#a1be7d95feae98eb5777a949b56def8ff">ShipMagnet::floorheight</a></div><div class="ttdeci">Double_t floorheight</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00030">ShipMagnet.h:30</a></div></div>
 <div class="ttc" id="aclassShipMagnet_html_a3d8c2575a8a1c3b31ee82dfc84d2ed9d"><div class="ttname"><a href="#a3d8c2575a8a1c3b31ee82dfc84d2ed9d">ShipMagnet::YokeWidth</a></div><div class="ttdeci">Double_t YokeWidth</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00029">ShipMagnet.h:29</a></div></div>
 <div class="ttc" id="aclassShipMagnet_html_a401093cbfac9751d3ea1a4851be82983"><div class="ttname"><a href="#a401093cbfac9751d3ea1a4851be82983">ShipMagnet::fSpecMagz</a></div><div class="ttdeci">Int_t fSpecMagz</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00026">ShipMagnet.h:26</a></div></div>
@@ -221,7 +222,6 @@ Protected Attributes</h2></td></tr>
 <div class="ttc" id="aclassShipMagnet_html_ac73d1bd95af9b753dde2dac5eb4a3ee0"><div class="ttname"><a href="#ac73d1bd95af9b753dde2dac5eb4a3ee0">ShipMagnet::CoilThick</a></div><div class="ttdeci">Double_t CoilThick</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00029">ShipMagnet.h:29</a></div></div>
 <div class="ttc" id="aclassShipMagnet_html_add634272870a10c6bbf9baa3f4191564"><div class="ttname"><a href="#add634272870a10c6bbf9baa3f4191564">ShipMagnet::fDesign</a></div><div class="ttdeci">Int_t fDesign</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00025">ShipMagnet.h:25</a></div></div>
 <div class="ttc" id="aclassShipMagnet_html_adf872166e610c6e8e9a1852213cba89c"><div class="ttname"><a href="#adf872166e610c6e8e9a1852213cba89c">ShipMagnet::YokeDepth</a></div><div class="ttdeci">Double_t YokeDepth</div><div class="ttdef"><b>Definition</b> <a href="ShipMagnet_8h_source.html#l00029">ShipMagnet.h:29</a></div></div>
-<div class="ttc" id="anamespacehnl_html_adb7ba50b8941bf3badea16f97cb665d5"><div class="ttname"><a href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">hnl.c</a></div><div class="ttdeci">c</div><div class="ttdef"><b>Definition</b> <a href="hnl_8py_source.html#l00118">hnl.py:118</a></div></div>
 <div class="ttc" id="anamespaceradio_html_aaba2c30e22cbd7e66dd5ca45122fb87c"><div class="ttname"><a href="namespaceradio.html#aaba2c30e22cbd7e66dd5ca45122fb87c">radio.fl</a></div><div class="ttdeci">fl</div><div class="ttdef"><b>Definition</b> <a href="radio_8py_source.html#l00013">radio.py:13</a></div></div>
 <div class="ttc" id="anamespacerun__fixedTarget_html_a3112a5faf6aba672ca6db63ae2691c5c"><div class="ttname"><a href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">run_fixedTarget.dy</a></div><div class="ttdeci">float dy</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00025">run_fixedTarget.py:25</a></div></div>
 <div class="ttc" id="anamespacerun__simScript_html_a90c25390918b8dd5a6f17d8efa00c9ed"><div class="ttname"><a href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">run_simScript.z</a></div><div class="ttdeci">z</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00820">run_simScript.py:820</a></div></div>
@@ -284,7 +284,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipMagnet::ConstructGeometry </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipMagnet::ConstructGeometry </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>

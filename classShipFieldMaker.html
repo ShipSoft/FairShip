@@ -132,29 +132,29 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a55ad765b425243cfb424ecc759a1918a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <br /></td></tr>
 <tr class="memitem:a8d010c61a8f2ade28562b7d1aad7dec2" id="r_a8d010c61a8f2ade28562b7d1aad7dec2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d010c61a8f2ade28562b7d1aad7dec2">~ShipFieldMaker</a> () override</td></tr>
 <tr class="memdesc:a8d010c61a8f2ade28562b7d1aad7dec2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <br /></td></tr>
-<tr class="memitem:a31fbffd21f890385616f60939ba812b8" id="r_a31fbffd21f890385616f60939ba812b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31fbffd21f890385616f60939ba812b8">Construct</a> () override</td></tr>
+<tr class="memitem:a31fbffd21f890385616f60939ba812b8" id="r_a31fbffd21f890385616f60939ba812b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31fbffd21f890385616f60939ba812b8">Construct</a> () override</td></tr>
 <tr class="memdesc:a31fbffd21f890385616f60939ba812b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set-up all local and regional fields and assign them to volumes.  <br /></td></tr>
-<tr class="memitem:a701024f675b38d7077540377f371d631" id="r_a701024f675b38d7077540377f371d631"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a701024f675b38d7077540377f371d631">readInputFile</a> (const std::string &amp;inputFile)</td></tr>
+<tr class="memitem:a701024f675b38d7077540377f371d631" id="r_a701024f675b38d7077540377f371d631"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a701024f675b38d7077540377f371d631">readInputFile</a> (const std::string &amp;inputFile)</td></tr>
 <tr class="memdesc:a701024f675b38d7077540377f371d631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read an input file to define fields and associated volumes.  <br /></td></tr>
-<tr class="memitem:ab664b64d707783cf30521c2ac9bd5192" id="r_ab664b64d707783cf30521c2ac9bd5192"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab664b64d707783cf30521c2ac9bd5192">defineUniform</a> (const TString &amp;name, const TVector3 &amp;BVector)</td></tr>
+<tr class="memitem:ab664b64d707783cf30521c2ac9bd5192" id="r_ab664b64d707783cf30521c2ac9bd5192"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab664b64d707783cf30521c2ac9bd5192">defineUniform</a> (const TString &amp;name, const TVector3 &amp;BVector)</td></tr>
 <tr class="memdesc:ab664b64d707783cf30521c2ac9bd5192"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a uniform field.  <br /></td></tr>
-<tr class="memitem:ae11b9703aa051c2cb86ef40aed49d19a" id="r_ae11b9703aa051c2cb86ef40aed49d19a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11b9703aa051c2cb86ef40aed49d19a">defineConstant</a> (const TString &amp;name, const TVector2 &amp;xRange, const TVector2 &amp;yRange, const TVector2 &amp;zRange, const TVector3 &amp;BVector)</td></tr>
+<tr class="memitem:ae11b9703aa051c2cb86ef40aed49d19a" id="r_ae11b9703aa051c2cb86ef40aed49d19a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11b9703aa051c2cb86ef40aed49d19a">defineConstant</a> (const TString &amp;name, const TVector2 &amp;xRange, const TVector2 &amp;yRange, const TVector2 &amp;zRange, const TVector3 &amp;BVector)</td></tr>
 <tr class="memdesc:ae11b9703aa051c2cb86ef40aed49d19a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a constant field.  <br /></td></tr>
-<tr class="memitem:ad4378f3a215dff42795254e8ae6a5c8e" id="r_ad4378f3a215dff42795254e8ae6a5c8e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4378f3a215dff42795254e8ae6a5c8e">defineBell</a> (const TString &amp;name, Double_t BPeak, Double_t zMiddle, Int_t orient=1, Double_t tubeR=500.0, Double_t xy=0.0, Double_t z=0.0, Double_t L=0.0)</td></tr>
+<tr class="memitem:ad4378f3a215dff42795254e8ae6a5c8e" id="r_ad4378f3a215dff42795254e8ae6a5c8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4378f3a215dff42795254e8ae6a5c8e">defineBell</a> (const TString &amp;name, Double_t BPeak, Double_t zMiddle, Int_t orient=1, Double_t tubeR=500.0, Double_t xy=0.0, Double_t z=0.0, Double_t L=0.0)</td></tr>
 <tr class="memdesc:ad4378f3a215dff42795254e8ae6a5c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a Bell field.  <br /></td></tr>
-<tr class="memitem:a0a845f73b3c26e2b5c660bcce4dbef4e" id="r_a0a845f73b3c26e2b5c660bcce4dbef4e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a845f73b3c26e2b5c660bcce4dbef4e">defineFieldMap</a> (const TString &amp;name, const TString &amp;mapFileName, const TVector3 &amp;localCentre=TVector3(0.0, 0.0, 0.0), const TVector3 &amp;localAngles=TVector3(0.0, 0.0, 0.0), Bool_t useSymmetry=kFALSE)</td></tr>
-<tr class="memitem:ad7bda3f864f4850aeff421b72693531a" id="r_ad7bda3f864f4850aeff421b72693531a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7bda3f864f4850aeff421b72693531a">defineFieldMapCopy</a> (const TString &amp;name, const TString &amp;mapNameToCopy, const TVector3 &amp;translation, const TVector3 &amp;eulerAngles=TVector3(0.0, 0.0, 0.0))</td></tr>
-<tr class="memitem:a1ecd681a7649f6106e96711b7124efab" id="r_a1ecd681a7649f6106e96711b7124efab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ecd681a7649f6106e96711b7124efab">defineComposite</a> (const TString &amp;name, const TString &amp;field1Name, const TString &amp;field2Name, const TString &amp;field3Name=&quot;&quot;, const TString &amp;field4Name=&quot;&quot;)</td></tr>
+<tr class="memitem:a0a845f73b3c26e2b5c660bcce4dbef4e" id="r_a0a845f73b3c26e2b5c660bcce4dbef4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a845f73b3c26e2b5c660bcce4dbef4e">defineFieldMap</a> (const TString &amp;name, const TString &amp;mapFileName, const TVector3 &amp;localCentre=TVector3(0.0, 0.0, 0.0), const TVector3 &amp;localAngles=TVector3(0.0, 0.0, 0.0), Bool_t useSymmetry=kFALSE)</td></tr>
+<tr class="memitem:ad7bda3f864f4850aeff421b72693531a" id="r_ad7bda3f864f4850aeff421b72693531a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7bda3f864f4850aeff421b72693531a">defineFieldMapCopy</a> (const TString &amp;name, const TString &amp;mapNameToCopy, const TVector3 &amp;translation, const TVector3 &amp;eulerAngles=TVector3(0.0, 0.0, 0.0))</td></tr>
+<tr class="memitem:a1ecd681a7649f6106e96711b7124efab" id="r_a1ecd681a7649f6106e96711b7124efab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ecd681a7649f6106e96711b7124efab">defineComposite</a> (const TString &amp;name, const TString &amp;field1Name, const TString &amp;field2Name, const TString &amp;field3Name=&quot;&quot;, const TString &amp;field4Name=&quot;&quot;)</td></tr>
 <tr class="memdesc:a1ecd681a7649f6106e96711b7124efab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a composite field from up to four fields.  <br /></td></tr>
-<tr class="memitem:a0527910b4550556eff12a66984ee06ff" id="r_a0527910b4550556eff12a66984ee06ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0527910b4550556eff12a66984ee06ff">defineComposite</a> (const TString &amp;name, std::vector&lt; TString &gt; fieldNames)</td></tr>
+<tr class="memitem:a0527910b4550556eff12a66984ee06ff" id="r_a0527910b4550556eff12a66984ee06ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0527910b4550556eff12a66984ee06ff">defineComposite</a> (const TString &amp;name, std::vector&lt; TString &gt; fieldNames)</td></tr>
 <tr class="memdesc:a0527910b4550556eff12a66984ee06ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a composite field from a vector of field names.  <br /></td></tr>
-<tr class="memitem:a8dd099f27be8e0c6b489038b1b4ce681" id="r_a8dd099f27be8e0c6b489038b1b4ce681"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dd099f27be8e0c6b489038b1b4ce681">defineGlobalField</a> (const TString &amp;field1Name, const TString &amp;field2Name=&quot;&quot;, const TString &amp;field3Name=&quot;&quot;, const TString &amp;field4Name=&quot;&quot;)</td></tr>
+<tr class="memitem:a8dd099f27be8e0c6b489038b1b4ce681" id="r_a8dd099f27be8e0c6b489038b1b4ce681"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dd099f27be8e0c6b489038b1b4ce681">defineGlobalField</a> (const TString &amp;field1Name, const TString &amp;field2Name=&quot;&quot;, const TString &amp;field3Name=&quot;&quot;, const TString &amp;field4Name=&quot;&quot;)</td></tr>
 <tr class="memdesc:a8dd099f27be8e0c6b489038b1b4ce681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a composite field from up to four fields.  <br /></td></tr>
-<tr class="memitem:ac217b4137a8b646b96d1bc6b25341399" id="r_ac217b4137a8b646b96d1bc6b25341399"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac217b4137a8b646b96d1bc6b25341399">defineGlobalField</a> (std::vector&lt; TString &gt; fieldNames)</td></tr>
+<tr class="memitem:ac217b4137a8b646b96d1bc6b25341399" id="r_ac217b4137a8b646b96d1bc6b25341399"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac217b4137a8b646b96d1bc6b25341399">defineGlobalField</a> (std::vector&lt; TString &gt; fieldNames)</td></tr>
 <tr class="memdesc:ac217b4137a8b646b96d1bc6b25341399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define the Global field using a vector of field names.  <br /></td></tr>
-<tr class="memitem:aef31f2695b538e04b00db829f7895e57" id="r_aef31f2695b538e04b00db829f7895e57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef31f2695b538e04b00db829f7895e57">defineRegionField</a> (const TString &amp;volName, const TString &amp;fieldName, Double_t scale=1.0)</td></tr>
+<tr class="memitem:aef31f2695b538e04b00db829f7895e57" id="r_aef31f2695b538e04b00db829f7895e57"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef31f2695b538e04b00db829f7895e57">defineRegionField</a> (const TString &amp;volName, const TString &amp;fieldName, Double_t scale=1.0)</td></tr>
 <tr class="memdesc:aef31f2695b538e04b00db829f7895e57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a regional (local + global) field and volume pairing.  <br /></td></tr>
-<tr class="memitem:a9da15b26eea1a0d7eb588e2689c87e99" id="r_a9da15b26eea1a0d7eb588e2689c87e99"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9da15b26eea1a0d7eb588e2689c87e99">defineLocalField</a> (const TString &amp;volName, const TString &amp;fieldName, Double_t scale=1.0)</td></tr>
+<tr class="memitem:a9da15b26eea1a0d7eb588e2689c87e99" id="r_a9da15b26eea1a0d7eb588e2689c87e99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9da15b26eea1a0d7eb588e2689c87e99">defineLocalField</a> (const TString &amp;volName, const TString &amp;fieldName, Double_t scale=1.0)</td></tr>
 <tr class="memdesc:a9da15b26eea1a0d7eb588e2689c87e99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a localised field and volume pairing.  <br /></td></tr>
 <tr class="memitem:a8bd0f00112bc43a1aa82ad03264ae740" id="r_a8bd0f00112bc43a1aa82ad03264ae740"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classShipCompField.html">ShipCompField</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bd0f00112bc43a1aa82ad03264ae740">getGlobalField</a> () const</td></tr>
 <tr class="memdesc:a8bd0f00112bc43a1aa82ad03264ae740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the global magnetic field.  <br /></td></tr>
@@ -165,42 +165,42 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a17a6b35bad80d92efa102b9427f615e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if we have a field stored with the given name name.  <br /></td></tr>
 <tr class="memitem:a536ddce150f887c5434c788216bf00cd" id="r_a536ddce150f887c5434c788216bf00cd"><td class="memItemLeft" align="right" valign="top">TVirtualMagField *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a536ddce150f887c5434c788216bf00cd">getField</a> (const TString &amp;name) const</td></tr>
 <tr class="memdesc:a536ddce150f887c5434c788216bf00cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the field stored with the given name name.  <br /></td></tr>
-<tr class="memitem:a7a698a413d7c12014fb5899e4671ffd6" id="r_a7a698a413d7c12014fb5899e4671ffd6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a698a413d7c12014fb5899e4671ffd6">plotXYField</a> (const TVector3 &amp;xAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
+<tr class="memitem:a7a698a413d7c12014fb5899e4671ffd6" id="r_a7a698a413d7c12014fb5899e4671ffd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a698a413d7c12014fb5899e4671ffd6">plotXYField</a> (const TVector3 &amp;xAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
 <tr class="memdesc:a7a698a413d7c12014fb5899e4671ffd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plot the magnetic field in x-y plane.  <br /></td></tr>
-<tr class="memitem:aeaef20e541cc1c3969a633295e84d07e" id="r_aeaef20e541cc1c3969a633295e84d07e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaef20e541cc1c3969a633295e84d07e">plotZXField</a> (const TVector3 &amp;zAxis, const TVector3 &amp;xAxis, const std::string &amp;plotFile) const</td></tr>
+<tr class="memitem:aeaef20e541cc1c3969a633295e84d07e" id="r_aeaef20e541cc1c3969a633295e84d07e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaef20e541cc1c3969a633295e84d07e">plotZXField</a> (const TVector3 &amp;zAxis, const TVector3 &amp;xAxis, const std::string &amp;plotFile) const</td></tr>
 <tr class="memdesc:aeaef20e541cc1c3969a633295e84d07e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plot the magnetic field in z-x plane.  <br /></td></tr>
-<tr class="memitem:a542d34a08c9a1ca6503400929f41f28f" id="r_a542d34a08c9a1ca6503400929f41f28f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a542d34a08c9a1ca6503400929f41f28f">plotZYField</a> (const TVector3 &amp;zAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
+<tr class="memitem:a542d34a08c9a1ca6503400929f41f28f" id="r_a542d34a08c9a1ca6503400929f41f28f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a542d34a08c9a1ca6503400929f41f28f">plotZYField</a> (const TVector3 &amp;zAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
 <tr class="memdesc:a542d34a08c9a1ca6503400929f41f28f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plot the magnetic field in z-y plane.  <br /></td></tr>
-<tr class="memitem:a2665b83c6717fb3d84359146dfbcf33d" id="r_a2665b83c6717fb3d84359146dfbcf33d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2665b83c6717fb3d84359146dfbcf33d">plotField</a> (Int_t type, const TVector3 &amp;xAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
+<tr class="memitem:a2665b83c6717fb3d84359146dfbcf33d" id="r_a2665b83c6717fb3d84359146dfbcf33d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2665b83c6717fb3d84359146dfbcf33d">plotField</a> (Int_t type, const TVector3 &amp;xAxis, const TVector3 &amp;yAxis, const std::string &amp;plotFile) const</td></tr>
 <tr class="memdesc:a2665b83c6717fb3d84359146dfbcf33d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plot the magnetic field in "x-y" plane.  <br /></td></tr>
-<tr class="memitem:a0b57b25b28fe734cdd0f2e728c49be48" id="r_a0b57b25b28fe734cdd0f2e728c49be48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b57b25b28fe734cdd0f2e728c49be48">generateFieldMap</a> (const TString &amp;fileName, const float step=2.5, const float xRange=179, const float yRange=317, const float zRange=1515.5, const float zShift=-4996)</td></tr>
+<tr class="memitem:a0b57b25b28fe734cdd0f2e728c49be48" id="r_a0b57b25b28fe734cdd0f2e728c49be48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b57b25b28fe734cdd0f2e728c49be48">generateFieldMap</a> (const TString &amp;fileName, const float step=2.5, const float xRange=179, const float yRange=317, const float zRange=1515.5, const float zShift=-4996)</td></tr>
 <tr class="memitem:a241645b78a1a57f8f33b5f09024174bc" id="r_a241645b78a1a57f8f33b5f09024174bc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a241645b78a1a57f8f33b5f09024174bc">ClassDef</a> (<a class="el" href="classShipFieldMaker.html">ShipFieldMaker</a>, 1)</td></tr>
 <tr class="memdesc:a241645b78a1a57f8f33b5f09024174bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate fieldMap csv file in the given region.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:ac1801a74f4a502f9998ebf6f445f256c" id="r_ac1801a74f4a502f9998ebf6f445f256c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1801a74f4a502f9998ebf6f445f256c">defineUniform</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:ac1801a74f4a502f9998ebf6f445f256c" id="r_ac1801a74f4a502f9998ebf6f445f256c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1801a74f4a502f9998ebf6f445f256c">defineUniform</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:ac1801a74f4a502f9998ebf6f445f256c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a uniform field based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:ae02c4c4a19cf3dfcbdbacbed23aad2b0" id="r_ae02c4c4a19cf3dfcbdbacbed23aad2b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae02c4c4a19cf3dfcbdbacbed23aad2b0">defineConstant</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:ae02c4c4a19cf3dfcbdbacbed23aad2b0" id="r_ae02c4c4a19cf3dfcbdbacbed23aad2b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae02c4c4a19cf3dfcbdbacbed23aad2b0">defineConstant</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:ae02c4c4a19cf3dfcbdbacbed23aad2b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a constant field based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:a9ff3dcbc4d8b9f5ec3082940c94cc6fa" id="r_a9ff3dcbc4d8b9f5ec3082940c94cc6fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ff3dcbc4d8b9f5ec3082940c94cc6fa">defineBell</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:a9ff3dcbc4d8b9f5ec3082940c94cc6fa" id="r_a9ff3dcbc4d8b9f5ec3082940c94cc6fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ff3dcbc4d8b9f5ec3082940c94cc6fa">defineBell</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:a9ff3dcbc4d8b9f5ec3082940c94cc6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a Bell field based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:aaf3b3aa3a47860e97f72f3c028ba3a30" id="r_aaf3b3aa3a47860e97f72f3c028ba3a30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf3b3aa3a47860e97f72f3c028ba3a30">defineFieldMap</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine, Bool_t useSymmetry=kFALSE)</td></tr>
+<tr class="memitem:aaf3b3aa3a47860e97f72f3c028ba3a30" id="r_aaf3b3aa3a47860e97f72f3c028ba3a30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf3b3aa3a47860e97f72f3c028ba3a30">defineFieldMap</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine, Bool_t useSymmetry=kFALSE)</td></tr>
 <tr class="memdesc:aaf3b3aa3a47860e97f72f3c028ba3a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a field map based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:aa9e331f6a407033d03face9ea9ab79f5" id="r_aa9e331f6a407033d03face9ea9ab79f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9e331f6a407033d03face9ea9ab79f5">defineFieldMapCopy</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
-<tr class="memitem:a9cfbe7d555af8b29e81e58674bf768c1" id="r_a9cfbe7d555af8b29e81e58674bf768c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9cfbe7d555af8b29e81e58674bf768c1">defineComposite</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:aa9e331f6a407033d03face9ea9ab79f5" id="r_aa9e331f6a407033d03face9ea9ab79f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9e331f6a407033d03face9ea9ab79f5">defineFieldMapCopy</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:a9cfbe7d555af8b29e81e58674bf768c1" id="r_a9cfbe7d555af8b29e81e58674bf768c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9cfbe7d555af8b29e81e58674bf768c1">defineComposite</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:a9cfbe7d555af8b29e81e58674bf768c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a composite field based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:aa1285e47407cd3a8dd8e6d7f9cd9acd6" id="r_aa1285e47407cd3a8dd8e6d7f9cd9acd6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1285e47407cd3a8dd8e6d7f9cd9acd6">defineGlobalField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:aa1285e47407cd3a8dd8e6d7f9cd9acd6" id="r_aa1285e47407cd3a8dd8e6d7f9cd9acd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1285e47407cd3a8dd8e6d7f9cd9acd6">defineGlobalField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:aa1285e47407cd3a8dd8e6d7f9cd9acd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define the global field based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:a9bce0db7ef2f464add2086488ace8d2c" id="r_a9bce0db7ef2f464add2086488ace8d2c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bce0db7ef2f464add2086488ace8d2c">defineRegionField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
-<tr class="memitem:aaf44333a99dd882247caa811db06e56d" id="r_aaf44333a99dd882247caa811db06e56d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf44333a99dd882247caa811db06e56d">setAllRegionFields</a> ()</td></tr>
-<tr class="memitem:aa91385b42a28a955456c64b358a2c96d" id="r_aa91385b42a28a955456c64b358a2c96d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa91385b42a28a955456c64b358a2c96d">defineLocalField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:a9bce0db7ef2f464add2086488ace8d2c" id="r_a9bce0db7ef2f464add2086488ace8d2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bce0db7ef2f464add2086488ace8d2c">defineRegionField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
+<tr class="memitem:aaf44333a99dd882247caa811db06e56d" id="r_aaf44333a99dd882247caa811db06e56d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf44333a99dd882247caa811db06e56d">setAllRegionFields</a> ()</td></tr>
+<tr class="memitem:aa91385b42a28a955456c64b358a2c96d" id="r_aa91385b42a28a955456c64b358a2c96d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa91385b42a28a955456c64b358a2c96d">defineLocalField</a> (const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;inputLine)</td></tr>
 <tr class="memdesc:aa91385b42a28a955456c64b358a2c96d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a local field only based on information from the inputLine.  <br /></td></tr>
-<tr class="memitem:aea890712c5e87cf4a778197ae31e165c" id="r_aea890712c5e87cf4a778197ae31e165c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea890712c5e87cf4a778197ae31e165c">checkLocalFieldMap</a> (TVirtualMagField *&amp;localField, const TString &amp;volName, Double_t scale)</td></tr>
-<tr class="memitem:a803162b64774be4b8d5b3ca5ecaff823" id="r_a803162b64774be4b8d5b3ca5ecaff823"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803162b64774be4b8d5b3ca5ecaff823">setAllLocalFields</a> ()</td></tr>
-<tr class="memitem:a6e7d9c110249730e4a725e374c321aee" id="r_a6e7d9c110249730e4a725e374c321aee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e7d9c110249730e4a725e374c321aee">getTransformation</a> (const TString &amp;volName, <a class="el" href="structShipFieldMaker_1_1transformInfo.html">transformInfo</a> &amp;theInfo)</td></tr>
+<tr class="memitem:aea890712c5e87cf4a778197ae31e165c" id="r_aea890712c5e87cf4a778197ae31e165c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea890712c5e87cf4a778197ae31e165c">checkLocalFieldMap</a> (TVirtualMagField *&amp;localField, const TString &amp;volName, Double_t scale)</td></tr>
+<tr class="memitem:a803162b64774be4b8d5b3ca5ecaff823" id="r_a803162b64774be4b8d5b3ca5ecaff823"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803162b64774be4b8d5b3ca5ecaff823">setAllLocalFields</a> ()</td></tr>
+<tr class="memitem:a6e7d9c110249730e4a725e374c321aee" id="r_a6e7d9c110249730e4a725e374c321aee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e7d9c110249730e4a725e374c321aee">getTransformation</a> (const TString &amp;volName, <a class="el" href="structShipFieldMaker_1_1transformInfo.html">transformInfo</a> &amp;theInfo)</td></tr>
 <tr class="memdesc:a6e7d9c110249730e4a725e374c321aee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the transformation matrix for the volume position and orientation.  <br /></td></tr>
-<tr class="memitem:a1d779389098e85a4055b5f2da7ed02e9" id="r_a1d779389098e85a4055b5f2da7ed02e9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d779389098e85a4055b5f2da7ed02e9">findNode</a> (TGeoVolume *aVolume, const TString &amp;volName)</td></tr>
+<tr class="memitem:a1d779389098e85a4055b5f2da7ed02e9" id="r_a1d779389098e85a4055b5f2da7ed02e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d779389098e85a4055b5f2da7ed02e9">findNode</a> (TGeoVolume *aVolume, const TString &amp;volName)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -369,7 +369,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::checkLocalFieldMap </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::checkLocalFieldMap </td>
           <td>(</td>
           <td class="paramtype">TVirtualMagField *&amp;</td>          <td class="paramname"><span class="paramname"><em>localField</em></span>, </td>
         </tr>
@@ -553,7 +553,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::Construct </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::Construct </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -589,7 +589,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineBell </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineBell </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -658,7 +658,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineBell </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineBell </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -750,7 +750,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineComposite </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineComposite </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -806,7 +806,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineComposite </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineComposite </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -870,7 +870,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineComposite </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineComposite </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -931,7 +931,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineConstant </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineConstant </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1000,7 +1000,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineConstant </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineConstant </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -1078,7 +1078,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineFieldMap </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineFieldMap </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span>, </td>
         </tr>
@@ -1154,7 +1154,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineFieldMap </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineFieldMap </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -1252,7 +1252,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineFieldMapCopy </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineFieldMapCopy </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1321,7 +1321,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineFieldMapCopy </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineFieldMapCopy </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -1401,7 +1401,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineGlobalField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineGlobalField </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1459,7 +1459,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineGlobalField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineGlobalField </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>field1Name</em></span>, </td>
         </tr>
@@ -1519,7 +1519,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineGlobalField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineGlobalField </td>
           <td>(</td>
           <td class="paramtype">std::vector&lt; TString &gt;</td>          <td class="paramname"><span class="paramname"><em>fieldNames</em></span></td><td>)</td>
           <td></td>
@@ -1592,7 +1592,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineLocalField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineLocalField </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1648,7 +1648,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineLocalField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineLocalField </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>volName</em></span>, </td>
         </tr>
@@ -1700,7 +1700,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineRegionField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineRegionField </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1757,7 +1757,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineRegionField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineRegionField </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>volName</em></span>, </td>
         </tr>
@@ -1808,7 +1808,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineUniform </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineUniform </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="#a6704172970d0c5a787ca4dc5a44aaf13">stringVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputLine</em></span></td><td>)</td>
           <td></td>
@@ -1862,7 +1862,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::defineUniform </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::defineUniform </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
@@ -1918,7 +1918,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::findNode </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::findNode </td>
           <td>(</td>
           <td class="paramtype">TGeoVolume *</td>          <td class="paramname"><span class="paramname"><em>aVolume</em></span>, </td>
         </tr>
@@ -1989,7 +1989,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::generateFieldMap </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::generateFieldMap </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>fileName</em></span>, </td>
         </tr>
@@ -2178,7 +2178,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::getTransformation </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::getTransformation </td>
           <td>(</td>
           <td class="paramtype">const TString &amp;</td>          <td class="paramname"><span class="paramname"><em>volName</em></span>, </td>
         </tr>
@@ -2350,7 +2350,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::plotField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::plotField </td>
           <td>(</td>
           <td class="paramtype">Int_t</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
         </tr>
@@ -2533,7 +2533,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::plotXYField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::plotXYField </td>
           <td>(</td>
           <td class="paramtype">const TVector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>xAxis</em></span>, </td>
         </tr>
@@ -2575,7 +2575,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::plotZXField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::plotZXField </td>
           <td>(</td>
           <td class="paramtype">const TVector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>zAxis</em></span>, </td>
         </tr>
@@ -2616,7 +2616,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::plotZYField </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::plotZYField </td>
           <td>(</td>
           <td class="paramtype">const TVector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>zAxis</em></span>, </td>
         </tr>
@@ -2657,7 +2657,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::readInputFile </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::readInputFile </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>inputFile</em></span></td><td>)</td>
           <td></td>
@@ -2701,8 +2701,8 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="line"><span class="lineno">   94</span>  <span class="keywordflow">while</span> (getData.good()) {</div>
 <div class="line"><span class="lineno">   95</span>    <span class="keywordflow">if</span> (getData.peek() == <span class="charliteral">&#39;\n&#39;</span>) {</div>
 <div class="line"><span class="lineno">   96</span>      <span class="comment">// Finish reading line</span></div>
-<div class="line"><span class="lineno">   97</span>      <span class="keywordtype">char</span> <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>;</div>
-<div class="line"><span class="lineno">   98</span>      getData.get(c);</div>
+<div class="line"><span class="lineno">   97</span>      <span class="keywordtype">char</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>;</div>
+<div class="line"><span class="lineno">   98</span>      getData.get(<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>);</div>
 <div class="line"><span class="lineno">   99</span> </div>
 <div class="line"><span class="lineno">  100</span>      <span class="comment">// Stop while loop if we have reached the end of the file</span></div>
 <div class="line"><span class="lineno">  101</span>      <span class="keywordflow">if</span> (getData.eof()) {</div>
@@ -2785,8 +2785,8 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
 <div class="line"><span class="lineno">  178</span> </div>
 <div class="line"><span class="lineno">  179</span>  getData.close();</div>
 <div class="line"><span class="lineno">  180</span>}</div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a052453a4f8c7149c6f5505aca1ca78c2"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a></div><div class="ttdeci">type show c for details The hypothetical commands show w and show c should show the appropriate parts of the General Public License Of the commands you use may be called something other than show w and show c</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00111">GPL-2.0-or-later.txt:111</a></div></div>
 <div class="ttc" id="aclassShipFieldMaker_html_ae27cc8750c597b88d37e30278179c353"><div class="ttname"><a href="#ae27cc8750c597b88d37e30278179c353">ShipFieldMaker::splitString</a></div><div class="ttdeci">stringVect splitString(std::string &amp;theString, std::string &amp;splitter) const</div><div class="ttdoc">Split a string.</div><div class="ttdef"><b>Definition</b> <a href="ShipFieldMaker_8cxx_source.html#l01309">ShipFieldMaker.cxx:1309</a></div></div>
-<div class="ttc" id="anamespacehnl_html_adb7ba50b8941bf3badea16f97cb665d5"><div class="ttname"><a href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">hnl.c</a></div><div class="ttdeci">c</div><div class="ttdef"><b>Definition</b> <a href="hnl_8py_source.html#l00118">hnl.py:118</a></div></div>
 <div class="ttc" id="anamespacerun__simScript_html_a65fca546a6def5dfc16a44c8b410412e"><div class="ttname"><a href="namespacerun__simScript.html#a65fca546a6def5dfc16a44c8b410412e">run_simScript.inputFile</a></div><div class="ttdeci">str inputFile</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00050">run_simScript.py:50</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -2801,7 +2801,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::setAllLocalFields </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::setAllLocalFields </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -2870,7 +2870,7 @@ John Back <a href="#" onclick="location.href='mai'+'lto:'+'J.J'+'.B'+'ack'+'@w'+
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ShipFieldMaker::setAllRegionFields </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> ShipFieldMaker::setAllRegionFields </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>

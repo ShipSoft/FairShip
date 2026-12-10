@@ -10,5 +10,6 @@ var searchData=
   ['geomgeant4_2epy_7',['geomGeant4.py',['../geomGeant4_8py.html',1,'']]],
   ['getgeoinformation_2epy_8',['getGeoInformation.py',['../getGeoInformation_8py.html',1,'']]],
   ['getinteractionandradiationlength_2epy_9',['getInteractionAndRadiationLength.py',['../getInteractionAndRadiationLength_8py.html',1,'']]],
-  ['global_5fvariables_2epy_10',['global_variables.py',['../global__variables_8py.html',1,'']]]
+  ['global_5fvariables_2epy_10',['global_variables.py',['../global__variables_8py.html',1,'']]],
+  ['gpl_2d2_2e0_2dor_2dlater_2etxt_11',['GPL-2.0-or-later.txt',['../GPL-2_80-or-later_8txt.html',1,'']]]
 ];

@@ -305,5 +305,6 @@ var searchData=
   ['getzmin_302',['GetZmin',['../classShipConstField.html#ad7f125e83c6083ede3197f7b4c698e90',1,'ShipConstField::GetZmin()'],['../classShipFieldPar.html#afc0fd869ca08cf0911515f2388d52f5a',1,'ShipFieldPar::GetZmin()']]],
   ['getzoffset_303',['GetZOffset',['../classShipBFieldMap.html#afd3eebaf079b2685fdd9479438a16a47',1,'ShipBFieldMap']]],
   ['getzrange_304',['GetZRange',['../classShipBFieldMap.html#af4cd83d5faac0241630f5c051f0b1edc',1,'ShipBFieldMap']]],
-  ['gotfield_305',['gotField',['../classShipFieldMaker.html#a17a6b35bad80d92efa102b9427f615e0',1,'ShipFieldMaker']]]
+  ['gnomovision_305',['Gnomovision',['../GPL-2_80-or-later_8txt.html#aa546b24eccf804c0a4125efbe849ad44',1,'GPL-2.0-or-later.txt']]],
+  ['gotfield_306',['gotField',['../classShipFieldMaker.html#a17a6b35bad80d92efa102b9427f615e0',1,'ShipFieldMaker']]]
 ];

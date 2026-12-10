@@ -44,12 +44,13 @@ var searchData=
   ['anaeventloop_41',['AnaEventLoop',['../namespaceana__ShipMuon.html#a72502c6a6e4f8b31655aed2aa2528f10',1,'ana_ShipMuon']]],
   ['analog_5fweight_42',['analog_weight',['../classsplit__provenance_1_1Desplit.html#a134c7eeba76cbc649eba2c36c70ec2f8',1,'split_provenance::Desplit']]],
   ['analyzeconcrete_43',['analyzeConcrete',['../namespaceana__ShipMuon.html#acd174bdc52961dc55d9eb064df953e5b',1,'ana_ShipMuon']]],
-  ['apply_5fcolumn_5ftransformation_44',['apply_column_transformation',['../namespaceexperimental_1_1eminem__importer.html#af7456d3ff54c262cbabfe77b4cb91ada',1,'experimental::eminem_importer']]],
-  ['apply_5fdecorators_45',['apply_decorators',['../namespacedecorators.html#a84f73e13d24535f8700bc2e298683b43',1,'decorators']]],
-  ['artificial_5fretina_5fpat_5frec_5fstereo_5fviews_46',['artificial_retina_pat_rec_stereo_views',['../namespaceshipPatRec.html#a7bd6836b680505a30ee0d503878636cb',1,'shipPatRec']]],
-  ['artificial_5fretina_5fpat_5frec_5fy_5fview_47',['artificial_retina_pat_rec_y_view',['../namespaceshipPatRec.html#ae82fd2980482d81f8bfd7ee7af91308b',1,'shipPatRec']]],
-  ['artificial_5fretina_5fpattern_5frecognition_48',['artificial_retina_pattern_recognition',['../namespaceshipPatRec.html#aaed2c3b80a8c779802840a527d840b5c',1,'shipPatRec']]],
-  ['assignclonesarrayitem_49',['assignClonesArrayItem',['../namespacerootUtils.html#ae9fb99014f636adbd119f23c5eaf6b5f',1,'rootUtils']]],
-  ['at_50',['At',['../classCaloScoringPlanePID.html#a720cba26d76c2ff9d1c442175f0faa42',1,'CaloScoringPlanePID']]],
-  ['axis_5fvalues_51',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
+  ['and_44',['and',['../GPL-2_80-or-later_8txt.html#a11c72046f83d32eec45ef96ef51cc2b7',1,'and(2) offer you this license which gives you legal permission to copy:&#160;GPL-2.0-or-later.txt'],['../GPL-2_80-or-later_8txt.html#a11c72046f83d32eec45ef96ef51cc2b7',1,'and(2) offer you this license which gives you legal permission to copy:&#160;GPL-2.0-or-later.txt']]],
+  ['apply_5fcolumn_5ftransformation_45',['apply_column_transformation',['../namespaceexperimental_1_1eminem__importer.html#af7456d3ff54c262cbabfe77b4cb91ada',1,'experimental::eminem_importer']]],
+  ['apply_5fdecorators_46',['apply_decorators',['../namespacedecorators.html#a84f73e13d24535f8700bc2e298683b43',1,'decorators']]],
+  ['artificial_5fretina_5fpat_5frec_5fstereo_5fviews_47',['artificial_retina_pat_rec_stereo_views',['../namespaceshipPatRec.html#a7bd6836b680505a30ee0d503878636cb',1,'shipPatRec']]],
+  ['artificial_5fretina_5fpat_5frec_5fy_5fview_48',['artificial_retina_pat_rec_y_view',['../namespaceshipPatRec.html#ae82fd2980482d81f8bfd7ee7af91308b',1,'shipPatRec']]],
+  ['artificial_5fretina_5fpattern_5frecognition_49',['artificial_retina_pattern_recognition',['../namespaceshipPatRec.html#aaed2c3b80a8c779802840a527d840b5c',1,'shipPatRec']]],
+  ['assignclonesarrayitem_50',['assignClonesArrayItem',['../namespacerootUtils.html#ae9fb99014f636adbd119f23c5eaf6b5f',1,'rootUtils']]],
+  ['at_51',['At',['../classCaloScoringPlanePID.html#a720cba26d76c2ff9d1c442175f0faa42',1,'CaloScoringPlanePID']]],
+  ['axis_5fvalues_52',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
 ];

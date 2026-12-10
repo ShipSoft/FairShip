@@ -307,7 +307,7 @@ output only after success. Return the number of appended hits per detector.
 <div class="line"><span class="lineno">  110</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> input_files:</div>
 <div class="line"><span class="lineno">  111</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;At least one MuonDIS input file is required&quot;</span>)</div>
 <div class="line"><span class="lineno">  112</span>    output_path = Path(output_file).resolve()</div>
-<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">if</span> any(os.path.realpath(str(name)) == str(output_path) <span class="keywordflow">for</span> name <span class="keywordflow">in</span> input_files):</div>
+<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">if</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(os.path.realpath(str(name)) == str(output_path) <span class="keywordflow">for</span> name <span class="keywordflow">in</span> input_files):</div>
 <div class="line"><span class="lineno">  114</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;Simulation output must differ from the MuonDIS input&quot;</span>)</div>
 <div class="line"><span class="lineno">  115</span> </div>
 <div class="line"><span class="lineno">  116</span>    <span class="comment"># FairRunSim can still own an open output file at this point.</span></div>
@@ -388,6 +388,7 @@ output only after success. Return the number of appended hits per detector.
 <div class="line"><span class="lineno">  191</span>            Path(temporary).unlink(missing_ok=<span class="keyword">True</span>)</div>
 <div class="line"><span class="lineno">  192</span>    print(f<span class="stringliteral">&quot;Restored incoming-muon hits in {output_file}: {counts}&quot;</span>)</div>
 <div class="line"><span class="lineno">  193</span>    <span class="keywordflow">return</span> counts</div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a14f7a5fc774783e1a1333a0f555a30ec"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a></div><div class="ttdeci">they could even be mouse clicks or menu items whatever suits your program You should also get your if any</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:113</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

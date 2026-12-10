@@ -80,10 +80,12 @@ var searchData=
   ['hnlpythia8generator_77',['HNLPythia8Generator',['../classHNLPythia8Generator.html',1,'HNLPythia8Generator'],['../classHNLPythia8Generator.html#aaea0a3e2bf81106eaf2c2b06c45f7c7a',1,'HNLPythia8Generator::HNLPythia8Generator()']]],
   ['hnlpythia8generator_2ecxx_78',['HNLPythia8Generator.cxx',['../HNLPythia8Generator_8cxx.html',1,'']]],
   ['hnlpythia8generator_2eh_79',['HNLPythia8Generator.h',['../HNLPythia8Generator_8h.html',1,'']]],
-  ['honeycomb_5fz_80',['honeycomb_z',['../classTargetTracker.html#ab74d178aa34284794e312a26121c6f4a',1,'TargetTracker']]],
-  ['hprodpdf_81',['hProdPDF',['../namespaceproton__bremsstrahlung.html#a337dbc03c347b16b885594190de4206f',1,'proton_bremsstrahlung']]],
-  ['hpx_82',['hpx',['../classHNLPythia8Generator.html#a8c8862cd5360edd7ffd739ff1a9ddebe',1,'HNLPythia8Generator::hpx'],['../classPythia8Generator.html#ac081d866518118c13776853f3ba88353',1,'Pythia8Generator::hpx']]],
-  ['hpy_83',['hpy',['../classHNLPythia8Generator.html#aab98f82d429e0062afc36d2e78c99024',1,'HNLPythia8Generator::hpy'],['../classPythia8Generator.html#a0984fd1613c434f73b9f7933fa0a5552',1,'Pythia8Generator::hpy']]],
-  ['hpz_84',['hpz',['../classHNLPythia8Generator.html#ac05a6cc5410bfab7d82ca3a3f0c833cd',1,'HNLPythia8Generator::hpz'],['../classPythia8Generator.html#a47c0aeff331fd8d238092051afb4712c',1,'Pythia8Generator::hpz']]],
-  ['hunbiased_85',['hunbiased',['../namespacecompactingBackgroundProduction.html#a340e6f8564a893fe2b07d16082562074',1,'compactingBackgroundProduction']]]
+  ['holder_80',['HOLDER',['../GPL-2_80-or-later_8txt.html#a7d158a0ed0190c586775b73f3fc9af48',1,'GPL-2.0-or-later.txt']]],
+  ['honeycomb_5fz_81',['honeycomb_z',['../classTargetTracker.html#ab74d178aa34284794e312a26121c6f4a',1,'TargetTracker']]],
+  ['however_82',['However',['../GPL-2_80-or-later_8txt.html#a54a8d499f907e3bc66f8c574ece1a957',1,'GPL-2.0-or-later.txt']]],
+  ['hprodpdf_83',['hProdPDF',['../namespaceproton__bremsstrahlung.html#a337dbc03c347b16b885594190de4206f',1,'proton_bremsstrahlung']]],
+  ['hpx_84',['hpx',['../classHNLPythia8Generator.html#a8c8862cd5360edd7ffd739ff1a9ddebe',1,'HNLPythia8Generator::hpx'],['../classPythia8Generator.html#ac081d866518118c13776853f3ba88353',1,'Pythia8Generator::hpx']]],
+  ['hpy_85',['hpy',['../classHNLPythia8Generator.html#aab98f82d429e0062afc36d2e78c99024',1,'HNLPythia8Generator::hpy'],['../classPythia8Generator.html#a0984fd1613c434f73b9f7933fa0a5552',1,'Pythia8Generator::hpy']]],
+  ['hpz_86',['hpz',['../classHNLPythia8Generator.html#ac05a6cc5410bfab7d82ca3a3f0c833cd',1,'HNLPythia8Generator::hpz'],['../classPythia8Generator.html#a47c0aeff331fd8d238092051afb4712c',1,'Pythia8Generator::hpz']]],
+  ['hunbiased_87',['hunbiased',['../namespacecompactingBackgroundProduction.html#a340e6f8564a893fe2b07d16082562074',1,'compactingBackgroundProduction']]]
 ];

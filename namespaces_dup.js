@@ -1015,7 +1015,7 @@ var namespaces_dup =
       [ "mProton", "namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d", null ],
       [ "protonMomentum", "namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659", null ]
     ] ],
-    [ "Pythia8", "namespacePythia8.html", null ],
+    [ "Pythia8", "namespacePythia8.html", "namespacePythia8" ],
     [ "pythia8_conf", "namespacepythia8__conf.html", [
       [ "add_hnl", "namespacepythia8__conf.html#a2c21f5a1d3a08c24f33d3684c22beb81", null ],
       [ "configure", "namespacepythia8__conf.html#afbe9bd6344e6a6a4920207fc7c3101c8", null ],

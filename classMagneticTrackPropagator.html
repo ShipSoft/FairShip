@@ -113,13 +113,13 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a12988a7f5efbf5322ed28ae0f11f5f15" id="r_a12988a7f5efbf5322ed28ae0f11f5f15"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12988a7f5efbf5322ed28ae0f11f5f15">MagneticTrackPropagator</a> (<a class="el" href="classShipBFieldMap.html">ShipBFieldMap</a> *field=nullptr, TGeoManager *geometry=nullptr, <a class="el" href="classShipBFieldMap.html">ShipBFieldMap</a> *muonShieldField=nullptr)</td></tr>
-<tr class="memitem:af59473689b70c6654f5d25da5a2bc2e1" id="r_af59473689b70c6654f5d25da5a2bc2e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af59473689b70c6654f5d25da5a2bc2e1">SetAccuracy</a> (double positionTolerance=1.e-3, double relativeMomentumTolerance=1.e-6, double maxStep=5.)</td></tr>
+<tr class="memitem:af59473689b70c6654f5d25da5a2bc2e1" id="r_af59473689b70c6654f5d25da5a2bc2e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af59473689b70c6654f5d25da5a2bc2e1">SetAccuracy</a> (double positionTolerance=1.e-3, double relativeMomentumTolerance=1.e-6, double maxStep=5.)</td></tr>
 <tr class="memitem:a2de6cad55ffc1d7ab7c252ffb49e52eb" id="r_a2de6cad55ffc1d7ab7c252ffb49e52eb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2de6cad55ffc1d7ab7c252ffb49e52eb">GetPlaneZ</a> (const char *volumeName=&quot;Tr1&quot;) const</td></tr>
 <tr class="memitem:a7784f1f87b75d75e8690e2338bece5a2" id="r_a7784f1f87b75d75e8690e2338bece5a2"><td class="memItemLeft" align="right" valign="top">std::pair&lt; double, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7784f1f87b75d75e8690e2338bece5a2">GetVolumeZRange</a> (const char *volumeName) const</td></tr>
 <tr class="memitem:a98e062473402cf3804565a79ae794e21" id="r_a98e062473402cf3804565a79ae794e21"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98e062473402cf3804565a79ae794e21">GetVolumeExitFaceXY</a> (const char *volumeName) const</td></tr>
 <tr class="memitem:a78be660d6b42772ff7af8e40c77592e1" id="r_a78be660d6b42772ff7af8e40c77592e1"><td class="memItemLeft" align="right" valign="top">std::pair&lt; double, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78be660d6b42772ff7af8e40c77592e1">GetMuonShieldZRange</a> () const</td></tr>
 <tr class="memitem:adc0f9e4c4aa4a04974d63f59359ac4c5" id="r_adc0f9e4c4aa4a04974d63f59359ac4c5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc0f9e4c4aa4a04974d63f59359ac4c5">HasMuonShieldField</a> () const</td></tr>
-<tr class="memitem:a7eee0d23d9f05e910e9db8bd4c86d807" id="r_a7eee0d23d9f05e910e9db8bd4c86d807"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7eee0d23d9f05e910e9db8bd4c86d807">SetMuonShieldMinZ</a> (double minimumZ)</td></tr>
+<tr class="memitem:a7eee0d23d9f05e910e9db8bd4c86d807" id="r_a7eee0d23d9f05e910e9db8bd4c86d807"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7eee0d23d9f05e910e9db8bd4c86d807">SetMuonShieldMinZ</a> (double minimumZ)</td></tr>
 <tr class="memitem:a305fc64ab6e48933ecfcf84bad4308a0" id="r_a305fc64ab6e48933ecfcf84bad4308a0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a305fc64ab6e48933ecfcf84bad4308a0">GetMuonShieldMinZ</a> () const</td></tr>
 <tr class="memitem:a662c9a18273986c8b15731fd0169aa99" id="r_a662c9a18273986c8b15731fd0169aa99"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a662c9a18273986c8b15731fd0169aa99">IntersectsBox</a> (double charge, const TVector3 &amp;position, const TVector3 &amp;momentum, const TVector3 &amp;minimum, const TVector3 &amp;maximum) const</td></tr>
 <tr class="memitem:a6d64df253d6ad0a0aeabfdf60c2f6649" id="r_a6d64df253d6ad0a0aeabfdf60c2f6649"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d64df253d6ad0a0aeabfdf60c2f6649">Extrapolate</a> (double charge, const TVector3 &amp;position, const TVector3 &amp;momentum, double z, TVector3 &amp;result, TVector3 &amp;resultMomentum) const</td></tr>
@@ -132,8 +132,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a6eb100b3cd431cd5c4999c0d1679d16d" id="r_a6eb100b3cd431cd5c4999c0d1679d16d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6eb100b3cd431cd5c4999c0d1679d16d">AddFieldMap</a> (<a class="el" href="classShipBFieldMap.html">ShipBFieldMap</a> *field, double minimumZ) const</td></tr>
-<tr class="memitem:a049c9b833b00f1ef539032a108d5edbf" id="r_a049c9b833b00f1ef539032a108d5edbf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a049c9b833b00f1ef539032a108d5edbf">EnsureMuonShield</a> (double minimumZ) const</td></tr>
+<tr class="memitem:a6eb100b3cd431cd5c4999c0d1679d16d" id="r_a6eb100b3cd431cd5c4999c0d1679d16d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6eb100b3cd431cd5c4999c0d1679d16d">AddFieldMap</a> (<a class="el" href="classShipBFieldMap.html">ShipBFieldMap</a> *field, double minimumZ) const</td></tr>
+<tr class="memitem:a049c9b833b00f1ef539032a108d5edbf" id="r_a049c9b833b00f1ef539032a108d5edbf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a049c9b833b00f1ef539032a108d5edbf">EnsureMuonShield</a> (double minimumZ) const</td></tr>
 <tr class="memitem:afbf26c8200e3d88eae0a1937c686c8de" id="r_afbf26c8200e3d88eae0a1937c686c8de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbf26c8200e3d88eae0a1937c686c8de">Derivative</a> (const <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &amp;state, double charge, double pzSign, <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &amp;derivative) const</td></tr>
 <tr class="memitem:a544fe8f70f53fa9ebcccb9ecbfd501dc" id="r_a544fe8f70f53fa9ebcccb9ecbfd501dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a544fe8f70f53fa9ebcccb9ecbfd501dc">RKStep</a> (const <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &amp;state, double charge, double pzSign, double dz, <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &amp;result) const</td></tr>
 <tr class="memitem:a16c57b72d53935ed1e6785339938017b" id="r_a16c57b72d53935ed1e6785339938017b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16c57b72d53935ed1e6785339938017b">Propagate</a> (double charge, const TVector3 &amp;position, const TVector3 &amp;momentum, double z, <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &amp;result, std::vector&lt; <a class="el" href="structMagneticTrackPropagator_1_1State.html">State</a> &gt; *trajectory, const <a class="el" href="structMagneticTrackPropagator_1_1Box.html">Box</a> *box=nullptr) const</td></tr>
@@ -274,7 +274,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void MagneticTrackPropagator::AddFieldMap </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> MagneticTrackPropagator::AddFieldMap </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classShipBFieldMap.html">ShipBFieldMap</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
         </tr>
@@ -504,7 +504,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void MagneticTrackPropagator::EnsureMuonShield </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> MagneticTrackPropagator::EnsureMuonShield </td>
           <td>(</td>
           <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>minimumZ</em></span></td><td>)</td>
           <td> const</td>
@@ -1360,26 +1360,26 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  224</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> a = start.position[axis], b = end.position[axis];</div>
 <div class="line"><span class="lineno">  225</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> da = dz * start.momentum[axis] / start.momentum.Z();</div>
 <div class="line"><span class="lineno">  226</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> db = dz * end.momentum[axis] / end.momentum.Z();</div>
-<div class="line"><span class="lineno">  227</span>    <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a> = coefficients[axis];</div>
-<div class="line"><span class="lineno">  228</span>    <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[0] = a;</div>
-<div class="line"><span class="lineno">  229</span>    <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[1] = da;</div>
-<div class="line"><span class="lineno">  230</span>    <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[2] = 3. * (b - a) - 2. * da - db;</div>
-<div class="line"><span class="lineno">  231</span>    <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[3] = 2. * (a - b) + da + db;</div>
-<div class="line"><span class="lineno">  232</span>    <span class="keyword">const</span> <span class="keyword">auto</span> value = [&amp;<a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>](<span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a>) {</div>
-<div class="line"><span class="lineno">  233</span>      <span class="keywordflow">return</span> ((c[3] * t + c[2]) * t + c[1]) * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[0];</div>
+<div class="line"><span class="lineno">  227</span>    <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a> = coefficients[axis];</div>
+<div class="line"><span class="lineno">  228</span>    <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[0] = a;</div>
+<div class="line"><span class="lineno">  229</span>    <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[1] = da;</div>
+<div class="line"><span class="lineno">  230</span>    <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] = 3. * (b - a) - 2. * da - db;</div>
+<div class="line"><span class="lineno">  231</span>    <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3] = 2. * (a - b) + da + db;</div>
+<div class="line"><span class="lineno">  232</span>    <span class="keyword">const</span> <span class="keyword">auto</span> value = [&amp;<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>](<span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a>) {</div>
+<div class="line"><span class="lineno">  233</span>      <span class="keywordflow">return</span> ((<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3] * t + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2]) * t + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[1]) * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[0];</div>
 <div class="line"><span class="lineno">  234</span>    };</div>
 <div class="line"><span class="lineno">  235</span>    std::vector&lt;double&gt; knots{lo, hi};</div>
 <div class="line"><span class="lineno">  236</span>    <span class="keyword">const</span> <span class="keyword">auto</span> addKnot = [&amp;knots, lo, hi](<span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a>) {</div>
 <div class="line"><span class="lineno">  237</span>      <span class="keywordflow">if</span> (t &gt; lo &amp;&amp; t &lt; hi) knots.push_back(t);</div>
 <div class="line"><span class="lineno">  238</span>    };</div>
 <div class="line"><span class="lineno">  239</span>    <span class="comment">// Split at derivative roots, so each interval is monotonic for bisection.</span></div>
-<div class="line"><span class="lineno">  240</span>    <span class="keywordflow">if</span> (c[3] == 0.) {</div>
-<div class="line"><span class="lineno">  241</span>      <span class="keywordflow">if</span> (c[2] != 0.) addKnot(-c[1] / (2. * c[2]));</div>
+<div class="line"><span class="lineno">  240</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3] == 0.) {</div>
+<div class="line"><span class="lineno">  241</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] != 0.) addKnot(-<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[1] / (2. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2]));</div>
 <div class="line"><span class="lineno">  242</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  243</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> discriminant = 4. * <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[2] * <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[2] - 12. * <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[3] * <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[1];</div>
+<div class="line"><span class="lineno">  243</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> discriminant = 4. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] - 12. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3] * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[1];</div>
 <div class="line"><span class="lineno">  244</span>      <span class="keywordflow">if</span> (discriminant &gt;= 0.) {</div>
-<div class="line"><span class="lineno">  245</span>        addKnot((-2. * c[2] - std::sqrt(discriminant)) / (6. * c[3]));</div>
-<div class="line"><span class="lineno">  246</span>        addKnot((-2. * c[2] + std::sqrt(discriminant)) / (6. * c[3]));</div>
+<div class="line"><span class="lineno">  245</span>        addKnot((-2. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] - std::sqrt(discriminant)) / (6. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3]));</div>
+<div class="line"><span class="lineno">  246</span>        addKnot((-2. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2] + std::sqrt(discriminant)) / (6. * <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3]));</div>
 <div class="line"><span class="lineno">  247</span>      }</div>
 <div class="line"><span class="lineno">  248</span>    }</div>
 <div class="line"><span class="lineno">  249</span>    std::sort(knots.begin(), knots.end());</div>
@@ -1405,8 +1405,8 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  269</span>  }</div>
 <div class="line"><span class="lineno">  270</span>  <span class="keyword">const</span> <span class="keyword">auto</span> inside = [&amp;coefficients, &amp;box](<span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a>) {</div>
 <div class="line"><span class="lineno">  271</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> axis = 0; axis &lt; 2; ++axis) {</div>
-<div class="line"><span class="lineno">  272</span>      <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a> = coefficients[axis];</div>
-<div class="line"><span class="lineno">  273</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> value = ((<a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[3] * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[2]) * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">c</a>[1]) * t + c[0];</div>
+<div class="line"><span class="lineno">  272</span>      <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a> = coefficients[axis];</div>
+<div class="line"><span class="lineno">  273</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> value = ((<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[3] * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[2]) * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[1]) * t + <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a>[0];</div>
 <div class="line"><span class="lineno">  274</span>      <span class="keywordflow">if</span> (value &lt; box.minimum[axis] - 1.e-9 ||</div>
 <div class="line"><span class="lineno">  275</span>          value &gt; box.maximum[axis] + 1.e-9)</div>
 <div class="line"><span class="lineno">  276</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -1420,7 +1420,7 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  284</span>  }</div>
 <div class="line"><span class="lineno">  285</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><span class="lineno">  286</span>}</div>
-<div class="ttc" id="anamespacehnl_html_adb7ba50b8941bf3badea16f97cb665d5"><div class="ttname"><a href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">hnl.c</a></div><div class="ttdeci">c</div><div class="ttdef"><b>Definition</b> <a href="hnl_8py_source.html#l00118">hnl.py:118</a></div></div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a052453a4f8c7149c6f5505aca1ca78c2"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a052453a4f8c7149c6f5505aca1ca78c2">c</a></div><div class="ttdeci">type show c for details The hypothetical commands show w and show c should show the appropriate parts of the General Public License Of the commands you use may be called something other than show w and show c</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00111">GPL-2.0-or-later.txt:111</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1431,7 +1431,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void MagneticTrackPropagator::SetAccuracy </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> MagneticTrackPropagator::SetAccuracy </td>
           <td>(</td>
           <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>positionTolerance</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.e-3</span>, </td>
         </tr>
@@ -1471,7 +1471,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void MagneticTrackPropagator::SetMuonShieldMinZ </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> MagneticTrackPropagator::SetMuonShieldMinZ </td>
           <td>(</td>
           <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>minimumZ</em></span></td><td>)</td>
           <td></td>

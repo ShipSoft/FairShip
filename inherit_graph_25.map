@@ -1,15 +1,25 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,136,98,164"/>
-<area shape="rect" id="Node000001" href="$classShipCave.html" title=" " alt="" coords="216,5,298,33"/>
-<area shape="poly" id="edge85_Node000000_Node000001" title=" " alt="" coords="68,121,100,81,121,61,144,44,180,28,218,21,214,25,181,33,147,48,124,65,104,84,72,124"/>
-<area shape="rect" id="Node000002" href="$classShipMagnet.html" title=" " alt="" coords="208,57,306,85"/>
-<area shape="poly" id="edge86_Node000000_Node000002" title=" " alt="" coords="86,126,145,95,210,78,206,82,147,100,89,130"/>
-<area shape="rect" id="Node000003" href="$classShipMuonShield.html" title=" " alt="" coords="195,109,320,137"/>
-<area shape="poly" id="edge87_Node000000_Node000003" title=" " alt="" coords="112,139,196,129,192,133,114,144"/>
-<area shape="rect" id="Node000004" href="$classShipTAUMagneticSpectrometer.html" title=" " alt="" coords="146,161,369,189"/>
-<area shape="poly" id="edge88_Node000000_Node000004" title=" " alt="" coords="112,155,148,160,143,163,114,160"/>
-<area shape="rect" id="Node000005" href="$classShipTargetStation.html" title=" " alt="" coords="190,213,325,241"/>
-<area shape="poly" id="edge89_Node000000_Node000005" title=" " alt="" coords="89,169,147,198,192,213,187,215,145,203,88,175"/>
-<area shape="rect" id="Node000006" href="$classpyFairModule.html" title=" " alt="" coords="203,265,312,293"/>
-<area shape="poly" id="edge90_Node000000_Node000006" title=" " alt="" coords="71,174,104,215,125,234,147,250,175,263,206,273,200,273,173,268,144,255,121,238,100,218,69,179"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,240,104,268"/>
+<area shape="rect" id="Node000001" href="$classSHiP_1_1DetectorPoint.html" title=" " alt="" coords="152,240,300,268"/>
+<area shape="poly" id="edge75_Node000000_Node000001" title=" " alt="" coords="118,251,154,252,149,255,120,256"/>
+<area shape="rect" id="Node000002" href="$classCaloScoringPlanePoint.html" title=" " alt="" coords="369,5,536,33"/>
+<area shape="poly" id="edge76_Node000001_Node000002" title=" " alt="" coords="233,224,249,183,272,135,305,85,346,44,371,32,367,35,350,48,309,89,277,137,254,186,238,226"/>
+<area shape="rect" id="Node000003" href="$classMTCDetPoint.html" title=" " alt="" coords="400,57,505,85"/>
+<area shape="poly" id="edge77_Node000001_Node000003" title=" " alt="" coords="239,225,281,160,311,125,347,96,372,83,402,76,397,79,374,88,349,100,315,129,285,163,243,228"/>
+<area shape="rect" id="Node000004" href="$classSiliconTargetPoint.html" title=" " alt="" coords="384,109,521,137"/>
+<area shape="poly" id="edge78_Node000001_Node000004" title=" " alt="" coords="248,227,291,186,318,165,347,147,386,134,381,137,349,152,321,170,294,190,252,231"/>
+<area shape="rect" id="Node000005" href="$classTTPoint.html" title=" " alt="" coords="418,161,488,189"/>
+<area shape="poly" id="edge79_Node000001_Node000005" title=" " alt="" coords="269,231,347,199,419,181,415,184,349,204,272,236"/>
+<area shape="rect" id="Node000006" href="$classTargetPoint.html" title=" " alt="" coords="406,213,500,241"/>
+<area shape="poly" id="edge80_Node000001_Node000006" title=" " alt="" coords="315,241,407,231,403,234,317,246"/>
+<area shape="rect" id="Node000007" href="$classTimeDetPoint.html" title=" " alt="" coords="398,265,508,293"/>
+<area shape="poly" id="edge81_Node000001_Node000007" title=" " alt="" coords="315,261,399,272,394,274,316,266"/>
+<area shape="rect" id="Node000008" href="$classUpstreamTaggerPoint.html" title=" " alt="" coords="372,317,533,345"/>
+<area shape="poly" id="edge82_Node000001_Node000008" title=" " alt="" coords="272,272,349,302,392,316,387,317,347,307,272,277"/>
+<area shape="rect" id="Node000009" href="$classUpstreamTaggerScoringPoint.html" title="Track crossing of one of the vacuum scoring planes around the UBT." alt="" coords="348,369,557,397"/>
+<area shape="poly" id="edge83_Node000001_Node000009" title=" " alt="" coords="251,277,295,317,349,354,381,369,375,369,347,359,292,321,250,282"/>
+<area shape="rect" id="Node000010" href="$classstrawtubesPoint.html" title=" " alt="" coords="390,421,516,449"/>
+<area shape="poly" id="edge84_Node000001_Node000010" title=" " alt="" coords="242,279,285,344,315,378,349,406,392,426,386,426,347,411,311,382,281,347,240,284"/>
+<area shape="rect" id="Node000011" href="$classvetoPoint.html" title=" " alt="" coords="411,473,494,501"/>
+<area shape="poly" id="edge85_Node000001_Node000011" title=" " alt="" coords="237,280,254,322,277,370,309,418,350,458,379,474,413,484,408,484,377,479,346,463,305,421,272,372,249,324,235,285"/>
 </map>

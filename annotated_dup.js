@@ -54,6 +54,10 @@ var annotated_dup =
     [ "MTCDetector", "namespaceMTCDetector.html", [
       [ "MTCDetector", "classMTCDetector_1_1MTCDetector.html", "classMTCDetector_1_1MTCDetector" ]
     ] ],
+    [ "Pythia8", "namespacePythia8.html", [
+      [ "EvtGenRandom", "classPythia8_1_1EvtGenRandom.html", "classPythia8_1_1EvtGenRandom" ],
+      [ "EvtGenDecays", "classPythia8_1_1EvtGenDecays.html", "classPythia8_1_1EvtGenDecays" ]
+    ] ],
     [ "rpvsusy", "namespacerpvsusy.html", [
       [ "constants", "classrpvsusy_1_1constants.html", "classrpvsusy_1_1constants" ],
       [ "RPVSUSYbranchings", "classrpvsusy_1_1RPVSUSYbranchings.html", "classrpvsusy_1_1RPVSUSYbranchings" ],

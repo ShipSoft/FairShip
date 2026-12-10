@@ -1,5 +1,11 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classrpvsusy_1_1RPVSUSYbranchings.html" title=" " alt="" coords="5,5,211,33"/>
-<area shape="rect" id="Node000001" href="$classrpvsusy_1_1RPVSUSY.html" title=" " alt="" coords="259,5,393,33"/>
-<area shape="poly" id="edge106_Node000000_Node000001" title=" " alt="" coords="226,17,261,19,256,19,226,22"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,84,119,112"/>
+<area shape="rect" id="Node000001" href="$classeventDisplay_1_1DrawTracks.html" title=" " alt="" coords="174,5,358,33"/>
+<area shape="poly" id="edge100_Node000000_Node000001" title=" " alt="" coords="100,74,166,43,206,32,202,35,168,48,103,79"/>
+<area shape="rect" id="Node000002" href="$classeventDisplay_1_1DrawVetoDigi.html" title=" " alt="" coords="167,57,365,85"/>
+<area shape="poly" id="edge101_Node000000_Node000002" title=" " alt="" coords="133,86,169,83,164,85,135,91"/>
+<area shape="rect" id="Node000003" href="$classeventDisplay_1_1EventLoop.html" title=" " alt="" coords="177,109,354,137"/>
+<area shape="poly" id="edge102_Node000000_Node000003" title=" " alt="" coords="134,104,179,111,174,113,134,109"/>
+<area shape="rect" id="Node000004" href="$classeventDisplay_1_1Rulers.html" title=" " alt="" coords="191,161,341,189"/>
+<area shape="poly" id="edge103_Node000000_Node000004" title=" " alt="" coords="103,117,168,146,207,161,202,161,166,151,102,122"/>
 </map>

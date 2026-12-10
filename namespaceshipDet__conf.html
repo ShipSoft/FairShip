@@ -110,7 +110,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a3921412c2afdb11bfbb392eaa2de241a" id="r_a3921412c2afdb11bfbb392eaa2de241a"><td class="memItemLeft" align="right" valign="top">dict[str, Any]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3921412c2afdb11bfbb392eaa2de241a">generate_upstream_tagger_map</a> (rule, ubt_geo)</td></tr>
 <tr class="memitem:a3801fceafab5b1b123396da08cf2651a" id="r_a3801fceafab5b1b123396da08cf2651a"><td class="memItemLeft" align="right" valign="top">None&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3801fceafab5b1b123396da08cf2651a">configure_upstream_tagger</a> (str yaml_file, upstream_tagger, ship_geo)</td></tr>
 <tr class="memitem:a6a846e8b9bb5f7d79395c21c19bb80be" id="r_a6a846e8b9bb5f7d79395c21c19bb80be"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a846e8b9bb5f7d79395c21c19bb80be">_ubt_front_face</a> (ubt_geo)</td></tr>
-<tr class="memitem:a6e3eaea419c04a40644184c1c4bd7ae0" id="r_a6e3eaea419c04a40644184c1c4bd7ae0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e3eaea419c04a40644184c1c4bd7ae0">configure</a> (run, ship_geo, str|None geofile=None)</td></tr>
+<tr class="memitem:a6e3eaea419c04a40644184c1c4bd7ae0" id="r_a6e3eaea419c04a40644184c1c4bd7ae0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e3eaea419c04a40644184c1c4bd7ae0">configure</a> (<a class="el" href="GPL-2_80-or-later_8txt.html#a270e4c5a81c591679922ac2a49b89216">run</a>, ship_geo, str|None geofile=None)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -288,7 +288,7 @@ leave a strip without tiles, a smaller one would stop ConstructGeometry.
 <div class="line"><span class="lineno">  289</span>    }</div>
 <div class="line"><span class="lineno">  290</span>    bounds = {axis: tuple(bound * u.cm <span class="keywordflow">for</span> bound <span class="keywordflow">in</span> ubt_map[<span class="stringliteral">&quot;bounds&quot;</span>][axis]) <span class="keywordflow">for</span> axis <span class="keywordflow">in</span> (<span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;y&quot;</span>)}</div>
 <div class="line"><span class="lineno">  291</span>    <span class="keywordflow">for</span> axis <span class="keywordflow">in</span> (<span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;y&quot;</span>):</div>
-<div class="line"><span class="lineno">  292</span>        <span class="keywordflow">if</span> any(abs(b - e) &gt; tolerance * u.cm <span class="keywordflow">for</span> b, e <span class="keywordflow">in</span> zip(bounds[axis], box[axis])):</div>
+<div class="line"><span class="lineno">  292</span>        <span class="keywordflow">if</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(abs(b - e) &gt; tolerance * u.cm <span class="keywordflow">for</span> b, e <span class="keywordflow">in</span> zip(bounds[axis], box[axis])):</div>
 <div class="line"><span class="lineno">  293</span>            <span class="keywordflow">raise</span> ValueError(</div>
 <div class="line"><span class="lineno">  294</span>                f<span class="stringliteral">&quot;The UBT map bounds in {axis}, {bounds[axis]} cm, differ from the UBT box of the geometry&quot;</span></div>
 <div class="line"><span class="lineno">  295</span>                f<span class="stringliteral">&quot; configuration, {box[axis]} cm&quot;</span></div>
@@ -324,6 +324,7 @@ leave a strip without tiles, a smaller one would stop ConstructGeometry.
 <div class="line"><span class="lineno">  325</span>        <span class="keywordflow">raise</span> ValueError(f<span class="stringliteral">&quot;The UBT regions cover {covered} cm2 of the {area} cm2 map: some of it has no tiles&quot;</span>)</div>
 <div class="line"><span class="lineno">  326</span> </div>
 <div class="line"><span class="lineno">  327</span> </div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a14f7a5fc774783e1a1333a0f555a30ec"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a></div><div class="ttdeci">they could even be mouse clicks or menu items whatever suits your program You should also get your if any</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:113</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

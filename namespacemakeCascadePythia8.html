@@ -107,7 +107,7 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:afa3be98b734761607f1ba1d6e50c0b49" id="r_afa3be98b734761607f1ba1d6e50c0b49"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa3be98b734761607f1ba1d6e50c0b49">nucleus_model</a> (version)</td></tr>
+<tr class="memitem:afa3be98b734761607f1ba1d6e50c0b49" id="r_afa3be98b734761607f1ba1d6e50c0b49"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa3be98b734761607f1ba1d6e50c0b49">nucleus_model</a> (<a class="el" href="GPL-2_80-or-later_8txt.html#afda8d4a41bc3e6e48bb850e03574eca8">version</a>)</td></tr>
 <tr class="memitem:a9859613c6a83ce1e85f79a59f697b7c3" id="r_a9859613c6a83ce1e85f79a59f697b7c3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9859613c6a83ce1e85f79a59f697b7c3">read_pythia8_settings</a> (path)</td></tr>
 <tr class="memitem:ab7cccda0e4cee9f2d3d9c66155b5f6db" id="r_ab7cccda0e4cee9f2d3d9c66155b5f6db"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7cccda0e4cee9f2d3d9c66155b5f6db">kforced_charm</a> (beam_id, nucleon_id, p)</td></tr>
 <tr class="memitem:af1f814013b35e207004361be5cb8684c" id="r_af1f814013b35e207004361be5cb8684c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1f814013b35e207004361be5cb8684c">signal_kfactor</a> (kfactors, beam_id, nucleon_id, p)</td></tr>
@@ -461,7 +461,7 @@ forced production has somewhat different x_F and pT^2 distributions. The normali
 <div class="line"><span class="lineno">  666</span>            pythia.setBeamIDs(beam_id, TARGET_NUCLEONS[i_nucleon])</div>
 <div class="line"><span class="lineno">  667</span>            pythia.setKinematics(px, py, pz, 0.0, 0.0, 0.0)</div>
 <div class="line"><span class="lineno">  668</span>            next_event(pythia)</div>
-<div class="line"><span class="lineno">  669</span>            code = pythia.infoPython().code()</div>
+<div class="line"><span class="lineno">  669</span>            code = pythia.infoPython().<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a>()</div>
 <div class="line"><span class="lineno">  670</span>            <span class="keywordflow">if</span> code == 102:</div>
 <div class="line"><span class="lineno">  671</span>                <span class="comment"># Elastic scattering does not start a new cascade generation: the scattered hadron keeps</span></div>
 <div class="line"><span class="lineno">  672</span>                <span class="comment"># its depth. Depth 1 is then everything the beam proton produces up to and including its</span></div>
@@ -489,6 +489,7 @@ forced production has somewhat different x_F and pT^2 distributions. The normali
 <div class="line"><span class="lineno">  694</span>    print(f<span class="stringliteral">&quot;Output file is {args.output}&quot;</span>)</div>
 <div class="line"><span class="lineno">  695</span> </div>
 <div class="line"><span class="lineno">  696</span> </div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a4500bda60fd970febcfda1cfe47aa0bd"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a></div><div class="ttdeci">b Accompany it with a written valid for at least three to give any third for a charge no more than your cost of physically performing source a complete machine readable copy of the corresponding source code</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00055">GPL-2.0-or-later.txt:55</a></div></div>
 <div class="ttc" id="atest__acts__straw__geometry_8cxx_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="test__acts__straw__geometry_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Definition</b> <a href="test__acts__straw__geometry_8cxx_source.html#l00114">test_acts_straw_geometry.cxx:114</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -713,7 +714,7 @@ Subcollisions stop once the leading hadron is below p_min, which no longer adds 
 <div class="line"><span class="lineno">  275</span>        <span class="keywordflow">else</span>:</div>
 <div class="line"><span class="lineno">  276</span>            <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Pythia8 failed to generate a subcollision for {projectile[0]}&quot;</span>)</div>
 <div class="line"><span class="lineno">  277</span>        <span class="keywordflow">if</span> first_code == 102:</div>
-<div class="line"><span class="lineno">  278</span>            first_code = pythia.infoPython().code()</div>
+<div class="line"><span class="lineno">  278</span>            first_code = pythia.infoPython().<a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a4500bda60fd970febcfda1cfe47aa0bd">code</a>()</div>
 <div class="line"><span class="lineno">  279</span>        n_coll += 1</div>
 <div class="line"><span class="lineno">  280</span>        event = pythia.event</div>
 <div class="line"><span class="lineno">  281</span>        latest = [</div>

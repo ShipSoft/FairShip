@@ -113,7 +113,7 @@ Collaboration diagram for pyFairModule:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afa7e3a718ebb87efbe13ded62e9fc97b" id="r_afa7e3a718ebb87efbe13ded62e9fc97b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa7e3a718ebb87efbe13ded62e9fc97b">pyFairModule</a> (<a class="el" href="pyFairModule_8h.html#ae19630c1f4ca6d5236b30719d9140013">PyObject</a> *self)</td></tr>
 <tr class="memitem:a896c6b402e997076909b9bf5f220de99" id="r_a896c6b402e997076909b9bf5f220de99"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a896c6b402e997076909b9bf5f220de99">~pyFairModule</a> () override=default</td></tr>
-<tr class="memitem:aa2f628ccbddad44fac7c44ce1aacafe1" id="r_aa2f628ccbddad44fac7c44ce1aacafe1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f628ccbddad44fac7c44ce1aacafe1">ConstructGeometry</a> () override</td></tr>
+<tr class="memitem:aa2f628ccbddad44fac7c44ce1aacafe1" id="r_aa2f628ccbddad44fac7c44ce1aacafe1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f628ccbddad44fac7c44ce1aacafe1">ConstructGeometry</a> () override</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -192,7 +192,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void pyFairModule::ConstructGeometry </td>
+          <td class="memname"><a class="el" href="GPL-2_80-or-later_8txt.html#ad7243a7e1e4fa3700063bb11adb57c6b">void</a> pyFairModule::ConstructGeometry </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -239,8 +239,8 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pyFairModule_8cxx_source.html#l00011">11</a> of file <a class="el" href="pyFairModule_8cxx_source.html">pyFairModule.cxx</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   12</span>                             {</div>
-<div class="line"><span class="lineno">   13</span>  std::vector&lt;std::string&gt; names;</div>
-<div class="line"><span class="lineno">   14</span>  names.reserve(fAllSensitiveVolumes.size());</div>
+<div class="line"><span class="lineno">   13</span>  std::vector&lt;std::string&gt; <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#ab1fa124bcd61a057f8aab1035ba99784">names</a>;</div>
+<div class="line"><span class="lineno">   14</span>  <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#ab1fa124bcd61a057f8aab1035ba99784">names</a>.reserve(fAllSensitiveVolumes.size());</div>
 <div class="line"><span class="lineno">   15</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> FairVolume* volume : fAllSensitiveVolumes) {</div>
 <div class="line"><span class="lineno">   16</span>    <span class="keywordflow">if</span> (!volume) {</div>
 <div class="line"><span class="lineno">   17</span>      <span class="keywordflow">continue</span>;</div>
@@ -255,10 +255,11 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   26</span>    <span class="keywordflow">if</span> (pos != std::string::npos &amp;&amp; pos &gt; 1) {</div>
 <div class="line"><span class="lineno">   27</span>      <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#a33cc14130de3283cf2cce7c78b91001f">name</a>.resize(pos);</div>
 <div class="line"><span class="lineno">   28</span>    }</div>
-<div class="line"><span class="lineno">   29</span>    names.push_back(name);</div>
+<div class="line"><span class="lineno">   29</span>    <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#ab1fa124bcd61a057f8aab1035ba99784">names</a>.push_back(name);</div>
 <div class="line"><span class="lineno">   30</span>  }</div>
-<div class="line"><span class="lineno">   31</span>  <span class="keywordflow">return</span> names;</div>
+<div class="line"><span class="lineno">   31</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#ab1fa124bcd61a057f8aab1035ba99784">names</a>;</div>
 <div class="line"><span class="lineno">   32</span>}</div>
+<div class="ttc" id="aGPL-2_80-or-later_8txt_html_ab1fa124bcd61a057f8aab1035ba99784"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#ab1fa124bcd61a057f8aab1035ba99784">names</a></div><div class="ttdeci">alter the names</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:115</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_ad2e89313b1af7c8c6f4c5f89f723635d"><div class="ttname"><a href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">ana_ShipMuon.pos</a></div><div class="ttdeci">pos</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00564">ana_ShipMuon.py:564</a></div></div>
 <div class="ttc" id="anamespacecalo__scoring__plane__pid__example_html_a33cc14130de3283cf2cce7c78b91001f"><div class="ttname"><a href="namespacecalo__scoring__plane__pid__example.html#a33cc14130de3283cf2cce7c78b91001f">calo_scoring_plane_pid_example.name</a></div><div class="ttdeci">name</div><div class="ttdef"><b>Definition</b> <a href="calo__scoring__plane__pid__example_8py_source.html#l00032">calo_scoring_plane_pid_example.py:32</a></div></div>
 </div><!-- fragment -->
