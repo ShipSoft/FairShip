@@ -128,6 +128,7 @@ Bool_t DPPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
   // Pythia indices of the particles stored on the FairShip MCTrack stack.
   // In this implementation the exported chain is:
   //   [Pythia event[1] beam particle, mother meson, dark photon, daughters...]
+  // In QCD mode the mother is the incoming parton instead of a meson.
   // Pythia event[0] is the internal system entry and is not exported.
   std::vector<int>
       dec_chain;  // pythia indices of the particles to be stored on the stack
@@ -231,11 +232,13 @@ Bool_t DPPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
       w = TMath::Exp(-LS / (beta * gam * fctau)) *
           ((fLmax / mm - fLmin / mm) / (beta * gam * fctau));
 
-      // direct mother of the DP
-      im = (Int_t)fPythia->event[i].mother1();
+      // mother of the first copy of the DP: in QCD mode the incoming parton
+      // (the direct mother of the last copy is the previous DP copy); in
+      // pbrem and the meson modes iTopCopyId() == i
+      im = (Int_t)fPythia->event[fPythia->event[i].iTopCopyId()].mother1();
 
       if (!fpbrem && im > 0) {
-        // Meson-production chain: store event[1] (beam nucleon), mother, DP
+        // Meson and QCD chains: store event[1] (beam nucleon), mother, DP
         if (fPythia->event.size() > 1) {
           zN = fPythia->event[1].zProd();
           xN = fPythia->event[1].xProd();
@@ -277,7 +280,7 @@ Bool_t DPPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
             ym * mm + dy, zm * mm, imout, false, em, PythiaTimeToS(tm),
             w);  // convert pythia's (x,y,z[mm], t[mm/c]) to ([cm], [s])
 
-        // mother of the DP is track 1 (the meson)
+        // mother of the DP is track 1 (the meson, or the parton in QCD mode)
         cpg->AddTrack(fDP, px, py, pz, xp * mm + dx, yp * mm + dy, zp * mm, 1,
                       false, e, PythiaTimeToS(tp), w);
         KeepLastTrack();
