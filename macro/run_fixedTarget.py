@@ -307,6 +307,10 @@ if args.max_split_buffer < 1:
     ap.error("--max-split-buffer must be >= 1")
 if args.max_event_size < 1 or args.max_event_size > 2_147_483_647:
     ap.error("--max-event-size must be >= 1 and <= 2_147_483_647")
+# FixedTargetGenerator::Init() also requires the energy to exceed the beam particle mass, but only fails after
+# the geometry is built; catch non-positive (and NaN) energies here
+if not args.beam_energy > 0:
+    ap.error("--beam-energy must be > 0 (total beam energy in GeV, above the beam particle mass)")
 
 if args.max_split_buffer < args.kaon_pion_splits:
     ap.error(
