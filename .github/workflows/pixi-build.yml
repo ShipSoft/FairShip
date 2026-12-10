@@ -76,6 +76,8 @@ jobs:
           path: build/
       - name: Simulation
         run: pixi run --locked ci-sim ${{ matrix.vessel }} ${{ matrix.snd_design }} ${{ matrix.muon_shield }}
+      - name: HNL decay products on the HNL line
+        run: pixi run --locked ci-check-llp-decay
       - name: Overlap check
         run: pixi run --locked ci-overlap-check
       - name: Geometry info
