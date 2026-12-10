@@ -161,6 +161,7 @@ HNLPythia8Generator::~HNLPythia8Generator() {
 Bool_t HNLPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
   Double_t tp, tS, zp, xp, yp, zS, xS, yS, pz, px, py, e, w;
   Double_t tm, zm, xm, ym, pmz, pmx, pmy, em;
+  Double_t dx = 0, dy = 0;  // beam offset, also applied to the decay products
   Int_t im;
   // take HNL decay of Pythia, move it to the SHiP decay region
   // recalculate decay time
@@ -265,7 +266,9 @@ Bool_t HNLPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
       em = fPythia->event[im].e();
       tm = fPythia->event[im].tProd();
       // foresee finite beam size
-      auto [dx, dy] = CalculateBeamOffset(fsmearBeam, fPaintBeam);
+      const auto offset = CalculateBeamOffset(fsmearBeam, fPaintBeam);
+      dx = offset.first;
+      dy = offset.second;
       if (fextFile) {
         // take grand mother particle from input file, to know if primary or
         // secondary production
@@ -297,9 +300,6 @@ Bool_t HNLPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
                       PythiaLengthToCm(zp), 0, false, e, PythiaTimeToS(tp), w);
         KeepLastTrack();
       }
-      // the decay products get the same beam offset as the HNL
-      xS += dx;
-      yS += dy;
       // bookkeep the indices of stored particles
       dec_chain.push_back(im);
       dec_chain.push_back(i);
@@ -361,8 +361,10 @@ Bool_t HNLPythia8Generator::ReadEvent(FairPrimaryGenerator* cpg) {
       im += 1;
     }
     IncrementCounter("hnl_stored_decay_products");
+    // the decay products get the same beam offset as the HNL
     cpg->AddTrack((Int_t)fPythia->event[k].id(), px, py, pz,
-                  PythiaLengthToCm(xS), PythiaLengthToCm(yS),
+                  PythiaLengthToCm(xS) + PythiaLengthToCm(dx),
+                  PythiaLengthToCm(yS) + PythiaLengthToCm(dy),
                   PythiaLengthToCm(zS), im, wanttracking, e, PythiaTimeToS(tS),
                   w);
     KeepLastTrack();
