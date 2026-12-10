@@ -14,6 +14,7 @@ it in future.
 
 ### Added
 
+* The strawtubes can have a support plate between the two straw layers of each view (`strawtubes::SetSupportPlate`, YAML keys `support_plate_thickness` and `support_plate_material`), made of the new carbon-fibre medium `CFRP` in `media.geo`. `run_simScript.py --strawtubes-yaml` selects the strawtube configuration: `strawtubes_config_cfplate.yaml` has the 0.3 mm plate of the design with the layers 2.03 cm apart, and `strawtubes_config_gap.yaml` the same spacing without the plate. The default geometry is unchanged. #1582
 * Some extra fields added to the ACTS `RecoTrack`. These are the smoothed hit positions on the track, track length and extrapolation of the track to the UBT and timing detector planes. The `RecoTrack` class version number has been incremented. #1537
 
 ### Changed
