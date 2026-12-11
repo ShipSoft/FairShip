@@ -9,7 +9,7 @@ import ROOT
 import rootUtils as ut
 import shipRoot_conf
 import shipunit as u
-from mc_truth import find_signal_track, signal_weight
+from mc_truth import descends_from, find_signal_track, signal_weight
 from ShipGeoConfig import load_from_root_file
 
 shipRoot_conf.configure()
@@ -451,23 +451,20 @@ def fitSingleGauss(x: str, ba: float | None = None, be: float | None = None) -> 
 
 
 def match2HNL(p, signal_id) -> bool:
-    matched = False
+    """Whether both tracks of the candidate come from the signal.
+
+    Any descendant counts, Geant tracks included (mc_truth.descends_from): a
+    reconstructed track is matched to the MC track that left most of its hits,
+    which can be a Geant daughter of a decay product, such as the muon of a
+    pion that decays in flight.
+    """
     if signal_id is None:
-        return matched
-    hnlKey = []
-    for t in [p.GetDaughter(0), p.GetDaughter(1)]:
-        mcp = sTree.fitTrack2MC[t]
-        # Walk up the MC mother chain looking for the signal particle.
-        while mcp > -0.5:
-            if mcp >= len(sTree.MCTrack):
-                break
-            if mcp == signal_id:
-                hnlKey.append(mcp)
-                break
-            mcp = sTree.MCTrack[mcp].GetMotherId()
-    if len(hnlKey) == 2 and hnlKey[0] == hnlKey[1]:
-        matched = True
-    return matched
+        return False
+    for t in (p.GetDaughter(0), p.GetDaughter(1)):
+        mcp = int(sTree.fitTrack2MC[t])
+        if mcp != signal_id and not descends_from(sTree.MCTrack, mcp, signal_id):
+            return False
+    return True
 
 
 def makePlots() -> None:
