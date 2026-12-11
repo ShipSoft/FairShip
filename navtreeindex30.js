@@ -1,5 +1,7 @@
 var NAVTREEINDEX30 =
 {
+"shipDigiReco_8py.html":[7,0,13,36],
+"shipDigiReco_8py_source.html":[7,0,13,36],
 "shipPatRec_8py.html":[7,0,13,38],
 "shipPatRec_8py_source.html":[7,0,13,38],
 "shipRoot__conf_8py.html":[7,0,13,39],
@@ -247,7 +249,5 @@ var NAVTREEINDEX30 =
 "structSHiP_1_1ScoringPlane_1_1Plane.html#a8b8b6d696ce227971ffd2cdc094087d4":[5,0,92,12,0,2],
 "structSHiP_1_1ScoringPlane_1_1Plane.html#a8b8b6d696ce227971ffd2cdc094087d4":[6,0,17,11,0,2],
 "structSHiP_1_1ScoringPlane_1_1Plane.html#a90fcf608137d0243ee3b11f57c36a213":[5,0,92,12,0,0],
-"structSHiP_1_1ScoringPlane_1_1Plane.html#a90fcf608137d0243ee3b11f57c36a213":[6,0,17,11,0,0],
-"structSHiP_1_1ScoringPlane_1_1Plane.html#ad7396771aa8fdd06b29f0b3a1a798084":[5,0,92,12,0,7],
-"structSHiP_1_1ScoringPlane_1_1Plane.html#ad7396771aa8fdd06b29f0b3a1a798084":[6,0,17,11,0,7]
+"structSHiP_1_1ScoringPlane_1_1Plane.html#a90fcf608137d0243ee3b11f57c36a213":[6,0,17,11,0,0]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX32 =
 {
+"structTrackBuffer.html#a08c1af66e8d4a52ef7ec9e3dd6680b61":[6,0,106,9],
+"structTrackBuffer.html#a1b007773749006d427fe66ab5ca0d4db":[6,0,106,10],
 "structTrackBuffer.html#a253a2de70fce2a1873c55b56c8b39f2b":[6,0,106,14],
 "structTrackBuffer.html#a2fa4fb48462704230ab5ee31cbafcafe":[6,0,106,12],
 "structTrackBuffer.html#a317fd35294f9d46d109426be6409459d":[6,0,106,11],

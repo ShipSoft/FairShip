@@ -1,5 +1,7 @@
 var NAVTREEINDEX31 =
 {
+"structSHiP_1_1ScoringPlane_1_1Plane.html#ad7396771aa8fdd06b29f0b3a1a798084":[5,0,92,12,0,7],
+"structSHiP_1_1ScoringPlane_1_1Plane.html#ad7396771aa8fdd06b29f0b3a1a798084":[6,0,17,11,0,7],
 "structSHiP_1_1StrawPatRec_1_1Config.html":[5,0,92,8,0],
 "structSHiP_1_1StrawPatRec_1_1Config.html":[6,0,17,7,0],
 "structSHiP_1_1StrawPatRec_1_1Config.html#a02b4bbf7a62e74a882f9c9f1b01c970b":[5,0,92,8,0,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX31 =
 "structShipStack_1_1SplitInfo.html#a9287c7ad0d7f25d9ba073c43d24dc3c7":[6,0,87,0,1],
 "structShipStack_1_1SplitInfo.html#aa045fb170615af06c9f67ed034376e8e":[6,0,87,0,0],
 "structShipStack_1_1SplitInfo.html#acaca417bb0c30793e76fa617b1ef11fc":[6,0,87,0,2],
-"structTrackBuffer.html":[6,0,106],
-"structTrackBuffer.html#a08c1af66e8d4a52ef7ec9e3dd6680b61":[6,0,106,9],
-"structTrackBuffer.html#a1b007773749006d427fe66ab5ca0d4db":[6,0,106,10]
+"structTrackBuffer.html":[6,0,106]
 };

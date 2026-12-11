@@ -112,6 +112,7 @@ Changed</h2>
 <ul>
 <li>The hit lists in <span class="tt">Tracklets</span> and <span class="tt">fitTrack2MC</span> now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537</li>
 <li>The on/off flags of <span class="tt"><a class="el" href="run__fixedTarget_8py.html">run_fixedTarget.py</a></span> and <span class="tt"><a class="el" href="makeCascade_8py.html">makeCascade.py</a></span> that default to off are now plain switches (<span class="tt">store_true</span>), so their <span class="tt">--no-</span> forms (<span class="tt">--no-charm</span>, <span class="tt">--no-G4only</span>, <span class="tt">--no-AddMuonShield</span>, ...) are gone. Leaving the flag out does the same. <span class="tt">--AddHadronAbsorberOnly</span> and <span class="tt">--AddMuonShieldField</span>, which default to on, keep <span class="tt">--no-AddHadronAbsorberOnly</span> and <span class="tt">--no-AddMuonShieldField</span> (#1280).</li>
+<li>With <span class="tt">--MuonBackFromOrigin</span>, <span class="tt">FollowAllParticles()</span> no longer restarts the scored tracks where they left the scoring plane: like the muons, they start again at their production vertex. Starting at the plane is what the default <span class="tt">--MuonBack</span> replay does.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Removed</h2>

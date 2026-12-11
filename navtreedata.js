@@ -245,17 +245,17 @@ var NAVTREEINDEX =
 "functions_vars_l.html",
 "namespaceMuDISGenerator__postProcessing.html#af022bb078db91c9f16ffff36d04e17a5",
 "namespaceana__ShipMuon.html#a6cb7def847a664ce781b48ba74a3e8a6",
-"namespaceeventDisplay.html#a7c3167e80d89f5cc064e4375fd425cc9",
-"namespacehepunit.html#a2fb84f7c2be8f4165dea48763cbb3cc6",
-"namespacemakeDecay.html#a97147c649e3e1cfd894b38f64fd37533",
-"namespacemembers_func_o.html",
-"namespacerunPythia8.html#a5b3558b48027106d182fd3d46514884a",
-"namespacerun__simScript.html#aaf5d00485deac08f339575f5765fb79e",
-"namespaceshipunit.html#a26f1c4c03bf176d569d4498315739e9a",
-"namespacestudy__thinTarget.html#a6251d6d1043367f9b14e723bf107a329",
-"shipPatRec_8py.html",
-"structSHiP_1_1StrawPatRec_1_1Config.html",
-"structTrackBuffer.html#a253a2de70fce2a1873c55b56c8b39f2b"
+"namespaceeventDisplay.html#a7351bf0a49e1e3ac5bbcab13fd0aa4fd",
+"namespacehepunit.html#a2dca37f0cf36ca111f1a76ef7fd2778a",
+"namespacemakeDecay.html#a8718f33cd01d5a873aede1561940be4b",
+"namespacemembers_func_m.html",
+"namespacerunPythia8.html#a527266378c7f0299bad9b3c32d02d15b",
+"namespacerun__simScript.html#aad907b322536b84e4c66abf9dc6a29a9",
+"namespaceshipunit.html#a25e07716509ab76cfae728d2744c6744",
+"namespacestudy__thinTarget.html#a588af3c60967775fb2503be25fcdfab6",
+"shipDigiReco_8py.html",
+"structSHiP_1_1ScoringPlane_1_1Plane.html#ad7396771aa8fdd06b29f0b3a1a798084",
+"structTrackBuffer.html#a08c1af66e8d4a52ef7ec9e3dd6680b61"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

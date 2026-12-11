@@ -141,7 +141,9 @@ var namespaces_dup =
       [ "DIVERGENCE_MARGIN", "namespacecanonicaliseFieldMap.html#a66fbe4aa79e85762d10a11abcc0a2c7e", null ]
     ] ],
     [ "check_muonback_plane", "namespacecheck__muonback__plane.html", [
+      [ "check_from_origin", "namespacecheck__muonback__plane.html#a511c2a01a848732e41191c835efdfb70", null ],
       [ "close", "namespacecheck__muonback__plane.html#a0c90849dbd2e313477de0d28da899464", null ],
+      [ "input_muon_origins", "namespacecheck__muonback__plane.html#aa8b3fec7e7292c2904c904079d3df083", null ],
       [ "input_muons", "namespacecheck__muonback__plane.html#ad8a0e67815b6b34d25a66f136d48efbe", null ],
       [ "main", "namespacecheck__muonback__plane.html#ab54bb1e6c24fc3fe29ca558a8601f370", null ],
       [ "TOL", "namespacecheck__muonback__plane.html#a36d742e5474dc34d7ca7cfe9adb47a14", null ]
