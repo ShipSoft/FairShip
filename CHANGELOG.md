@@ -37,6 +37,7 @@ it in future.
 * `extractNeutrinosAndUpdateWeight.py` writes the beauty neutrino histograms in `run4beauty`, which was copied from the muon script and did nothing.
 * `field/convertNoisyMap.py` works with pandas 3, which removed the `delim_whitespace` argument.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
+* `DPPythia8Generator` and `HNLPythia8Generator` (also used for `--RpvSusy`) shift the decay products by the beam smearing and painting offset, as they already did for the mother and the dark photon or HNL. The products started from the unshifted decay vertex, so they pointed back to the target centre instead of to the stored production point, about 5 cm away with the default 8 mm smearing and 5 cm painting radius.
 
 ## 26.11 - 2026-11-26
 
