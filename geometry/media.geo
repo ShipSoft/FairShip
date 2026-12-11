@@ -2199,6 +2199,11 @@ mylar_linerHe	   -3	1.008 12.01 16. 1. 6. 8. 1.28 4  5  2
    		   0  1  20.  .001
                    0
 
+// Carbon-fibre reinforced polymer (carbon fibre in epoxy), mass fractions H, C, O
+CFRP               3  1.008  12.011  16.  1.  6.  8.  1.6  .025  .87  .105
+                   0  1  20.  .001
+                   0
+
 kapton             -4  14.006  12.011  1.008  16. 7. 6. 1. 8. 1.42 2 22 10 5
                    0  1  20.  .001
                    0

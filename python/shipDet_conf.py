@@ -264,6 +264,10 @@ def configure_strawtubes(yaml_file: str, ship_geo) -> None:
         ship_geo.strawtubes_geo.station_height,
         ship_geo.strawtubes_geo.station_length,
     )
+    strawtubes.SetSupportPlate(
+        ship_geo.strawtubes_geo.get("support_plate_thickness", 0.0),
+        ship_geo.strawtubes_geo.get("support_plate_material", "CFRP"),
+    )
 
     # For digitization
     strawtubes.SetStrawResolution(
@@ -676,7 +680,7 @@ def configure(run, ship_geo, geofile: str | None = None):
     )
 
     configure_strawtubes(
-        os.path.join(os.environ["FAIRSHIP"], "geometry", "strawtubes_config.yaml"),
+        os.path.expandvars(ship_geo.get("strawtubes_yaml", "$FAIRSHIP/geometry/strawtubes_config.yaml")),
         ship_geo,
     )
 
