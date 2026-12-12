@@ -177,13 +177,13 @@ stack drops scored muons without hits, so not every input muon appears.
 <div class="line"><span class="lineno">   89</span>                <span class="keywordflow">continue</span></div>
 <div class="line"><span class="lineno">   90</span>            start = (trk.GetStartX(), trk.GetStartY(), trk.GetStartZ())</div>
 <div class="line"><span class="lineno">   91</span>            mom = (trk.GetPx(), trk.GetPy(), trk.GetPz())</div>
-<div class="line"><span class="lineno">   92</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(</div>
+<div class="line"><span class="lineno">   92</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> any(</div>
 <div class="line"><span class="lineno">   93</span>                pdg == trk.GetPdgCode() <span class="keywordflow">and</span> close(start, origin) <span class="keywordflow">and</span> close(mom, origin_mom)</div>
 <div class="line"><span class="lineno">   94</span>                <span class="keywordflow">for</span> pdg, origin, origin_mom <span class="keywordflow">in</span> origins</div>
 <div class="line"><span class="lineno">   95</span>            ):</div>
 <div class="line"><span class="lineno">   96</span>                failures.append(f<span class="stringliteral">&quot;{where}: replayed muon starts at {start} with p = {mom}, not at an input vertex&quot;</span>)</div>
 <div class="line"><span class="lineno">   97</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">   98</span>            <span class="keywordflow">if</span> <a class="code hl_variable" href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a>(</div>
+<div class="line"><span class="lineno">   98</span>            <span class="keywordflow">if</span> any(</div>
 <div class="line"><span class="lineno">   99</span>                m[<span class="stringliteral">&quot;pdg&quot;</span>] == trk.GetPdgCode() <span class="keywordflow">and</span> close(start, m[<span class="stringliteral">&quot;origin&quot;</span>]) <span class="keywordflow">and</span> close(mom, m[<span class="stringliteral">&quot;origin_mom&quot;</span>])</div>
 <div class="line"><span class="lineno">  100</span>                <span class="keywordflow">for</span> m <span class="keywordflow">in</span> muons</div>
 <div class="line"><span class="lineno">  101</span>            ):</div>
@@ -200,7 +200,6 @@ stack drops scored muons without hits, so not every input muon appears.
 <div class="line"><span class="lineno">  112</span>    <span class="keywordflow">return</span> 0</div>
 <div class="line"><span class="lineno">  113</span> </div>
 <div class="line"><span class="lineno">  114</span> </div>
-<div class="ttc" id="aGPL-2_80-or-later_8txt_html_a14f7a5fc774783e1a1333a0f555a30ec"><div class="ttname"><a href="GPL-2_80-or-later_8txt.html#a14f7a5fc774783e1a1333a0f555a30ec">any</a></div><div class="ttdeci">they could even be mouse clicks or menu items whatever suits your program You should also get your if any</div><div class="ttdef"><b>Definition</b> <a href="GPL-2_80-or-later_8txt_source.html#l00113">GPL-2.0-or-later.txt:113</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
