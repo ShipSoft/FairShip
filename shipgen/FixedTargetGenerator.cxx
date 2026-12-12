@@ -18,7 +18,7 @@
 #include "FairPrimaryGenerator.h"
 #include "HNLPythia8Generator.h"
 #include "MeanMaterialBudget.h"
-#include "Pythia8EvtGenCompat.h"
+#include "Pythia8Plugins/EvtGen.h"
 #include "PythiaUnits.h"
 #include "ShipUnit.h"
 #include "TGeoBBox.h"

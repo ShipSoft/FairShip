@@ -28,7 +28,7 @@ it in future.
 
 ### Fixed
 
-* FairShip builds against EvtGen 3 again. Pythia 8.318's `Pythia8Plugins/EvtGen.h`, used by `FixedTargetGenerator`, only builds against EvtGen 2, so `shipgen/Pythia8EvtGenCompat.h` carries a patched copy until the pythia8 package has the fix.
+* FairShip builds against EvtGen 3 again. Pythia 8.318's `Pythia8Plugins/EvtGen.h`, used by `FixedTargetGenerator`, only builds against EvtGen 2; conda-forge's pythia8 8.318 has the fix from build 2 on.
 * The EventCalc, HNL and dark-photon generators now always store their LLP and its decay products in `MCTrack`. Before, the stack treated decay products like secondaries, and the default 100 MeV kinetic-energy cut dropped the soft ones, so about 1% of EventCalc mupi events (HNL, m = 1 GeV) had no muon or no pion. New `ShipStack::KeepTrack()` marks a track to be stored whatever the cuts. #797
 * `hnl.py`, `rpvsusy.py` and `darkphoton.py` take the reduced Planck constant, the speed of light and the fine-structure constant from `scipy.constants` instead of writing them out. `darkphoton.py` used alpha = 1/137, so the dark-photon widths and the proton bremsstrahlung rate change by 2.6e-4; the HNL and RPV lifetimes change by 4e-8 (from the CODATA 2010 value of hbar).
 * `pythia8darkphoton_conf.py` compares the dark-photon mass with the meson masses of Pythia8, which decays the mesons, instead of masses written into the file. `proton_bremsstrahlung.py` and `runPythia8.py` take the proton mass from `TDatabasePDG`, and `proton_bremsstrahlung.py` treats 400 GeV as the beam momentum, as the generators do, instead of the beam energy.

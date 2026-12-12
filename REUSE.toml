@@ -16,10 +16,3 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "CERN for the benefit of the SHiP Collaboration"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
-
-# Patched copy of Pythia8Plugins/EvtGen.h from PYTHIA 8.318 (GPL-2.0-or-later)
-[[annotations]]
-path = "shipgen/Pythia8EvtGenCompat.h"
-precedence = "override"
-SPDX-FileCopyrightText = "2026 Torbjorn Sjostrand"
-SPDX-License-Identifier = "GPL-2.0-or-later"

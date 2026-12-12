@@ -2,7 +2,7 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
@@ -223,7 +223,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py313hd42f317_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyside6-6.12.0-py313hd9d88b3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_101.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_102.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.18-hf47f18c_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.3-py313h2af15c8_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyzmq-27.3.0-py312h8a5ba0d_1.conda
@@ -658,7 +658,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyrsistent-0.20.0-py313h995f894_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyside6-6.12.0-py313hd9d88b3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_101.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_102.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.18-hf47f18c_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-librt-0.17.0-py313hd42f317_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.3-py313h2af15c8_4.conda
@@ -955,7 +955,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/ast-serialize?source=compressed-mapping
+  - pkg:pypi/ast-serialize?source=hash-mapping
   run_exports: {}
   size: 1154166
   timestamp: 1792226506979
@@ -4134,7 +4134,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/mypy?source=compressed-mapping
+  - pkg:pypi/mypy?source=hash-mapping
   run_exports: {}
   size: 23681225
   timestamp: 1793240105430
@@ -4524,31 +4524,30 @@ packages:
   run_exports: {}
   size: 14171790
   timestamp: 1795203723222
-- conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_101.conda
-  sha256: 77588616e87dc3ec06c0fce2fb5f43b2c36aec6687153cf098cad248f58af3c8
-  md5: 82bbdabc6163896a7bb565d6d462c2ae
+- conda: https://conda.anaconda.org/conda-forge/linux-64/pythia8-8.318-py313h9906db9_102.conda
+  sha256: 1f1aee530913dcc3316a3a8526b87f95fcbd4809a371301064e9c16762ed60db
+  md5: 16f48705afdfc4d2ad5577818ec1eb40
   depends:
   - python
   - fastjet-cxx-devel
   - zlib
-  - _x86_64-microarch-level >=1
-  - libstdcxx >=15
-  - libgcc >=15
   - __glibc >=2.17,<3.0.a0
-  - hepmc3 >=3.3.1,<3.4.0a0
+  - libgcc >=15
+  - libstdcxx >=15
+  - _x86_64-microarch-level >=1
+  - lhapdf >=6.5.6,<6.6.0a0
   - python_abi 3.13.* *_cp313
   - fastjet-cxx >=3.5.3,<3.6.0a0
-  - libzlib >=1.3.2,<2.0a0
+  - hepmc3 >=3.3.1,<3.4.0a0
   - hepmc2 >=2.6.11,<2.7.0a0
-  - lhapdf >=6.5.6,<6.6.0a0
+  - libzlib >=1.3.2,<2.0a0
   license: GPL-2.0-only
-  license_family: GPL
   purls: []
   run_exports:
     weak:
     - pythia8 >=8.318,<8.319.0a0
-  size: 29881556
-  timestamp: 1796054668441
+  size: 29880686
+  timestamp: 1797060037321
 - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.18-hf47f18c_101_cp313.conda
   build_number: 101
   sha256: 476704d22ff735761f426b342a746f006b227393e3540a384140282f8b7298a4
@@ -5098,7 +5097,7 @@ packages:
   license: BSD-2-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/wrapt?source=compressed-mapping
+  - pkg:pypi/wrapt?source=hash-mapping
   run_exports: {}
   size: 156433
   timestamp: 1793358801185
@@ -6083,7 +6082,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/entrypoints?source=compressed-mapping
+  - pkg:pypi/entrypoints?source=hash-mapping
   run_exports: {}
   size: 13149
   timestamp: 1792090726764
@@ -6653,7 +6652,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jsonschema?source=hash-mapping
+  - pkg:pypi/jsonschema?source=compressed-mapping
   run_exports: {}
   size: 82084
   timestamp: 1787579299493
@@ -7125,7 +7124,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/nbclient?source=hash-mapping
+  - pkg:pypi/nbclient?source=compressed-mapping
   run_exports: {}
   size: 29971
   timestamp: 1788212974885
@@ -7172,7 +7171,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/nbformat?source=compressed-mapping
+  - pkg:pypi/nbformat?source=hash-mapping
   run_exports: {}
   size: 107750
   timestamp: 1787133512599
@@ -7582,7 +7581,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/fastjsonschema?source=hash-mapping
+  - pkg:pypi/fastjsonschema?source=compressed-mapping
   run_exports: {}
   size: 257481
   timestamp: 1793637414172
@@ -8088,7 +8087,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/websocket-client?source=compressed-mapping
+  - pkg:pypi/websocket-client?source=hash-mapping
   run_exports: {}
   size: 78254
   timestamp: 1788531123810
