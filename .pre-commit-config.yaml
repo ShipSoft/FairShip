@@ -45,19 +45,19 @@ repos:
         language: system
         entry: clang-format -i
         types_or: [c++, c, cuda]
-        exclude: LinkDef.h|shipgen/Pythia8EvtGenCompat.h
+        exclude: LinkDef.h
       - id: cpplint
         name: cpplint
         language: system
         entry: cpplint
         types: [c++]
-        exclude: LinkDef.h|shipgen/Pythia8EvtGenCompat.h
+        exclude: LinkDef.h
       - id: codespell
         name: codespell
         language: system
         entry: codespell
         types: [text]
-        exclude: ^pixi\.lock$|^shipgen/Pythia8EvtGenCompat\.h$
+        exclude: ^pixi\.lock$
       - id: pyupgrade
         name: pyupgrade
         language: system
