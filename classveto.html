@@ -430,16 +430,16 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  408</span>  <span class="keywordtype">double</span> z1_x_thickness_2 =</div>
 <div class="line"><span class="lineno">  409</span>      <a class="code hl_function" href="#ad4fc534ea8b0bcef379f40e3f87f38c1">wx</a>(z1 + cell_thickness_z) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  410</span> </div>
-<div class="line"><span class="lineno">  411</span>  <span class="keywordtype">double</span> z1_x1_Step = (z1_x_thickness_1 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a> * rib_thickness) / (nx + 1);</div>
-<div class="line"><span class="lineno">  412</span>  <span class="keywordtype">double</span> z1_x2_Step = (z1_x_thickness_2 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a> * rib_thickness) / (nx + 1);</div>
+<div class="line"><span class="lineno">  411</span>  <span class="keywordtype">double</span> z1_x1_Step = (z1_x_thickness_1 - nx * rib_thickness) / (nx + 1);</div>
+<div class="line"><span class="lineno">  412</span>  <span class="keywordtype">double</span> z1_x2_Step = (z1_x_thickness_2 - nx * rib_thickness) / (nx + 1);</div>
 <div class="line"><span class="lineno">  413</span> </div>
 <div class="line"><span class="lineno">  414</span>  <span class="keywordtype">double</span> z1_y_thickness_1 =</div>
 <div class="line"><span class="lineno">  415</span>      <a class="code hl_function" href="#a640ca9ef4299a581706070003a0e4c7c">wy</a>(z1 + rib_thickness) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  416</span>  <span class="keywordtype">double</span> z1_y_thickness_2 =</div>
 <div class="line"><span class="lineno">  417</span>      <a class="code hl_function" href="#a640ca9ef4299a581706070003a0e4c7c">wy</a>(z1 + cell_thickness_z) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  418</span> </div>
-<div class="line"><span class="lineno">  419</span>  <span class="keywordtype">double</span> z1_y1_Step = (z1_y_thickness_1 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a> * rib_thickness) / (ny + 1);</div>
-<div class="line"><span class="lineno">  420</span>  <span class="keywordtype">double</span> z1_y2_Step = (z1_y_thickness_2 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a> * rib_thickness) / (ny + 1);</div>
+<div class="line"><span class="lineno">  419</span>  <span class="keywordtype">double</span> z1_y1_Step = (z1_y_thickness_1 - ny * rib_thickness) / (ny + 1);</div>
+<div class="line"><span class="lineno">  420</span>  <span class="keywordtype">double</span> z1_y2_Step = (z1_y_thickness_2 - ny * rib_thickness) / (ny + 1);</div>
 <div class="line"><span class="lineno">  421</span> </div>
 <div class="line"><span class="lineno">  422</span>  <span class="keywordtype">double</span> z1_x1, z1_x2, z1_y1, z1_y2;</div>
 <div class="line"><span class="lineno">  423</span> </div>
@@ -449,7 +449,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  427</span>  z1_y1 = z1_y_thickness_1 / 2 - lisc_thickness_start;</div>
 <div class="line"><span class="lineno">  428</span>  z1_y2 = z1_y_thickness_2 / 2 - lisc_thickness_end;</div>
 <div class="line"><span class="lineno">  429</span> </div>
-<div class="line"><span class="lineno">  430</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a>; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
+<div class="line"><span class="lineno">  430</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; nx; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
 <div class="line"><span class="lineno">  431</span>    z1_x1 = z1_x1 - z1_x1_Step;</div>
 <div class="line"><span class="lineno">  432</span>    z1_x2 = z1_x2 - z1_x2_Step;</div>
 <div class="line"><span class="lineno">  433</span> </div>
@@ -471,7 +471,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  449</span>  z1_x1 = z1_x_thickness_1 / 2 - lisc_thickness_start;</div>
 <div class="line"><span class="lineno">  450</span>  z1_x2 = z1_x_thickness_2 / 2 - lisc_thickness_end;</div>
 <div class="line"><span class="lineno">  451</span> </div>
-<div class="line"><span class="lineno">  452</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a>; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
+<div class="line"><span class="lineno">  452</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; ny; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
 <div class="line"><span class="lineno">  453</span>    z1_y1 = z1_y1 - z1_y1_Step;</div>
 <div class="line"><span class="lineno">  454</span>    z1_y2 = z1_y2 - z1_y2_Step;</div>
 <div class="line"><span class="lineno">  455</span> </div>
@@ -538,16 +538,16 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  519</span>    <span class="keywordtype">double</span> zi_x_thickness_2 =</div>
 <div class="line"><span class="lineno">  520</span>        <a class="code hl_function" href="#ad4fc534ea8b0bcef379f40e3f87f38c1">wx</a>(zi + cell_thickness_z) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  521</span> </div>
-<div class="line"><span class="lineno">  522</span>    <span class="keywordtype">double</span> zi_x1_Step = (zi_x_thickness_1 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a> * rib_thickness) / (nx + 1);</div>
-<div class="line"><span class="lineno">  523</span>    <span class="keywordtype">double</span> zi_x2_Step = (zi_x_thickness_2 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a> * rib_thickness) / (nx + 1);</div>
+<div class="line"><span class="lineno">  522</span>    <span class="keywordtype">double</span> zi_x1_Step = (zi_x_thickness_1 - nx * rib_thickness) / (nx + 1);</div>
+<div class="line"><span class="lineno">  523</span>    <span class="keywordtype">double</span> zi_x2_Step = (zi_x_thickness_2 - nx * rib_thickness) / (nx + 1);</div>
 <div class="line"><span class="lineno">  524</span> </div>
 <div class="line"><span class="lineno">  525</span>    <span class="keywordtype">double</span> zi_y_thickness_1 =</div>
 <div class="line"><span class="lineno">  526</span>        <a class="code hl_function" href="#a640ca9ef4299a581706070003a0e4c7c">wy</a>(zi + rib_thickness) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  527</span>    <span class="keywordtype">double</span> zi_y_thickness_2 =</div>
 <div class="line"><span class="lineno">  528</span>        <a class="code hl_function" href="#a640ca9ef4299a581706070003a0e4c7c">wy</a>(zi + cell_thickness_z) + 2 * (wall_thickness + lisc_thickness_start);</div>
 <div class="line"><span class="lineno">  529</span> </div>
-<div class="line"><span class="lineno">  530</span>    <span class="keywordtype">double</span> zi_y1_Step = (zi_y_thickness_1 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a> * rib_thickness) / (ny + 1);</div>
-<div class="line"><span class="lineno">  531</span>    <span class="keywordtype">double</span> zi_y2_Step = (zi_y_thickness_2 - <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a> * rib_thickness) / (ny + 1);</div>
+<div class="line"><span class="lineno">  530</span>    <span class="keywordtype">double</span> zi_y1_Step = (zi_y_thickness_1 - ny * rib_thickness) / (ny + 1);</div>
+<div class="line"><span class="lineno">  531</span>    <span class="keywordtype">double</span> zi_y2_Step = (zi_y_thickness_2 - ny * rib_thickness) / (ny + 1);</div>
 <div class="line"><span class="lineno">  532</span> </div>
 <div class="line"><span class="lineno">  533</span>    <span class="keywordtype">double</span> zi_x1, zi_x2, zi_y1, zi_y2;</div>
 <div class="line"><span class="lineno">  534</span> </div>
@@ -585,7 +585,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  566</span>                  <span class="keyword">new</span> TGeoCombiTrans(-zi_x1, -(zi_y1 - zi_y1_Step), tZ,</div>
 <div class="line"><span class="lineno">  567</span>                                     <span class="keyword">new</span> TGeoRotation(<span class="stringliteral">&quot;r&quot;</span>, 0, 0, 180)));</div>
 <div class="line"><span class="lineno">  568</span> </div>
-<div class="line"><span class="lineno">  569</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a>; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
+<div class="line"><span class="lineno">  569</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; ny; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
 <div class="line"><span class="lineno">  570</span>      zi_y1 = zi_y1 - zi_y1_Step;</div>
 <div class="line"><span class="lineno">  571</span>      zi_y2 = zi_y2 - zi_y2_Step;</div>
 <div class="line"><span class="lineno">  572</span> </div>
@@ -657,7 +657,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  638</span>                  <span class="keyword">new</span> TGeoCombiTrans(-(zi_x1 - zi_x1_Step), -zi_y1, tZ,</div>
 <div class="line"><span class="lineno">  639</span>                                     <span class="keyword">new</span> TGeoRotation(<span class="stringliteral">&quot;r&quot;</span>, 0, 0, 180)));</div>
 <div class="line"><span class="lineno">  640</span> </div>
-<div class="line"><span class="lineno">  641</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a>; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
+<div class="line"><span class="lineno">  641</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; nx; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>++) {</div>
 <div class="line"><span class="lineno">  642</span>      zi_x1 = zi_x1 - zi_x1_Step;</div>
 <div class="line"><span class="lineno">  643</span>      zi_x2 = zi_x2 - zi_x2_Step;</div>
 <div class="line"><span class="lineno">  644</span> </div>
@@ -703,8 +703,6 @@ Additional Inherited Members</h2></td></tr>
 <div class="ttc" id="aclassveto_html_ad4fc534ea8b0bcef379f40e3f87f38c1"><div class="ttname"><a href="#ad4fc534ea8b0bcef379f40e3f87f38c1">veto::wx</a></div><div class="ttdeci">double wx(double z)</div><div class="ttdoc">slope along the width (x)</div><div class="ttdef"><b>Definition</b> <a href="veto_8cxx_source.html#l00151">veto.cxx:151</a></div></div>
 <div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00108">ShipAna.py:108</a></div></div>
 <div class="ttc" id="anamespacecalo__scoring__plane__pid__example_html_a33cc14130de3283cf2cce7c78b91001f"><div class="ttname"><a href="namespacecalo__scoring__plane__pid__example.html#a33cc14130de3283cf2cce7c78b91001f">calo_scoring_plane_pid_example.name</a></div><div class="ttdeci">name</div><div class="ttdef"><b>Definition</b> <a href="calo__scoring__plane__pid__example_8py_source.html#l00032">calo_scoring_plane_pid_example.py:32</a></div></div>
-<div class="ttc" id="anamespacestudy__muMSC_html_a235aad16d3c1f1d4e8af0c3f536aa482"><div class="ttname"><a href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">study_muMSC.nx</a></div><div class="ttdeci">nx</div><div class="ttdef"><b>Definition</b> <a href="study__muMSC_8py_source.html#l00150">study_muMSC.py:150</a></div></div>
-<div class="ttc" id="anamespacestudy__muMSC_html_a6b14755453040cb3f775690620e2211e"><div class="ttname"><a href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">study_muMSC.ny</a></div><div class="ttdeci">ny</div><div class="ttdef"><b>Definition</b> <a href="study__muMSC_8py_source.html#l00150">study_muMSC.py:150</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1642,8 +1640,8 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  692</span>  TString nameLiSc = <span class="stringliteral">&quot;VetoLiSc&quot;</span>;</div>
 <div class="line"><span class="lineno">  693</span>  TGeoVolumeAssembly* lisc = <span class="keyword">new</span> TGeoVolumeAssembly(nameLiSc);</div>
 <div class="line"><span class="lineno">  694</span> </div>
-<div class="line"><span class="lineno">  695</span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacestudy__muMSC.html#a235aad16d3c1f1d4e8af0c3f536aa482">nx</a> = 2;  <span class="comment">// number of Longitudinal ribs on X</span></div>
-<div class="line"><span class="lineno">  696</span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacestudy__muMSC.html#a6b14755453040cb3f775690620e2211e">ny</a> = 3;  <span class="comment">// number of Longitudinal ribs on Y</span></div>
+<div class="line"><span class="lineno">  695</span>  <span class="keywordtype">int</span> nx = 2;  <span class="comment">// number of Longitudinal ribs on X</span></div>
+<div class="line"><span class="lineno">  696</span>  <span class="keywordtype">int</span> ny = 3;  <span class="comment">// number of Longitudinal ribs on Y</span></div>
 <div class="line"><span class="lineno">  697</span> </div>
 <div class="line"><span class="lineno">  698</span>  <span class="keywordtype">double</span> wall_thickness = <a class="code hl_variable" href="#ab5b2a57ab78e8faf307971f155d96fd6">f_InnerSupportThickness</a>;</div>
 <div class="line"><span class="lineno">  699</span>  <span class="keywordtype">double</span> lisc_thickness = <a class="code hl_variable" href="#a815212dc35b35ef1745d8063bc728f73">f_VetoThickness</a>;</div>

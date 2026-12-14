@@ -199,19 +199,12 @@ var hierarchy =
     [ "MuGeoProcessor::MuonWeights", "structMuGeoProcessor_1_1MuonWeights.html", null ],
     [ "NamedTuple", null, [
       [ "makeCascadePythia8.NucleusModel", "classmakeCascadePythia8_1_1NucleusModel.html", null ],
-      [ "makeCascadePythia8.SignalConfig", "classmakeCascadePythia8_1_1SignalConfig.html", null ],
-      [ "study_GammaConv.Setup", "classstudy__GammaConv_1_1Setup.html", null ],
-      [ "study_muMSC.Setup", "classstudy__muMSC_1_1Setup.html", null ]
+      [ "makeCascadePythia8.SignalConfig", "classmakeCascadePythia8_1_1SignalConfig.html", null ]
     ] ],
     [ "ParticleGunParticle", "structParticleGunParticle.html", null ],
     [ "SHiP::PatRecHit", "structSHiP_1_1PatRecHit.html", null ],
     [ "caloScoringPlanePID.PIDModel", "classcaloScoringPlanePID_1_1PIDModel.html", null ],
     [ "SHiP::ScoringPlane&lt; PointType &gt;::Plane", "structSHiP_1_1ScoringPlane_1_1Plane.html", null ],
-    [ "ROOT.pyFairModule", null, [
-      [ "study_GammaConv.Block", "classstudy__GammaConv_1_1Block.html", null ],
-      [ "study_muMSC.Block", "classstudy__muMSC_1_1Block.html", null ],
-      [ "study_thinTarget.Block", "classstudy__thinTarget_1_1Block.html", null ]
-    ] ],
     [ "makeCascadePythia8.PythiaFactory", "classmakeCascadePythia8_1_1PythiaFactory.html", null ],
     [ "UpstreamTagger::Region", "structUpstreamTagger_1_1Region.html", null ],
     [ "Pythia8::RndmEngine", null, [

@@ -502,7 +502,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  893</span>  Double_t zLocPlane = zLoc;</div>
 <div class="line"><span class="lineno">  894</span> </div>
 <div class="line"><span class="lineno">  895</span>  <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a7be0ddff85460bb24c31c0369cc9dd57">fCylindricalPlane</a>) {</div>
-<div class="line"><span class="lineno">  896</span>    TGeoVolume* <a class="code hl_variable" href="namespacestudy__GammaConv.html#a3e1144f0a516f56c4b359927d9e3fe9c">sensPlane</a> =</div>
+<div class="line"><span class="lineno">  896</span>    TGeoVolume* sensPlane =</div>
 <div class="line"><span class="lineno">  897</span>        gGeoManager-&gt;MakeBox(shapename_prefix + <a class="code hl_variable" href="#abad68307a244613567d1fc695117984f">fVetoName</a> + <span class="stringliteral">&quot;_box&quot;</span>, vac,</div>
 <div class="line"><span class="lineno">  898</span>                             3.56 * <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> - 1. * <a class="code hl_variable" href="exitHadronAbsorber_8cxx.html#a644590da60ab4efe07fbda3a260e5407">mm</a>, 1.7 * <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> - 1. * <a class="code hl_variable" href="exitHadronAbsorber_8cxx.html#a644590da60ab4efe07fbda3a260e5407">mm</a>, 1. * <a class="code hl_variable" href="exitHadronAbsorber_8cxx.html#a644590da60ab4efe07fbda3a260e5407">mm</a>);</div>
 <div class="line"><span class="lineno">  899</span>    std::cout &lt;&lt; this-&gt;GetName()</div>
@@ -522,10 +522,10 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  913</span>      zLocPlane = global[2];</div>
 <div class="line"><span class="lineno">  914</span>      xLocPlane = global[0];</div>
 <div class="line"><span class="lineno">  915</span>    }</div>
-<div class="line"><span class="lineno">  916</span>    <a class="code hl_variable" href="namespacestudy__GammaConv.html#a3e1144f0a516f56c4b359927d9e3fe9c">sensPlane</a>-&gt;SetLineColor(kBlue - 10);</div>
+<div class="line"><span class="lineno">  916</span>    sensPlane-&gt;SetLineColor(kBlue - 10);</div>
 <div class="line"><span class="lineno">  917</span>    nav-&gt;GetCurrentNode()-&gt;GetVolume()-&gt;AddNode(</div>
 <div class="line"><span class="lineno">  918</span>        sensPlane, 1, <span class="keyword">new</span> TGeoTranslation(xLocPlane, yLocPlane, zLocPlane));</div>
-<div class="line"><span class="lineno">  919</span>    <a class="code hl_variable" href="#a0de1289f9798f6b4bdcbeb95d9a4d027">fPlaneVolName</a> = <a class="code hl_variable" href="namespacestudy__GammaConv.html#a3e1144f0a516f56c4b359927d9e3fe9c">sensPlane</a>-&gt;GetName();</div>
+<div class="line"><span class="lineno">  919</span>    <a class="code hl_variable" href="#a0de1289f9798f6b4bdcbeb95d9a4d027">fPlaneVolName</a> = sensPlane-&gt;GetName();</div>
 <div class="line"><span class="lineno">  920</span>    AddSensitiveVolume(sensPlane);</div>
 <div class="line"><span class="lineno">  921</span>  } <span class="keywordflow">else</span> {  <span class="comment">// add cylindrical sensPlane</span></div>
 <div class="line"><span class="lineno">  922</span>    TGeoVolume* sensPlaneCyl =</div>
@@ -559,7 +559,6 @@ Additional Inherited Members</h2></td></tr>
 <div class="ttc" id="aexitHadronAbsorber_8cxx_html_a644590da60ab4efe07fbda3a260e5407"><div class="ttname"><a href="exitHadronAbsorber_8cxx.html#a644590da60ab4efe07fbda3a260e5407">mm</a></div><div class="ttdeci">constexpr double mm</div><div class="ttdef"><b>Definition</b> <a href="ShipUnit_8h_source.html#l00025">ShipUnit.h:25</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_aca3f5e85758a67e98544d3bd0d4cb8ce"><div class="ttname"><a href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">ana_ShipMuon.local</a></div><div class="ttdeci">bool local</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00013">ana_ShipMuon.py:13</a></div></div>
 <div class="ttc" id="anamespacemakeCascade_html_a14cea4d78b73e5ff8a7eefb813be9886"><div class="ttname"><a href="namespacemakeCascade.html#a14cea4d78b73e5ff8a7eefb813be9886">makeCascade.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="makeCascade_8py_source.html#l00458">makeCascade.py:458</a></div></div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_a3e1144f0a516f56c4b359927d9e3fe9c"><div class="ttname"><a href="namespacestudy__GammaConv.html#a3e1144f0a516f56c4b359927d9e3fe9c">study_GammaConv.sensPlane</a></div><div class="ttdeci">sensPlane</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00112">study_GammaConv.py:112</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1903,7 +1902,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"><span class="lineno">  354</span>  <span class="keyword">const</span> Double_t tPre = pre-&gt;GetGlobalTime() / CLHEP::s;</div>
 <div class="line"><span class="lineno">  355</span>  <span class="keyword">const</span> Double_t tPost = post-&gt;GetGlobalTime() / CLHEP::s;</div>
 <div class="line"><span class="lineno">  356</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="#a628f6439716f26f9b0c25252b1f3524f">fIntermediateNsplits</a>; ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
-<div class="line"><span class="lineno">  357</span>    <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacestudy__GammaConv.html#a6178e60a012f4ac198fff3a25fb91f78">s</a> =</div>
+<div class="line"><span class="lineno">  357</span>    <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">s</a> =</div>
 <div class="line"><span class="lineno">  358</span>        -lambda_decay * std::log(1.0 - G4UniformRand() * P_decay);</div>
 <div class="line"><span class="lineno">  359</span>    <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a> = std::clamp(s / delta_s, 0.0, 1.0);</div>
 <div class="line"><span class="lineno">  360</span>    <span class="keyword">const</span> G4ThreeVector <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a> = xPre + <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a> * (xPost - xPre);</div>
@@ -1945,9 +1944,9 @@ Additional Inherited Members</h2></td></tr>
 <div class="ttc" id="aclassexitHadronAbsorber_html_a8ca5c690f39fe96bdddd7a2e84235c1b"><div class="ttname"><a href="#a8ca5c690f39fe96bdddd7a2e84235c1b">exitHadronAbsorber::kShowerSafetyFactor</a></div><div class="ttdeci">static constexpr std::size_t kShowerSafetyFactor</div><div class="ttdef"><b>Definition</b> <a href="exitHadronAbsorber_8h_source.html#l00054">exitHadronAbsorber.h:54</a></div></div>
 <div class="ttc" id="anamespaceadd__noise__to__field_html_a96cf5cc2cc008d7422009cb2ad93cb51"><div class="ttname"><a href="namespaceadd__noise__to__field.html#a96cf5cc2cc008d7422009cb2ad93cb51">add_noise_to_field.step</a></div><div class="ttdeci">step</div><div class="ttdef"><b>Definition</b> <a href="add__noise__to__field_8py_source.html#l00082">add_noise_to_field.py:82</a></div></div>
 <div class="ttc" id="anamespacecalo__scoring__plane__pid__example_html_acbae59de564979e119cfd20a3285a787"><div class="ttname"><a href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">calo_scoring_plane_pid_example.f</a></div><div class="ttdeci">f</div><div class="ttdef"><b>Definition</b> <a href="calo__scoring__plane__pid__example_8py_source.html#l00024">calo_scoring_plane_pid_example.py:24</a></div></div>
+<div class="ttc" id="anamespacehepunit_html_ac9062d1123b156eab3ea7d75bfee42ce"><div class="ttname"><a href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">hepunit.s</a></div><div class="ttdeci">float s</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00097">hepunit.py:97</a></div></div>
 <div class="ttc" id="anamespacemakeCascadePythia8_html_a6ce03a4ad799da04993110e6c76ed006"><div class="ttname"><a href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">makeCascadePythia8.mass</a></div><div class="ttdeci">mass(pdg_id)</div><div class="ttdef"><b>Definition</b> <a href="makeCascadePythia8_8py_source.html#l00197">makeCascadePythia8.py:197</a></div></div>
 <div class="ttc" id="anamespacerun__simScript_html_a51f8d075e114482748afb54eb1de165e"><div class="ttname"><a href="namespacerun__simScript.html#a51f8d075e114482748afb54eb1de165e">run_simScript.isNew</a></div><div class="ttdeci">isNew</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00970">run_simScript.py:970</a></div></div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_a6178e60a012f4ac198fff3a25fb91f78"><div class="ttname"><a href="namespacestudy__GammaConv.html#a6178e60a012f4ac198fff3a25fb91f78">study_GammaConv.s</a></div><div class="ttdeci">s</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00041">study_GammaConv.py:41</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

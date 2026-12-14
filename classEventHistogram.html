@@ -873,12 +873,12 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  218</span>  TH1D* <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a> = <a class="code hl_function" href="#a38be3295ae01cd277b14b155bc3ebc3f">MakePerEvent</a>(name, <span class="stringliteral">&quot;_neff&quot;</span>);</div>
 <div class="line"><span class="lineno">  219</span>  <span class="keyword">const</span> TArrayD&amp; sumw2 = *<a class="code hl_variable" href="#a7088e9af7d655627c7c52465db328133">fSum</a>-&gt;GetSumw2();</div>
 <div class="line"><span class="lineno">  220</span>  <span class="keywordflow">for</span> (Int_t b = 0; b &lt;= <a class="code hl_variable" href="#a7088e9af7d655627c7c52465db328133">fSum</a>-&gt;GetNbinsX() + 1; ++b) {</div>
-<div class="line"><span class="lineno">  221</span>    <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacestudy__GammaConv.html#a6178e60a012f4ac198fff3a25fb91f78">s</a> = <a class="code hl_variable" href="#a7088e9af7d655627c7c52465db328133">fSum</a>-&gt;GetBinContent(b);</div>
+<div class="line"><span class="lineno">  221</span>    <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">s</a> = <a class="code hl_variable" href="#a7088e9af7d655627c7c52465db328133">fSum</a>-&gt;GetBinContent(b);</div>
 <div class="line"><span class="lineno">  222</span>    <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>-&gt;SetBinContent(b, sumw2[b] &gt; 0 ? s * s / sumw2[b] : 0.);</div>
 <div class="line"><span class="lineno">  223</span>  }</div>
 <div class="line"><span class="lineno">  224</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>;</div>
 <div class="line"><span class="lineno">  225</span>}</div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_a6178e60a012f4ac198fff3a25fb91f78"><div class="ttname"><a href="namespacestudy__GammaConv.html#a6178e60a012f4ac198fff3a25fb91f78">study_GammaConv.s</a></div><div class="ttdeci">s</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00041">study_GammaConv.py:41</a></div></div>
+<div class="ttc" id="anamespacehepunit_html_ac9062d1123b156eab3ea7d75bfee42ce"><div class="ttname"><a href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">hepunit.s</a></div><div class="ttdeci">float s</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00097">hepunit.py:97</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

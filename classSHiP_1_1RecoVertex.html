@@ -299,9 +299,9 @@ Private Attributes</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="RecoVertex_8cxx_source.html#l00027">27</a> of file <a class="el" href="RecoVertex_8cxx_source.html">RecoVertex.cxx</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   28</span>                                                                           {</div>
 <div class="line"><span class="lineno">   29</span>  <a class="code hl_variable" href="#a9c156a8383d9c5b3b468aaa2a264993e">m_trackIds</a>.push_back(trackId);</div>
-<div class="line"><span class="lineno">   30</span>  <a class="code hl_variable" href="#a9092203bbfbfc94346ee107d4ef2b51d">m_trackPx</a>.push_back(<a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>.X());</div>
-<div class="line"><span class="lineno">   31</span>  <a class="code hl_variable" href="#ad99694a15a4be274f5e010ea7c9438ab">m_trackPy</a>.push_back(<a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>.Y());</div>
-<div class="line"><span class="lineno">   32</span>  <a class="code hl_variable" href="#a914d06e1386d0b781f88d9cd7855bd18">m_trackPz</a>.push_back(<a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>.Z());</div>
+<div class="line"><span class="lineno">   30</span>  <a class="code hl_variable" href="#a9092203bbfbfc94346ee107d4ef2b51d">m_trackPx</a>.push_back(momentum.X());</div>
+<div class="line"><span class="lineno">   31</span>  <a class="code hl_variable" href="#ad99694a15a4be274f5e010ea7c9438ab">m_trackPy</a>.push_back(momentum.Y());</div>
+<div class="line"><span class="lineno">   32</span>  <a class="code hl_variable" href="#a914d06e1386d0b781f88d9cd7855bd18">m_trackPz</a>.push_back(momentum.Z());</div>
 <div class="line"><span class="lineno">   33</span>  <a class="code hl_variable" href="#a3034084743014ddc2a64546144c0f77e">m_trackCovP</a>.insert(<a class="code hl_variable" href="#a3034084743014ddc2a64546144c0f77e">m_trackCovP</a>.end(), momentumCovariance.begin(),</div>
 <div class="line"><span class="lineno">   34</span>                     momentumCovariance.end());</div>
 <div class="line"><span class="lineno">   35</span>}</div>
@@ -310,7 +310,6 @@ Private Attributes</h2></td></tr>
 <div class="ttc" id="aclassSHiP_1_1RecoVertex_html_a914d06e1386d0b781f88d9cd7855bd18"><div class="ttname"><a href="#a914d06e1386d0b781f88d9cd7855bd18">SHiP::RecoVertex::m_trackPz</a></div><div class="ttdeci">std::vector&lt; Double_t &gt; m_trackPz</div><div class="ttdef"><b>Definition</b> <a href="RecoVertex_8h_source.html#l00077">RecoVertex.h:77</a></div></div>
 <div class="ttc" id="aclassSHiP_1_1RecoVertex_html_a9c156a8383d9c5b3b468aaa2a264993e"><div class="ttname"><a href="#a9c156a8383d9c5b3b468aaa2a264993e">SHiP::RecoVertex::m_trackIds</a></div><div class="ttdeci">std::vector&lt; Int_t &gt; m_trackIds</div><div class="ttdef"><b>Definition</b> <a href="RecoVertex_8h_source.html#l00074">RecoVertex.h:74</a></div></div>
 <div class="ttc" id="aclassSHiP_1_1RecoVertex_html_ad99694a15a4be274f5e010ea7c9438ab"><div class="ttname"><a href="#ad99694a15a4be274f5e010ea7c9438ab">SHiP::RecoVertex::m_trackPy</a></div><div class="ttdeci">std::vector&lt; Double_t &gt; m_trackPy</div><div class="ttdef"><b>Definition</b> <a href="RecoVertex_8h_source.html#l00076">RecoVertex.h:76</a></div></div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_ae7cafac6179ebc8cb6564e8cfc465345"><div class="ttname"><a href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">study_GammaConv.momentum</a></div><div class="ttdeci">momentum</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00042">study_GammaConv.py:42</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -150,7 +150,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  262</span> </div>
 <div class="line"><span class="lineno">  263</span>  std::mt19937 <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#afc4a60dfbda1252041b740e32bd378cd">rng</a>(20261121);</div>
 <div class="line"><span class="lineno">  264</span>  std::uniform_real_distribution&lt;double&gt; slope(-0.03, 0.03);</div>
-<div class="line"><span class="lineno">  265</span>  std::uniform_real_distribution&lt;double&gt; <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>(3., 10.);</div>
+<div class="line"><span class="lineno">  265</span>  std::uniform_real_distribution&lt;double&gt; momentum(3., 10.);</div>
 <div class="line"><span class="lineno">  266</span>  <span class="keyword">const</span> TVector3 vertex(5., -3., 6000.);</div>
 <div class="line"><span class="lineno">  267</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> kTracks = 1000;</div>
 <div class="line"><span class="lineno">  268</span>  <span class="keywordtype">int</span> fitted = 0;</div>
@@ -160,7 +160,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  272</span>    tracker.ClearEvent();</div>
 <div class="line"><span class="lineno">  273</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> charge = <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> % 2 == 0 ? 1. : -1.;</div>
 <div class="line"><span class="lineno">  274</span>    <span class="keyword">const</span> TVector3 <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a> =</div>
-<div class="line"><span class="lineno">  275</span>        TVector3(slope(rng), slope(rng), 1.).Unit() * <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>(rng);</div>
+<div class="line"><span class="lineno">  275</span>        TVector3(slope(rng), slope(rng), 1.).Unit() * momentum(rng);</div>
 <div class="line"><span class="lineno">  276</span>    std::vector&lt;int&gt; indices;</div>
 <div class="line"><span class="lineno">  277</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<span class="keywordtype">id</span>, drift] : hits({vertex, <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>}, charge, <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#afc4a60dfbda1252041b740e32bd378cd">rng</a>)) {</div>
 <div class="line"><span class="lineno">  278</span>      indices.push_back(tracker.AddMeasurement(<span class="keywordtype">id</span>, drift, kResolution));</div>
@@ -228,7 +228,6 @@ Functions</h2></td></tr>
 <div class="ttc" id="anamespacerpvsusy_html_a65398d2857d77a98dec2551c2086163f"><div class="ttname"><a href="namespacerpvsusy.html#a65398d2857d77a98dec2551c2086163f">rpvsusy.width</a></div><div class="ttdeci">width(particle)</div><div class="ttdef"><b>Definition</b> <a href="rpvsusy_8py_source.html#l00092">rpvsusy.py:92</a></div></div>
 <div class="ttc" id="anamespacerunPythia8_html_a4cd74a33c53eaeef70fcb6b448b9b285"><div class="ttname"><a href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">runPythia8.k</a></div><div class="ttdeci">int k</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00168">runPythia8.py:168</a></div></div>
 <div class="ttc" id="anamespacerun__simScript_html_ae9cb26d82672ec852f43e2d668b3a7cf"><div class="ttname"><a href="namespacerun__simScript.html#ae9cb26d82672ec852f43e2d668b3a7cf">run_simScript.empty</a></div><div class="ttdeci">bool empty</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l01230">run_simScript.py:1230</a></div></div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_ae7cafac6179ebc8cb6564e8cfc465345"><div class="ttname"><a href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">study_GammaConv.momentum</a></div><div class="ttdeci">momentum</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00042">study_GammaConv.py:42</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

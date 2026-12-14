@@ -29,8 +29,5 @@ var searchData=
   ['split_5fweight_5funcertainties_26',['split_weight_uncertainties',['../namespacesplit__weight__uncertainties.html',1,'']]],
   ['split_5fweight_5funcertainties_5frdf_27',['split_weight_uncertainties_rdf',['../namespacesplit__weight__uncertainties__rdf.html',1,'']]],
   ['strawreco_28',['strawReco',['../namespacestrawReco.html',1,'']]],
-  ['strawtubesdetector_29',['strawtubesDetector',['../namespacestrawtubesDetector.html',1,'']]],
-  ['study_5fgammaconv_30',['study_GammaConv',['../namespacestudy__GammaConv.html',1,'']]],
-  ['study_5fmumsc_31',['study_muMSC',['../namespacestudy__muMSC.html',1,'']]],
-  ['study_5fthintarget_32',['study_thinTarget',['../namespacestudy__thinTarget.html',1,'']]]
+  ['strawtubesdetector_29',['strawtubesDetector',['../namespacestrawtubesDetector.html',1,'']]]
 ];

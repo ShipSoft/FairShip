@@ -80,8 +80,5 @@ var searchData=
   ['strawtubeshit_2ecxx_77',['strawtubesHit.cxx',['../strawtubesHit_8cxx.html',1,'']]],
   ['strawtubeshit_2eh_78',['strawtubesHit.h',['../strawtubesHit_8h.html',1,'']]],
   ['strawtubespoint_2ecxx_79',['strawtubesPoint.cxx',['../strawtubesPoint_8cxx.html',1,'']]],
-  ['strawtubespoint_2eh_80',['strawtubesPoint.h',['../strawtubesPoint_8h.html',1,'']]],
-  ['study_5fgammaconv_2epy_81',['study_GammaConv.py',['../study__GammaConv_8py.html',1,'']]],
-  ['study_5fmumsc_2epy_82',['study_muMSC.py',['../study__muMSC_8py.html',1,'']]],
-  ['study_5fthintarget_2epy_83',['study_thinTarget.py',['../study__thinTarget_8py.html',1,'']]]
+  ['strawtubespoint_2eh_80',['strawtubesPoint.h',['../strawtubesPoint_8h.html',1,'']]]
 ];

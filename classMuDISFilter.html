@@ -963,13 +963,13 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  886</span>      FillWithFlow(<a class="code hl_variable" href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">target</a>-&gt;dis_pdg, <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pid);</div>
 <div class="line"><span class="lineno">  887</span>      FillWithFlow(<a class="code hl_variable" href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">target</a>-&gt;dis_pdgGrouped, category);</div>
 <div class="line"><span class="lineno">  888</span>    }</div>
-<div class="line"><span class="lineno">  889</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a> = std::sqrt(<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.px * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.px + <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.py * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.py + <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pz * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pz);</div>
-<div class="line"><span class="lineno">  890</span>    totalP += <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>;</div>
+<div class="line"><span class="lineno">  889</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> momentum = std::sqrt(<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.px * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.px + <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.py * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.py + <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pz * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pz);</div>
+<div class="line"><span class="lineno">  890</span>    totalP += momentum;</div>
 <div class="line"><span class="lineno">  891</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a5fe4b8d0f8af49f832b942f1f3091eeb">IsCharged</a>(p)) {</div>
 <div class="line"><span class="lineno">  892</span>      ++charged;</div>
-<div class="line"><span class="lineno">  893</span>      chargedP += <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>;</div>
+<div class="line"><span class="lineno">  893</span>      chargedP += momentum;</div>
 <div class="line"><span class="lineno">  894</span>    }</div>
-<div class="line"><span class="lineno">  895</span>    <span class="keywordflow">if</span> (std::abs(<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pid) == 13) muonP += <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>;</div>
+<div class="line"><span class="lineno">  895</span>    <span class="keywordflow">if</span> (std::abs(<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>.pid) == 13) muonP += momentum;</div>
 <div class="line"><span class="lineno">  896</span>  }</div>
 <div class="line"><span class="lineno">  897</span>  <span class="keywordtype">unsigned</span> chargedCandidates = 0;</div>
 <div class="line"><span class="lineno">  898</span>  <span class="keywordtype">double</span> neutralTDEnergy = 0.;</div>
@@ -1005,7 +1005,6 @@ Static Private Attributes</h2></td></tr>
 <div class="ttc" id="anamespaceeventDisplay_html_abe023ea1e3a4a6a7eac9907e09ed4ecc"><div class="ttname"><a href="namespaceeventDisplay.html#abe023ea1e3a4a6a7eac9907e09ed4ecc">eventDisplay.br</a></div><div class="ttdeci">br</div><div class="ttdef"><b>Definition</b> <a href="eventDisplay_8py_source.html#l01299">eventDisplay.py:1299</a></div></div>
 <div class="ttc" id="anamespacemakeCascade_html_a84ddf46aec68748aa97d4395eabca427"><div class="ttname"><a href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">makeCascade.target</a></div><div class="ttdeci">list target</div><div class="ttdef"><b>Definition</b> <a href="makeCascade_8py_source.html#l00071">makeCascade.py:71</a></div></div>
 <div class="ttc" id="anamespacemakeDecay_html_a9c90b95001a4909a6c5383da1b3066d9"><div class="ttname"><a href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">makeDecay.p</a></div><div class="ttdeci">p</div><div class="ttdef"><b>Definition</b> <a href="makeDecay_8py_source.html#l00092">makeDecay.py:92</a></div></div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_ae7cafac6179ebc8cb6564e8cfc465345"><div class="ttname"><a href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">study_GammaConv.momentum</a></div><div class="ttdeci">momentum</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00042">study_GammaConv.py:42</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1072,8 +1071,8 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  297</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> ip = KinematicBin(momentum, kMomentumEdges.data(), <a class="code hl_variable" href="#a7318e52180f221b74295420306242b5a">kMomentumBins</a>);</div>
 <div class="line"><span class="lineno">  298</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> ipt = KinematicBin(pt, kPtEdges.data(), <a class="code hl_variable" href="#a7f98ef7defec4be26ad83589a03345ac">kPtBins</a>);</div>
 <div class="line"><span class="lineno">  299</span>  <span class="keywordflow">if</span> (ip &lt; 0 || ipt &lt; 0) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  300</span>  <span class="keyword">auto</span>* all = <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.allXY[ip][ipt][<a class="code hl_variable" href="namespacestudy__GammaConv.html#abbc8036b3a71074383fbd57fa32aad59">material</a>];</div>
-<div class="line"><span class="lineno">  301</span>  <span class="keyword">auto</span>* accepted = <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.passedXY[ip][ipt][<a class="code hl_variable" href="namespacestudy__GammaConv.html#abbc8036b3a71074383fbd57fa32aad59">material</a>];</div>
+<div class="line"><span class="lineno">  300</span>  <span class="keyword">auto</span>* all = <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.allXY[ip][ipt][material];</div>
+<div class="line"><span class="lineno">  301</span>  <span class="keyword">auto</span>* accepted = <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.passedXY[ip][ipt][material];</div>
 <div class="line"><span class="lineno">  302</span>  all-&gt;Fill(x, y, weight);</div>
 <div class="line"><span class="lineno">  303</span>  <span class="keywordflow">if</span> (passed) accepted-&gt;Fill(x, y, weight);</div>
 <div class="line"><span class="lineno">  304</span>  <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#ae37575f5cbdf4f7a453ddc550cf4003a">fDetailedHistograms</a>) <span class="keywordflow">return</span>;</div>
@@ -1082,11 +1081,10 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  307</span>  <span class="keywordflow">if</span> (ix &lt; 0 || ix &gt;= <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#ad05001fd9fc6ad28ccda31fe5b979ad6">fEfficiencyXBins</a>) || iy &lt; 0 ||</div>
 <div class="line"><span class="lineno">  308</span>      iy &gt;= <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#abeaa6ae0f192f13704dfb053bc996045">fEfficiencyYBins</a>))</div>
 <div class="line"><span class="lineno">  309</span>    <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  310</span>  <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.allZ[ip][ipt][ix][iy][<a class="code hl_variable" href="namespacestudy__GammaConv.html#abbc8036b3a71074383fbd57fa32aad59">material</a>]-&gt;Fill(z, weight);</div>
+<div class="line"><span class="lineno">  310</span>  <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.allZ[ip][ipt][ix][iy][material]-&gt;Fill(z, weight);</div>
 <div class="line"><span class="lineno">  311</span>  <span class="keywordflow">if</span> (passed)</div>
-<div class="line"><span class="lineno">  312</span>    <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.passedZ[ip][ipt][ix][iy][<a class="code hl_variable" href="namespacestudy__GammaConv.html#abbc8036b3a71074383fbd57fa32aad59">material</a>]-&gt;Fill(z, weight);</div>
+<div class="line"><span class="lineno">  312</span>    <a class="code hl_variable" href="#ae6482017a6b19f6ff199f467550cf478">fFilterEfficiency</a>.passedZ[ip][ipt][ix][iy][material]-&gt;Fill(z, weight);</div>
 <div class="line"><span class="lineno">  313</span>}</div>
-<div class="ttc" id="anamespacestudy__GammaConv_html_abbc8036b3a71074383fbd57fa32aad59"><div class="ttname"><a href="namespacestudy__GammaConv.html#abbc8036b3a71074383fbd57fa32aad59">study_GammaConv.material</a></div><div class="ttdeci">material</div><div class="ttdef"><b>Definition</b> <a href="study__GammaConv_8py_source.html#l00042">study_GammaConv.py:42</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1188,7 +1186,7 @@ Static Private Attributes</h2></td></tr>
 <div class="fragment"><div class="line"><span class="lineno">  723</span>                                                                             {</div>
 <div class="line"><span class="lineno">  724</span>  <span class="keywordflow">if</span> (!<a class="code hl_function" href="#aa2f01ba0bd13a5c7ac8e897b7487af32">IsForwardToPlane</a>(candidate, z)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><span class="lineno">  725</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; particle = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.particle;</div>
-<div class="line"><span class="lineno">  726</span>  TVector3 hit, <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>;</div>
+<div class="line"><span class="lineno">  726</span>  TVector3 hit, momentum;</div>
 <div class="line"><span class="lineno">  727</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a1964d2b9a3a635052b1a719a360f7114">fPropagator</a>-&gt;Extrapolate(</div>
 <div class="line"><span class="lineno">  728</span>             charge, <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.vertex,</div>
 <div class="line"><span class="lineno">  729</span>             TVector3(particle.px, particle.py, particle.pz), z, hit,</div>
@@ -1303,7 +1301,7 @@ Static Private Attributes</h2></td></tr>
 <div class="fragment"><div class="line"><span class="lineno">  735</span>                                                         {</div>
 <div class="line"><span class="lineno">  736</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; particle = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.particle;</div>
 <div class="line"><span class="lineno">  737</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; vertex = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.vertex;</div>
-<div class="line"><span class="lineno">  738</span>  TVector3 position = vertex, <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a>(particle.px, particle.py, particle.pz);</div>
+<div class="line"><span class="lineno">  738</span>  TVector3 position = vertex, momentum(particle.px, particle.py, particle.pz);</div>
 <div class="line"><span class="lineno">  739</span>  std::array&lt;unsigned, 5&gt; order = {0, 1, 2, 3, 4};</div>
 <div class="line"><span class="lineno">  740</span>  std::sort(order.begin(), order.end(),</div>
 <div class="line"><span class="lineno">  741</span>            [<span class="keyword">this</span>, &amp;particle](<span class="keywordtype">unsigned</span> a, <span class="keywordtype">unsigned</span> b) {</div>
@@ -1318,7 +1316,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  750</span>                                  <a class="code hl_variable" href="#a6ea54d99ee315466dcd462509130525c">fStationZ</a>[station], hit, nextMomentum))</div>
 <div class="line"><span class="lineno">  751</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><span class="lineno">  752</span>    position = hit;</div>
-<div class="line"><span class="lineno">  753</span>    <a class="code hl_variable" href="namespacestudy__GammaConv.html#ae7cafac6179ebc8cb6564e8cfc465345">momentum</a> = nextMomentum;</div>
+<div class="line"><span class="lineno">  753</span>    momentum = nextMomentum;</div>
 <div class="line"><span class="lineno">  754</span>    <span class="keywordflow">if</span> (!InsideXY(hit, <a class="code hl_variable" href="#afa2ae2337dba7aed4c0eb223b57b5ab5">fStationXY</a>[station])) <span class="keywordflow">continue</span>;</div>
 <div class="line"><span class="lineno">  755</span>    <span class="keywordflow">if</span> (station &lt; 2)</div>
 <div class="line"><span class="lineno">  756</span>      firstPair = <span class="keyword">true</span>;</div>

@@ -120,17 +120,6 @@ var annotated_dup =
     [ "strawtubesDetector", "namespacestrawtubesDetector.html", [
       [ "strawtubesDetector", "classstrawtubesDetector_1_1strawtubesDetector.html", "classstrawtubesDetector_1_1strawtubesDetector" ]
     ] ],
-    [ "study_GammaConv", "namespacestudy__GammaConv.html", [
-      [ "Setup", "classstudy__GammaConv_1_1Setup.html", null ],
-      [ "Block", "classstudy__GammaConv_1_1Block.html", "classstudy__GammaConv_1_1Block" ]
-    ] ],
-    [ "study_muMSC", "namespacestudy__muMSC.html", [
-      [ "Setup", "classstudy__muMSC_1_1Setup.html", null ],
-      [ "Block", "classstudy__muMSC_1_1Block.html", "classstudy__muMSC_1_1Block" ]
-    ] ],
-    [ "study_thinTarget", "namespacestudy__thinTarget.html", [
-      [ "Block", "classstudy__thinTarget_1_1Block.html", "classstudy__thinTarget_1_1Block" ]
-    ] ],
     [ "test_analysis_toolkit", "namespacetest__analysis__toolkit.html", [
       [ "FakeCandidate", "classtest__analysis__toolkit_1_1FakeCandidate.html", "classtest__analysis__toolkit_1_1FakeCandidate" ]
     ] ],

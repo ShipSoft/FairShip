@@ -1921,9 +1921,6 @@ var namespaces_dup =
     ] ],
     [ "strawReco", "namespacestrawReco.html", "namespacestrawReco" ],
     [ "strawtubesDetector", "namespacestrawtubesDetector.html", "namespacestrawtubesDetector" ],
-    [ "study_GammaConv", "namespacestudy__GammaConv.html", "namespacestudy__GammaConv" ],
-    [ "study_muMSC", "namespacestudy__muMSC.html", "namespacestudy__muMSC" ],
-    [ "study_thinTarget", "namespacestudy__thinTarget.html", "namespacestudy__thinTarget" ],
     [ "test_analysis_toolkit", "namespacetest__analysis__toolkit.html", "namespacetest__analysis__toolkit" ],
     [ "test_caloScoringPlanePID", "namespacetest__caloScoringPlanePID.html", [
       [ "config", "namespacetest__caloScoringPlanePID.html#aa4f431aa09983a937e2ac803986da45c", null ],
