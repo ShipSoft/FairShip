@@ -76,7 +76,8 @@ def veto():
     # Track 0 is the primary, e.g. the incoming muon of muon DIS.
     task.sTree = _Tree(
         Digi_SBTHits=[_Digi(1), _Digi(2), _Digi(3)],
-        digiSBT2MC=[[0], [0, 5], [5]],
+        digiSBT2MC=[[0], [1, 2], [3]],
+        vetoPoint=[_Point(0), _Point(0), _Point(5), _Point(5)],
         Digi_UpstreamTaggerHits=[_UBTDigi(), _UBTDigi(), _UBTDigi()],
         digiUBT2MC=[[0], [1], [2]],
         UpstreamTaggerPoint=[_Point(0), _Point(5), _Point(5)],

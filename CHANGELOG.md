@@ -14,7 +14,7 @@ it in future.
 
 ### Changed
 
-* The `shipVeto.Task` decisions (`SBT_decision`, `SBT_plastic_decision`, `SBT_liquid_decision`, `UBT_decision`, `Track_decision`) take the keyword-only arguments `only_track` and `exclude_track` instead of the signed `mcParticle`, which is removed. With `mcParticle`, track 0 (the primary, e.g. the incoming muon of muon DIS) could not be selected: `mcParticle=0` meant no filter, and excluding it would have needed -0. Replace `mcParticle=n` with `only_track=n` for n > 0 and with `exclude_track=-n` for n < 0.
+* The `shipVeto.Task` decisions (`SBT_decision`, `SBT_plastic_decision`, `SBT_liquid_decision`, `UBT_decision`, `Track_decision`) take the keyword-only arguments `only_track` and `exclude_track` instead of the signed `mcParticle`, which is removed. With `mcParticle`, track 0 (the primary, e.g. the incoming muon of muon DIS) could not be selected: `mcParticle=0` meant no filter, and excluding it would have needed -0. Replace `mcParticle=n` with `only_track=n` for n > 0 and with `exclude_track=-n` for n < 0. `detector` is keyword-only too: replace `SBT_decision(None, "plastic")` with `SBT_decision(detector="plastic")`. The SBT filters now compare MC track IDs: `digiSBT2MC` holds `vetoPoint` indices, which the `mcParticle` filter compared directly.
 
 ## 26.12 - 2026-12-23
 

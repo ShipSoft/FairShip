@@ -59,7 +59,9 @@ class Task:
             if not fdetector and not detID > 999999:
                 continue
             if (only_track is not None or exclude_track is not None) and self._skip(
-                list(self.sTree.digiSBT2MC[index]), only_track, exclude_track
+                {self.sTree.vetoPoint[i].GetTrackID() for i in self.sTree.digiSBT2MC[index]},
+                only_track,
+                exclude_track,
             ):
                 continue
             aDigi.GetXYZ()
