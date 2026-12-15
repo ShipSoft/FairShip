@@ -168,6 +168,10 @@ def create_config(
     c.SND_design = SND_design
     c.target_yaml = TARGET_YAML
     print("Info: Target using configuration:", c.target_yaml)
+    # Stored in the geometry file: anchor a relative path, so that a later run
+    # from another directory (-g) still finds it. $FAIRSHIP paths stay as given.
+    if not os.path.isabs(os.path.expandvars(STRAWTUBES_YAML)):
+        STRAWTUBES_YAML = os.path.abspath(STRAWTUBES_YAML)
     c.strawtubes_yaml = STRAWTUBES_YAML
 
     if not shieldName:
