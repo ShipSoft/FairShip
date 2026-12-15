@@ -1212,6 +1212,7 @@ if options.muonback:
     if fin is None:
         fin = ROOT.TFile.Open(outFile)
     t = fin["cbmsim"]
+    n_generated = t.GetEntries()
     fout = ROOT.TFile(tmpFile, "recreate")
     fSink = ROOT.FairRootFileSink(fout)
     ROOT.SetOwnership(fout, False)  # FairRootFileSink's unique_ptr now owns fout
@@ -1340,12 +1341,19 @@ if options.run_number is not None:
             print("WARNING: FileHeader not found in simulation output; skipped FileHeader RunID update")
 
 print("[INFO]: Saving FileSummary")
+# run.Run() stops early when the input runs out, so options.nEvents can be more
+# than were generated, e.g. MuonBack with -i close to the end of its input.
+# Count the stored events instead; the muon background counted them above,
+# before it dropped the empty ones.
+if not options.muonback:
+    with ROOT.TFile.Open(outFile, "READ") as f_output:
+        n_generated = f_output["cbmsim"].GetEntries()
 # Keeps the input files and their own summaries, so that the provenance of the
 # events can be traced back through the simulation chain. The recorded paths
 # keep any $EOSSHIP/$FAIRSHIP prefix for portability. A missing or unreadable
 # input summary only warns: it is not worth losing a completed simulation.
 newFileSummary = file_summary.merge_file_summaries(usedInputFiles)
-newFileSummary.update(seed=seed, firstEvent=options.firstEvent, nEvents=options.nEvents)
+newFileSummary.update(seed=seed, firstEvent=options.firstEvent, nEvents=n_generated)
 file_summary.write_file_summary(outFile, newFileSummary)
 
 print("=" * 72)
