@@ -104,6 +104,13 @@ add_test(
     NAME FixedTargetEvtGenDecaysJpsiMainly
     COMMAND testFixedTargetEvtGenDecays jpsimainly
 )
+# Skipped without EVTGENDATA or FAIRSHIP
+set_tests_properties(
+    FixedTargetEvtGenDecays
+    FixedTargetEvtGenDecaysTauOnly
+    FixedTargetEvtGenDecaysJpsiMainly
+    PROPERTIES SKIP_RETURN_CODE 77
+)
 
 # Event-level uncertainties for samples with correlated (split) branches
 add_executable(testEventHistogram test_event_histogram.cxx)

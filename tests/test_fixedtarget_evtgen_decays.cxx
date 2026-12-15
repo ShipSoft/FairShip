@@ -58,8 +58,9 @@ int main(int argc, char** argv) {
   const bool jpsiMainly = argc > 1 && std::strcmp(argv[1], "jpsimainly") == 0;
   if (std::getenv("EVTGENDATA") == nullptr ||
       std::getenv("FAIRSHIP") == nullptr) {
+    // 77 is registered as SKIP_RETURN_CODE in tests/CMakeLists.txt
     std::printf("EVTGENDATA or FAIRSHIP not set: skipping\n");
-    return 0;
+    return 77;
   }
   BuildGeometry();
 
@@ -169,8 +170,13 @@ int main(int argc, char** argv) {
     std::printf("FAIL: B(D_s -> tau nu) should be %.4f\n", expected);
     failures++;
   }
-  if (nPi == 0) {
-    std::printf("FAIL: no tau -> pi nu decays to measure the polarisation\n");
+  // About 290 tau -> pi nu by default and 390 with --tau-only
+  constexpr int kMinPi = 100;
+  if (nPi < kMinPi) {
+    std::printf(
+        "FAIL: %d tau -> pi nu decays, need %d to measure the "
+        "polarisation\n",
+        nPi, kMinPi);
     return 1;
   }
   const double meanCos = sumCos / nPi;
