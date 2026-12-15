@@ -136,7 +136,7 @@ p = Path(args.inputfile)
 
 if p.is_file():
     input_files = [args.inputfile]
-    muDis.process_file(args.inputfile, args.outputfile)
+    processed = muDis.process_file(args.inputfile, args.outputfile)
 
 elif p.is_dir():
     pattern = "sim_"
@@ -153,11 +153,15 @@ elif p.is_dir():
     for f in input_files:
         print(f)
 
-    muDis.process_file(input_files, args.outputfile)
+    processed = muDis.process_file(input_files, args.outputfile)
 else:
     print("Inputfile string does not exist")
     sys.exit(1)
 
+# A failed run leaves any earlier output in place: do not relabel it.
+if not processed:
+    logging.error("Processing failed, %s not written", args.outputfile)
+    sys.exit(1)
 if not Path(args.outputfile).is_file():
     logging.error("No output written to %s", args.outputfile)
     sys.exit(1)
