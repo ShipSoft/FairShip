@@ -36,8 +36,9 @@ class MuDISProcessor {
   Bool_t InitFile(const char*);
   Bool_t InitFiles(const std::vector<std::string>&, int);
   Bool_t InitFiles(const std::vector<std::string>&);
-  void process_file(const std::string& input, const std::string& output);
-  void process_file(const std::vector<std::string>& input,
+  /// Return false if the input or output could not be opened.
+  bool process_file(const std::string& input, const std::string& output);
+  bool process_file(const std::vector<std::string>& input,
                     const std::string& output);
   void initEvent();
   void fillMCTracks(const Int_t aIdx);
