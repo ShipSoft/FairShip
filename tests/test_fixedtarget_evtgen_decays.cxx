@@ -169,13 +169,18 @@ int main(int argc, char** argv) {
     std::printf("FAIL: B(D_s -> tau nu) should be %.4f\n", expected);
     failures++;
   }
+  if (nPi == 0) {
+    std::printf("FAIL: no tau -> pi nu decays to measure the polarisation\n");
+    return 1;
+  }
   const double meanCos = sumCos / nPi;
   const double polarisation = 3. * meanCos;
   const double polErr =
       3. * std::sqrt((sumCos2 / nPi - meanCos * meanCos) / nPi);
   std::printf("tau -> pi nu: %d, polarisation %.2f +- %.2f\n", nPi,
               polarisation, polErr);
-  if (polarisation < 1. - 5. * polErr) {
+  if (!std::isfinite(polarisation) || !std::isfinite(polErr) ||
+      polarisation < 1. - 5. * polErr) {
     std::printf("FAIL: taus from D_s should be fully polarised\n");
     failures++;
   }
