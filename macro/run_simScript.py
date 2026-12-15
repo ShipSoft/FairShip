@@ -601,7 +601,8 @@ if seed == 0:
     seed = ROOT.gRandom.GetSeed()
     # Clamp to PYTHIA8's maximum allowed seed value
 if seed > 900000000:
-    seed = seed % 900000000
+    # Not 0, which would make ROOT pick a seed from the time again
+    seed = seed % 900000000 or 900000000
 ROOT.gRandom.SetSeed(seed)
 shipRoot_conf.configure(0)  # load basic libraries, prepare atexit for python
 if options.reproducible and options.debug == 0:

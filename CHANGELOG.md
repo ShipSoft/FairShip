@@ -23,7 +23,7 @@ it in future.
 
 ### Fixed
 
-* The Pythia8 decays of the external decayer (tau with `--EvtGenDecayer`, Genie and `--NuRadio`) now follow `--seed`. `TEvtGenDecayer` seeded `TPythia8::Instance()`, which `TPythia8Decayer` does not use, so every job decayed with Pythia8's default seed and drew the same sequence of random numbers: with seeds 42 and 43, 1992 of 2000 tau decayed into the same channel.
+* The Pythia8 decays of the external decayer (tau with `--EvtGenDecayer`, Genie and `--NuRadio`) now follow `--seed`. `TEvtGenDecayer` seeded `TPythia8::Instance()`, which `TPythia8Decayer` does not use, so every job decayed with Pythia8's default seed and drew the same sequence of random numbers: with seeds 42 and 43, 1992 of 2000 tau decayed into the same channel. `--seed` values that are multiples of 900000000 also no longer fall back to a seed from the time.
 
 ## 26.12 - 2026-12-23
 
