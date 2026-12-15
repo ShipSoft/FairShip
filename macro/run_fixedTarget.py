@@ -54,8 +54,14 @@ def get_work_dir(run_number, tag: str | None = None) -> str:
 
 
 def local_abspath(path: str) -> str:
-    """Make a local path absolute, so it survives the chdir into the work directory; leave URLs alone."""
-    return path if "://" in path else os.path.abspath(path)
+    """Anchor a local path to the start directory, so it survives the chdir into the work directory.
+
+    Environment variables are expanded first, as ROOT would. `..` stays in the path, so it
+    still goes up from a symlink's target. URLs are left alone.
+    """
+    if "://" in path:
+        return path
+    return os.path.join(os.getcwd(), os.path.expandvars(path))
 
 
 logger.info("SHiP proton-on-taget simulator (C) Thomas Ruf, 2017")
@@ -260,7 +266,7 @@ ap.add_argument(
 ap.add_argument(
     "--TARGET_YAML",
     dest="TARGET_YAML",
-    type=os.path.abspath,
+    type=local_abspath,
     help="File for target configuration",
     default=os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml"),
 )
