@@ -156,7 +156,13 @@ Bool_t MuDISProcessor::InitFiles(const std::vector<std::string>& fileNames,
     ftree = new TChain("cbmsim");
     for (auto& f : fileNames) {
       LOG(info) << "Opening input file " << f;
-      ftree->Add(f.c_str());
+      // nentries = 0 opens the file now and fails if it has no cbmsim tree.
+      // Otherwise GetEntries() counts such a file as empty and the job ends
+      // early with a partial output.
+      if (ftree->Add(f.c_str(), 0) == 0) {
+        LOG(error) << "MuDISProcessor: cannot read the cbmsim tree of " << f;
+        return kFALSE;
+      }
     }
     int treeEvts = ftree->GetEntries();
     LOG(info) << "Reading " << treeEvts << " entries.";
