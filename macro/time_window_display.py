@@ -89,7 +89,9 @@ def plot_window(fig, x, y, z, sub_event, event_num, n_overlaid):
     ax_leg.axis("off")
     for ev in unique_events:
         n = np.sum(sub_event == ev)
-        ax_leg.scatter([], [], c=[colors[ev]], s=20, label=f"sub-event {ev} ({n} hits)")
+        # -1 collects the hits whose track is not stored, from any sub-event
+        name = "no stored track" if ev == -1 else f"sub-event {ev}"
+        ax_leg.scatter([], [], c=[colors[ev]], s=20, label=f"{name} ({n} hits)")
     ax_leg.legend(loc="center", fontsize="small", ncol=1)
 
     fig.tight_layout()
