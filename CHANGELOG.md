@@ -19,7 +19,7 @@ it in future.
 
 ### Fixed
 
-* Pass the half-height of the analytic `ShipBellField` in cm in `shipDet_conf.py` and the event display. `Bfield.y` is already in cm, and multiplying it by `u.m` again made the field region 100 times too tall. The bell field is only used when no field map is configured.
+* Pass the half-height of the analytic `ShipBellField` in cm in `shipDet_conf.py` and the event display. Both multiplied a height that was already in cm by `u.m` again (`Yheight` in `shipDet_conf.py`, `Bfield.y` in the event display), which made the field region 100 times too tall. The bell field is only used when no field map is configured.
 
 ## 26.12 - 2026-12-23
 
