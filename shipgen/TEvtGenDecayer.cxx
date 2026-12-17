@@ -11,6 +11,7 @@
 #include "TParticle.h"
 #include "TRandom.h"
 #include "TSystem.h"
+#include "TVirtualMC.h"
 
 // Pythia8 includes
 #include "Pythia8/Pythia.h"
@@ -34,6 +35,10 @@ constexpr double kMmOverCToS = 1e-3 / 299792458.;
 // Pythia8 accepts Random:seed in [1, 900000000]; 0 and negative values mean
 // a time-based and the default seed respectively.
 constexpr UInt_t kPythiaMaxSeed = 900000000;
+// Products with a proper lifetime above this (c tau0 in mm) are handed back
+// to the VMC undecayed: weakly decaying hadrons and tau fly and decay in
+// the transport, strong and electromagnetic decays happen in Pythia8.
+constexpr double kMaxTau0 = 1e-3;
 }  // namespace
 
 //_____________________________________________________________________________
@@ -50,6 +55,30 @@ TEvtGenDecayer::TEvtGenDecayer()
   fEvtGenProducts = new TClonesArray("TParticle");
   // Decays only: no hard process, no beams.
   fPythia->readString("ProcessLevel:all = off");
+}
+
+//_____________________________________________________________________________
+TEvtGenDecayer* TEvtGenDecayer::InstallExternalDecayer(bool withEvtGen) {
+  if (!gMC) {
+    LOG(fatal) << "TEvtGenDecayer: no transport to install the decayer in";
+  }
+  // The transport keeps the decayer until the end of the job.
+  auto* decayer = new TEvtGenDecayer();
+  if (withEvtGen) {
+    const TString data = gSystem->Getenv("EVTGENDATA");
+    if (data.IsNull()) {
+      LOG(fatal) << "TEvtGenDecayer: EVTGENDATA is not set";
+    }
+    decayer->SetEvtGenDecayFile((data + "/DECAY.DEC").Data());
+    decayer->SetEvtGenParticleFile((data + "/evt.pdl").Data());
+    decayer->AddEvtGenParticle(443);  // J/psi
+    decayer->AddEvtGenParticle(553);  // Upsilon(1S)
+  }
+  decayer->Init();
+  gMC->SetExternalDecayer(decayer);
+  gMC->SetUserDecay(15);   // tau-
+  gMC->SetUserDecay(-15);  // tau+
+  return decayer;
 }
 
 //_____________________________________________________________________________
@@ -75,6 +104,14 @@ void TEvtGenDecayer::Init() {
     LOG(fatal) << "TEvtGenDecayer: Pythia8 initialisation failed";
   }
   LOG(info) << "TEvtGenDecayer: Pythia8 seeded with " << pythiaSeed;
+
+  // Keep weakly decaying products (strange, charm and bottom hadrons, tau)
+  // for the transport, which decays them where they actually decay.
+  // ParticleDecays:limitTau0 cannot be used: it would also keep the particle
+  // that the transport asks to decay.
+  for (auto& [id, entry] : fPythia->particleData) {
+    if (entry->tau0() > kMaxTau0) entry->setMayDecay(false);
+  }
 
   // Initialize EvtGen if decay files are specified
   if (fDecayFile != "" && fParticleFile != "") {
@@ -278,10 +315,16 @@ void TEvtGenDecayer::DecayWithPythia8(Int_t pdg, TLorentzVector* p) {
   Pythia8::Event& event = fPythia->event;
   event.clear();
   event.append(pdg, 11, 0, 0, p->Px(), p->Py(), p->Pz(), p->E(), p->M());
-  // Geant4 hands over only particles it wants decayed: decay them even if
-  // Pythia8 would keep them stable by default.
-  fPythia->particleData.mayDecay(pdg, true);
-  if (!fPythia->moreDecays()) {
+  // Geant4 hands over only particles it wants decayed: decay this one even
+  // though its species is kept stable for products, then let Pythia8 decay
+  // the short-lived products.
+  Pythia8::ParticleData& particleData = fPythia->particleData;
+  const bool mayDecay = particleData.mayDecay(pdg);
+  particleData.mayDecay(pdg, true);
+  bool decayed = fPythia->moreDecays(0);
+  particleData.mayDecay(pdg, mayDecay);
+  decayed = decayed && fPythia->moreDecays();
+  if (!decayed) {
     LOG(warning) << "TEvtGenDecayer: Pythia8 failed to decay PDG " << pdg;
   }
 }

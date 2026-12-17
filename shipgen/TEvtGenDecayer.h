@@ -27,6 +27,21 @@ class TEvtGenDecayer : public TVirtualMCDecayer {
   TEvtGenDecayer();
   ~TEvtGenDecayer() override;
 
+  /// Create and initialise a decayer, and make it the external decayer of
+  /// the transport (gMC), which must exist.
+  ///
+  /// Pythia8 decays every particle the transport hands over (tau, charm and
+  /// bottom hadrons, J/psi). With withEvtGen, EvtGen decays J/psi and
+  /// Upsilon(1S) instead, with the tables in $EVTGENDATA. Leave it off when
+  /// the generator has set up EvtGen already: EvtGen, through TAUOLA, can
+  /// be set up only once per process.
+  ///
+  /// Also removes Geant4's decay table of tau, so that the transport hands
+  /// tau to this decayer. Charm and bottom hadrons, J/psi and Upsilon(1S)
+  /// get their Geant4 decay tables only while the physics is built, so
+  /// python/external_decays.py removes those after run.Init().
+  static TEvtGenDecayer* InstallExternalDecayer(bool withEvtGen);
+
   void Init() override;
   void Decay(Int_t pdg, TLorentzVector* p) override;
   Int_t ImportParticles(TClonesArray* particles) override;
