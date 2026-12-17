@@ -14,14 +14,14 @@ it in future.
 
 ### Changed
 
-* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, like `--EvtGenDecayer`: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S). Geant4 decays charm hadrons with its own decay tables in both cases: `gMC->SetUserDecay` does not override them, and `gconfig/g4config.in` selects only J/psi for the external decayer.
 * FairShip no longer uses ROOT's `TPythia8` (libEGPythia8), so ROOT no longer needs to be built with Pythia8. `TEvtGenDecayer` and `macro/makeDecay.py` use Pythia8 directly, `python/PythiaList.py` the `pythia8` Python module. `TEvtGenDecayer::GetPythia8Decayer()` is replaced by `GetPythia()` and `ReadString()`. The decay products it hands to Geant4 have their vertices in cm and times in s, where they were in mm and mm/c; Geant4 does not use them.
-* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, like `--EvtGenDecayer`: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S).
-* `run_simScript.py` and `run_fixedTarget.py` always use `TEvtGenDecayer` as external decayer. `--EvtGenDecayer` is deprecated and has no effect. `run_fixedTarget.py` uses it without EvtGen (`gconfig/DecayConfigPythia8.C`), as `FixedTargetGenerator` sets up EvtGen itself and EvtGen can be set up only once per process.
+* `run_simScript.py Genie` and `--NuRadio` use `TEvtGenDecayer` (`DecayConfigTEvtGen.C`) as external decayer, as `--EvtGenDecayer` did: EvtGen decays J/psi and Upsilon(1S), and Pythia8 the other particles Geant4 hands over, such as tau. Before, ROOT's `TPythia8Decayer` decayed tau, and Geant4 decayed J/psi and Upsilon(1S).
+* `run_simScript.py` and `run_fixedTarget.py` always use `TEvtGenDecayer` as external decayer. `run_fixedTarget.py` uses it without EvtGen (`gconfig/DecayConfigPythia8.C`), as `FixedTargetGenerator` sets up EvtGen itself and EvtGen can be set up only once per process.
 
 ### Removed
 
 * The external decayer configurations `gconfig/DecayConfigNuAge.C`, `DecayConfigPy8.C` and `DecayConfigPy6.C`. `DecayConfigNuAge.C` configured the shared `TPythia8::Instance()`, while `TPythia8Decayer` decays with its own `TPythia8`, so none of its settings were applied.
+* `run_simScript.py --EvtGenDecayer`, which had no effect left now that `TEvtGenDecayer` is always the external decayer. Passing it is now an error.
 
 ### Fixed
 

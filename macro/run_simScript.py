@@ -68,12 +68,6 @@ parser.add_argument("--evtcalc", help="Use EventCalc", action="store_true")
 parser.add_argument("--Pythia6", dest="pythia6", help="Use Pythia6", action="store_true")
 parser.add_argument("--Pythia8", dest="pythia8", help="Use Pythia8", action="store_true")
 parser.add_argument(
-    "--EvtGenDecayer",
-    dest="evtgen_decayer",
-    help="Deprecated, no effect: TEvtGenDecayer is always the external decayer",
-    action="store_true",
-)
-parser.add_argument(
     "--targetOffset", dest="targetOffset", help="z offset for the target coordinate", default=0.0, type=float
 )
 subparsers = parser.add_subparsers(dest="command", help="Which mode to run")
@@ -1090,8 +1084,6 @@ else:
 
 # -----External decayer------------------------------------------------------
 # EvtGen decays J/psi and Upsilon(1S), Pythia8 tau and charm and bottom hadrons
-if options.evtgen_decayer:
-    print("--EvtGenDecayer is deprecated and has no effect: TEvtGenDecayer is always used")
 run.SetPythiaDecayer("DecayConfigTEvtGen.C")
 
 # -----Initialize simulation run------------------------------------
