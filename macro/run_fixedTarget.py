@@ -56,14 +56,18 @@ def get_work_dir(run_number, tag: str | None = None) -> str:
 def local_abspath(path: str) -> str:
     """Anchor a local path to the start directory, so it survives the chdir into the work directory.
 
-    `~` and environment variables are expanded first, as ROOT would. `..` stays in the path, so
-    it still goes up from a symlink's target.
+    The path is otherwise taken as it is, as Python's open() would: `--TARGET_YAML` is opened by
+    Python. `..` stays in the path, so it still goes up from a symlink's target.
     """
-    return os.path.join(os.getcwd(), os.path.expanduser(os.path.expandvars(path)))
+    return os.path.join(os.getcwd(), path)
 
 
 def input_path(path: str) -> str:
-    """Anchor a local input path like local_abspath, but leave URLs (also from variables) alone."""
+    """Anchor an input file for ROOT, which expands `~` and environment variables itself.
+
+    Expand them first, as ROOT would, then leave URLs (also from variables) alone and anchor
+    local paths like local_abspath.
+    """
     expanded = os.path.expanduser(os.path.expandvars(path))
     if "://" in expanded:
         return expanded
