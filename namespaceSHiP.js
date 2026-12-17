@@ -10,11 +10,25 @@ var namespaceSHiP =
       [ "transformToActs", "namespaceSHiP_1_1ActsFrame.html#a400f438ab75e7dbff3046afd158b74e9", null ],
       [ "kShipLength", "namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f", null ]
     ] ],
+    [ "ActsVertexGeometry", "namespaceSHiP_1_1ActsVertexGeometry.html", [
+      [ "Tangent", "namespaceSHiP_1_1ActsVertexGeometry.html#a3663d92f3fc6e524a47b7a154d8c1f5e", null ],
+      [ "closestPoint", "namespaceSHiP_1_1ActsVertexGeometry.html#a53c11d4584935506bc277ebae470dbbe", null ],
+      [ "constantZPlane", "namespaceSHiP_1_1ActsVertexGeometry.html#a75e3bce7307eee6c15b8934d9cb2bfa9", null ],
+      [ "lineDistance", "namespaceSHiP_1_1ActsVertexGeometry.html#ab65091baa5160b6278a636dab1e8df28", null ],
+      [ "tangent", "namespaceSHiP_1_1ActsVertexGeometry.html#a63905daf84da96e41ce779268e8e831a", null ],
+      [ "tangents", "namespaceSHiP_1_1ActsVertexGeometry.html#a101b26c3b11d0a5b600a19824459349b", null ],
+      [ "vertexSeed", "namespaceSHiP_1_1ActsVertexGeometry.html#af30b19907a334a719aa01b4a754faeb8", null ],
+      [ "kVertexSeedMaxX", "namespaceSHiP_1_1ActsVertexGeometry.html#a82885788dcc01e71b754b7f9ed2f8178", null ],
+      [ "kVertexSeedMinX", "namespaceSHiP_1_1ActsVertexGeometry.html#afad77a2eea218359ba947fc66d0a0d2b", null ]
+    ] ],
     [ "ActsShipField", "classSHiP_1_1ActsShipField.html", "classSHiP_1_1ActsShipField" ],
     [ "StrawWire", "structSHiP_1_1StrawWire.html", "structSHiP_1_1StrawWire" ],
     [ "PassivePlane", "structSHiP_1_1PassivePlane.html", "structSHiP_1_1PassivePlane" ],
     [ "ActsStrawGeometry", "classSHiP_1_1ActsStrawGeometry.html", "classSHiP_1_1ActsStrawGeometry" ],
     [ "ActsStrawTracker", "classSHiP_1_1ActsStrawTracker.html", "classSHiP_1_1ActsStrawTracker" ],
+    [ "VertexTrack", "structSHiP_1_1VertexTrack.html", "structSHiP_1_1VertexTrack" ],
+    [ "FoundVertex", "structSHiP_1_1FoundVertex.html", "structSHiP_1_1FoundVertex" ],
+    [ "ActsVertexFinder", "classSHiP_1_1ActsVertexFinder.html", "classSHiP_1_1ActsVertexFinder" ],
     [ "PatRecHit", "structSHiP_1_1PatRecHit.html", "structSHiP_1_1PatRecHit" ],
     [ "LineSegment", "structSHiP_1_1LineSegment.html", "structSHiP_1_1LineSegment" ],
     [ "FieldIntegrals", "structSHiP_1_1FieldIntegrals.html", "structSHiP_1_1FieldIntegrals" ],
@@ -28,5 +42,11 @@ var namespaceSHiP =
     [ "RecoVertex", "classSHiP_1_1RecoVertex.html", "classSHiP_1_1RecoVertex" ],
     [ "Generator", "classSHiP_1_1Generator.html", "classSHiP_1_1Generator" ],
     [ "TTreeGenerator", "classSHiP_1_1TTreeGenerator.html", "classSHiP_1_1TTreeGenerator" ],
-    [ "signedWireDistance", "namespaceSHiP.html#a9317b681d7c278bf6ecebb3d43564cda", null ]
+    [ "closestPoint", "namespaceSHiP.html#a53c11d4584935506bc277ebae470dbbe", null ],
+    [ "constantZPlane", "namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9", null ],
+    [ "lineDistance", "namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28", null ],
+    [ "signedWireDistance", "namespaceSHiP.html#a9317b681d7c278bf6ecebb3d43564cda", null ],
+    [ "tangent", "namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a", null ],
+    [ "tangents", "namespaceSHiP.html#a101b26c3b11d0a5b600a19824459349b", null ],
+    [ "vertexSeed", "namespaceSHiP.html#af30b19907a334a719aa01b4a754faeb8", null ]
 ];

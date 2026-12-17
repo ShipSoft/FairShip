@@ -6,6 +6,7 @@ var structSHiP_1_1ActsStrawTracker_1_1Impl =
     [ "extrapolate", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a4ce185815dd7b1be902233cbc15cc473", null ],
     [ "extrapolateThroughMaterial", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae4cd2b6c155291f303d66f196bb2dcda", null ],
     [ "extrapolateWithLength", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a3a7cf2085f115a745bf93d602a578a4e", null ],
+    [ "fieldFreeZ", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a31722ccbb414870c5dd95ebbcb513029", null ],
     [ "fieldIntegrals", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a5d993efac24ed3b74759c79928fa1f3c", null ],
     [ "fit", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a9739bce7880ce217423cdcd2a4752e11", null ],
     [ "fitOnce", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a7d1ccb2129d57077d71c326c74063e64", null ],
@@ -21,6 +22,7 @@ var structSHiP_1_1ActsStrawTracker_1_1Impl =
     [ "fittedTrackMeasurements", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a2e93f54db23be09d2ae5f24f6726f44d", null ],
     [ "fitter", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ac0d048cecc57489fd24223dc717576b0", null ],
     [ "gctx", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a57359d735f0a2eaa772a51aa4baed40e", null ],
+    [ "logger", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae0359b799333bd339dd50efc414f9d53", null ],
     [ "magnetEnd", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a5987b16b660cdb4453a2717fcef3849c", null ],
     [ "magnetStart", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a4c6caa7a9ce37fe529254a423b6ea266", null ],
     [ "materialExtrapolator", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ab629f86f12f5512a646e5a9d63750edd", null ],
@@ -32,5 +34,7 @@ var structSHiP_1_1ActsStrawTracker_1_1Impl =
     [ "straws", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ad05e86dd28819bbb17b87fd741b4c971", null ],
     [ "trackMeasurements", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a0da100fce69ecb63c1c5173e4927f1c3", null ],
     [ "tracks", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#a3fc72f4dd2046b4ad4f02e5cc7220521", null ],
-    [ "updater", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#af3ddfcb32941dbb18059041a93329132", null ]
+    [ "updater", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#af3ddfcb32941dbb18059041a93329132", null ],
+    [ "vertexFinder", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae01ada2f23308304072bd3a1df94f29d", null ],
+    [ "vertexReferenceZ", "structSHiP_1_1ActsStrawTracker_1_1Impl.html#aedb41d4c17712ddd473fec0c85b69516", null ]
 ];

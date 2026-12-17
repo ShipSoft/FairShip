@@ -173,10 +173,10 @@ $(function(){initNavTree('RecoTrack_8cxx_source.html','',''); });
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    *values[i] = input[i];</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  }</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keyword">constexpr</span> std::size_t kCovSize = 21;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordflow">if</span> (covariance.size() == kCovSize) {</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    cov = covariance;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a>.size() == kCovSize) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">cov</a> = <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a>;</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    cov.clear();  <span class="comment">// no covariance: empty, as when the setter is never called</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">cov</a>.clear();  <span class="comment">// no covariance: empty, as when the setter is never called</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  }</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
@@ -258,6 +258,8 @@ $(function(){initNavTree('RecoTrack_8cxx_source.html','',''); });
 <div class="ttc" id="aclassSHiP_1_1RecoTrack_html_af1bd72b0ea79eade0ce9f75a29448b64"><div class="ttname"><a href="classSHiP_1_1RecoTrack.html#af1bd72b0ea79eade0ce9f75a29448b64">SHiP::RecoTrack::charge</a></div><div class="ttdeci">Int_t charge() const</div><div class="ttdef"><b>Definition</b> <a href="RecoTrack_8h_source.html#l00042">RecoTrack.h:42</a></div></div>
 <div class="ttc" id="aclassSHiP_1_1RecoTrack_html_af49a9d53bce668d176ad2d64ec615b33"><div class="ttname"><a href="classSHiP_1_1RecoTrack.html#af49a9d53bce668d176ad2d64ec615b33">SHiP::RecoTrack::m_td_cov</a></div><div class="ttdeci">std::vector&lt; Double_t &gt; m_td_cov</div><div class="ttdef"><b>Definition</b> <a href="RecoTrack_8h_source.html#l00155">RecoTrack.h:155</a></div></div>
 <div class="ttc" id="anamespaceSHiP_html"><div class="ttname"><a href="namespaceSHiP.html">SHiP</a></div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00019">ActsFrame.hpp:19</a></div></div>
+<div class="ttc" id="anamespacemake__reco__objects__v3_html_ad2ccfc5065ac9c9b58d8237c7cfb2a26"><div class="ttname"><a href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">make_reco_objects_v3.cov</a></div><div class="ttdeci">cov</div><div class="ttdef"><b>Definition</b> <a href="make__reco__objects__v3_8py_source.html#l00044">make_reco_objects_v3.py:44</a></div></div>
+<div class="ttc" id="anamespacetest__reco__data__io_html_a54eff0f9e03d80811cc2812c03c68ad6"><div class="ttname"><a href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">test_reco_data_io.covariance</a></div><div class="ttdeci">covariance(ROOT, values)</div><div class="ttdef"><b>Definition</b> <a href="test__reco__data__io_8py_source.html#l00035">test_reco_data_io.py:35</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

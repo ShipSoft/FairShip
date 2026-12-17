@@ -106,6 +106,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a0249a635f725f749dfd31a99b23239ee" id="r_a0249a635f725f749dfd31a99b23239ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0249a635f725f749dfd31a99b23239ee">uses_acts</a> (tree)</td></tr>
 <tr class="memitem:ac871b4b9ba9824e499196aa773e041e7" id="r_ac871b4b9ba9824e499196aa773e041e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac871b4b9ba9824e499196aa773e041e7">get_tracks</a> (tree)</td></tr>
 <tr class="memitem:ab4cc9df62446fba008afc054bae29b80" id="r_ab4cc9df62446fba008afc054bae29b80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classTrackInfo.html">TrackInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4cc9df62446fba008afc054bae29b80">track_info</a> (track, bool acts)</td></tr>
+<tr class="memitem:adfd3bf0cd9538aa1f9a41bce0bda0de8" id="r_adfd3bf0cd9538aa1f9a41bce0bda0de8"><td class="memItemLeft" align="right" valign="top">dict[int, ROOT.TVector3]|None&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfd3bf0cd9538aa1f9a41bce0bda0de8">vertex_daughter_momenta</a> (vertices, daughters)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">Unified access to GenFit and ACTS fitted-track branches.
@@ -195,6 +196,8 @@ caring which fitter produced the file.
 <div class="line"><span class="lineno">   83</span>    info.sigma_py = math.sqrt(cov[4][4])</div>
 <div class="line"><span class="lineno">   84</span>    info.sigma_pz = math.sqrt(cov[5][5])</div>
 <div class="line"><span class="lineno">   85</span>    <span class="keywordflow">return</span> info</div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span> </div>
 <div class="ttc" id="aclassTrackInfo_html"><div class="ttname"><a href="classTrackInfo.html">TrackInfo</a></div><div class="ttdef"><b>Definition</b> <a href="TrackInfo_8h_source.html#l00015">TrackInfo.h:15</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -220,6 +223,57 @@ caring which fitter produced the file.
 <div class="line"><span class="lineno">   42</span>    <span class="keywordflow">return</span> bool(tree.GetBranch(<span class="stringliteral">&quot;RecoTracks&quot;</span>))</div>
 <div class="line"><span class="lineno">   43</span> </div>
 <div class="line"><span class="lineno">   44</span> </div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="adfd3bf0cd9538aa1f9a41bce0bda0de8" name="adfd3bf0cd9538aa1f9a41bce0bda0de8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfd3bf0cd9538aa1f9a41bce0bda0de8">&#9670;&#160;</a></span>vertex_daughter_momenta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> dict[int, ROOT.TVector3] | None shipTrackAccess.vertex_daughter_momenta </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>vertices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>daughters</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Momenta at the vertex of the daughters of an ACTS particle.
+
+The particle was made of the tracks with a weight of at least
+``RecoVertex::kMinTrackWeight`` in one vertex. A track can be in several
+vertices, and a vertex also lists its tracks of low weight, so the vertex
+is the one whose tracks of that weight are exactly ``daughters``. Returns
+``None`` if there is no such vertex.
+</pre> 
+<p class="definition">Definition at line <a class="el" href="shipTrackAccess_8py_source.html#l00088">88</a> of file <a class="el" href="shipTrackAccess_8py_source.html">shipTrackAccess.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   88</span><span class="keyword">def </span>vertex_daughter_momenta(vertices, daughters) -&gt; dict[int, ROOT.TVector3] | None:</div>
+<div class="line"><span class="lineno">   89</span>    <span class="stringliteral">&quot;&quot;&quot;Momenta at the vertex of the daughters of an ACTS particle.</span></div>
+<div class="line"><span class="lineno">   90</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   91</span><span class="stringliteral">    The particle was made of the tracks with a weight of at least</span></div>
+<div class="line"><span class="lineno">   92</span><span class="stringliteral">    ``RecoVertex::kMinTrackWeight`` in one vertex. A track can be in several</span></div>
+<div class="line"><span class="lineno">   93</span><span class="stringliteral">    vertices, and a vertex also lists its tracks of low weight, so the vertex</span></div>
+<div class="line"><span class="lineno">   94</span><span class="stringliteral">    is the one whose tracks of that weight are exactly ``daughters``. Returns</span></div>
+<div class="line"><span class="lineno">   95</span><span class="stringliteral">    ``None`` if there is no such vertex.</span></div>
+<div class="line"><span class="lineno">   96</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   97</span>    wanted = set(daughters)</div>
+<div class="line"><span class="lineno">   98</span>    min_weight = ROOT.SHiP.RecoVertex.kMinTrackWeight</div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordflow">for</span> vtx <span class="keywordflow">in</span> vertices:</div>
+<div class="line"><span class="lineno">  100</span>        ids = list(vtx.trackIds())</div>
+<div class="line"><span class="lineno">  101</span>        strong = {t <span class="keywordflow">for</span> t, w <span class="keywordflow">in</span> zip(ids, vtx.trackWeights()) <span class="keywordflow">if</span> w &gt;= min_weight}</div>
+<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">if</span> strong == wanted:</div>
+<div class="line"><span class="lineno">  103</span>            <span class="keywordflow">return</span> {</div>
+<div class="line"><span class="lineno">  104</span>                t: ROOT.TVector3(vtx.trackPx()[k], vtx.trackPy()[k], vtx.trackPz()[k])</div>
+<div class="line"><span class="lineno">  105</span>                <span class="keywordflow">for</span> k, t <span class="keywordflow">in</span> enumerate(ids)</div>
+<div class="line"><span class="lineno">  106</span>                <span class="keywordflow">if</span> t <span class="keywordflow">in</span> wanted</div>
+<div class="line"><span class="lineno">  107</span>            }</div>
+<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
 </div><!-- fragment -->
 </div>
 </div>

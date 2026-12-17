@@ -397,47 +397,47 @@ to place the seed at the first hit's Z with the correct Y position
 and momentum direction. Prefers station 1-2 parameters, falls back
 to station 3-4, then to a geometry-free default at the first hit.
 </pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00688">688</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  688</span>    <span class="keyword">def </span>_compute_seed_state(self, atrack, meas, trackParams):</div>
-<div class="line"><span class="lineno">  689</span>        <span class="stringliteral">&quot;&quot;&quot;Compute seed position and momentum for the track fitter.</span></div>
-<div class="line"><span class="lineno">  690</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  691</span><span class="stringliteral">        When PatRec track parameters (k_y, b_y) are available, use them</span></div>
-<div class="line"><span class="lineno">  692</span><span class="stringliteral">        to place the seed at the first hit&#39;s Z with the correct Y position</span></div>
-<div class="line"><span class="lineno">  693</span><span class="stringliteral">        and momentum direction. Prefers station 1-2 parameters, falls back</span></div>
-<div class="line"><span class="lineno">  694</span><span class="stringliteral">        to station 3-4, then to a geometry-free default at the first hit.</span></div>
-<div class="line"><span class="lineno">  695</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  696</span>        params = trackParams.get(atrack)</div>
-<div class="line"><span class="lineno">  697</span>        k_y = <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  698</span>        b_y = <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  699</span>        <span class="keywordflow">if</span> params:</div>
-<div class="line"><span class="lineno">  700</span>            <span class="keywordflow">if</span> params.get(<span class="stringliteral">&quot;k_y12&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> params.get(<span class="stringliteral">&quot;b_y12&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  701</span>                k_y = params[<span class="stringliteral">&quot;k_y12&quot;</span>]</div>
-<div class="line"><span class="lineno">  702</span>                b_y = params[<span class="stringliteral">&quot;b_y12&quot;</span>]</div>
-<div class="line"><span class="lineno">  703</span>            <span class="keywordflow">elif</span> params.get(<span class="stringliteral">&quot;k_y34&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> params.get(<span class="stringliteral">&quot;b_y34&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  704</span>                k_y = params[<span class="stringliteral">&quot;k_y34&quot;</span>]</div>
-<div class="line"><span class="lineno">  705</span>                b_y = params[<span class="stringliteral">&quot;b_y34&quot;</span>]</div>
-<div class="line"><span class="lineno">  706</span> </div>
-<div class="line"><span class="lineno">  707</span>        z_seed = meas[0][2]  <span class="comment"># z is the 3rd element of the TVectorD</span></div>
-<div class="line"><span class="lineno">  708</span>        <span class="keywordflow">if</span> k_y <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  709</span>            y_seed = k_y * z_seed + b_y</div>
-<div class="line"><span class="lineno">  710</span>            posM = ROOT.TVector3(0, y_seed, z_seed)</div>
-<div class="line"><span class="lineno">  711</span>            p_total = 3.0 * u.GeV</div>
-<div class="line"><span class="lineno">  712</span>            pz = p_total / ROOT.TMath.Sqrt(1.0 + k_y * k_y)</div>
-<div class="line"><span class="lineno">  713</span>            py = k_y * pz</div>
-<div class="line"><span class="lineno">  714</span>            momM = ROOT.TVector3(0, py, pz)</div>
-<div class="line"><span class="lineno">  715</span>            logger.debug(</div>
-<div class="line"><span class="lineno">  716</span>                <span class="stringliteral">&quot;seed from PatRec: z=%.1f y=%.1f k_y=%.4f p=(0, %.2f, %.2f)&quot;</span>,</div>
-<div class="line"><span class="lineno">  717</span>                z_seed,</div>
-<div class="line"><span class="lineno">  718</span>                y_seed,</div>
-<div class="line"><span class="lineno">  719</span>                k_y,</div>
-<div class="line"><span class="lineno">  720</span>                py,</div>
-<div class="line"><span class="lineno">  721</span>                pz,</div>
-<div class="line"><span class="lineno">  722</span>            )</div>
-<div class="line"><span class="lineno">  723</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  724</span>            posM = ROOT.TVector3(0, 0, z_seed)</div>
-<div class="line"><span class="lineno">  725</span>            momM = ROOT.TVector3(0, 0, 3.0 * u.GeV)</div>
-<div class="line"><span class="lineno">  726</span>        <span class="keywordflow">return</span> posM, momM</div>
-<div class="line"><span class="lineno">  727</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00684">684</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  684</span>    <span class="keyword">def </span>_compute_seed_state(self, atrack, meas, trackParams):</div>
+<div class="line"><span class="lineno">  685</span>        <span class="stringliteral">&quot;&quot;&quot;Compute seed position and momentum for the track fitter.</span></div>
+<div class="line"><span class="lineno">  686</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  687</span><span class="stringliteral">        When PatRec track parameters (k_y, b_y) are available, use them</span></div>
+<div class="line"><span class="lineno">  688</span><span class="stringliteral">        to place the seed at the first hit&#39;s Z with the correct Y position</span></div>
+<div class="line"><span class="lineno">  689</span><span class="stringliteral">        and momentum direction. Prefers station 1-2 parameters, falls back</span></div>
+<div class="line"><span class="lineno">  690</span><span class="stringliteral">        to station 3-4, then to a geometry-free default at the first hit.</span></div>
+<div class="line"><span class="lineno">  691</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  692</span>        params = trackParams.get(atrack)</div>
+<div class="line"><span class="lineno">  693</span>        k_y = <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  694</span>        b_y = <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  695</span>        <span class="keywordflow">if</span> params:</div>
+<div class="line"><span class="lineno">  696</span>            <span class="keywordflow">if</span> params.get(<span class="stringliteral">&quot;k_y12&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> params.get(<span class="stringliteral">&quot;b_y12&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  697</span>                k_y = params[<span class="stringliteral">&quot;k_y12&quot;</span>]</div>
+<div class="line"><span class="lineno">  698</span>                b_y = params[<span class="stringliteral">&quot;b_y12&quot;</span>]</div>
+<div class="line"><span class="lineno">  699</span>            <span class="keywordflow">elif</span> params.get(<span class="stringliteral">&quot;k_y34&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> params.get(<span class="stringliteral">&quot;b_y34&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  700</span>                k_y = params[<span class="stringliteral">&quot;k_y34&quot;</span>]</div>
+<div class="line"><span class="lineno">  701</span>                b_y = params[<span class="stringliteral">&quot;b_y34&quot;</span>]</div>
+<div class="line"><span class="lineno">  702</span> </div>
+<div class="line"><span class="lineno">  703</span>        z_seed = meas[0][2]  <span class="comment"># z is the 3rd element of the TVectorD</span></div>
+<div class="line"><span class="lineno">  704</span>        <span class="keywordflow">if</span> k_y <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  705</span>            y_seed = k_y * z_seed + b_y</div>
+<div class="line"><span class="lineno">  706</span>            posM = ROOT.TVector3(0, y_seed, z_seed)</div>
+<div class="line"><span class="lineno">  707</span>            p_total = 3.0 * u.GeV</div>
+<div class="line"><span class="lineno">  708</span>            pz = p_total / ROOT.TMath.Sqrt(1.0 + k_y * k_y)</div>
+<div class="line"><span class="lineno">  709</span>            py = k_y * pz</div>
+<div class="line"><span class="lineno">  710</span>            momM = ROOT.TVector3(0, py, pz)</div>
+<div class="line"><span class="lineno">  711</span>            logger.debug(</div>
+<div class="line"><span class="lineno">  712</span>                <span class="stringliteral">&quot;seed from PatRec: z=%.1f y=%.1f k_y=%.4f p=(0, %.2f, %.2f)&quot;</span>,</div>
+<div class="line"><span class="lineno">  713</span>                z_seed,</div>
+<div class="line"><span class="lineno">  714</span>                y_seed,</div>
+<div class="line"><span class="lineno">  715</span>                k_y,</div>
+<div class="line"><span class="lineno">  716</span>                py,</div>
+<div class="line"><span class="lineno">  717</span>                pz,</div>
+<div class="line"><span class="lineno">  718</span>            )</div>
+<div class="line"><span class="lineno">  719</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  720</span>            posM = ROOT.TVector3(0, 0, z_seed)</div>
+<div class="line"><span class="lineno">  721</span>            momM = ROOT.TVector3(0, 0, 3.0 * u.GeV)</div>
+<div class="line"><span class="lineno">  722</span>        <span class="keywordflow">return</span> posM, momM</div>
+<div class="line"><span class="lineno">  723</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -464,17 +464,17 @@ to station 3-4, then to a geometry-free default at the first hit.
 </table>
 </div><div class="memdoc">
 <pre class="fragment">The z (cm) of a detector built in this geometry, or None if it was left out.</pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00361">361</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  361</span>    <span class="keyword">def </span>_extrapolationZ(detector: str) -&gt; float | <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  362</span>        <span class="stringliteral">&quot;&quot;&quot;The z (cm) of a detector built in this geometry, or None if it was left out.&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  363</span>        <span class="keywordflow">if</span> detector <span class="keywordflow">not</span> <span class="keywordflow">in</span> global_variables.modules:</div>
-<div class="line"><span class="lineno">  364</span>            logger.info(<span class="stringliteral">&quot;%s is not in the geometry: its track extrapolations are not stored&quot;</span>, detector)</div>
-<div class="line"><span class="lineno">  365</span>            <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  366</span>        z = getattr(getattr(global_variables.ShipGeo, detector, <span class="keywordtype">None</span>), <span class="stringliteral">&quot;z&quot;</span>, <span class="keywordtype">None</span>)</div>
-<div class="line"><span class="lineno">  367</span>        <span class="keywordflow">if</span> z <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  368</span>            logger.warning(<span class="stringliteral">&quot;No %s.z in the geometry configuration: its track extrapolations are not stored&quot;</span>, detector)</div>
-<div class="line"><span class="lineno">  369</span>        <span class="keywordflow">return</span> z</div>
-<div class="line"><span class="lineno">  370</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00357">357</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  357</span>    <span class="keyword">def </span>_extrapolationZ(detector: str) -&gt; float | <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  358</span>        <span class="stringliteral">&quot;&quot;&quot;The z (cm) of a detector built in this geometry, or None if it was left out.&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  359</span>        <span class="keywordflow">if</span> detector <span class="keywordflow">not</span> <span class="keywordflow">in</span> global_variables.modules:</div>
+<div class="line"><span class="lineno">  360</span>            logger.info(<span class="stringliteral">&quot;%s is not in the geometry: its track extrapolations are not stored&quot;</span>, detector)</div>
+<div class="line"><span class="lineno">  361</span>            <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  362</span>        z = getattr(getattr(global_variables.ShipGeo, detector, <span class="keywordtype">None</span>), <span class="stringliteral">&quot;z&quot;</span>, <span class="keywordtype">None</span>)</div>
+<div class="line"><span class="lineno">  363</span>        <span class="keywordflow">if</span> z <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  364</span>            logger.warning(<span class="stringliteral">&quot;No %s.z in the geometry configuration: its track extrapolations are not stored&quot;</span>, detector)</div>
+<div class="line"><span class="lineno">  365</span>        <span class="keywordflow">return</span> z</div>
+<div class="line"><span class="lineno">  366</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -505,25 +505,25 @@ to station 3-4, then to a geometry-free default at the first hit.
 Only the hit assignment comes from the truth; the fit starts from the
 hits alone, as for any other pattern recognition.
 </pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00371">371</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  371</span>    <span class="keyword">def </span>_truthCandidates(self) -&gt; list[dict]:</div>
-<div class="line"><span class="lineno">  372</span>        <span class="stringliteral">&quot;&quot;&quot;Build track candidates from MC truth: the straw hits of each charged MC track.</span></div>
-<div class="line"><span class="lineno">  373</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  374</span><span class="stringliteral">        Only the hit assignment comes from the truth; the fit starts from the</span></div>
-<div class="line"><span class="lineno">  375</span><span class="stringliteral">        hits alone, as for any other pattern recognition.</span></div>
-<div class="line"><span class="lineno">  376</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  377</span>        hits_by_track = defaultdict(list)</div>
-<div class="line"><span class="lineno">  378</span>        <span class="keywordflow">for</span> i, h <span class="keywordflow">in</span> enumerate(self.strawHits):</div>
-<div class="line"><span class="lineno">  379</span>            hits_by_track[h.track_id].append(i)</div>
-<div class="line"><span class="lineno">  380</span>        candidates = []</div>
-<div class="line"><span class="lineno">  381</span>        <span class="keywordflow">for</span> trID, indices <span class="keywordflow">in</span> sorted(hits_by_track.items()):</div>
-<div class="line"><span class="lineno">  382</span>            particle = self.PDG.GetParticle(self.sTree.MCTrack[trID].GetPdgCode()) <span class="keywordflow">if</span> trID &gt;= 0 <span class="keywordflow">else</span> <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  383</span>            <span class="comment"># PyROOT returns a null proxy, not None, for an unknown PDG code</span></div>
-<div class="line"><span class="lineno">  384</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> particle <span class="keywordflow">or</span> particle.Charge() == 0:</div>
-<div class="line"><span class="lineno">  385</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  386</span>            candidates.append({<span class="stringliteral">&quot;indices&quot;</span>: indices})</div>
-<div class="line"><span class="lineno">  387</span>        <span class="keywordflow">return</span> candidates</div>
-<div class="line"><span class="lineno">  388</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00367">367</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  367</span>    <span class="keyword">def </span>_truthCandidates(self) -&gt; list[dict]:</div>
+<div class="line"><span class="lineno">  368</span>        <span class="stringliteral">&quot;&quot;&quot;Build track candidates from MC truth: the straw hits of each charged MC track.</span></div>
+<div class="line"><span class="lineno">  369</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  370</span><span class="stringliteral">        Only the hit assignment comes from the truth; the fit starts from the</span></div>
+<div class="line"><span class="lineno">  371</span><span class="stringliteral">        hits alone, as for any other pattern recognition.</span></div>
+<div class="line"><span class="lineno">  372</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  373</span>        hits_by_track = defaultdict(list)</div>
+<div class="line"><span class="lineno">  374</span>        <span class="keywordflow">for</span> i, h <span class="keywordflow">in</span> enumerate(self.strawHits):</div>
+<div class="line"><span class="lineno">  375</span>            hits_by_track[h.track_id].append(i)</div>
+<div class="line"><span class="lineno">  376</span>        candidates = []</div>
+<div class="line"><span class="lineno">  377</span>        <span class="keywordflow">for</span> trID, indices <span class="keywordflow">in</span> sorted(hits_by_track.items()):</div>
+<div class="line"><span class="lineno">  378</span>            particle = self.PDG.GetParticle(self.sTree.MCTrack[trID].GetPdgCode()) <span class="keywordflow">if</span> trID &gt;= 0 <span class="keywordflow">else</span> <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  379</span>            <span class="comment"># PyROOT returns a null proxy, not None, for an unknown PDG code</span></div>
+<div class="line"><span class="lineno">  380</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> particle <span class="keywordflow">or</span> particle.Charge() == 0:</div>
+<div class="line"><span class="lineno">  381</span>                <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  382</span>            candidates.append({<span class="stringliteral">&quot;indices&quot;</span>: indices})</div>
+<div class="line"><span class="lineno">  383</span>        <span class="keywordflow">return</span> candidates</div>
+<div class="line"><span class="lineno">  384</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -546,66 +546,65 @@ hits alone, as for any other pattern recognition.
 Returns (fitted tracks, vertices, per-track hit indices into
 self.strawHits).
 </pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00301">301</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  301</span>    <span class="keyword">def </span>actsTracks(self) -&gt; tuple:</div>
-<div class="line"><span class="lineno">  302</span>        <span class="stringliteral">&quot;&quot;&quot;Collect this event&#39;s straw hits and fit track candidates with ACTS.</span></div>
-<div class="line"><span class="lineno">  303</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  304</span><span class="stringliteral">        Returns (fitted tracks, vertices, per-track hit indices into</span></div>
-<div class="line"><span class="lineno">  305</span><span class="stringliteral">        self.strawHits).</span></div>
-<div class="line"><span class="lineno">  306</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  307</span>        <span class="keywordflow">if</span> global_variables.patRec <span class="keywordflow">in</span> (<span class="stringliteral">&quot;Truth&quot;</span>, <span class="stringliteral">&quot;Segments&quot;</span>):</div>
-<div class="line"><span class="lineno">  308</span>            <span class="comment"># Truth hit assignment, or the ACTS tracker&#39;s own pattern</span></div>
-<div class="line"><span class="lineno">  309</span>            <span class="comment"># recognition, need only the smeared hits</span></div>
-<div class="line"><span class="lineno">  310</span>            candidates = <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  311</span>            <span class="keywordflow">if</span> global_variables.withT0:</div>
-<div class="line"><span class="lineno">  312</span>                self.SmearedHits = self.strawtubes.withT0Estimate()</div>
-<div class="line"><span class="lineno">  313</span>            <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  314</span>                self.SmearedHits = self.strawtubes.smearHits(global_variables.withNoStrawSmearing)</div>
-<div class="line"><span class="lineno">  315</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  316</span>            candidates = self.findTracks()</div>
-<div class="line"><span class="lineno">  317</span> </div>
-<div class="line"><span class="lineno">  318</span>        <span class="comment"># Collect the hits from this event&#39;s smeared hits (single smearing,</span></div>
-<div class="line"><span class="lineno">  319</span>        <span class="comment"># done above or inside findTracks).</span></div>
-<div class="line"><span class="lineno">  320</span>        self.strawHits = []</div>
-<div class="line"><span class="lineno">  321</span>        self.strawHitToDigi = []</div>
-<div class="line"><span class="lineno">  322</span>        digi_to_straw = {}</div>
-<div class="line"><span class="lineno">  323</span>        <span class="keywordflow">for</span> k, sm <span class="keywordflow">in</span> enumerate(self.SmearedHits):</div>
-<div class="line"><span class="lineno">  324</span>            digiHit = int(sm[<span class="stringliteral">&quot;digiHit&quot;</span>])</div>
-<div class="line"><span class="lineno">  325</span>            digi = self.strawtubes.det[digiHit]</div>
-<div class="line"><span class="lineno">  326</span>            point = self.sTree.strawtubesPoint[digiHit]</div>
-<div class="line"><span class="lineno">  327</span>            self.strawHits.append(</div>
-<div class="line"><span class="lineno">  328</span>                StrawHit(</div>
-<div class="line"><span class="lineno">  329</span>                    detector_id=digi.GetDetectorID(),</div>
-<div class="line"><span class="lineno">  330</span>                    station=digi.GetStationNumber(),</div>
-<div class="line"><span class="lineno">  331</span>                    view=digi.GetViewNumber(),</div>
-<div class="line"><span class="lineno">  332</span>                    layer=digi.GetLayerNumber(),</div>
-<div class="line"><span class="lineno">  333</span>                    track_id=point.GetTrackID(),</div>
-<div class="line"><span class="lineno">  334</span>                    z=sm[<span class="stringliteral">&quot;z&quot;</span>],</div>
-<div class="line"><span class="lineno">  335</span>                    drift=sm[<span class="stringliteral">&quot;dist&quot;</span>],</div>
-<div class="line"><span class="lineno">  336</span>                )</div>
-<div class="line"><span class="lineno">  337</span>            )</div>
-<div class="line"><span class="lineno">  338</span>            self.strawHitToDigi.append(digiHit)</div>
-<div class="line"><span class="lineno">  339</span>            digi_to_straw[digiHit] = k</div>
-<div class="line"><span class="lineno">  340</span> </div>
-<div class="line"><span class="lineno">  341</span>        <span class="keywordflow">if</span> global_variables.patRec == <span class="stringliteral">&quot;Truth&quot;</span>:</div>
-<div class="line"><span class="lineno">  342</span>            candidates = self._truthCandidates()</div>
-<div class="line"><span class="lineno">  343</span>        <span class="keywordflow">elif</span> candidates <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  344</span>            <span class="comment"># Candidate hit indices refer to digi hits; remap them to positions</span></div>
-<div class="line"><span class="lineno">  345</span>            <span class="comment"># in self.strawHits as expected by runTracking.</span></div>
-<div class="line"><span class="lineno">  346</span>            <span class="keywordflow">for</span> cand <span class="keywordflow">in</span> candidates:</div>
-<div class="line"><span class="lineno">  347</span>                cand[<span class="stringliteral">&quot;indices&quot;</span>] = [digi_to_straw[i] <span class="keywordflow">for</span> i <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>] <span class="keywordflow">if</span> i <span class="keywordflow">in</span> digi_to_straw]</div>
-<div class="line"><span class="lineno">  348</span> </div>
-<div class="line"><span class="lineno">  349</span>        <span class="keywordflow">return</span> runTracking(</div>
-<div class="line"><span class="lineno">  350</span>            self.actsTracker,</div>
-<div class="line"><span class="lineno">  351</span>            candidates,</div>
-<div class="line"><span class="lineno">  352</span>            self.strawHits,</div>
-<div class="line"><span class="lineno">  353</span>            self.sigma_spatial,</div>
-<div class="line"><span class="lineno">  354</span>            fit_vertex=global_variables.vertexing,</div>
-<div class="line"><span class="lineno">  355</span>            ubt_z=self.ubtZ,</div>
-<div class="line"><span class="lineno">  356</span>            td_z=self.timeDetZ,</div>
-<div class="line"><span class="lineno">  357</span>            vertex_all_tracks=getattr(global_variables, <span class="stringliteral">&quot;vertexAllTracks&quot;</span>, <span class="keyword">False</span>),</div>
-<div class="line"><span class="lineno">  358</span>        )</div>
-<div class="line"><span class="lineno">  359</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00298">298</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  298</span>    <span class="keyword">def </span>actsTracks(self) -&gt; tuple:</div>
+<div class="line"><span class="lineno">  299</span>        <span class="stringliteral">&quot;&quot;&quot;Collect this event&#39;s straw hits and fit track candidates with ACTS.</span></div>
+<div class="line"><span class="lineno">  300</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  301</span><span class="stringliteral">        Returns (fitted tracks, vertices, per-track hit indices into</span></div>
+<div class="line"><span class="lineno">  302</span><span class="stringliteral">        self.strawHits).</span></div>
+<div class="line"><span class="lineno">  303</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  304</span>        <span class="keywordflow">if</span> global_variables.patRec <span class="keywordflow">in</span> (<span class="stringliteral">&quot;Truth&quot;</span>, <span class="stringliteral">&quot;Segments&quot;</span>):</div>
+<div class="line"><span class="lineno">  305</span>            <span class="comment"># Truth hit assignment, or the ACTS tracker&#39;s own pattern</span></div>
+<div class="line"><span class="lineno">  306</span>            <span class="comment"># recognition, need only the smeared hits</span></div>
+<div class="line"><span class="lineno">  307</span>            candidates = <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  308</span>            <span class="keywordflow">if</span> global_variables.withT0:</div>
+<div class="line"><span class="lineno">  309</span>                self.SmearedHits = self.strawtubes.withT0Estimate()</div>
+<div class="line"><span class="lineno">  310</span>            <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  311</span>                self.SmearedHits = self.strawtubes.smearHits(global_variables.withNoStrawSmearing)</div>
+<div class="line"><span class="lineno">  312</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  313</span>            candidates = self.findTracks()</div>
+<div class="line"><span class="lineno">  314</span> </div>
+<div class="line"><span class="lineno">  315</span>        <span class="comment"># Collect the hits from this event&#39;s smeared hits (single smearing,</span></div>
+<div class="line"><span class="lineno">  316</span>        <span class="comment"># done above or inside findTracks).</span></div>
+<div class="line"><span class="lineno">  317</span>        self.strawHits = []</div>
+<div class="line"><span class="lineno">  318</span>        self.strawHitToDigi = []</div>
+<div class="line"><span class="lineno">  319</span>        digi_to_straw = {}</div>
+<div class="line"><span class="lineno">  320</span>        <span class="keywordflow">for</span> k, sm <span class="keywordflow">in</span> enumerate(self.SmearedHits):</div>
+<div class="line"><span class="lineno">  321</span>            digiHit = int(sm[<span class="stringliteral">&quot;digiHit&quot;</span>])</div>
+<div class="line"><span class="lineno">  322</span>            digi = self.strawtubes.det[digiHit]</div>
+<div class="line"><span class="lineno">  323</span>            point = self.sTree.strawtubesPoint[digiHit]</div>
+<div class="line"><span class="lineno">  324</span>            self.strawHits.append(</div>
+<div class="line"><span class="lineno">  325</span>                StrawHit(</div>
+<div class="line"><span class="lineno">  326</span>                    detector_id=digi.GetDetectorID(),</div>
+<div class="line"><span class="lineno">  327</span>                    station=digi.GetStationNumber(),</div>
+<div class="line"><span class="lineno">  328</span>                    view=digi.GetViewNumber(),</div>
+<div class="line"><span class="lineno">  329</span>                    layer=digi.GetLayerNumber(),</div>
+<div class="line"><span class="lineno">  330</span>                    track_id=point.GetTrackID(),</div>
+<div class="line"><span class="lineno">  331</span>                    z=sm[<span class="stringliteral">&quot;z&quot;</span>],</div>
+<div class="line"><span class="lineno">  332</span>                    drift=sm[<span class="stringliteral">&quot;dist&quot;</span>],</div>
+<div class="line"><span class="lineno">  333</span>                )</div>
+<div class="line"><span class="lineno">  334</span>            )</div>
+<div class="line"><span class="lineno">  335</span>            self.strawHitToDigi.append(digiHit)</div>
+<div class="line"><span class="lineno">  336</span>            digi_to_straw[digiHit] = k</div>
+<div class="line"><span class="lineno">  337</span> </div>
+<div class="line"><span class="lineno">  338</span>        <span class="keywordflow">if</span> global_variables.patRec == <span class="stringliteral">&quot;Truth&quot;</span>:</div>
+<div class="line"><span class="lineno">  339</span>            candidates = self._truthCandidates()</div>
+<div class="line"><span class="lineno">  340</span>        <span class="keywordflow">elif</span> candidates <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  341</span>            <span class="comment"># Candidate hit indices refer to digi hits; remap them to positions</span></div>
+<div class="line"><span class="lineno">  342</span>            <span class="comment"># in self.strawHits as expected by runTracking.</span></div>
+<div class="line"><span class="lineno">  343</span>            <span class="keywordflow">for</span> cand <span class="keywordflow">in</span> candidates:</div>
+<div class="line"><span class="lineno">  344</span>                cand[<span class="stringliteral">&quot;indices&quot;</span>] = [digi_to_straw[i] <span class="keywordflow">for</span> i <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>] <span class="keywordflow">if</span> i <span class="keywordflow">in</span> digi_to_straw]</div>
+<div class="line"><span class="lineno">  345</span> </div>
+<div class="line"><span class="lineno">  346</span>        <span class="keywordflow">return</span> runTracking(</div>
+<div class="line"><span class="lineno">  347</span>            self.actsTracker,</div>
+<div class="line"><span class="lineno">  348</span>            candidates,</div>
+<div class="line"><span class="lineno">  349</span>            self.strawHits,</div>
+<div class="line"><span class="lineno">  350</span>            self.sigma_spatial,</div>
+<div class="line"><span class="lineno">  351</span>            fit_vertex=global_variables.vertexing,</div>
+<div class="line"><span class="lineno">  352</span>            ubt_z=self.ubtZ,</div>
+<div class="line"><span class="lineno">  353</span>            td_z=self.timeDetZ,</div>
+<div class="line"><span class="lineno">  354</span>        )</div>
+<div class="line"><span class="lineno">  355</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -624,29 +623,29 @@ self.strawHits).
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00389">389</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  389</span>    <span class="keyword">def </span>digitize(self) -&gt; None:</div>
-<div class="line"><span class="lineno">  390</span>        self.sTree.t0 = self.random.Rndm() * 1 * u.microsecond</div>
-<div class="line"><span class="lineno">  391</span>        self.header.SetEventTime(self.sTree.t0)</div>
-<div class="line"><span class="lineno">  392</span>        self.header.SetRunId(self.sTree.MCEventHeader.GetRunID())</div>
-<div class="line"><span class="lineno">  393</span>        self.header.SetMCEntryNumber(self.sTree.MCEventHeader.GetEventID())  <span class="comment"># counts from 1</span></div>
-<div class="line"><span class="lineno">  394</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
-<div class="line"><span class="lineno">  395</span>            self.digiSBT.process()</div>
-<div class="line"><span class="lineno">  396</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;strawtubes&quot;</span>):</div>
-<div class="line"><span class="lineno">  397</span>            self.strawtubes.process()</div>
-<div class="line"><span class="lineno">  398</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;timeDetector&quot;</span>):</div>
-<div class="line"><span class="lineno">  399</span>            self.timeDetector.process()</div>
-<div class="line"><span class="lineno">  400</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;upstreamTaggerDetector&quot;</span>):</div>
-<div class="line"><span class="lineno">  401</span>            self.upstreamTaggerDetector.process()</div>
-<div class="line"><span class="lineno">  402</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;caloScoringPlaneDetector&quot;</span>):</div>
-<div class="line"><span class="lineno">  403</span>            self.caloScoringPlaneDetector.process()</div>
-<div class="line"><span class="lineno">  404</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiMTC&quot;</span>):</div>
-<div class="line"><span class="lineno">  405</span>            self.digiMTC.process()</div>
-<div class="line"><span class="lineno">  406</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSiliconTarget&quot;</span>):</div>
-<div class="line"><span class="lineno">  407</span>            self.digiSiliconTarget.process()</div>
-<div class="line"><span class="lineno">  408</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  409</span>            self.validation_stats[<span class="stringliteral">&quot;events_digitized&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  410</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00385">385</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  385</span>    <span class="keyword">def </span>digitize(self) -&gt; None:</div>
+<div class="line"><span class="lineno">  386</span>        self.sTree.t0 = self.random.Rndm() * 1 * u.microsecond</div>
+<div class="line"><span class="lineno">  387</span>        self.header.SetEventTime(self.sTree.t0)</div>
+<div class="line"><span class="lineno">  388</span>        self.header.SetRunId(self.sTree.MCEventHeader.GetRunID())</div>
+<div class="line"><span class="lineno">  389</span>        self.header.SetMCEntryNumber(self.sTree.MCEventHeader.GetEventID())  <span class="comment"># counts from 1</span></div>
+<div class="line"><span class="lineno">  390</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
+<div class="line"><span class="lineno">  391</span>            self.digiSBT.process()</div>
+<div class="line"><span class="lineno">  392</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;strawtubes&quot;</span>):</div>
+<div class="line"><span class="lineno">  393</span>            self.strawtubes.process()</div>
+<div class="line"><span class="lineno">  394</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;timeDetector&quot;</span>):</div>
+<div class="line"><span class="lineno">  395</span>            self.timeDetector.process()</div>
+<div class="line"><span class="lineno">  396</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;upstreamTaggerDetector&quot;</span>):</div>
+<div class="line"><span class="lineno">  397</span>            self.upstreamTaggerDetector.process()</div>
+<div class="line"><span class="lineno">  398</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;caloScoringPlaneDetector&quot;</span>):</div>
+<div class="line"><span class="lineno">  399</span>            self.caloScoringPlaneDetector.process()</div>
+<div class="line"><span class="lineno">  400</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiMTC&quot;</span>):</div>
+<div class="line"><span class="lineno">  401</span>            self.digiMTC.process()</div>
+<div class="line"><span class="lineno">  402</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSiliconTarget&quot;</span>):</div>
+<div class="line"><span class="lineno">  403</span>            self.digiSiliconTarget.process()</div>
+<div class="line"><span class="lineno">  404</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  405</span>            self.validation_stats[<span class="stringliteral">&quot;events_digitized&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  406</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -671,27 +670,27 @@ goodTracks branch means the same thing whichever fitter produced the
 file. Only converged ACTS fits are persisted, which stands in for
 GenFit's isFitConverged.
 </pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00742">742</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  742</span>    <span class="keyword">def </span>findGoodActsTracks(self) -&gt; int:</div>
-<div class="line"><span class="lineno">  743</span>        <span class="stringliteral">&quot;&quot;&quot;ACTS counterpart of findGoodTracks.</span></div>
-<div class="line"><span class="lineno">  744</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  745</span><span class="stringliteral">        Applies the same chi2/ndf &lt; 50 criterion as the GenFit selection, so the</span></div>
-<div class="line"><span class="lineno">  746</span><span class="stringliteral">        goodTracks branch means the same thing whichever fitter produced the</span></div>
-<div class="line"><span class="lineno">  747</span><span class="stringliteral">        file. Only converged ACTS fits are persisted, which stands in for</span></div>
-<div class="line"><span class="lineno">  748</span><span class="stringliteral">        GenFit&#39;s isFitConverged.</span></div>
-<div class="line"><span class="lineno">  749</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  750</span>        self.goodTracksVect.clear()</div>
-<div class="line"><span class="lineno">  751</span>        nGoodTracks = 0</div>
-<div class="line"><span class="lineno">  752</span>        <span class="keywordflow">for</span> i, track <span class="keywordflow">in</span> enumerate(self.fACTSArray):</div>
-<div class="line"><span class="lineno">  753</span>            ndf = track.nDoF()</div>
-<div class="line"><span class="lineno">  754</span>            <span class="keywordflow">if</span> ndf &lt;= 0:</div>
-<div class="line"><span class="lineno">  755</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  756</span>            chi2 = track.chi2() / ndf</div>
-<div class="line"><span class="lineno">  757</span>            <span class="keywordflow">if</span> chi2 &lt; 50 <span class="keywordflow">and</span> <span class="keywordflow">not</span> chi2 &lt; 0:</div>
-<div class="line"><span class="lineno">  758</span>                self.goodTracksVect.push_back(i)</div>
-<div class="line"><span class="lineno">  759</span>                nGoodTracks += 1</div>
-<div class="line"><span class="lineno">  760</span>        <span class="keywordflow">return</span> nGoodTracks</div>
-<div class="line"><span class="lineno">  761</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00738">738</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  738</span>    <span class="keyword">def </span>findGoodActsTracks(self) -&gt; int:</div>
+<div class="line"><span class="lineno">  739</span>        <span class="stringliteral">&quot;&quot;&quot;ACTS counterpart of findGoodTracks.</span></div>
+<div class="line"><span class="lineno">  740</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  741</span><span class="stringliteral">        Applies the same chi2/ndf &lt; 50 criterion as the GenFit selection, so the</span></div>
+<div class="line"><span class="lineno">  742</span><span class="stringliteral">        goodTracks branch means the same thing whichever fitter produced the</span></div>
+<div class="line"><span class="lineno">  743</span><span class="stringliteral">        file. Only converged ACTS fits are persisted, which stands in for</span></div>
+<div class="line"><span class="lineno">  744</span><span class="stringliteral">        GenFit&#39;s isFitConverged.</span></div>
+<div class="line"><span class="lineno">  745</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  746</span>        self.goodTracksVect.clear()</div>
+<div class="line"><span class="lineno">  747</span>        nGoodTracks = 0</div>
+<div class="line"><span class="lineno">  748</span>        <span class="keywordflow">for</span> i, track <span class="keywordflow">in</span> enumerate(self.fACTSArray):</div>
+<div class="line"><span class="lineno">  749</span>            ndf = track.nDoF()</div>
+<div class="line"><span class="lineno">  750</span>            <span class="keywordflow">if</span> ndf &lt;= 0:</div>
+<div class="line"><span class="lineno">  751</span>                <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  752</span>            chi2 = track.chi2() / ndf</div>
+<div class="line"><span class="lineno">  753</span>            <span class="keywordflow">if</span> chi2 &lt; 50 <span class="keywordflow">and</span> <span class="keywordflow">not</span> chi2 &lt; 0:</div>
+<div class="line"><span class="lineno">  754</span>                self.goodTracksVect.push_back(i)</div>
+<div class="line"><span class="lineno">  755</span>                nGoodTracks += 1</div>
+<div class="line"><span class="lineno">  756</span>        <span class="keywordflow">return</span> nGoodTracks</div>
+<div class="line"><span class="lineno">  757</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -710,21 +709,21 @@ GenFit's isFitConverged.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00728">728</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  728</span>    <span class="keyword">def </span>findGoodTracks(self) -&gt; int:</div>
-<div class="line"><span class="lineno">  729</span>        self.goodTracksVect.clear()</div>
-<div class="line"><span class="lineno">  730</span>        nGoodTracks = 0</div>
-<div class="line"><span class="lineno">  731</span>        <span class="keywordflow">for</span> i, track <span class="keywordflow">in</span> enumerate(self.fGenFitArray):</div>
-<div class="line"><span class="lineno">  732</span>            fitStatus = track.getFitStatus()</div>
-<div class="line"><span class="lineno">  733</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> fitStatus.isFitConverged():</div>
-<div class="line"><span class="lineno">  734</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  735</span>            nmeas = fitStatus.getNdf()</div>
-<div class="line"><span class="lineno">  736</span>            chi2 = fitStatus.getChi2() / nmeas</div>
-<div class="line"><span class="lineno">  737</span>            <span class="keywordflow">if</span> chi2 &lt; 50 <span class="keywordflow">and</span> <span class="keywordflow">not</span> chi2 &lt; 0:</div>
-<div class="line"><span class="lineno">  738</span>                self.goodTracksVect.push_back(i)</div>
-<div class="line"><span class="lineno">  739</span>                nGoodTracks += 1</div>
-<div class="line"><span class="lineno">  740</span>        <span class="keywordflow">return</span> nGoodTracks</div>
-<div class="line"><span class="lineno">  741</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00724">724</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  724</span>    <span class="keyword">def </span>findGoodTracks(self) -&gt; int:</div>
+<div class="line"><span class="lineno">  725</span>        self.goodTracksVect.clear()</div>
+<div class="line"><span class="lineno">  726</span>        nGoodTracks = 0</div>
+<div class="line"><span class="lineno">  727</span>        <span class="keywordflow">for</span> i, track <span class="keywordflow">in</span> enumerate(self.fGenFitArray):</div>
+<div class="line"><span class="lineno">  728</span>            fitStatus = track.getFitStatus()</div>
+<div class="line"><span class="lineno">  729</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> fitStatus.isFitConverged():</div>
+<div class="line"><span class="lineno">  730</span>                <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  731</span>            nmeas = fitStatus.getNdf()</div>
+<div class="line"><span class="lineno">  732</span>            chi2 = fitStatus.getChi2() / nmeas</div>
+<div class="line"><span class="lineno">  733</span>            <span class="keywordflow">if</span> chi2 &lt; 50 <span class="keywordflow">and</span> <span class="keywordflow">not</span> chi2 &lt; 0:</div>
+<div class="line"><span class="lineno">  734</span>                self.goodTracksVect.push_back(i)</div>
+<div class="line"><span class="lineno">  735</span>                nGoodTracks += 1</div>
+<div class="line"><span class="lineno">  736</span>        <span class="keywordflow">return</span> nGoodTracks</div>
+<div class="line"><span class="lineno">  737</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -747,141 +746,141 @@ GenFit's isFitConverged.
 Each candidate holds the seed state, hit measurements and indices;
 fitting is done separately (e.g. by fitTracksGenfit).
 </pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00411">411</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  411</span>    <span class="keyword">def </span>findTracks(self) -&gt; list[dict]:</div>
-<div class="line"><span class="lineno">  412</span>        <span class="stringliteral">&quot;&quot;&quot;Digitize, run pattern recognition and build fitter-agnostic track candidates.</span></div>
-<div class="line"><span class="lineno">  413</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  414</span><span class="stringliteral">        Each candidate holds the seed state, hit measurements and indices;</span></div>
-<div class="line"><span class="lineno">  415</span><span class="stringliteral">        fitting is done separately (e.g. by fitTracksGenfit).</span></div>
-<div class="line"><span class="lineno">  416</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  417</span>        hitPosLists = {}</div>
-<div class="line"><span class="lineno">  418</span>        hit_detector_ids = {}</div>
-<div class="line"><span class="lineno">  419</span>        stationCrossed: dict[int, dict[int, int]] = {}</div>
-<div class="line"><span class="lineno">  420</span>        listOfIndices: dict[int, list[int]] = {}</div>
-<div class="line"><span class="lineno">  421</span>        trackParams: dict[int, dict] = {}</div>
-<div class="line"><span class="lineno">  422</span> </div>
-<div class="line"><span class="lineno">  423</span>        <span class="comment">#</span></div>
-<div class="line"><span class="lineno">  424</span>        <span class="keywordflow">if</span> global_variables.withT0:</div>
-<div class="line"><span class="lineno">  425</span>            self.SmearedHits = self.strawtubes.withT0Estimate()</div>
-<div class="line"><span class="lineno">  426</span>        <span class="comment"># old procedure, not including estimation of t0</span></div>
-<div class="line"><span class="lineno">  427</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  428</span>            self.SmearedHits = self.strawtubes.smearHits(global_variables.withNoStrawSmearing)</div>
-<div class="line"><span class="lineno">  429</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  430</span>            self.validation_stats[<span class="stringliteral">&quot;smeared_hits_total&quot;</span>] += len(self.SmearedHits)</div>
-<div class="line"><span class="lineno">  431</span>            <span class="keywordflow">if</span> len(self.SmearedHits) &gt; 0:</div>
-<div class="line"><span class="lineno">  432</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_hits&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  433</span> </div>
-<div class="line"><span class="lineno">  434</span>        <span class="comment"># Do pattern recognition</span></div>
-<div class="line"><span class="lineno">  435</span>        track_hits = <a class="code hl_function" href="namespaceshipPatRec.html#a5b567bf51736f0546f9c4c2d3e80c875">shipPatRec.execute</a>(self.SmearedHits, global_variables.ShipGeo, global_variables.patRec)</div>
-<div class="line"><span class="lineno">  436</span>        logger.debug(<span class="stringliteral">&quot;PatRec returned %d track candidates&quot;</span>, len(track_hits))</div>
-<div class="line"><span class="lineno">  437</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  438</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_total&quot;</span>] += len(track_hits)</div>
-<div class="line"><span class="lineno">  439</span>            <span class="keywordflow">if</span> len(track_hits) &gt; 0:</div>
-<div class="line"><span class="lineno">  440</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_candidates&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  441</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_track_candidates&quot;</span>, len(track_hits))</div>
-<div class="line"><span class="lineno">  442</span>        <span class="comment"># Create hitPosLists for track fit</span></div>
-<div class="line"><span class="lineno">  443</span>        <span class="keywordflow">for</span> i_track <span class="keywordflow">in</span> track_hits:</div>
-<div class="line"><span class="lineno">  444</span>            atrack = track_hits[i_track]</div>
-<div class="line"><span class="lineno">  445</span>            atrack_y12 = atrack[<span class="stringliteral">&quot;y12&quot;</span>]</div>
-<div class="line"><span class="lineno">  446</span>            atrack_stereo12 = atrack[<span class="stringliteral">&quot;stereo12&quot;</span>]</div>
-<div class="line"><span class="lineno">  447</span>            atrack_y34 = atrack[<span class="stringliteral">&quot;y34&quot;</span>]</div>
-<div class="line"><span class="lineno">  448</span>            atrack_stereo34 = atrack[<span class="stringliteral">&quot;stereo34&quot;</span>]</div>
-<div class="line"><span class="lineno">  449</span>            atrack_smeared_hits = list(atrack_y12) + list(atrack_stereo12) + list(atrack_y34) + list(atrack_stereo34)</div>
-<div class="line"><span class="lineno">  450</span>            <span class="comment"># Store PatRec track parameters for seeding the fitter</span></div>
-<div class="line"><span class="lineno">  451</span>            trackParams[i_track] = {</div>
-<div class="line"><span class="lineno">  452</span>                <span class="stringliteral">&quot;k_y12&quot;</span>: atrack.get(<span class="stringliteral">&quot;k_y12&quot;</span>),</div>
-<div class="line"><span class="lineno">  453</span>                <span class="stringliteral">&quot;b_y12&quot;</span>: atrack.get(<span class="stringliteral">&quot;b_y12&quot;</span>),</div>
-<div class="line"><span class="lineno">  454</span>                <span class="stringliteral">&quot;k_y34&quot;</span>: atrack.get(<span class="stringliteral">&quot;k_y34&quot;</span>),</div>
-<div class="line"><span class="lineno">  455</span>                <span class="stringliteral">&quot;b_y34&quot;</span>: atrack.get(<span class="stringliteral">&quot;b_y34&quot;</span>),</div>
-<div class="line"><span class="lineno">  456</span>            }</div>
-<div class="line"><span class="lineno">  457</span>            <span class="keywordflow">for</span> sm <span class="keywordflow">in</span> atrack_smeared_hits:</div>
-<div class="line"><span class="lineno">  458</span>                detID = sm[<span class="stringliteral">&quot;detID&quot;</span>]</div>
-<div class="line"><span class="lineno">  459</span>                station = self.strawtubes.det[sm[<span class="stringliteral">&quot;digiHit&quot;</span>]].GetStationNumber()</div>
-<div class="line"><span class="lineno">  460</span>                trID = i_track</div>
-<div class="line"><span class="lineno">  461</span>                <span class="comment"># Collect hits for track fit</span></div>
-<div class="line"><span class="lineno">  462</span>                <span class="keywordflow">if</span> trID <span class="keywordflow">not</span> <span class="keywordflow">in</span> hitPosLists:</div>
-<div class="line"><span class="lineno">  463</span>                    hitPosLists[trID] = ROOT.std.vector(<span class="stringliteral">&quot;TVectorD&quot;</span>)()</div>
-<div class="line"><span class="lineno">  464</span>                    listOfIndices[trID] = []</div>
-<div class="line"><span class="lineno">  465</span>                    stationCrossed[trID] = {}</div>
-<div class="line"><span class="lineno">  466</span>                    hit_detector_ids[trID] = ROOT.std.vector(<span class="stringliteral">&quot;int&quot;</span>)()</div>
-<div class="line"><span class="lineno">  467</span>                hit_detector_ids[trID].push_back(detID)</div>
-<div class="line"><span class="lineno">  468</span>                m = array(<span class="stringliteral">&quot;d&quot;</span>, [sm[<span class="stringliteral">&quot;xtop&quot;</span>], sm[<span class="stringliteral">&quot;ytop&quot;</span>], sm[<span class="stringliteral">&quot;z&quot;</span>], sm[<span class="stringliteral">&quot;xbot&quot;</span>], sm[<span class="stringliteral">&quot;ybot&quot;</span>], sm[<span class="stringliteral">&quot;z&quot;</span>], sm[<span class="stringliteral">&quot;dist&quot;</span>]])</div>
-<div class="line"><span class="lineno">  469</span>                hitPosLists[trID].push_back(ROOT.TVectorD(7, m))</div>
-<div class="line"><span class="lineno">  470</span>                listOfIndices[trID].append(sm[<span class="stringliteral">&quot;digiHit&quot;</span>])</div>
-<div class="line"><span class="lineno">  471</span>                <span class="keywordflow">if</span> station <span class="keywordflow">not</span> <span class="keywordflow">in</span> stationCrossed[trID]:</div>
-<div class="line"><span class="lineno">  472</span>                    stationCrossed[trID][station] = 0</div>
-<div class="line"><span class="lineno">  473</span>                stationCrossed[trID][station] += 1</div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00407">407</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  407</span>    <span class="keyword">def </span>findTracks(self) -&gt; list[dict]:</div>
+<div class="line"><span class="lineno">  408</span>        <span class="stringliteral">&quot;&quot;&quot;Digitize, run pattern recognition and build fitter-agnostic track candidates.</span></div>
+<div class="line"><span class="lineno">  409</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  410</span><span class="stringliteral">        Each candidate holds the seed state, hit measurements and indices;</span></div>
+<div class="line"><span class="lineno">  411</span><span class="stringliteral">        fitting is done separately (e.g. by fitTracksGenfit).</span></div>
+<div class="line"><span class="lineno">  412</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  413</span>        hitPosLists = {}</div>
+<div class="line"><span class="lineno">  414</span>        hit_detector_ids = {}</div>
+<div class="line"><span class="lineno">  415</span>        stationCrossed: dict[int, dict[int, int]] = {}</div>
+<div class="line"><span class="lineno">  416</span>        listOfIndices: dict[int, list[int]] = {}</div>
+<div class="line"><span class="lineno">  417</span>        trackParams: dict[int, dict] = {}</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span>        <span class="comment">#</span></div>
+<div class="line"><span class="lineno">  420</span>        <span class="keywordflow">if</span> global_variables.withT0:</div>
+<div class="line"><span class="lineno">  421</span>            self.SmearedHits = self.strawtubes.withT0Estimate()</div>
+<div class="line"><span class="lineno">  422</span>        <span class="comment"># old procedure, not including estimation of t0</span></div>
+<div class="line"><span class="lineno">  423</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  424</span>            self.SmearedHits = self.strawtubes.smearHits(global_variables.withNoStrawSmearing)</div>
+<div class="line"><span class="lineno">  425</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  426</span>            self.validation_stats[<span class="stringliteral">&quot;smeared_hits_total&quot;</span>] += len(self.SmearedHits)</div>
+<div class="line"><span class="lineno">  427</span>            <span class="keywordflow">if</span> len(self.SmearedHits) &gt; 0:</div>
+<div class="line"><span class="lineno">  428</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_hits&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  429</span> </div>
+<div class="line"><span class="lineno">  430</span>        <span class="comment"># Do pattern recognition</span></div>
+<div class="line"><span class="lineno">  431</span>        track_hits = <a class="code hl_function" href="namespaceshipPatRec.html#a5b567bf51736f0546f9c4c2d3e80c875">shipPatRec.execute</a>(self.SmearedHits, global_variables.ShipGeo, global_variables.patRec)</div>
+<div class="line"><span class="lineno">  432</span>        logger.debug(<span class="stringliteral">&quot;PatRec returned %d track candidates&quot;</span>, len(track_hits))</div>
+<div class="line"><span class="lineno">  433</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  434</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_total&quot;</span>] += len(track_hits)</div>
+<div class="line"><span class="lineno">  435</span>            <span class="keywordflow">if</span> len(track_hits) &gt; 0:</div>
+<div class="line"><span class="lineno">  436</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_candidates&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  437</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_track_candidates&quot;</span>, len(track_hits))</div>
+<div class="line"><span class="lineno">  438</span>        <span class="comment"># Create hitPosLists for track fit</span></div>
+<div class="line"><span class="lineno">  439</span>        <span class="keywordflow">for</span> i_track <span class="keywordflow">in</span> track_hits:</div>
+<div class="line"><span class="lineno">  440</span>            atrack = track_hits[i_track]</div>
+<div class="line"><span class="lineno">  441</span>            atrack_y12 = atrack[<span class="stringliteral">&quot;y12&quot;</span>]</div>
+<div class="line"><span class="lineno">  442</span>            atrack_stereo12 = atrack[<span class="stringliteral">&quot;stereo12&quot;</span>]</div>
+<div class="line"><span class="lineno">  443</span>            atrack_y34 = atrack[<span class="stringliteral">&quot;y34&quot;</span>]</div>
+<div class="line"><span class="lineno">  444</span>            atrack_stereo34 = atrack[<span class="stringliteral">&quot;stereo34&quot;</span>]</div>
+<div class="line"><span class="lineno">  445</span>            atrack_smeared_hits = list(atrack_y12) + list(atrack_stereo12) + list(atrack_y34) + list(atrack_stereo34)</div>
+<div class="line"><span class="lineno">  446</span>            <span class="comment"># Store PatRec track parameters for seeding the fitter</span></div>
+<div class="line"><span class="lineno">  447</span>            trackParams[i_track] = {</div>
+<div class="line"><span class="lineno">  448</span>                <span class="stringliteral">&quot;k_y12&quot;</span>: atrack.get(<span class="stringliteral">&quot;k_y12&quot;</span>),</div>
+<div class="line"><span class="lineno">  449</span>                <span class="stringliteral">&quot;b_y12&quot;</span>: atrack.get(<span class="stringliteral">&quot;b_y12&quot;</span>),</div>
+<div class="line"><span class="lineno">  450</span>                <span class="stringliteral">&quot;k_y34&quot;</span>: atrack.get(<span class="stringliteral">&quot;k_y34&quot;</span>),</div>
+<div class="line"><span class="lineno">  451</span>                <span class="stringliteral">&quot;b_y34&quot;</span>: atrack.get(<span class="stringliteral">&quot;b_y34&quot;</span>),</div>
+<div class="line"><span class="lineno">  452</span>            }</div>
+<div class="line"><span class="lineno">  453</span>            <span class="keywordflow">for</span> sm <span class="keywordflow">in</span> atrack_smeared_hits:</div>
+<div class="line"><span class="lineno">  454</span>                detID = sm[<span class="stringliteral">&quot;detID&quot;</span>]</div>
+<div class="line"><span class="lineno">  455</span>                station = self.strawtubes.det[sm[<span class="stringliteral">&quot;digiHit&quot;</span>]].GetStationNumber()</div>
+<div class="line"><span class="lineno">  456</span>                trID = i_track</div>
+<div class="line"><span class="lineno">  457</span>                <span class="comment"># Collect hits for track fit</span></div>
+<div class="line"><span class="lineno">  458</span>                <span class="keywordflow">if</span> trID <span class="keywordflow">not</span> <span class="keywordflow">in</span> hitPosLists:</div>
+<div class="line"><span class="lineno">  459</span>                    hitPosLists[trID] = ROOT.std.vector(<span class="stringliteral">&quot;TVectorD&quot;</span>)()</div>
+<div class="line"><span class="lineno">  460</span>                    listOfIndices[trID] = []</div>
+<div class="line"><span class="lineno">  461</span>                    stationCrossed[trID] = {}</div>
+<div class="line"><span class="lineno">  462</span>                    hit_detector_ids[trID] = ROOT.std.vector(<span class="stringliteral">&quot;int&quot;</span>)()</div>
+<div class="line"><span class="lineno">  463</span>                hit_detector_ids[trID].push_back(detID)</div>
+<div class="line"><span class="lineno">  464</span>                m = array(<span class="stringliteral">&quot;d&quot;</span>, [sm[<span class="stringliteral">&quot;xtop&quot;</span>], sm[<span class="stringliteral">&quot;ytop&quot;</span>], sm[<span class="stringliteral">&quot;z&quot;</span>], sm[<span class="stringliteral">&quot;xbot&quot;</span>], sm[<span class="stringliteral">&quot;ybot&quot;</span>], sm[<span class="stringliteral">&quot;z&quot;</span>], sm[<span class="stringliteral">&quot;dist&quot;</span>]])</div>
+<div class="line"><span class="lineno">  465</span>                hitPosLists[trID].push_back(ROOT.TVectorD(7, m))</div>
+<div class="line"><span class="lineno">  466</span>                listOfIndices[trID].append(sm[<span class="stringliteral">&quot;digiHit&quot;</span>])</div>
+<div class="line"><span class="lineno">  467</span>                <span class="keywordflow">if</span> station <span class="keywordflow">not</span> <span class="keywordflow">in</span> stationCrossed[trID]:</div>
+<div class="line"><span class="lineno">  468</span>                    stationCrossed[trID][station] = 0</div>
+<div class="line"><span class="lineno">  469</span>                stationCrossed[trID][station] += 1</div>
+<div class="line"><span class="lineno">  470</span> </div>
+<div class="line"><span class="lineno">  471</span>        n_too_few_hits = 0</div>
+<div class="line"><span class="lineno">  472</span>        n_too_few_stations = 0</div>
+<div class="line"><span class="lineno">  473</span>        track_candidates = []</div>
 <div class="line"><span class="lineno">  474</span> </div>
-<div class="line"><span class="lineno">  475</span>        n_too_few_hits = 0</div>
-<div class="line"><span class="lineno">  476</span>        n_too_few_stations = 0</div>
-<div class="line"><span class="lineno">  477</span>        track_candidates = []</div>
-<div class="line"><span class="lineno">  478</span> </div>
-<div class="line"><span class="lineno">  479</span>        <span class="keywordflow">for</span> atrack <span class="keywordflow">in</span> hitPosLists:</div>
-<div class="line"><span class="lineno">  480</span>            <span class="keywordflow">if</span> atrack &lt; 0:</div>
-<div class="line"><span class="lineno">  481</span>                <span class="keywordflow">continue</span>  <span class="comment"># these are hits not assigned to MC track because low E cut</span></div>
-<div class="line"><span class="lineno">  482</span>            <span class="comment"># Determine charge sign from bending between stations 1-2 and 3-4.</span></div>
-<div class="line"><span class="lineno">  483</span>            <span class="comment"># The slope difference dk = k_y34 - k_y12 encodes the charge:</span></div>
-<div class="line"><span class="lineno">  484</span>            <span class="comment"># dk &gt; 0 → negative charge (mu-, pi-), dk &lt;= 0 → positive charge (mu+, pi+)</span></div>
-<div class="line"><span class="lineno">  485</span>            params = trackParams.get(atrack, {})</div>
-<div class="line"><span class="lineno">  486</span>            k_y12 = params.get(<span class="stringliteral">&quot;k_y12&quot;</span>)</div>
-<div class="line"><span class="lineno">  487</span>            k_y34 = params.get(<span class="stringliteral">&quot;k_y34&quot;</span>)</div>
-<div class="line"><span class="lineno">  488</span>            <span class="keywordflow">if</span> k_y12 <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> k_y34 <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  489</span>                <span class="comment"># The slope difference between the two station pairs gives the</span></div>
-<div class="line"><span class="lineno">  490</span>                <span class="comment"># bending sense, and with it the charge.</span></div>
-<div class="line"><span class="lineno">  491</span>                pdg = 13 <span class="keywordflow">if</span> k_y34 &gt; k_y12 <span class="keywordflow">else</span> -13</div>
-<div class="line"><span class="lineno">  492</span>            <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  493</span>                pdg = 13</div>
-<div class="line"><span class="lineno">  494</span>            <span class="comment"># GenFit is seeded with the PDG code, ACTS with the charge, so the two</span></div>
-<div class="line"><span class="lineno">  495</span>            <span class="comment"># have to agree: mu- (pdg 13) carries charge -1, mu+ (pdg -13) carries +1.</span></div>
-<div class="line"><span class="lineno">  496</span>            charge = -1 <span class="keywordflow">if</span> pdg &gt; 0 <span class="keywordflow">else</span> 1</div>
-<div class="line"><span class="lineno">  497</span>            meas = hitPosLists[atrack]</div>
-<div class="line"><span class="lineno">  498</span>            detIDs = hit_detector_ids[atrack]</div>
-<div class="line"><span class="lineno">  499</span>            nM = len(meas)</div>
-<div class="line"><span class="lineno">  500</span>            n_stations_crossed = len(stationCrossed[atrack])</div>
-<div class="line"><span class="lineno">  501</span>            <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  502</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_sum&quot;</span>] += nM</div>
-<div class="line"><span class="lineno">  503</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_sum_sq&quot;</span>] += nM * nM</div>
-<div class="line"><span class="lineno">  504</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  505</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_sum&quot;</span>] += n_stations_crossed</div>
-<div class="line"><span class="lineno">  506</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_sum_sq&quot;</span>] += n_stations_crossed * n_stations_crossed</div>
-<div class="line"><span class="lineno">  507</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  508</span>            <span class="keywordflow">if</span> nM &lt; MIN_HITS_PER_TRACK:</div>
-<div class="line"><span class="lineno">  509</span>                n_too_few_hits += 1</div>
-<div class="line"><span class="lineno">  510</span>                <span class="keywordflow">continue</span>  <span class="comment"># not enough hits for a good trackfit</span></div>
-<div class="line"><span class="lineno">  511</span>            <span class="keywordflow">if</span> n_stations_crossed &lt; MIN_STATIONS_CROSSED:</div>
-<div class="line"><span class="lineno">  512</span>                n_too_few_stations += 1</div>
-<div class="line"><span class="lineno">  513</span>                <span class="keywordflow">continue</span>  <span class="comment"># not enough stations crossed to make a good trackfit</span></div>
-<div class="line"><span class="lineno">  514</span>            <span class="keywordflow">if</span> global_variables.debug:</div>
-<div class="line"><span class="lineno">  515</span>                self.sTree.MCTrack[atrack]</div>
-<div class="line"><span class="lineno">  516</span> </div>
-<div class="line"><span class="lineno">  517</span>            <span class="comment"># Seed state: use PatRec track parameters when available</span></div>
-<div class="line"><span class="lineno">  518</span>            posM, momM = self._compute_seed_state(atrack, meas, trackParams)</div>
-<div class="line"><span class="lineno">  519</span> </div>
-<div class="line"><span class="lineno">  520</span>            track_candidates.append(</div>
-<div class="line"><span class="lineno">  521</span>                {</div>
-<div class="line"><span class="lineno">  522</span>                    <span class="stringliteral">&quot;pos&quot;</span>: posM,</div>
-<div class="line"><span class="lineno">  523</span>                    <span class="stringliteral">&quot;mom&quot;</span>: momM,</div>
-<div class="line"><span class="lineno">  524</span>                    <span class="stringliteral">&quot;pdg&quot;</span>: pdg,</div>
-<div class="line"><span class="lineno">  525</span>                    <span class="stringliteral">&quot;charge&quot;</span>: charge,</div>
-<div class="line"><span class="lineno">  526</span>                    <span class="stringliteral">&quot;meas&quot;</span>: meas,</div>
-<div class="line"><span class="lineno">  527</span>                    <span class="stringliteral">&quot;detIDs&quot;</span>: detIDs,</div>
-<div class="line"><span class="lineno">  528</span>                    <span class="stringliteral">&quot;indices&quot;</span>: listOfIndices[atrack],</div>
-<div class="line"><span class="lineno">  529</span>                }</div>
-<div class="line"><span class="lineno">  530</span>            )</div>
-<div class="line"><span class="lineno">  531</span> </div>
-<div class="line"><span class="lineno">  532</span>        logger.debug(</div>
-<div class="line"><span class="lineno">  533</span>            <span class="stringliteral">&quot;findTracks: %d candidates, %d too few hits, %d too few stations, %d candidates kept for fitting&quot;</span>,</div>
-<div class="line"><span class="lineno">  534</span>            len(hitPosLists),</div>
-<div class="line"><span class="lineno">  535</span>            n_too_few_hits,</div>
-<div class="line"><span class="lineno">  536</span>            n_too_few_stations,</div>
-<div class="line"><span class="lineno">  537</span>            len(track_candidates),</div>
-<div class="line"><span class="lineno">  538</span>        )</div>
-<div class="line"><span class="lineno">  539</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  540</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_rejected_hits&quot;</span>] += n_too_few_hits</div>
-<div class="line"><span class="lineno">  541</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_rejected_stations&quot;</span>] += n_too_few_stations</div>
-<div class="line"><span class="lineno">  542</span> </div>
-<div class="line"><span class="lineno">  543</span>        <span class="keywordflow">return</span> track_candidates</div>
-<div class="line"><span class="lineno">  544</span> </div>
+<div class="line"><span class="lineno">  475</span>        <span class="keywordflow">for</span> atrack <span class="keywordflow">in</span> hitPosLists:</div>
+<div class="line"><span class="lineno">  476</span>            <span class="keywordflow">if</span> atrack &lt; 0:</div>
+<div class="line"><span class="lineno">  477</span>                <span class="keywordflow">continue</span>  <span class="comment"># these are hits not assigned to MC track because low E cut</span></div>
+<div class="line"><span class="lineno">  478</span>            <span class="comment"># Determine charge sign from bending between stations 1-2 and 3-4.</span></div>
+<div class="line"><span class="lineno">  479</span>            <span class="comment"># The slope difference dk = k_y34 - k_y12 encodes the charge:</span></div>
+<div class="line"><span class="lineno">  480</span>            <span class="comment"># dk &gt; 0 → negative charge (mu-, pi-), dk &lt;= 0 → positive charge (mu+, pi+)</span></div>
+<div class="line"><span class="lineno">  481</span>            params = trackParams.get(atrack, {})</div>
+<div class="line"><span class="lineno">  482</span>            k_y12 = params.get(<span class="stringliteral">&quot;k_y12&quot;</span>)</div>
+<div class="line"><span class="lineno">  483</span>            k_y34 = params.get(<span class="stringliteral">&quot;k_y34&quot;</span>)</div>
+<div class="line"><span class="lineno">  484</span>            <span class="keywordflow">if</span> k_y12 <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> k_y34 <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  485</span>                <span class="comment"># The slope difference between the two station pairs gives the</span></div>
+<div class="line"><span class="lineno">  486</span>                <span class="comment"># bending sense, and with it the charge.</span></div>
+<div class="line"><span class="lineno">  487</span>                pdg = 13 <span class="keywordflow">if</span> k_y34 &gt; k_y12 <span class="keywordflow">else</span> -13</div>
+<div class="line"><span class="lineno">  488</span>            <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  489</span>                pdg = 13</div>
+<div class="line"><span class="lineno">  490</span>            <span class="comment"># GenFit is seeded with the PDG code, ACTS with the charge, so the two</span></div>
+<div class="line"><span class="lineno">  491</span>            <span class="comment"># have to agree: mu- (pdg 13) carries charge -1, mu+ (pdg -13) carries +1.</span></div>
+<div class="line"><span class="lineno">  492</span>            charge = -1 <span class="keywordflow">if</span> pdg &gt; 0 <span class="keywordflow">else</span> 1</div>
+<div class="line"><span class="lineno">  493</span>            meas = hitPosLists[atrack]</div>
+<div class="line"><span class="lineno">  494</span>            detIDs = hit_detector_ids[atrack]</div>
+<div class="line"><span class="lineno">  495</span>            nM = len(meas)</div>
+<div class="line"><span class="lineno">  496</span>            n_stations_crossed = len(stationCrossed[atrack])</div>
+<div class="line"><span class="lineno">  497</span>            <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  498</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_sum&quot;</span>] += nM</div>
+<div class="line"><span class="lineno">  499</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_sum_sq&quot;</span>] += nM * nM</div>
+<div class="line"><span class="lineno">  500</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_hits_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  501</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_sum&quot;</span>] += n_stations_crossed</div>
+<div class="line"><span class="lineno">  502</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_sum_sq&quot;</span>] += n_stations_crossed * n_stations_crossed</div>
+<div class="line"><span class="lineno">  503</span>                self.validation_stats[<span class="stringliteral">&quot;candidate_stations_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  504</span>            <span class="keywordflow">if</span> nM &lt; MIN_HITS_PER_TRACK:</div>
+<div class="line"><span class="lineno">  505</span>                n_too_few_hits += 1</div>
+<div class="line"><span class="lineno">  506</span>                <span class="keywordflow">continue</span>  <span class="comment"># not enough hits for a good trackfit</span></div>
+<div class="line"><span class="lineno">  507</span>            <span class="keywordflow">if</span> n_stations_crossed &lt; MIN_STATIONS_CROSSED:</div>
+<div class="line"><span class="lineno">  508</span>                n_too_few_stations += 1</div>
+<div class="line"><span class="lineno">  509</span>                <span class="keywordflow">continue</span>  <span class="comment"># not enough stations crossed to make a good trackfit</span></div>
+<div class="line"><span class="lineno">  510</span>            <span class="keywordflow">if</span> global_variables.debug:</div>
+<div class="line"><span class="lineno">  511</span>                self.sTree.MCTrack[atrack]</div>
+<div class="line"><span class="lineno">  512</span> </div>
+<div class="line"><span class="lineno">  513</span>            <span class="comment"># Seed state: use PatRec track parameters when available</span></div>
+<div class="line"><span class="lineno">  514</span>            posM, momM = self._compute_seed_state(atrack, meas, trackParams)</div>
+<div class="line"><span class="lineno">  515</span> </div>
+<div class="line"><span class="lineno">  516</span>            track_candidates.append(</div>
+<div class="line"><span class="lineno">  517</span>                {</div>
+<div class="line"><span class="lineno">  518</span>                    <span class="stringliteral">&quot;pos&quot;</span>: posM,</div>
+<div class="line"><span class="lineno">  519</span>                    <span class="stringliteral">&quot;mom&quot;</span>: momM,</div>
+<div class="line"><span class="lineno">  520</span>                    <span class="stringliteral">&quot;pdg&quot;</span>: pdg,</div>
+<div class="line"><span class="lineno">  521</span>                    <span class="stringliteral">&quot;charge&quot;</span>: charge,</div>
+<div class="line"><span class="lineno">  522</span>                    <span class="stringliteral">&quot;meas&quot;</span>: meas,</div>
+<div class="line"><span class="lineno">  523</span>                    <span class="stringliteral">&quot;detIDs&quot;</span>: detIDs,</div>
+<div class="line"><span class="lineno">  524</span>                    <span class="stringliteral">&quot;indices&quot;</span>: listOfIndices[atrack],</div>
+<div class="line"><span class="lineno">  525</span>                }</div>
+<div class="line"><span class="lineno">  526</span>            )</div>
+<div class="line"><span class="lineno">  527</span> </div>
+<div class="line"><span class="lineno">  528</span>        logger.debug(</div>
+<div class="line"><span class="lineno">  529</span>            <span class="stringliteral">&quot;findTracks: %d candidates, %d too few hits, %d too few stations, %d candidates kept for fitting&quot;</span>,</div>
+<div class="line"><span class="lineno">  530</span>            len(hitPosLists),</div>
+<div class="line"><span class="lineno">  531</span>            n_too_few_hits,</div>
+<div class="line"><span class="lineno">  532</span>            n_too_few_stations,</div>
+<div class="line"><span class="lineno">  533</span>            len(track_candidates),</div>
+<div class="line"><span class="lineno">  534</span>        )</div>
+<div class="line"><span class="lineno">  535</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  536</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_rejected_hits&quot;</span>] += n_too_few_hits</div>
+<div class="line"><span class="lineno">  537</span>            self.validation_stats[<span class="stringliteral">&quot;track_candidates_rejected_stations&quot;</span>] += n_too_few_stations</div>
+<div class="line"><span class="lineno">  538</span> </div>
+<div class="line"><span class="lineno">  539</span>        <span class="keywordflow">return</span> track_candidates</div>
+<div class="line"><span class="lineno">  540</span> </div>
 <div class="ttc" id="anamespaceshipPatRec_html_a5b567bf51736f0546f9c4c2d3e80c875"><div class="ttname"><a href="namespaceshipPatRec.html#a5b567bf51736f0546f9c4c2d3e80c875">shipPatRec.execute</a></div><div class="ttdeci">execute(smeared_hits, ship_geo, str method=&quot;&quot;)</div><div class="ttdef"><b>Definition</b> <a href="shipPatRec_8py_source.html#l00021">shipPatRec.py:21</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -905,30 +904,30 @@ fitting is done separately (e.g. by fitTracksGenfit).
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00762">762</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  762</span>    <span class="keyword">def </span>findVetoHitOnTrack(self, track):</div>
-<div class="line"><span class="lineno">  763</span>        distMin = 99999.0</div>
-<div class="line"><span class="lineno">  764</span>        hitID = -1</div>
-<div class="line"><span class="lineno">  765</span>        xx = track.getFittedState()</div>
-<div class="line"><span class="lineno">  766</span>        rep = ROOT.genfit.RKTrackRep(xx.getPDG())</div>
-<div class="line"><span class="lineno">  767</span>        state = ROOT.genfit.StateOnPlane(rep)</div>
-<div class="line"><span class="lineno">  768</span>        rep.setPosMom(state, xx.getPos(), xx.getMom())</div>
-<div class="line"><span class="lineno">  769</span>        <span class="keywordflow">for</span> i, vetoHit <span class="keywordflow">in</span> enumerate(self.digiSBT.det):</div>
-<div class="line"><span class="lineno">  770</span>            vetoHitPos = <a class="code hl_function" href="classvetoHit.html#a9218ccf1aac64809630111df37738014">vetoHit.GetXYZ</a>()</div>
-<div class="line"><span class="lineno">  771</span>            <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  772</span>                rep.extrapolateToPoint(state, vetoHitPos, <span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  773</span>            <span class="keywordflow">except</span> Exception:</div>
-<div class="line"><span class="lineno">  774</span>                error = <span class="stringliteral">&quot;shipDigiReco::findVetoHitOnTrack extrapolation did not worked&quot;</span></div>
-<div class="line"><span class="lineno">  775</span>                ut.reportError(error)</div>
-<div class="line"><span class="lineno">  776</span>                <span class="keywordflow">if</span> global_variables.debug:</div>
-<div class="line"><span class="lineno">  777</span>                    print(error)</div>
-<div class="line"><span class="lineno">  778</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  779</span>            dist = (rep.getPos(state) - vetoHitPos).Mag()</div>
-<div class="line"><span class="lineno">  780</span>            <span class="keywordflow">if</span> dist &lt; distMin:</div>
-<div class="line"><span class="lineno">  781</span>                distMin = dist</div>
-<div class="line"><span class="lineno">  782</span>                hitID = i</div>
-<div class="line"><span class="lineno">  783</span>        <span class="keywordflow">return</span> ROOT.vetoHitOnTrack(hitID, distMin)</div>
-<div class="line"><span class="lineno">  784</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00758">758</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  758</span>    <span class="keyword">def </span>findVetoHitOnTrack(self, track):</div>
+<div class="line"><span class="lineno">  759</span>        distMin = 99999.0</div>
+<div class="line"><span class="lineno">  760</span>        hitID = -1</div>
+<div class="line"><span class="lineno">  761</span>        xx = track.getFittedState()</div>
+<div class="line"><span class="lineno">  762</span>        rep = ROOT.genfit.RKTrackRep(xx.getPDG())</div>
+<div class="line"><span class="lineno">  763</span>        state = ROOT.genfit.StateOnPlane(rep)</div>
+<div class="line"><span class="lineno">  764</span>        rep.setPosMom(state, xx.getPos(), xx.getMom())</div>
+<div class="line"><span class="lineno">  765</span>        <span class="keywordflow">for</span> i, vetoHit <span class="keywordflow">in</span> enumerate(self.digiSBT.det):</div>
+<div class="line"><span class="lineno">  766</span>            vetoHitPos = <a class="code hl_function" href="classvetoHit.html#a9218ccf1aac64809630111df37738014">vetoHit.GetXYZ</a>()</div>
+<div class="line"><span class="lineno">  767</span>            <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  768</span>                rep.extrapolateToPoint(state, vetoHitPos, <span class="keyword">False</span>)</div>
+<div class="line"><span class="lineno">  769</span>            <span class="keywordflow">except</span> Exception:</div>
+<div class="line"><span class="lineno">  770</span>                error = <span class="stringliteral">&quot;shipDigiReco::findVetoHitOnTrack extrapolation did not worked&quot;</span></div>
+<div class="line"><span class="lineno">  771</span>                ut.reportError(error)</div>
+<div class="line"><span class="lineno">  772</span>                <span class="keywordflow">if</span> global_variables.debug:</div>
+<div class="line"><span class="lineno">  773</span>                    print(error)</div>
+<div class="line"><span class="lineno">  774</span>                <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  775</span>            dist = (rep.getPos(state) - vetoHitPos).Mag()</div>
+<div class="line"><span class="lineno">  776</span>            <span class="keywordflow">if</span> dist &lt; distMin:</div>
+<div class="line"><span class="lineno">  777</span>                distMin = dist</div>
+<div class="line"><span class="lineno">  778</span>                hitID = i</div>
+<div class="line"><span class="lineno">  779</span>        <span class="keywordflow">return</span> ROOT.vetoHitOnTrack(hitID, distMin)</div>
+<div class="line"><span class="lineno">  780</span> </div>
 <div class="ttc" id="aclassvetoHit_html_a9218ccf1aac64809630111df37738014"><div class="ttname"><a href="classvetoHit.html#a9218ccf1aac64809630111df37738014">vetoHit::GetXYZ</a></div><div class="ttdeci">TVector3 GetXYZ() const</div><div class="ttdef"><b>Definition</b> <a href="vetoHit_8cxx_source.html#l00032">vetoHit.cxx:32</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -948,22 +947,22 @@ fitting is done separately (e.g. by fitTracksGenfit).
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00808">808</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  808</span>    <span class="keyword">def </span>finish(self) -&gt; None:</div>
-<div class="line"><span class="lineno">  809</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;fitter&quot;</span>):</div>
-<div class="line"><span class="lineno">  810</span>            del self.fitter</div>
-<div class="line"><span class="lineno">  811</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  812</span>            validation_tools.print_reco_validation_summary(</div>
-<div class="line"><span class="lineno">  813</span>                self.validation_stats, has_veto_detector=hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>)</div>
-<div class="line"><span class="lineno">  814</span>            )</div>
-<div class="line"><span class="lineno">  815</span>        print(<span class="stringliteral">&quot;finished writing tree&quot;</span>)</div>
-<div class="line"><span class="lineno">  816</span>        self.outputFile.cd()</div>
-<div class="line"><span class="lineno">  817</span>        self.recoTree.Write()</div>
-<div class="line"><span class="lineno">  818</span>        ut.errorSummary()</div>
-<div class="line"><span class="lineno">  819</span>        ut.writeHists(global_variables.h, <span class="stringliteral">&quot;recohists.root&quot;</span>)</div>
-<div class="line"><span class="lineno">  820</span>        <a class="code hl_function" href="namespaceshipPatRec.html#a4d4091fbd8bc88c49ee621dd481e131f">shipPatRec.finalize</a>()</div>
-<div class="line"><span class="lineno">  821</span>        self.outputFile.Close()</div>
-<div class="line"><span class="lineno">  822</span>        self.inputFile.Close()</div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00804">804</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  804</span>    <span class="keyword">def </span>finish(self) -&gt; None:</div>
+<div class="line"><span class="lineno">  805</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;fitter&quot;</span>):</div>
+<div class="line"><span class="lineno">  806</span>            del self.fitter</div>
+<div class="line"><span class="lineno">  807</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  808</span>            validation_tools.print_reco_validation_summary(</div>
+<div class="line"><span class="lineno">  809</span>                self.validation_stats, has_veto_detector=hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>)</div>
+<div class="line"><span class="lineno">  810</span>            )</div>
+<div class="line"><span class="lineno">  811</span>        print(<span class="stringliteral">&quot;finished writing tree&quot;</span>)</div>
+<div class="line"><span class="lineno">  812</span>        self.outputFile.cd()</div>
+<div class="line"><span class="lineno">  813</span>        self.recoTree.Write()</div>
+<div class="line"><span class="lineno">  814</span>        ut.errorSummary()</div>
+<div class="line"><span class="lineno">  815</span>        ut.writeHists(global_variables.h, <span class="stringliteral">&quot;recohists.root&quot;</span>)</div>
+<div class="line"><span class="lineno">  816</span>        <a class="code hl_function" href="namespaceshipPatRec.html#a4d4091fbd8bc88c49ee621dd481e131f">shipPatRec.finalize</a>()</div>
+<div class="line"><span class="lineno">  817</span>        self.outputFile.Close()</div>
+<div class="line"><span class="lineno">  818</span>        self.inputFile.Close()</div>
 <div class="ttc" id="anamespaceshipPatRec_html_a4d4091fbd8bc88c49ee621dd481e131f"><div class="ttname"><a href="namespaceshipPatRec.html#a4d4091fbd8bc88c49ee621dd481e131f">shipPatRec.finalize</a></div><div class="ttdeci">None finalize()</div><div class="ttdef"><b>Definition</b> <a href="shipPatRec_8py_source.html#l00054">shipPatRec.py:54</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -987,150 +986,150 @@ fitting is done separately (e.g. by fitTracksGenfit).
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Fit track candidates with GenFit and persist the fitted tracks.</pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00545">545</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  545</span>    <span class="keyword">def </span>fitTracksGenfit(self, candidates) -&gt; int:</div>
-<div class="line"><span class="lineno">  546</span>        <span class="stringliteral">&quot;&quot;&quot;Fit track candidates with GenFit and persist the fitted tracks.&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  547</span>        self.fGenFitArray.clear()</div>
-<div class="line"><span class="lineno">  548</span>        self.fTrackletsArray.clear()</div>
-<div class="line"><span class="lineno">  549</span>        self.fitTrack2MC.clear()</div>
-<div class="line"><span class="lineno">  550</span> </div>
-<div class="line"><span class="lineno">  551</span>        fittedTracks = []</div>
-<div class="line"><span class="lineno">  552</span>        <span class="keywordflow">for</span> cand <span class="keywordflow">in</span> candidates:</div>
-<div class="line"><span class="lineno">  553</span>            pdg = cand[<span class="stringliteral">&quot;pdg&quot;</span>]</div>
-<div class="line"><span class="lineno">  554</span>            meas = cand[<span class="stringliteral">&quot;meas&quot;</span>]</div>
-<div class="line"><span class="lineno">  555</span>            detIDs = cand[<span class="stringliteral">&quot;detIDs&quot;</span>]</div>
-<div class="line"><span class="lineno">  556</span>            nM = len(meas)</div>
-<div class="line"><span class="lineno">  557</span>            posM, momM = cand[<span class="stringliteral">&quot;pos&quot;</span>], cand[<span class="stringliteral">&quot;mom&quot;</span>]</div>
-<div class="line"><span class="lineno">  558</span> </div>
-<div class="line"><span class="lineno">  559</span>            <span class="comment"># Try both charge hypotheses, keep the one with better chi2/NDF</span></div>
-<div class="line"><span class="lineno">  560</span>            best_track = <span class="keywordtype">None</span></div>
-<div class="line"><span class="lineno">  561</span>            best_chi2ndf = float(<span class="stringliteral">&quot;inf&quot;</span>)</div>
-<div class="line"><span class="lineno">  562</span>            <span class="keywordflow">for</span> try_pdg <span class="keywordflow">in</span> [pdg, -pdg]:</div>
-<div class="line"><span class="lineno">  563</span>                <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  564</span>                    self.validation_stats[<span class="stringliteral">&quot;fit_hypotheses_tried&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  565</span>                <span class="comment"># approximate covariance</span></div>
-<div class="line"><span class="lineno">  566</span>                covM = ROOT.TMatrixDSym(6)</div>
-<div class="line"><span class="lineno">  567</span>                resolution = self.sigma_spatial</div>
-<div class="line"><span class="lineno">  568</span>                <span class="keywordflow">if</span> global_variables.withT0:</div>
-<div class="line"><span class="lineno">  569</span>                    resolution *= 1.4  <span class="comment"># worse resolution due to t0 estimate</span></div>
-<div class="line"><span class="lineno">  570</span>                <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(3):</div>
-<div class="line"><span class="lineno">  571</span>                    covM[i][i] = resolution * resolution</div>
-<div class="line"><span class="lineno">  572</span>                <span class="comment"># x is only measured by the small-angle stereo views, so give</span></div>
-<div class="line"><span class="lineno">  573</span>                <span class="comment"># the seed a ~10x larger x uncertainty than y</span></div>
-<div class="line"><span class="lineno">  574</span>                covM[0][0] = resolution * resolution * 100.0</div>
-<div class="line"><span class="lineno">  575</span>                <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(3, 6):</div>
-<div class="line"><span class="lineno">  576</span>                    covM[i][i] = ROOT.TMath.Power(resolution / nM / ROOT.TMath.Sqrt(3), 2)</div>
-<div class="line"><span class="lineno">  577</span>                rep = ROOT.genfit.RKTrackRep(try_pdg)</div>
-<div class="line"><span class="lineno">  578</span>                stateSmeared = ROOT.genfit.MeasuredStateOnPlane(rep)</div>
-<div class="line"><span class="lineno">  579</span>                rep.setPosMomCov(stateSmeared, posM, momM, covM)</div>
-<div class="line"><span class="lineno">  580</span>                seedState = ROOT.TVectorD(6)</div>
-<div class="line"><span class="lineno">  581</span>                seedCov = ROOT.TMatrixDSym(6)</div>
-<div class="line"><span class="lineno">  582</span>                rep.get6DStateCov(stateSmeared, seedState, seedCov)</div>
-<div class="line"><span class="lineno">  583</span>                theTrack = ROOT.genfit.Track(rep, seedState, seedCov)</div>
-<div class="line"><span class="lineno">  584</span>                ROOT.SetOwnership(rep, <span class="keyword">False</span>)  <span class="comment"># genfit::Track takes ownership</span></div>
-<div class="line"><span class="lineno">  585</span>                hitCov = ROOT.TMatrixDSym(7)</div>
-<div class="line"><span class="lineno">  586</span>                hitCov[6][6] = resolution * resolution</div>
-<div class="line"><span class="lineno">  587</span>                hitID = 0</div>
-<div class="line"><span class="lineno">  588</span>                <span class="keywordflow">for</span> m, detID <span class="keywordflow">in</span> zip(meas, detIDs, strict=<span class="keyword">True</span>):</div>
-<div class="line"><span class="lineno">  589</span>                    tp = ROOT.genfit.TrackPoint(theTrack)</div>
-<div class="line"><span class="lineno">  590</span>                    measurement = ROOT.genfit.WireMeasurement(m, hitCov, detID, hitID, tp)</div>
-<div class="line"><span class="lineno">  591</span>                    measurement.setMaxDistance(</div>
-<div class="line"><span class="lineno">  592</span>                        global_variables.ShipGeo.strawtubes_geo.outer_straw_diameter / 2.0</div>
-<div class="line"><span class="lineno">  593</span>                        - global_variables.ShipGeo.strawtubes_geo.wall_thickness</div>
-<div class="line"><span class="lineno">  594</span>                    )</div>
-<div class="line"><span class="lineno">  595</span>                    tp.addRawMeasurement(measurement)</div>
-<div class="line"><span class="lineno">  596</span>                    ROOT.SetOwnership(measurement, <span class="keyword">False</span>)  <span class="comment"># TrackPoint takes ownership</span></div>
-<div class="line"><span class="lineno">  597</span>                    theTrack.insertPoint(tp)</div>
-<div class="line"><span class="lineno">  598</span>                    ROOT.SetOwnership(tp, <span class="keyword">False</span>)  <span class="comment"># genfit::Track takes ownership</span></div>
-<div class="line"><span class="lineno">  599</span>                    hitID += 1</div>
-<div class="line"><span class="lineno">  600</span>                <span class="comment"># Fit this hypothesis</span></div>
-<div class="line"><span class="lineno">  601</span>                <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  602</span>                    theTrack.checkConsistency()</div>
-<div class="line"><span class="lineno">  603</span>                <span class="keywordflow">except</span> ROOT.genfit.Exception:</div>
-<div class="line"><span class="lineno">  604</span>                    <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  605</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_consistency&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  606</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  607</span>                <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  608</span>                    self.fitter.processTrack(theTrack)</div>
-<div class="line"><span class="lineno">  609</span>                <span class="keywordflow">except</span> Exception <span class="keyword">as</span> e:</div>
-<div class="line"><span class="lineno">  610</span>                    logger.debug(<span class="stringliteral">&quot;Failed to processTrack for hypothesis %d: %s&quot;</span>, try_pdg, e)</div>
-<div class="line"><span class="lineno">  611</span>                    <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  612</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_fit&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  613</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  614</span>                <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  615</span>                    theTrack.checkConsistency()</div>
-<div class="line"><span class="lineno">  616</span>                <span class="keywordflow">except</span> ROOT.genfit.Exception:</div>
-<div class="line"><span class="lineno">  617</span>                    logger.debug(<span class="stringliteral">&quot;Track inconsistent after fit for hypothesis %d&quot;</span>, try_pdg)</div>
-<div class="line"><span class="lineno">  618</span>                    <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  619</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_consistency&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  620</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  621</span>                <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  622</span>                    fittedState = theTrack.getFittedState()</div>
-<div class="line"><span class="lineno">  623</span>                    fittedState.getMomMag()</div>
-<div class="line"><span class="lineno">  624</span>                <span class="keywordflow">except</span> Exception <span class="keyword">as</span> e:</div>
-<div class="line"><span class="lineno">  625</span>                    logger.debug(<span class="stringliteral">&quot;Failed to getFittedState/getMomMag for hypothesis %d: %s&quot;</span>, try_pdg, e)</div>
-<div class="line"><span class="lineno">  626</span>                    <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  627</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_state_access&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  628</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  629</span>                fitStatus = theTrack.getFitStatus()</div>
-<div class="line"><span class="lineno">  630</span>                <span class="keywordflow">if</span> <span class="keywordflow">not</span> fitStatus.isFitConverged():</div>
-<div class="line"><span class="lineno">  631</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  632</span>                <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  633</span>                    self.validation_stats[<span class="stringliteral">&quot;fit_hypotheses_converged&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  634</span>                nmeas = fitStatus.getNdf()</div>
-<div class="line"><span class="lineno">  635</span>                <span class="keywordflow">if</span> nmeas &lt;= 0:</div>
-<div class="line"><span class="lineno">  636</span>                    <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  637</span>                chi2ndf = fitStatus.getChi2() / nmeas</div>
-<div class="line"><span class="lineno">  638</span>                <span class="keywordflow">if</span> chi2ndf &lt; best_chi2ndf:</div>
-<div class="line"><span class="lineno">  639</span>                    best_chi2ndf = chi2ndf</div>
-<div class="line"><span class="lineno">  640</span>                    best_track = theTrack</div>
-<div class="line"><span class="lineno">  641</span>            <span class="keywordflow">if</span> best_track <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  642</span>                fittedTracks.append((best_track, cand))</div>
-<div class="line"><span class="lineno">  643</span> </div>
-<div class="line"><span class="lineno">  644</span>        <span class="keywordflow">for</span> theTrack, cand <span class="keywordflow">in</span> fittedTracks:</div>
-<div class="line"><span class="lineno">  645</span>            <span class="comment"># Tracks are already fitted from the dual-hypothesis loop above</span></div>
-<div class="line"><span class="lineno">  646</span>            fitStatus = theTrack.getFitStatus()</div>
-<div class="line"><span class="lineno">  647</span>            nmeas = fitStatus.getNdf()  <span class="comment"># guaranteed &gt; 0 by hypothesis loop filter</span></div>
-<div class="line"><span class="lineno">  648</span>            global_variables.h[<span class="stringliteral">&quot;nmeas&quot;</span>].Fill(nmeas)</div>
-<div class="line"><span class="lineno">  649</span>            chi2 = fitStatus.getChi2() / nmeas</div>
-<div class="line"><span class="lineno">  650</span>            <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  651</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_sum&quot;</span>] += chi2</div>
-<div class="line"><span class="lineno">  652</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_sum_sq&quot;</span>] += chi2 * chi2</div>
-<div class="line"><span class="lineno">  653</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  654</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_sum&quot;</span>] += nmeas</div>
-<div class="line"><span class="lineno">  655</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_sum_sq&quot;</span>] += nmeas * nmeas</div>
-<div class="line"><span class="lineno">  656</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  657</span>            global_variables.h[<span class="stringliteral">&quot;chi2&quot;</span>].Fill(chi2)</div>
-<div class="line"><span class="lineno">  658</span>            <span class="comment"># make track persistent</span></div>
-<div class="line"><span class="lineno">  659</span>            <span class="comment"># Store pointer - make a copy and let ROOT manage lifetime</span></div>
-<div class="line"><span class="lineno">  660</span>            trackCopy = ROOT.genfit.Track(theTrack)</div>
-<div class="line"><span class="lineno">  661</span>            ROOT.SetOwnership(trackCopy, <span class="keyword">False</span>)  <span class="comment"># ROOT TTree owns the track</span></div>
-<div class="line"><span class="lineno">  662</span>            self.fGenFitArray.push_back(trackCopy)</div>
-<div class="line"><span class="lineno">  663</span>            <span class="keywordflow">if</span> global_variables.debug:</div>
-<div class="line"><span class="lineno">  664</span>                print(<span class="stringliteral">&quot;save track&quot;</span>, theTrack, chi2, nmeas, fitStatus.isFitConverged())</div>
-<div class="line"><span class="lineno">  665</span>            <span class="comment"># Save MC link</span></div>
-<div class="line"><span class="lineno">  666</span>            track_ids = []</div>
-<div class="line"><span class="lineno">  667</span>            <span class="keywordflow">for</span> index <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>]:</div>
-<div class="line"><span class="lineno">  668</span>                ahit = self.sTree.strawtubesPoint[index]</div>
-<div class="line"><span class="lineno">  669</span>                track_ids += [ahit.GetTrackID()]</div>
-<div class="line"><span class="lineno">  670</span>            _frac, tmax = self.fracMCsame(track_ids)</div>
-<div class="line"><span class="lineno">  671</span>            self.fitTrack2MC.push_back(tmax)</div>
-<div class="line"><span class="lineno">  672</span>            <span class="comment"># Save hits indexes of the the fitted tracks</span></div>
-<div class="line"><span class="lineno">  673</span>            indices = ROOT.std.vector(<span class="stringliteral">&quot;unsigned int&quot;</span>)()</div>
-<div class="line"><span class="lineno">  674</span>            <span class="keywordflow">for</span> index <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>]:</div>
-<div class="line"><span class="lineno">  675</span>                indices.push_back(index)</div>
-<div class="line"><span class="lineno">  676</span>            aTracklet = ROOT.Tracklet(1, indices)</div>
-<div class="line"><span class="lineno">  677</span>            self.fTrackletsArray.push_back(aTracklet)</div>
-<div class="line"><span class="lineno">  678</span> </div>
-<div class="line"><span class="lineno">  679</span>        logger.debug(<span class="stringliteral">&quot;fitTracksGenfit: %d fitted tracks saved&quot;</span>, len(self.fGenFitArray))</div>
-<div class="line"><span class="lineno">  680</span> </div>
-<div class="line"><span class="lineno">  681</span>        <span class="comment"># debug</span></div>
-<div class="line"><span class="lineno">  682</span>        <span class="keywordflow">if</span> global_variables.debug:</div>
-<div class="line"><span class="lineno">  683</span>            print(<span class="stringliteral">&quot;save tracklets:&quot;</span>)</div>
-<div class="line"><span class="lineno">  684</span>            <span class="keywordflow">for</span> x <span class="keywordflow">in</span> self.recoTree.Tracklets:</div>
-<div class="line"><span class="lineno">  685</span>                print(x.getType(), len(x.getList()))</div>
-<div class="line"><span class="lineno">  686</span>        <span class="keywordflow">return</span> len(self.fGenFitArray)</div>
-<div class="line"><span class="lineno">  687</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00541">541</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  541</span>    <span class="keyword">def </span>fitTracksGenfit(self, candidates) -&gt; int:</div>
+<div class="line"><span class="lineno">  542</span>        <span class="stringliteral">&quot;&quot;&quot;Fit track candidates with GenFit and persist the fitted tracks.&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  543</span>        self.fGenFitArray.clear()</div>
+<div class="line"><span class="lineno">  544</span>        self.fTrackletsArray.clear()</div>
+<div class="line"><span class="lineno">  545</span>        self.fitTrack2MC.clear()</div>
+<div class="line"><span class="lineno">  546</span> </div>
+<div class="line"><span class="lineno">  547</span>        fittedTracks = []</div>
+<div class="line"><span class="lineno">  548</span>        <span class="keywordflow">for</span> cand <span class="keywordflow">in</span> candidates:</div>
+<div class="line"><span class="lineno">  549</span>            pdg = cand[<span class="stringliteral">&quot;pdg&quot;</span>]</div>
+<div class="line"><span class="lineno">  550</span>            meas = cand[<span class="stringliteral">&quot;meas&quot;</span>]</div>
+<div class="line"><span class="lineno">  551</span>            detIDs = cand[<span class="stringliteral">&quot;detIDs&quot;</span>]</div>
+<div class="line"><span class="lineno">  552</span>            nM = len(meas)</div>
+<div class="line"><span class="lineno">  553</span>            posM, momM = cand[<span class="stringliteral">&quot;pos&quot;</span>], cand[<span class="stringliteral">&quot;mom&quot;</span>]</div>
+<div class="line"><span class="lineno">  554</span> </div>
+<div class="line"><span class="lineno">  555</span>            <span class="comment"># Try both charge hypotheses, keep the one with better chi2/NDF</span></div>
+<div class="line"><span class="lineno">  556</span>            best_track = <span class="keywordtype">None</span></div>
+<div class="line"><span class="lineno">  557</span>            best_chi2ndf = float(<span class="stringliteral">&quot;inf&quot;</span>)</div>
+<div class="line"><span class="lineno">  558</span>            <span class="keywordflow">for</span> try_pdg <span class="keywordflow">in</span> [pdg, -pdg]:</div>
+<div class="line"><span class="lineno">  559</span>                <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  560</span>                    self.validation_stats[<span class="stringliteral">&quot;fit_hypotheses_tried&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  561</span>                <span class="comment"># approximate covariance</span></div>
+<div class="line"><span class="lineno">  562</span>                covM = ROOT.TMatrixDSym(6)</div>
+<div class="line"><span class="lineno">  563</span>                resolution = self.sigma_spatial</div>
+<div class="line"><span class="lineno">  564</span>                <span class="keywordflow">if</span> global_variables.withT0:</div>
+<div class="line"><span class="lineno">  565</span>                    resolution *= 1.4  <span class="comment"># worse resolution due to t0 estimate</span></div>
+<div class="line"><span class="lineno">  566</span>                <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(3):</div>
+<div class="line"><span class="lineno">  567</span>                    covM[i][i] = resolution * resolution</div>
+<div class="line"><span class="lineno">  568</span>                <span class="comment"># x is only measured by the small-angle stereo views, so give</span></div>
+<div class="line"><span class="lineno">  569</span>                <span class="comment"># the seed a ~10x larger x uncertainty than y</span></div>
+<div class="line"><span class="lineno">  570</span>                covM[0][0] = resolution * resolution * 100.0</div>
+<div class="line"><span class="lineno">  571</span>                <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(3, 6):</div>
+<div class="line"><span class="lineno">  572</span>                    covM[i][i] = ROOT.TMath.Power(resolution / nM / ROOT.TMath.Sqrt(3), 2)</div>
+<div class="line"><span class="lineno">  573</span>                rep = ROOT.genfit.RKTrackRep(try_pdg)</div>
+<div class="line"><span class="lineno">  574</span>                stateSmeared = ROOT.genfit.MeasuredStateOnPlane(rep)</div>
+<div class="line"><span class="lineno">  575</span>                rep.setPosMomCov(stateSmeared, posM, momM, covM)</div>
+<div class="line"><span class="lineno">  576</span>                seedState = ROOT.TVectorD(6)</div>
+<div class="line"><span class="lineno">  577</span>                seedCov = ROOT.TMatrixDSym(6)</div>
+<div class="line"><span class="lineno">  578</span>                rep.get6DStateCov(stateSmeared, seedState, seedCov)</div>
+<div class="line"><span class="lineno">  579</span>                theTrack = ROOT.genfit.Track(rep, seedState, seedCov)</div>
+<div class="line"><span class="lineno">  580</span>                ROOT.SetOwnership(rep, <span class="keyword">False</span>)  <span class="comment"># genfit::Track takes ownership</span></div>
+<div class="line"><span class="lineno">  581</span>                hitCov = ROOT.TMatrixDSym(7)</div>
+<div class="line"><span class="lineno">  582</span>                hitCov[6][6] = resolution * resolution</div>
+<div class="line"><span class="lineno">  583</span>                hitID = 0</div>
+<div class="line"><span class="lineno">  584</span>                <span class="keywordflow">for</span> m, detID <span class="keywordflow">in</span> zip(meas, detIDs, strict=<span class="keyword">True</span>):</div>
+<div class="line"><span class="lineno">  585</span>                    tp = ROOT.genfit.TrackPoint(theTrack)</div>
+<div class="line"><span class="lineno">  586</span>                    measurement = ROOT.genfit.WireMeasurement(m, hitCov, detID, hitID, tp)</div>
+<div class="line"><span class="lineno">  587</span>                    measurement.setMaxDistance(</div>
+<div class="line"><span class="lineno">  588</span>                        global_variables.ShipGeo.strawtubes_geo.outer_straw_diameter / 2.0</div>
+<div class="line"><span class="lineno">  589</span>                        - global_variables.ShipGeo.strawtubes_geo.wall_thickness</div>
+<div class="line"><span class="lineno">  590</span>                    )</div>
+<div class="line"><span class="lineno">  591</span>                    tp.addRawMeasurement(measurement)</div>
+<div class="line"><span class="lineno">  592</span>                    ROOT.SetOwnership(measurement, <span class="keyword">False</span>)  <span class="comment"># TrackPoint takes ownership</span></div>
+<div class="line"><span class="lineno">  593</span>                    theTrack.insertPoint(tp)</div>
+<div class="line"><span class="lineno">  594</span>                    ROOT.SetOwnership(tp, <span class="keyword">False</span>)  <span class="comment"># genfit::Track takes ownership</span></div>
+<div class="line"><span class="lineno">  595</span>                    hitID += 1</div>
+<div class="line"><span class="lineno">  596</span>                <span class="comment"># Fit this hypothesis</span></div>
+<div class="line"><span class="lineno">  597</span>                <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  598</span>                    theTrack.checkConsistency()</div>
+<div class="line"><span class="lineno">  599</span>                <span class="keywordflow">except</span> ROOT.genfit.Exception:</div>
+<div class="line"><span class="lineno">  600</span>                    <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  601</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_consistency&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  602</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  603</span>                <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  604</span>                    self.fitter.processTrack(theTrack)</div>
+<div class="line"><span class="lineno">  605</span>                <span class="keywordflow">except</span> Exception <span class="keyword">as</span> e:</div>
+<div class="line"><span class="lineno">  606</span>                    logger.debug(<span class="stringliteral">&quot;Failed to processTrack for hypothesis %d: %s&quot;</span>, try_pdg, e)</div>
+<div class="line"><span class="lineno">  607</span>                    <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  608</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_fit&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  609</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  610</span>                <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  611</span>                    theTrack.checkConsistency()</div>
+<div class="line"><span class="lineno">  612</span>                <span class="keywordflow">except</span> ROOT.genfit.Exception:</div>
+<div class="line"><span class="lineno">  613</span>                    logger.debug(<span class="stringliteral">&quot;Track inconsistent after fit for hypothesis %d&quot;</span>, try_pdg)</div>
+<div class="line"><span class="lineno">  614</span>                    <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  615</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_consistency&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  616</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  617</span>                <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  618</span>                    fittedState = theTrack.getFittedState()</div>
+<div class="line"><span class="lineno">  619</span>                    fittedState.getMomMag()</div>
+<div class="line"><span class="lineno">  620</span>                <span class="keywordflow">except</span> Exception <span class="keyword">as</span> e:</div>
+<div class="line"><span class="lineno">  621</span>                    logger.debug(<span class="stringliteral">&quot;Failed to getFittedState/getMomMag for hypothesis %d: %s&quot;</span>, try_pdg, e)</div>
+<div class="line"><span class="lineno">  622</span>                    <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  623</span>                        self.validation_stats[<span class="stringliteral">&quot;tracks_failed_state_access&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  624</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  625</span>                fitStatus = theTrack.getFitStatus()</div>
+<div class="line"><span class="lineno">  626</span>                <span class="keywordflow">if</span> <span class="keywordflow">not</span> fitStatus.isFitConverged():</div>
+<div class="line"><span class="lineno">  627</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  628</span>                <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  629</span>                    self.validation_stats[<span class="stringliteral">&quot;fit_hypotheses_converged&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  630</span>                nmeas = fitStatus.getNdf()</div>
+<div class="line"><span class="lineno">  631</span>                <span class="keywordflow">if</span> nmeas &lt;= 0:</div>
+<div class="line"><span class="lineno">  632</span>                    <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  633</span>                chi2ndf = fitStatus.getChi2() / nmeas</div>
+<div class="line"><span class="lineno">  634</span>                <span class="keywordflow">if</span> chi2ndf &lt; best_chi2ndf:</div>
+<div class="line"><span class="lineno">  635</span>                    best_chi2ndf = chi2ndf</div>
+<div class="line"><span class="lineno">  636</span>                    best_track = theTrack</div>
+<div class="line"><span class="lineno">  637</span>            <span class="keywordflow">if</span> best_track <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  638</span>                fittedTracks.append((best_track, cand))</div>
+<div class="line"><span class="lineno">  639</span> </div>
+<div class="line"><span class="lineno">  640</span>        <span class="keywordflow">for</span> theTrack, cand <span class="keywordflow">in</span> fittedTracks:</div>
+<div class="line"><span class="lineno">  641</span>            <span class="comment"># Tracks are already fitted from the dual-hypothesis loop above</span></div>
+<div class="line"><span class="lineno">  642</span>            fitStatus = theTrack.getFitStatus()</div>
+<div class="line"><span class="lineno">  643</span>            nmeas = fitStatus.getNdf()  <span class="comment"># guaranteed &gt; 0 by hypothesis loop filter</span></div>
+<div class="line"><span class="lineno">  644</span>            global_variables.h[<span class="stringliteral">&quot;nmeas&quot;</span>].Fill(nmeas)</div>
+<div class="line"><span class="lineno">  645</span>            chi2 = fitStatus.getChi2() / nmeas</div>
+<div class="line"><span class="lineno">  646</span>            <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  647</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_sum&quot;</span>] += chi2</div>
+<div class="line"><span class="lineno">  648</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_sum_sq&quot;</span>] += chi2 * chi2</div>
+<div class="line"><span class="lineno">  649</span>                self.validation_stats[<span class="stringliteral">&quot;chi2_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  650</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_sum&quot;</span>] += nmeas</div>
+<div class="line"><span class="lineno">  651</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_sum_sq&quot;</span>] += nmeas * nmeas</div>
+<div class="line"><span class="lineno">  652</span>                self.validation_stats[<span class="stringliteral">&quot;ndf_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  653</span>            global_variables.h[<span class="stringliteral">&quot;chi2&quot;</span>].Fill(chi2)</div>
+<div class="line"><span class="lineno">  654</span>            <span class="comment"># make track persistent</span></div>
+<div class="line"><span class="lineno">  655</span>            <span class="comment"># Store pointer - make a copy and let ROOT manage lifetime</span></div>
+<div class="line"><span class="lineno">  656</span>            trackCopy = ROOT.genfit.Track(theTrack)</div>
+<div class="line"><span class="lineno">  657</span>            ROOT.SetOwnership(trackCopy, <span class="keyword">False</span>)  <span class="comment"># ROOT TTree owns the track</span></div>
+<div class="line"><span class="lineno">  658</span>            self.fGenFitArray.push_back(trackCopy)</div>
+<div class="line"><span class="lineno">  659</span>            <span class="keywordflow">if</span> global_variables.debug:</div>
+<div class="line"><span class="lineno">  660</span>                print(<span class="stringliteral">&quot;save track&quot;</span>, theTrack, chi2, nmeas, fitStatus.isFitConverged())</div>
+<div class="line"><span class="lineno">  661</span>            <span class="comment"># Save MC link</span></div>
+<div class="line"><span class="lineno">  662</span>            track_ids = []</div>
+<div class="line"><span class="lineno">  663</span>            <span class="keywordflow">for</span> index <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>]:</div>
+<div class="line"><span class="lineno">  664</span>                ahit = self.sTree.strawtubesPoint[index]</div>
+<div class="line"><span class="lineno">  665</span>                track_ids += [ahit.GetTrackID()]</div>
+<div class="line"><span class="lineno">  666</span>            _frac, tmax = self.fracMCsame(track_ids)</div>
+<div class="line"><span class="lineno">  667</span>            self.fitTrack2MC.push_back(tmax)</div>
+<div class="line"><span class="lineno">  668</span>            <span class="comment"># Save hits indexes of the the fitted tracks</span></div>
+<div class="line"><span class="lineno">  669</span>            indices = ROOT.std.vector(<span class="stringliteral">&quot;unsigned int&quot;</span>)()</div>
+<div class="line"><span class="lineno">  670</span>            <span class="keywordflow">for</span> index <span class="keywordflow">in</span> cand[<span class="stringliteral">&quot;indices&quot;</span>]:</div>
+<div class="line"><span class="lineno">  671</span>                indices.push_back(index)</div>
+<div class="line"><span class="lineno">  672</span>            aTracklet = ROOT.Tracklet(1, indices)</div>
+<div class="line"><span class="lineno">  673</span>            self.fTrackletsArray.push_back(aTracklet)</div>
+<div class="line"><span class="lineno">  674</span> </div>
+<div class="line"><span class="lineno">  675</span>        logger.debug(<span class="stringliteral">&quot;fitTracksGenfit: %d fitted tracks saved&quot;</span>, len(self.fGenFitArray))</div>
+<div class="line"><span class="lineno">  676</span> </div>
+<div class="line"><span class="lineno">  677</span>        <span class="comment"># debug</span></div>
+<div class="line"><span class="lineno">  678</span>        <span class="keywordflow">if</span> global_variables.debug:</div>
+<div class="line"><span class="lineno">  679</span>            print(<span class="stringliteral">&quot;save tracklets:&quot;</span>)</div>
+<div class="line"><span class="lineno">  680</span>            <span class="keywordflow">for</span> x <span class="keywordflow">in</span> self.recoTree.Tracklets:</div>
+<div class="line"><span class="lineno">  681</span>                print(x.getType(), len(x.getList()))</div>
+<div class="line"><span class="lineno">  682</span>        <span class="keywordflow">return</span> len(self.fGenFitArray)</div>
+<div class="line"><span class="lineno">  683</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1153,15 +1152,15 @@ fitting is done separately (e.g. by fitTracksGenfit).
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Find the majority MC track ID and its purity fraction.</pre> 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00800">800</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  800</span>    <span class="keyword">def </span>fracMCsame(self, trackids):</div>
-<div class="line"><span class="lineno">  801</span>        <span class="stringliteral">&quot;&quot;&quot;Find the majority MC track ID and its purity fraction.&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  802</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> trackids:</div>
-<div class="line"><span class="lineno">  803</span>            <span class="keywordflow">return</span> 0.0, -999</div>
-<div class="line"><span class="lineno">  804</span>        counts = Counter(trackids)</div>
-<div class="line"><span class="lineno">  805</span>        tmax, max_count = counts.most_common(1)[0]</div>
-<div class="line"><span class="lineno">  806</span>        <span class="keywordflow">return</span> float(max_count) / len(trackids), tmax</div>
-<div class="line"><span class="lineno">  807</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00796">796</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  796</span>    <span class="keyword">def </span>fracMCsame(self, trackids):</div>
+<div class="line"><span class="lineno">  797</span>        <span class="stringliteral">&quot;&quot;&quot;Find the majority MC track ID and its purity fraction.&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  798</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> trackids:</div>
+<div class="line"><span class="lineno">  799</span>            <span class="keywordflow">return</span> 0.0, -999</div>
+<div class="line"><span class="lineno">  800</span>        counts = Counter(trackids)</div>
+<div class="line"><span class="lineno">  801</span>        tmax, max_count = counts.most_common(1)[0]</div>
+<div class="line"><span class="lineno">  802</span>        <span class="keywordflow">return</span> float(max_count) / len(trackids), tmax</div>
+<div class="line"><span class="lineno">  803</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1180,22 +1179,22 @@ fitting is done separately (e.g. by fitTracksGenfit).
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00785">785</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  785</span>    <span class="keyword">def </span>linkVetoOnTracks(self) -&gt; None:</div>
-<div class="line"><span class="lineno">  786</span>        self.vetoHitOnTrackArray.clear()</div>
-<div class="line"><span class="lineno">  787</span>        <span class="keywordflow">for</span> good_track <span class="keywordflow">in</span> self.goodTracksVect:</div>
-<div class="line"><span class="lineno">  788</span>            track = self.fGenFitArray[good_track]</div>
-<div class="line"><span class="lineno">  789</span>            veto_link = self.findVetoHitOnTrack(track)</div>
-<div class="line"><span class="lineno">  790</span>            self.vetoHitOnTrackArray.push_back(veto_link)</div>
-<div class="line"><span class="lineno">  791</span>            <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  792</span>                <span class="keywordflow">if</span> veto_link.GetHitID() &gt;= 0:  <span class="comment"># Only record real matches</span></div>
-<div class="line"><span class="lineno">  793</span>                    dist = float(veto_link.GetDist())</div>
-<div class="line"><span class="lineno">  794</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum&quot;</span>] += dist</div>
-<div class="line"><span class="lineno">  795</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum_sq&quot;</span>] += dist * dist</div>
-<div class="line"><span class="lineno">  796</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  797</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  798</span>            self.validation_stats[<span class="stringliteral">&quot;veto_links_total&quot;</span>] += len(self.vetoHitOnTrackArray)</div>
-<div class="line"><span class="lineno">  799</span> </div>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00781">781</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  781</span>    <span class="keyword">def </span>linkVetoOnTracks(self) -&gt; None:</div>
+<div class="line"><span class="lineno">  782</span>        self.vetoHitOnTrackArray.clear()</div>
+<div class="line"><span class="lineno">  783</span>        <span class="keywordflow">for</span> good_track <span class="keywordflow">in</span> self.goodTracksVect:</div>
+<div class="line"><span class="lineno">  784</span>            track = self.fGenFitArray[good_track]</div>
+<div class="line"><span class="lineno">  785</span>            veto_link = self.findVetoHitOnTrack(track)</div>
+<div class="line"><span class="lineno">  786</span>            self.vetoHitOnTrackArray.push_back(veto_link)</div>
+<div class="line"><span class="lineno">  787</span>            <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  788</span>                <span class="keywordflow">if</span> veto_link.GetHitID() &gt;= 0:  <span class="comment"># Only record real matches</span></div>
+<div class="line"><span class="lineno">  789</span>                    dist = float(veto_link.GetDist())</div>
+<div class="line"><span class="lineno">  790</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum&quot;</span>] += dist</div>
+<div class="line"><span class="lineno">  791</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum_sq&quot;</span>] += dist * dist</div>
+<div class="line"><span class="lineno">  792</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  793</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  794</span>            self.validation_stats[<span class="stringliteral">&quot;veto_links_total&quot;</span>] += len(self.vetoHitOnTrackArray)</div>
+<div class="line"><span class="lineno">  795</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1307,68 +1306,65 @@ and Tracklets, and the SBT veto links.
 <div class="line"><span class="lineno">  236</span>        <span class="keywordflow">for</span> vtx <span class="keywordflow">in</span> vertices:</div>
 <div class="line"><span class="lineno">  237</span>            self.fACTSVertexArray.push_back(vtx)</div>
 <div class="line"><span class="lineno">  238</span> </div>
-<div class="line"><span class="lineno">  239</span>            <span class="comment"># Create a ShipParticle from the vertex fit from 2 track vertices</span></div>
-<div class="line"><span class="lineno">  240</span>            <span class="keywordflow">if</span> len(vtx.trackIds()) != 2:</div>
-<div class="line"><span class="lineno">  241</span>                logger.debug(<span class="stringliteral">&quot;Skipping vertex with %d tracks (expected 2)&quot;</span>, len(vtx.trackIds()))</div>
-<div class="line"><span class="lineno">  242</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  243</span>            t1, t2 = vtx.trackIds()</div>
-<div class="line"><span class="lineno">  244</span>            <span class="comment"># The particle is neutral: a same-charge pair (possible from</span></div>
-<div class="line"><span class="lineno">  245</span>            <span class="comment"># --vertexAllTracks) stays in RecoVertices only.</span></div>
-<div class="line"><span class="lineno">  246</span>            <span class="keywordflow">if</span> tracks[t1].charge() * tracks[t2].charge() &gt;= 0:</div>
-<div class="line"><span class="lineno">  247</span>                <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  248</span>            <span class="comment"># The daughters are taken to be muons, as in the GenFit vertexing</span></div>
-<div class="line"><span class="lineno">  249</span>            P = ROOT.TLorentzVector()</div>
-<div class="line"><span class="lineno">  250</span>            covP = np.zeros((4, 4))</div>
-<div class="line"><span class="lineno">  251</span>            <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(2):</div>
-<div class="line"><span class="lineno">  252</span>                p = np.array([vtx.trackPx()[i], vtx.trackPy()[i], vtx.trackPz()[i]])</div>
-<div class="line"><span class="lineno">  253</span>                energy = math.hypot(np.linalg.norm(p), MUON_MASS)</div>
-<div class="line"><span class="lineno">  254</span>                P += ROOT.TLorentzVector(float(p[0]), float(p[1]), float(p[2]), energy)</div>
-<div class="line"><span class="lineno">  255</span>                cov = np.zeros((3, 3))</div>
-<div class="line"><span class="lineno">  256</span>                cov[np.triu_indices(3)] = list(vtx.GetTrackMomentumCovariance(i))</div>
-<div class="line"><span class="lineno">  257</span>                cov = cov + np.triu(cov, 1).T</div>
-<div class="line"><span class="lineno">  258</span>                <span class="comment"># (px, py, pz, E) from (px, py, pz)</span></div>
-<div class="line"><span class="lineno">  259</span>                jacobian = np.vstack([np.eye(3), p / energy])</div>
-<div class="line"><span class="lineno">  260</span>                covP += jacobian @ cov @ jacobian.T</div>
-<div class="line"><span class="lineno">  261</span>            vertex_position_4d = ROOT.TLorentzVector(vtx.x(), vtx.y(), vtx.z(), 0.0)</div>
-<div class="line"><span class="lineno">  262</span>            particle = ROOT.ShipParticle(9900015, 0, -1, -1, t1, t2, P, vertex_position_4d)</div>
-<div class="line"><span class="lineno">  263</span> </div>
-<div class="line"><span class="lineno">  264</span>            <span class="comment"># ShipParticle::SetCovP takes the upper triangle of the 4x4 (px, py,</span></div>
-<div class="line"><span class="lineno">  265</span>            <span class="comment"># pz, E) covariance, row by row.</span></div>
-<div class="line"><span class="lineno">  266</span>            particle.SetCovP(list(covP[np.triu_indices(4)]))</div>
-<div class="line"><span class="lineno">  267</span>            particle.SetCovV(list(vtx.GetCovarianceElements()))</div>
-<div class="line"><span class="lineno">  268</span>            particle.SetDoca(vtx.doca())</div>
-<div class="line"><span class="lineno">  269</span>            self.fPartArray.push_back(particle)</div>
-<div class="line"><span class="lineno">  270</span> </div>
-<div class="line"><span class="lineno">  271</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
-<div class="line"><span class="lineno">  272</span>            <span class="comment"># As in the GenFit linkVetoOnTracks, the veto links are built for the</span></div>
-<div class="line"><span class="lineno">  273</span>            <span class="comment"># selected tracks only: entry k of the VetoHitOnTrack branch belongs</span></div>
-<div class="line"><span class="lineno">  274</span>            <span class="comment"># to track goodTracks[k], and its hitID indexes the SBT digi hits.</span></div>
-<div class="line"><span class="lineno">  275</span>            veto_results = calculateSBTDOCA(self.actsTracker, self.digiSBT.det, list(self.goodTracksVect))</div>
-<div class="line"><span class="lineno">  276</span>            self.vetoHitOnTrackArray.clear()</div>
-<div class="line"><span class="lineno">  277</span>            <span class="keywordflow">for</span> hitID, distMin <span class="keywordflow">in</span> veto_results:</div>
-<div class="line"><span class="lineno">  278</span>                self.vetoHitOnTrackArray.push_back(ROOT.vetoHitOnTrack(hitID, float(distMin)))</div>
-<div class="line"><span class="lineno">  279</span>                <span class="keywordflow">if</span> self.validation <span class="keywordflow">and</span> hitID &gt;= 0:  <span class="comment"># Only record real matches</span></div>
-<div class="line"><span class="lineno">  280</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum&quot;</span>] += distMin</div>
-<div class="line"><span class="lineno">  281</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum_sq&quot;</span>] += distMin * distMin</div>
-<div class="line"><span class="lineno">  282</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_count&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  283</span> </div>
-<div class="line"><span class="lineno">  284</span>        n_tracks = len(self.fACTSArray)</div>
-<div class="line"><span class="lineno">  285</span>        <span class="keywordflow">if</span> self.validation:</div>
-<div class="line"><span class="lineno">  286</span>            self.validation_stats[<span class="stringliteral">&quot;events_reconstructed&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  287</span>            self.validation_stats[<span class="stringliteral">&quot;fitted_tracks_total&quot;</span>] += n_tracks</div>
-<div class="line"><span class="lineno">  288</span>            self.validation_stats[<span class="stringliteral">&quot;good_tracks_total&quot;</span>] += n_good_tracks</div>
-<div class="line"><span class="lineno">  289</span>            <span class="keywordflow">if</span> n_tracks &gt; 0:</div>
-<div class="line"><span class="lineno">  290</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_fitted_tracks&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  291</span>            <span class="keywordflow">if</span> n_good_tracks &gt; 0:</div>
-<div class="line"><span class="lineno">  292</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_good_tracks&quot;</span>] += 1</div>
-<div class="line"><span class="lineno">  293</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_fitted_tracks&quot;</span>, n_tracks)</div>
-<div class="line"><span class="lineno">  294</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_good_tracks&quot;</span>, n_good_tracks)</div>
-<div class="line"><span class="lineno">  295</span>            <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
-<div class="line"><span class="lineno">  296</span>                self.validation_stats[<span class="stringliteral">&quot;veto_links_total&quot;</span>] += len(self.vetoHitOnTrackArray)</div>
-<div class="line"><span class="lineno">  297</span>                validation_tools.record_event_stat(</div>
-<div class="line"><span class="lineno">  298</span>                    self.validation_stats, <span class="stringliteral">&quot;event_veto_links&quot;</span>, len(self.vetoHitOnTrackArray)</div>
-<div class="line"><span class="lineno">  299</span>                )</div>
-<div class="line"><span class="lineno">  300</span> </div>
+<div class="line"><span class="lineno">  239</span>            <span class="comment"># A particle from the tracks that come from the vertex</span></div>
+<div class="line"><span class="lineno">  240</span>            daughters = [i <span class="keywordflow">for</span> i, w <span class="keywordflow">in</span> enumerate(vtx.trackWeights()) <span class="keywordflow">if</span> w &gt;= ROOT.SHiP.RecoVertex.kMinTrackWeight]</div>
+<div class="line"><span class="lineno">  241</span>            <span class="keywordflow">if</span> len(daughters) &lt; 2:</div>
+<div class="line"><span class="lineno">  242</span>                logger.debug(<span class="stringliteral">&quot;Skipping vertex with %d tracks from it&quot;</span>, len(daughters))</div>
+<div class="line"><span class="lineno">  243</span>                <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  244</span>            <span class="comment"># The daughters are taken to be muons, as in the GenFit vertexing</span></div>
+<div class="line"><span class="lineno">  245</span>            P = ROOT.TLorentzVector()</div>
+<div class="line"><span class="lineno">  246</span>            covP = np.zeros((4, 4))</div>
+<div class="line"><span class="lineno">  247</span>            <span class="keywordflow">for</span> i <span class="keywordflow">in</span> daughters:</div>
+<div class="line"><span class="lineno">  248</span>                p = np.array([vtx.trackPx()[i], vtx.trackPy()[i], vtx.trackPz()[i]])</div>
+<div class="line"><span class="lineno">  249</span>                energy = math.hypot(np.linalg.norm(p), MUON_MASS)</div>
+<div class="line"><span class="lineno">  250</span>                P += ROOT.TLorentzVector(float(p[0]), float(p[1]), float(p[2]), energy)</div>
+<div class="line"><span class="lineno">  251</span>                cov = np.zeros((3, 3))</div>
+<div class="line"><span class="lineno">  252</span>                cov[np.triu_indices(3)] = list(vtx.GetTrackMomentumCovariance(i))</div>
+<div class="line"><span class="lineno">  253</span>                cov = cov + np.triu(cov, 1).T</div>
+<div class="line"><span class="lineno">  254</span>                <span class="comment"># (px, py, pz, E) from (px, py, pz)</span></div>
+<div class="line"><span class="lineno">  255</span>                jacobian = np.vstack([np.eye(3), p / energy])</div>
+<div class="line"><span class="lineno">  256</span>                covP += jacobian @ cov @ jacobian.T</div>
+<div class="line"><span class="lineno">  257</span>            vertex_position_4d = ROOT.TLorentzVector(vtx.x(), vtx.y(), vtx.z(), 0.0)</div>
+<div class="line"><span class="lineno">  258</span>            track_ids = ROOT.std.vector(<span class="stringliteral">&quot;int&quot;</span>)([vtx.trackIds()[i] <span class="keywordflow">for</span> i <span class="keywordflow">in</span> daughters])</div>
+<div class="line"><span class="lineno">  259</span>            particle = ROOT.ShipParticle(9900015, 0, -1, -1, track_ids, P, vertex_position_4d)</div>
+<div class="line"><span class="lineno">  260</span> </div>
+<div class="line"><span class="lineno">  261</span>            <span class="comment"># ShipParticle::SetCovP takes the upper triangle of the 4x4 (px, py,</span></div>
+<div class="line"><span class="lineno">  262</span>            <span class="comment"># pz, E) covariance, row by row.</span></div>
+<div class="line"><span class="lineno">  263</span>            particle.SetCovP(list(covP[np.triu_indices(4)]))</div>
+<div class="line"><span class="lineno">  264</span>            particle.SetCovV(list(vtx.GetCovarianceElements()))</div>
+<div class="line"><span class="lineno">  265</span>            particle.SetDoca(vtx.doca())</div>
+<div class="line"><span class="lineno">  266</span>            self.fPartArray.push_back(particle)</div>
+<div class="line"><span class="lineno">  267</span> </div>
+<div class="line"><span class="lineno">  268</span>        <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
+<div class="line"><span class="lineno">  269</span>            <span class="comment"># As in the GenFit linkVetoOnTracks, the veto links are built for the</span></div>
+<div class="line"><span class="lineno">  270</span>            <span class="comment"># selected tracks only: entry k of the VetoHitOnTrack branch belongs</span></div>
+<div class="line"><span class="lineno">  271</span>            <span class="comment"># to track goodTracks[k], and its hitID indexes the SBT digi hits.</span></div>
+<div class="line"><span class="lineno">  272</span>            veto_results = calculateSBTDOCA(self.actsTracker, self.digiSBT.det, list(self.goodTracksVect))</div>
+<div class="line"><span class="lineno">  273</span>            self.vetoHitOnTrackArray.clear()</div>
+<div class="line"><span class="lineno">  274</span>            <span class="keywordflow">for</span> hitID, distMin <span class="keywordflow">in</span> veto_results:</div>
+<div class="line"><span class="lineno">  275</span>                self.vetoHitOnTrackArray.push_back(ROOT.vetoHitOnTrack(hitID, float(distMin)))</div>
+<div class="line"><span class="lineno">  276</span>                <span class="keywordflow">if</span> self.validation <span class="keywordflow">and</span> hitID &gt;= 0:  <span class="comment"># Only record real matches</span></div>
+<div class="line"><span class="lineno">  277</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum&quot;</span>] += distMin</div>
+<div class="line"><span class="lineno">  278</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_sum_sq&quot;</span>] += distMin * distMin</div>
+<div class="line"><span class="lineno">  279</span>                    self.validation_stats[<span class="stringliteral">&quot;veto_link_distance_count&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  280</span> </div>
+<div class="line"><span class="lineno">  281</span>        n_tracks = len(self.fACTSArray)</div>
+<div class="line"><span class="lineno">  282</span>        <span class="keywordflow">if</span> self.validation:</div>
+<div class="line"><span class="lineno">  283</span>            self.validation_stats[<span class="stringliteral">&quot;events_reconstructed&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  284</span>            self.validation_stats[<span class="stringliteral">&quot;fitted_tracks_total&quot;</span>] += n_tracks</div>
+<div class="line"><span class="lineno">  285</span>            self.validation_stats[<span class="stringliteral">&quot;good_tracks_total&quot;</span>] += n_good_tracks</div>
+<div class="line"><span class="lineno">  286</span>            <span class="keywordflow">if</span> n_tracks &gt; 0:</div>
+<div class="line"><span class="lineno">  287</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_fitted_tracks&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  288</span>            <span class="keywordflow">if</span> n_good_tracks &gt; 0:</div>
+<div class="line"><span class="lineno">  289</span>                self.validation_stats[<span class="stringliteral">&quot;events_with_good_tracks&quot;</span>] += 1</div>
+<div class="line"><span class="lineno">  290</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_fitted_tracks&quot;</span>, n_tracks)</div>
+<div class="line"><span class="lineno">  291</span>            validation_tools.record_event_stat(self.validation_stats, <span class="stringliteral">&quot;event_good_tracks&quot;</span>, n_good_tracks)</div>
+<div class="line"><span class="lineno">  292</span>            <span class="keywordflow">if</span> hasattr(self, <span class="stringliteral">&quot;digiSBT&quot;</span>):</div>
+<div class="line"><span class="lineno">  293</span>                self.validation_stats[<span class="stringliteral">&quot;veto_links_total&quot;</span>] += len(self.vetoHitOnTrackArray)</div>
+<div class="line"><span class="lineno">  294</span>                validation_tools.record_event_stat(</div>
+<div class="line"><span class="lineno">  295</span>                    self.validation_stats, <span class="stringliteral">&quot;event_veto_links&quot;</span>, len(self.vetoHitOnTrackArray)</div>
+<div class="line"><span class="lineno">  296</span>                )</div>
+<div class="line"><span class="lineno">  297</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1871,7 +1867,7 @@ and Tracklets, and the SBT veto links.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00312">312</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00309">309</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
 
 </div>
 </div>
@@ -1903,7 +1899,7 @@ and Tracklets, and the SBT veto links.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00321">321</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shipDigiReco_8py_source.html#l00318">318</a> of file <a class="el" href="shipDigiReco_8py_source.html">shipDigiReco.py</a>.</p>
 
 </div>
 </div>

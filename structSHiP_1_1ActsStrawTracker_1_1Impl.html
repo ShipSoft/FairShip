@@ -99,12 +99,13 @@ $(function(){initNavTree('structSHiP_1_1ActsStrawTracker_1_1Impl.html','','struc
 <div class="dynheader">
 Collaboration diagram for SHiP::ActsStrawTracker::Impl:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structSHiP_1_1ActsStrawTracker_1_1Impl__coll__graph.svg" width="200" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structSHiP_1_1ActsStrawTracker_1_1Impl__coll__graph.svg" width="395" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a24be7d8f5eba14411a20b796be1fb434" id="r_a24be7d8f5eba14411a20b796be1fb434"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24be7d8f5eba14411a20b796be1fb434">Impl</a> (const TGeoManager &amp;geometry, TVirtualMagField *magField)</td></tr>
+<tr class="memitem:a31722ccbb414870c5dd95ebbcb513029" id="r_a31722ccbb414870c5dd95ebbcb513029"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31722ccbb414870c5dd95ebbcb513029">fieldFreeZ</a> (double from, const std::vector&lt; std::pair&lt; double, double &gt; &gt; &amp;points) const</td></tr>
 <tr class="memitem:a5bb7e3d854efe3cbaea0ee2a9c83d4d7" id="r_a5bb7e3d854efe3cbaea0ee2a9c83d4d7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structSHiP_1_1PatRecHit.html">PatRecHit</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bb7e3d854efe3cbaea0ee2a9c83d4d7">patRecHits</a> (const std::vector&lt; Int_t &gt; &amp;indices) const</td></tr>
 <tr class="memdesc:a5bb7e3d854efe3cbaea0ee2a9c83d4d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hits for the pattern recognition, from measurement indices.  <br /></td></tr>
 <tr class="memitem:ac015b7a500daef23e3270394401636e0" id="r_ac015b7a500daef23e3270394401636e0"><td class="memItemLeft" align="right" valign="top">Acts::BoundTrackParameters&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac015b7a500daef23e3270394401636e0">seed</a> (const <a class="el" href="structSHiP_1_1TrackCandidate.html">TrackCandidate</a> &amp;candidate, const StrawMeasurement &amp;first) const</td></tr>
@@ -147,10 +148,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a3fc72f4dd2046b4ad4f02e5cc7220521" id="r_a3fc72f4dd2046b4ad4f02e5cc7220521"><td class="memItemLeft" align="right" valign="top">TrackContainer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a></td></tr>
 <tr class="memitem:a0da100fce69ecb63c1c5173e4927f1c3" id="r_a0da100fce69ecb63c1c5173e4927f1c3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; Int_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0da100fce69ecb63c1c5173e4927f1c3">trackMeasurements</a></td></tr>
 <tr class="memitem:a2e93f54db23be09d2ae5f24f6726f44d" id="r_a2e93f54db23be09d2ae5f24f6726f44d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; Int_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e93f54db23be09d2ae5f24f6726f44d">fittedTrackMeasurements</a></td></tr>
+<tr class="memitem:ae01ada2f23308304072bd3a1df94f29d" id="r_ae01ada2f23308304072bd3a1df94f29d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSHiP_1_1ActsVertexFinder.html">ActsVertexFinder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae01ada2f23308304072bd3a1df94f29d">vertexFinder</a></td></tr>
+<tr class="memitem:ae0359b799333bd339dd50efc414f9d53" id="r_ae0359b799333bd339dd50efc414f9d53"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; const Acts::Logger &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0359b799333bd339dd50efc414f9d53">logger</a></td></tr>
+<tr class="memitem:aedb41d4c17712ddd473fec0c85b69516" id="r_aedb41d4c17712ddd473fec0c85b69516"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedb41d4c17712ddd473fec0c85b69516">vertexReferenceZ</a> = 0.</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00262">262</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00199">199</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a24be7d8f5eba14411a20b796be1fb434" name="a24be7d8f5eba14411a20b796be1fb434"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24be7d8f5eba14411a20b796be1fb434">&#9670;&#160;</a></span>Impl()</h2>
@@ -179,57 +183,80 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00263">263</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  264</span>      : <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>(geometry),</div>
-<div class="line"><span class="lineno">  265</span>        <a class="code hl_variable" href="#adaed0cbd3cf70cfb72b28da692619c4f">shipField</a>(magField),</div>
-<div class="line"><span class="lineno">  266</span>        <a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>(std::make_shared&lt;ActsShipField&gt;(magField)),</div>
-<div class="line"><span class="lineno">  267</span>        <a class="code hl_variable" href="#ac0d048cecc57489fd24223dc717576b0">fitter</a>(DirectPropagator(Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::DirectNavigator(),</div>
-<div class="line"><span class="lineno">  268</span>                                Acts::getDefaultLogger(<span class="stringliteral">&quot;Propagator&quot;</span>,</div>
-<div class="line"><span class="lineno">  269</span>                                                       Acts::Logging::WARNING)),</div>
-<div class="line"><span class="lineno">  270</span>               Acts::getDefaultLogger(<span class="stringliteral">&quot;KalmanFitter&quot;</span>, Acts::Logging::WARNING)),</div>
-<div class="line"><span class="lineno">  271</span>        <a class="code hl_variable" href="#a76d7bd8a73752e21f14b088150696217">extrapolator</a>(</div>
-<div class="line"><span class="lineno">  272</span>            Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::VoidNavigator(),</div>
-<div class="line"><span class="lineno">  273</span>            Acts::getDefaultLogger(<span class="stringliteral">&quot;Extrapolator&quot;</span>, Acts::Logging::WARNING)),</div>
-<div class="line"><span class="lineno">  274</span>        <a class="code hl_variable" href="#ab629f86f12f5512a646e5a9d63750edd">materialExtrapolator</a>(Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::DirectNavigator(),</div>
-<div class="line"><span class="lineno">  275</span>                             Acts::getDefaultLogger(<span class="stringliteral">&quot;MaterialExtrapolator&quot;</span>,</div>
-<div class="line"><span class="lineno">  276</span>                                                    Acts::Logging::WARNING)),</div>
-<div class="line"><span class="lineno">  277</span>        <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>(std::make_shared&lt;Acts::VectorTrackContainer&gt;(),</div>
-<div class="line"><span class="lineno">  278</span>               std::make_shared&lt;Trajectory&gt;()) {</div>
-<div class="line"><span class="lineno">  279</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.surfaceAccessor.connect&lt;&amp;<a class="code hl_function" href="#a8b438291224c6d9b9929c8a07c5c1566">Impl::surfaceOf</a>&gt;(<span class="keyword">this</span>);</div>
-<div class="line"><span class="lineno">  280</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.calibrator.connect&lt;&amp;<a class="code hl_function" href="#a7b0fca7c71ed78c50cfe84fbe4b467ac">Impl::calibrate</a>&gt;(<span class="keyword">this</span>);</div>
-<div class="line"><span class="lineno">  281</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.updater</div>
-<div class="line"><span class="lineno">  282</span>        .connect&lt;&amp;Acts::GainMatrixUpdater::operator()&lt;Trajectory&gt;&gt;(&amp;<a class="code hl_variable" href="#af3ddfcb32941dbb18059041a93329132">updater</a>);</div>
-<div class="line"><span class="lineno">  283</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.smoother.connect&lt;&amp;Acts::MbfSmoother::operator()&lt;Trajectory&gt;&gt;(</div>
-<div class="line"><span class="lineno">  284</span>        &amp;<a class="code hl_variable" href="#acb09b0ec316a281bcc3045770deea4dd">smoother</a>);</div>
-<div class="line"><span class="lineno">  285</span> </div>
-<div class="line"><span class="lineno">  286</span>    <span class="comment">// The magnet sits between stations 2 and 3</span></div>
-<div class="line"><span class="lineno">  287</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<span class="keywordtype">id</span>, wire] : <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.wires()) {</div>
-<div class="line"><span class="lineno">  288</span>      <span class="keywordflow">if</span> (wire.station == 2) {</div>
-<div class="line"><span class="lineno">  289</span>        <a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a> = std::max(<a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a>, wire.z);</div>
-<div class="line"><span class="lineno">  290</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (wire.station == 3) {</div>
-<div class="line"><span class="lineno">  291</span>        <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a> = std::min(<a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>, wire.z);</div>
-<div class="line"><span class="lineno">  292</span>      }</div>
-<div class="line"><span class="lineno">  293</span>    }</div>
-<div class="line"><span class="lineno">  294</span>    <a class="code hl_variable" href="#aa36df547191d5e015472f8c937e2a62d">patRec</a>.emplace(StrawPatRec::Config{}, [<span class="keyword">this</span>](<span class="keyword">const</span> LineSegment&amp; line) {</div>
-<div class="line"><span class="lineno">  295</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="#a5d993efac24ed3b74759c79928fa1f3c">fieldIntegrals</a>(line);</div>
-<div class="line"><span class="lineno">  296</span>    });</div>
-<div class="line"><span class="lineno">  297</span>  }</div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a3fc72f4dd2046b4ad4f02e5cc7220521"><div class="ttname"><a href="#a3fc72f4dd2046b4ad4f02e5cc7220521">SHiP::ActsStrawTracker::Impl::tracks</a></div><div class="ttdeci">TrackContainer tracks</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00484">ActsStrawTracker.cxx:484</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a4c6caa7a9ce37fe529254a423b6ea266"><div class="ttname"><a href="#a4c6caa7a9ce37fe529254a423b6ea266">SHiP::ActsStrawTracker::Impl::magnetStart</a></div><div class="ttdeci">double magnetStart</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00464">ActsStrawTracker.cxx:464</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5987b16b660cdb4453a2717fcef3849c"><div class="ttname"><a href="#a5987b16b660cdb4453a2717fcef3849c">SHiP::ActsStrawTracker::Impl::magnetEnd</a></div><div class="ttdeci">double magnetEnd</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00465">ActsStrawTracker.cxx:465</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5d993efac24ed3b74759c79928fa1f3c"><div class="ttname"><a href="#a5d993efac24ed3b74759c79928fa1f3c">SHiP::ActsStrawTracker::Impl::fieldIntegrals</a></div><div class="ttdeci">FieldIntegrals fieldIntegrals(const LineSegment &amp;line) const</div><div class="ttdoc">Integrals of Bx and By along a straight line through the magnet.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00313">ActsStrawTracker.cxx:313</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5e02608b762da144968c95eb207d1685"><div class="ttname"><a href="#a5e02608b762da144968c95eb207d1685">SHiP::ActsStrawTracker::Impl::field</a></div><div class="ttdeci">std::shared_ptr&lt; const ActsShipField &gt; field</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00463">ActsStrawTracker.cxx:463</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a76d7bd8a73752e21f14b088150696217"><div class="ttname"><a href="#a76d7bd8a73752e21f14b088150696217">SHiP::ActsStrawTracker::Impl::extrapolator</a></div><div class="ttdeci">Extrapolator extrapolator</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00468">ActsStrawTracker.cxx:468</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a7b0fca7c71ed78c50cfe84fbe4b467ac"><div class="ttname"><a href="#a7b0fca7c71ed78c50cfe84fbe4b467ac">SHiP::ActsStrawTracker::Impl::calibrate</a></div><div class="ttdeci">void calibrate(const Acts::GeometryContext &amp;, const Acts::CalibrationContext &amp;, const Acts::SourceLink &amp;sourceLink, Trajectory::TrackStateProxy state) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00336">ActsStrawTracker.cxx:336</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a8b438291224c6d9b9929c8a07c5c1566"><div class="ttname"><a href="#a8b438291224c6d9b9929c8a07c5c1566">SHiP::ActsStrawTracker::Impl::surfaceOf</a></div><div class="ttdeci">const Acts::Surface * surfaceOf(const Acts::SourceLink &amp;sourceLink) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00332">ActsStrawTracker.cxx:332</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_aa36df547191d5e015472f8c937e2a62d"><div class="ttname"><a href="#aa36df547191d5e015472f8c937e2a62d">SHiP::ActsStrawTracker::Impl::patRec</a></div><div class="ttdeci">std::optional&lt; StrawPatRec &gt; patRec</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00466">ActsStrawTracker.cxx:466</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ab629f86f12f5512a646e5a9d63750edd"><div class="ttname"><a href="#ab629f86f12f5512a646e5a9d63750edd">SHiP::ActsStrawTracker::Impl::materialExtrapolator</a></div><div class="ttdeci">DirectPropagator materialExtrapolator</div><div class="ttdoc">Through the passive material, for the extrapolation to vertices.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00470">ActsStrawTracker.cxx:470</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_abe22eb9eca81a47a056f540270b5e7ac"><div class="ttname"><a href="#abe22eb9eca81a47a056f540270b5e7ac">SHiP::ActsStrawTracker::Impl::extensions</a></div><div class="ttdeci">Acts::KalmanFitterExtensions&lt; Trajectory &gt; extensions</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00478">ActsStrawTracker.cxx:478</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ac0d048cecc57489fd24223dc717576b0"><div class="ttname"><a href="#ac0d048cecc57489fd24223dc717576b0">SHiP::ActsStrawTracker::Impl::fitter</a></div><div class="ttdeci">KalmanFitter fitter</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00467">ActsStrawTracker.cxx:467</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_acb09b0ec316a281bcc3045770deea4dd"><div class="ttname"><a href="#acb09b0ec316a281bcc3045770deea4dd">SHiP::ActsStrawTracker::Impl::smoother</a></div><div class="ttdeci">Acts::MbfSmoother smoother</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00477">ActsStrawTracker.cxx:477</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ad05e86dd28819bbb17b87fd741b4c971"><div class="ttname"><a href="#ad05e86dd28819bbb17b87fd741b4c971">SHiP::ActsStrawTracker::Impl::straws</a></div><div class="ttdeci">ActsStrawGeometry straws</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00461">ActsStrawTracker.cxx:461</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_adaed0cbd3cf70cfb72b28da692619c4f"><div class="ttname"><a href="#adaed0cbd3cf70cfb72b28da692619c4f">SHiP::ActsStrawTracker::Impl::shipField</a></div><div class="ttdeci">TVirtualMagField * shipField</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00462">ActsStrawTracker.cxx:462</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_af3ddfcb32941dbb18059041a93329132"><div class="ttname"><a href="#af3ddfcb32941dbb18059041a93329132">SHiP::ActsStrawTracker::Impl::updater</a></div><div class="ttdeci">Acts::GainMatrixUpdater updater</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00471">ActsStrawTracker.cxx:471</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00200">200</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  201</span>      : <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>(geometry),</div>
+<div class="line"><span class="lineno">  202</span>        <a class="code hl_variable" href="#adaed0cbd3cf70cfb72b28da692619c4f">shipField</a>(magField),</div>
+<div class="line"><span class="lineno">  203</span>        <a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>(std::make_shared&lt;ActsShipField&gt;(magField)),</div>
+<div class="line"><span class="lineno">  204</span>        <a class="code hl_variable" href="#ac0d048cecc57489fd24223dc717576b0">fitter</a>(DirectPropagator(Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::DirectNavigator(),</div>
+<div class="line"><span class="lineno">  205</span>                                Acts::getDefaultLogger(<span class="stringliteral">&quot;Propagator&quot;</span>,</div>
+<div class="line"><span class="lineno">  206</span>                                                       Acts::Logging::WARNING)),</div>
+<div class="line"><span class="lineno">  207</span>               Acts::getDefaultLogger(<span class="stringliteral">&quot;KalmanFitter&quot;</span>, Acts::Logging::WARNING)),</div>
+<div class="line"><span class="lineno">  208</span>        <a class="code hl_variable" href="#a76d7bd8a73752e21f14b088150696217">extrapolator</a>(</div>
+<div class="line"><span class="lineno">  209</span>            Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::VoidNavigator(),</div>
+<div class="line"><span class="lineno">  210</span>            Acts::getDefaultLogger(<span class="stringliteral">&quot;Extrapolator&quot;</span>, Acts::Logging::WARNING)),</div>
+<div class="line"><span class="lineno">  211</span>        <a class="code hl_variable" href="#ab629f86f12f5512a646e5a9d63750edd">materialExtrapolator</a>(Stepper(<a class="code hl_variable" href="#a5e02608b762da144968c95eb207d1685">field</a>), Acts::DirectNavigator(),</div>
+<div class="line"><span class="lineno">  212</span>                             Acts::getDefaultLogger(<span class="stringliteral">&quot;MaterialExtrapolator&quot;</span>,</div>
+<div class="line"><span class="lineno">  213</span>                                                    Acts::Logging::WARNING)),</div>
+<div class="line"><span class="lineno">  214</span>        <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>(std::make_shared&lt;Acts::VectorTrackContainer&gt;(),</div>
+<div class="line"><span class="lineno">  215</span>               std::make_shared&lt;Trajectory&gt;()) {</div>
+<div class="line"><span class="lineno">  216</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.surfaceAccessor.connect&lt;&amp;<a class="code hl_function" href="#a8b438291224c6d9b9929c8a07c5c1566">Impl::surfaceOf</a>&gt;(<span class="keyword">this</span>);</div>
+<div class="line"><span class="lineno">  217</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.calibrator.connect&lt;&amp;<a class="code hl_function" href="#a7b0fca7c71ed78c50cfe84fbe4b467ac">Impl::calibrate</a>&gt;(<span class="keyword">this</span>);</div>
+<div class="line"><span class="lineno">  218</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.updater</div>
+<div class="line"><span class="lineno">  219</span>        .connect&lt;&amp;Acts::GainMatrixUpdater::operator()&lt;Trajectory&gt;&gt;(&amp;<a class="code hl_variable" href="#af3ddfcb32941dbb18059041a93329132">updater</a>);</div>
+<div class="line"><span class="lineno">  220</span>    <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>.smoother.connect&lt;&amp;Acts::MbfSmoother::operator()&lt;Trajectory&gt;&gt;(</div>
+<div class="line"><span class="lineno">  221</span>        &amp;<a class="code hl_variable" href="#acb09b0ec316a281bcc3045770deea4dd">smoother</a>);</div>
+<div class="line"><span class="lineno">  222</span> </div>
+<div class="line"><span class="lineno">  223</span>    <span class="comment">// The magnet sits between stations 2 and 3</span></div>
+<div class="line"><span class="lineno">  224</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<span class="keywordtype">id</span>, wire] : <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.wires()) {</div>
+<div class="line"><span class="lineno">  225</span>      <span class="keywordflow">if</span> (wire.station == 2) {</div>
+<div class="line"><span class="lineno">  226</span>        <a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a> = std::max(<a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a>, wire.z);</div>
+<div class="line"><span class="lineno">  227</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (wire.station == 3) {</div>
+<div class="line"><span class="lineno">  228</span>        <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a> = std::min(<a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>, wire.z);</div>
+<div class="line"><span class="lineno">  229</span>      }</div>
+<div class="line"><span class="lineno">  230</span>    }</div>
+<div class="line"><span class="lineno">  231</span>    <a class="code hl_variable" href="#aa36df547191d5e015472f8c937e2a62d">patRec</a>.emplace(StrawPatRec::Config{}, [<span class="keyword">this</span>](<span class="keyword">const</span> LineSegment&amp; line) {</div>
+<div class="line"><span class="lineno">  232</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="#a5d993efac24ed3b74759c79928fa1f3c">fieldIntegrals</a>(line);</div>
+<div class="line"><span class="lineno">  233</span>    });</div>
+<div class="line"><span class="lineno">  234</span> </div>
+<div class="line"><span class="lineno">  235</span>    <span class="comment">// The field is sampled on the beam axis and at four points halfway to</span></div>
+<div class="line"><span class="lineno">  236</span>    <span class="comment">// the edges of the first station, whose extent is that of its straws</span></div>
+<div class="line"><span class="lineno">  237</span>    <span class="keywordtype">double</span> firstStation = std::numeric_limits&lt;double&gt;::infinity();</div>
+<div class="line"><span class="lineno">  238</span>    <span class="keywordtype">double</span> halfWidth = 0.;</div>
+<div class="line"><span class="lineno">  239</span>    <span class="keywordtype">double</span> halfHeight = 0.;</div>
+<div class="line"><span class="lineno">  240</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<span class="keywordtype">id</span>, wire] : <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.wires()) {</div>
+<div class="line"><span class="lineno">  241</span>      <span class="keywordflow">if</span> (wire.station == 1) {</div>
+<div class="line"><span class="lineno">  242</span>        firstStation = std::min(firstStation, wire.z);</div>
+<div class="line"><span class="lineno">  243</span>        halfWidth = std::max(halfWidth, wire.halfLength);</div>
+<div class="line"><span class="lineno">  244</span>        halfHeight = std::max(halfHeight, std::abs(wire.y));</div>
+<div class="line"><span class="lineno">  245</span>      }</div>
+<div class="line"><span class="lineno">  246</span>    }</div>
+<div class="line"><span class="lineno">  247</span>    <span class="keywordflow">if</span> (!std::isfinite(firstStation)) {</div>
+<div class="line"><span class="lineno">  248</span>      <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;ActsStrawTracker: no straws in station 1&quot;</span>);</div>
+<div class="line"><span class="lineno">  249</span>    }</div>
+<div class="line"><span class="lineno">  250</span>    <a class="code hl_variable" href="#aedb41d4c17712ddd473fec0c85b69516">vertexReferenceZ</a> = <a class="code hl_function" href="#a31722ccbb414870c5dd95ebbcb513029">fieldFreeZ</a>(firstStation, {{0., 0.},</div>
+<div class="line"><span class="lineno">  251</span>                                                 {0.5 * halfWidth, 0.},</div>
+<div class="line"><span class="lineno">  252</span>                                                 {-0.5 * halfWidth, 0.},</div>
+<div class="line"><span class="lineno">  253</span>                                                 {0., 0.5 * halfHeight},</div>
+<div class="line"><span class="lineno">  254</span>                                                 {0., -0.5 * halfHeight}});</div>
+<div class="line"><span class="lineno">  255</span>  }</div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a31722ccbb414870c5dd95ebbcb513029"><div class="ttname"><a href="#a31722ccbb414870c5dd95ebbcb513029">SHiP::ActsStrawTracker::Impl::fieldFreeZ</a></div><div class="ttdeci">double fieldFreeZ(double from, const std::vector&lt; std::pair&lt; double, double &gt; &gt; &amp;points) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00259">ActsStrawTracker.cxx:259</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a3fc72f4dd2046b4ad4f02e5cc7220521"><div class="ttname"><a href="#a3fc72f4dd2046b4ad4f02e5cc7220521">SHiP::ActsStrawTracker::Impl::tracks</a></div><div class="ttdeci">TrackContainer tracks</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00463">ActsStrawTracker.cxx:463</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a4c6caa7a9ce37fe529254a423b6ea266"><div class="ttname"><a href="#a4c6caa7a9ce37fe529254a423b6ea266">SHiP::ActsStrawTracker::Impl::magnetStart</a></div><div class="ttdeci">double magnetStart</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00443">ActsStrawTracker.cxx:443</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5987b16b660cdb4453a2717fcef3849c"><div class="ttname"><a href="#a5987b16b660cdb4453a2717fcef3849c">SHiP::ActsStrawTracker::Impl::magnetEnd</a></div><div class="ttdeci">double magnetEnd</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00444">ActsStrawTracker.cxx:444</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5d993efac24ed3b74759c79928fa1f3c"><div class="ttname"><a href="#a5d993efac24ed3b74759c79928fa1f3c">SHiP::ActsStrawTracker::Impl::fieldIntegrals</a></div><div class="ttdeci">FieldIntegrals fieldIntegrals(const LineSegment &amp;line) const</div><div class="ttdoc">Integrals of Bx and By along a straight line through the magnet.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00292">ActsStrawTracker.cxx:292</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5e02608b762da144968c95eb207d1685"><div class="ttname"><a href="#a5e02608b762da144968c95eb207d1685">SHiP::ActsStrawTracker::Impl::field</a></div><div class="ttdeci">std::shared_ptr&lt; const ActsShipField &gt; field</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00442">ActsStrawTracker.cxx:442</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a76d7bd8a73752e21f14b088150696217"><div class="ttname"><a href="#a76d7bd8a73752e21f14b088150696217">SHiP::ActsStrawTracker::Impl::extrapolator</a></div><div class="ttdeci">Extrapolator extrapolator</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00447">ActsStrawTracker.cxx:447</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a7b0fca7c71ed78c50cfe84fbe4b467ac"><div class="ttname"><a href="#a7b0fca7c71ed78c50cfe84fbe4b467ac">SHiP::ActsStrawTracker::Impl::calibrate</a></div><div class="ttdeci">void calibrate(const Acts::GeometryContext &amp;, const Acts::CalibrationContext &amp;, const Acts::SourceLink &amp;sourceLink, Trajectory::TrackStateProxy state) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00315">ActsStrawTracker.cxx:315</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a8b438291224c6d9b9929c8a07c5c1566"><div class="ttname"><a href="#a8b438291224c6d9b9929c8a07c5c1566">SHiP::ActsStrawTracker::Impl::surfaceOf</a></div><div class="ttdeci">const Acts::Surface * surfaceOf(const Acts::SourceLink &amp;sourceLink) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00311">ActsStrawTracker.cxx:311</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_aa36df547191d5e015472f8c937e2a62d"><div class="ttname"><a href="#aa36df547191d5e015472f8c937e2a62d">SHiP::ActsStrawTracker::Impl::patRec</a></div><div class="ttdeci">std::optional&lt; StrawPatRec &gt; patRec</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00445">ActsStrawTracker.cxx:445</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ab629f86f12f5512a646e5a9d63750edd"><div class="ttname"><a href="#ab629f86f12f5512a646e5a9d63750edd">SHiP::ActsStrawTracker::Impl::materialExtrapolator</a></div><div class="ttdeci">DirectPropagator materialExtrapolator</div><div class="ttdoc">Through the passive material, for the extrapolation to vertices.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00449">ActsStrawTracker.cxx:449</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_abe22eb9eca81a47a056f540270b5e7ac"><div class="ttname"><a href="#abe22eb9eca81a47a056f540270b5e7ac">SHiP::ActsStrawTracker::Impl::extensions</a></div><div class="ttdeci">Acts::KalmanFitterExtensions&lt; Trajectory &gt; extensions</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00457">ActsStrawTracker.cxx:457</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ac0d048cecc57489fd24223dc717576b0"><div class="ttname"><a href="#ac0d048cecc57489fd24223dc717576b0">SHiP::ActsStrawTracker::Impl::fitter</a></div><div class="ttdeci">KalmanFitter fitter</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00446">ActsStrawTracker.cxx:446</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_acb09b0ec316a281bcc3045770deea4dd"><div class="ttname"><a href="#acb09b0ec316a281bcc3045770deea4dd">SHiP::ActsStrawTracker::Impl::smoother</a></div><div class="ttdeci">Acts::MbfSmoother smoother</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00456">ActsStrawTracker.cxx:456</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ad05e86dd28819bbb17b87fd741b4c971"><div class="ttname"><a href="#ad05e86dd28819bbb17b87fd741b4c971">SHiP::ActsStrawTracker::Impl::straws</a></div><div class="ttdeci">ActsStrawGeometry straws</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00440">ActsStrawTracker.cxx:440</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_adaed0cbd3cf70cfb72b28da692619c4f"><div class="ttname"><a href="#adaed0cbd3cf70cfb72b28da692619c4f">SHiP::ActsStrawTracker::Impl::shipField</a></div><div class="ttdeci">TVirtualMagField * shipField</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00441">ActsStrawTracker.cxx:441</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_aedb41d4c17712ddd473fec0c85b69516"><div class="ttname"><a href="#aedb41d4c17712ddd473fec0c85b69516">SHiP::ActsStrawTracker::Impl::vertexReferenceZ</a></div><div class="ttdeci">double vertexReferenceZ</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00476">ActsStrawTracker.cxx:476</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_af3ddfcb32941dbb18059041a93329132"><div class="ttname"><a href="#af3ddfcb32941dbb18059041a93329132">SHiP::ActsStrawTracker::Impl::updater</a></div><div class="ttdeci">Acts::GainMatrixUpdater updater</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00450">ActsStrawTracker.cxx:450</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -271,18 +298,18 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00336">336</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  339</span>                                                        {</div>
-<div class="line"><span class="lineno">  340</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; measurement = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.at(sourceLink.get&lt;std::size_t&gt;());</div>
-<div class="line"><span class="lineno">  341</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.allocateCalibrated(1);</div>
-<div class="line"><span class="lineno">  342</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibrated&lt;1&gt;()(0) =</div>
-<div class="line"><span class="lineno">  343</span>        measurement.sign * measurement.driftRadius;</div>
-<div class="line"><span class="lineno">  344</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibratedCovariance&lt;1&gt;()(0, 0) = measurement.variance;</div>
-<div class="line"><span class="lineno">  345</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.setProjectorSubspaceIndices(std::array{Acts::eBoundLoc0});</div>
-<div class="line"><span class="lineno">  346</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.setUncalibratedSourceLink(Acts::SourceLink(sourceLink));</div>
-<div class="line"><span class="lineno">  347</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00315">315</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  318</span>                                                        {</div>
+<div class="line"><span class="lineno">  319</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; measurement = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.at(sourceLink.get&lt;std::size_t&gt;());</div>
+<div class="line"><span class="lineno">  320</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.allocateCalibrated(1);</div>
+<div class="line"><span class="lineno">  321</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibrated&lt;1&gt;()(0) =</div>
+<div class="line"><span class="lineno">  322</span>        measurement.sign * measurement.driftRadius;</div>
+<div class="line"><span class="lineno">  323</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibratedCovariance&lt;1&gt;()(0, 0) = measurement.variance;</div>
+<div class="line"><span class="lineno">  324</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.setProjectorSubspaceIndices(std::array{Acts::eBoundLoc0});</div>
+<div class="line"><span class="lineno">  325</span>    <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.setUncalibratedSourceLink(Acts::SourceLink(sourceLink));</div>
+<div class="line"><span class="lineno">  326</span>  }</div>
 <div class="ttc" id="anamespacetest__event__histogram_html_a2d0b11f1b378a771928b160b98e1e172"><div class="ttname"><a href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">test_event_histogram.state</a></div><div class="ttdeci">state(h)</div><div class="ttdef"><b>Definition</b> <a href="test__event__histogram_8py_source.html#l00079">test_event_histogram.py:79</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_af34202a29410e136d731940318feaa3b"><div class="ttname"><a href="#af34202a29410e136d731940318feaa3b">SHiP::ActsStrawTracker::Impl::measurements</a></div><div class="ttdeci">std::vector&lt; StrawMeasurement &gt; measurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00483">ActsStrawTracker.cxx:483</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_af34202a29410e136d731940318feaa3b"><div class="ttname"><a href="#af34202a29410e136d731940318feaa3b">SHiP::ActsStrawTracker::Impl::measurements</a></div><div class="ttdeci">std::vector&lt; StrawMeasurement &gt; measurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00462">ActsStrawTracker.cxx:462</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -314,27 +341,27 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Smoothed parameters at the first (or last) fitted measurement of a track; the parameters at the reference surface if it has none </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00418">418</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  419</span>                                                                    {</div>
-<div class="line"><span class="lineno">  420</span>    <span class="comment">// Throws for a bad index, like the other track accessors</span></div>
-<div class="line"><span class="lineno">  421</span>    Acts::BoundTrackParameters <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = <a class="code hl_function" href="#aa7b8e499073defaf85983f93e85c5050">trackParameters</a>(track);</div>
-<div class="line"><span class="lineno">  422</span>    <span class="keyword">const</span> <span class="keyword">auto</span> proxy = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track);</div>
-<div class="line"><span class="lineno">  423</span>    <span class="comment">// The states run from the last to the first measurement</span></div>
-<div class="line"><span class="lineno">  424</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
-<div class="line"><span class="lineno">  425</span>      <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
-<div class="line"><span class="lineno">  426</span>        <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  427</span>      }</div>
-<div class="line"><span class="lineno">  428</span>      <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = Acts::BoundTrackParameters(</div>
-<div class="line"><span class="lineno">  429</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.referenceSurface().getSharedPtr(), <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed(),</div>
-<div class="line"><span class="lineno">  430</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance(), proxy.particleHypothesis());</div>
-<div class="line"><span class="lineno">  431</span>      <span class="keywordflow">if</span> (last) {</div>
-<div class="line"><span class="lineno">  432</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  433</span>      }</div>
-<div class="line"><span class="lineno">  434</span>    }</div>
-<div class="line"><span class="lineno">  435</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>;</div>
-<div class="line"><span class="lineno">  436</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00397">397</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  398</span>                                                                    {</div>
+<div class="line"><span class="lineno">  399</span>    <span class="comment">// Throws for a bad index, like the other track accessors</span></div>
+<div class="line"><span class="lineno">  400</span>    Acts::BoundTrackParameters <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = <a class="code hl_function" href="#aa7b8e499073defaf85983f93e85c5050">trackParameters</a>(track);</div>
+<div class="line"><span class="lineno">  401</span>    <span class="keyword">const</span> <span class="keyword">auto</span> proxy = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track);</div>
+<div class="line"><span class="lineno">  402</span>    <span class="comment">// The states run from the last to the first measurement</span></div>
+<div class="line"><span class="lineno">  403</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
+<div class="line"><span class="lineno">  404</span>      <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
+<div class="line"><span class="lineno">  405</span>        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  406</span>      }</div>
+<div class="line"><span class="lineno">  407</span>      <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = Acts::BoundTrackParameters(</div>
+<div class="line"><span class="lineno">  408</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.referenceSurface().getSharedPtr(), <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed(),</div>
+<div class="line"><span class="lineno">  409</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance(), proxy.particleHypothesis());</div>
+<div class="line"><span class="lineno">  410</span>      <span class="keywordflow">if</span> (last) {</div>
+<div class="line"><span class="lineno">  411</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  412</span>      }</div>
+<div class="line"><span class="lineno">  413</span>    }</div>
+<div class="line"><span class="lineno">  414</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>;</div>
+<div class="line"><span class="lineno">  415</span>  }</div>
 <div class="ttc" id="anamespacerun__fixedTarget_html_ad83c31f0696cc6c2129af09325c7ef08"><div class="ttname"><a href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">run_fixedTarget.params</a></div><div class="ttdeci">params</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00455">run_fixedTarget.py:455</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_aa7b8e499073defaf85983f93e85c5050"><div class="ttname"><a href="#aa7b8e499073defaf85983f93e85c5050">SHiP::ActsStrawTracker::Impl::trackParameters</a></div><div class="ttdeci">Acts::BoundTrackParameters trackParameters(Int_t track) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00349">ActsStrawTracker.cxx:349</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_aa7b8e499073defaf85983f93e85c5050"><div class="ttname"><a href="#aa7b8e499073defaf85983f93e85c5050">SHiP::ActsStrawTracker::Impl::trackParameters</a></div><div class="ttdeci">Acts::BoundTrackParameters trackParameters(Int_t track) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00328">ActsStrawTracker.cxx:328</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -372,16 +399,16 @@ Public Attributes</h2></td></tr>
 
 <p>As <a class="el" href="#a3a7cf2085f115a745bf93d602a578a4e">extrapolateWithLength()</a>, returning only the parameters. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00406">406</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  408</span>                                       {</div>
-<div class="line"><span class="lineno">  409</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_function" href="#a3a7cf2085f115a745bf93d602a578a4e">extrapolateWithLength</a>(propagator, start, target);</div>
-<div class="line"><span class="lineno">  410</span>    <span class="keywordflow">if</span> (!result) {</div>
-<div class="line"><span class="lineno">  411</span>      <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  412</span>    }</div>
-<div class="line"><span class="lineno">  413</span>    <span class="keywordflow">return</span> std::move(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;first);</div>
-<div class="line"><span class="lineno">  414</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00385">385</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  387</span>                                       {</div>
+<div class="line"><span class="lineno">  388</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_function" href="#a3a7cf2085f115a745bf93d602a578a4e">extrapolateWithLength</a>(propagator, start, target);</div>
+<div class="line"><span class="lineno">  389</span>    <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><span class="lineno">  390</span>      <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  391</span>    }</div>
+<div class="line"><span class="lineno">  392</span>    <span class="keywordflow">return</span> std::move(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;first);</div>
+<div class="line"><span class="lineno">  393</span>  }</div>
 <div class="ttc" id="anamespacerun__tracking__scan_html_aefd0a105108077accad31b51b4f0647e"><div class="ttname"><a href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">run_tracking_scan.result</a></div><div class="ttdeci">result</div><div class="ttdef"><b>Definition</b> <a href="run__tracking__scan_8py_source.html#l00156">run_tracking_scan.py:156</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a3a7cf2085f115a745bf93d602a578a4e"><div class="ttname"><a href="#a3a7cf2085f115a745bf93d602a578a4e">SHiP::ActsStrawTracker::Impl::extrapolateWithLength</a></div><div class="ttdeci">std::optional&lt; std::pair&lt; Acts::BoundTrackParameters, double &gt; &gt; extrapolateWithLength(const Extrapolator &amp;propagator, const Acts::BoundTrackParameters &amp;start, const Acts::Surface &amp;target) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00373">ActsStrawTracker.cxx:373</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a3a7cf2085f115a745bf93d602a578a4e"><div class="ttname"><a href="#a3a7cf2085f115a745bf93d602a578a4e">SHiP::ActsStrawTracker::Impl::extrapolateWithLength</a></div><div class="ttdeci">std::optional&lt; std::pair&lt; Acts::BoundTrackParameters, double &gt; &gt; extrapolateWithLength(const Extrapolator &amp;propagator, const Acts::BoundTrackParameters &amp;start, const Acts::Surface &amp;target) const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00352">ActsStrawTracker.cxx:352</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -418,30 +445,30 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Propagate to the plane of constant z <span class="tt">target</span> at <span class="tt">targetZ</span> (<a class="el" href="namespaceSHiP.html">SHiP</a>, cm), with multiple scattering and energy loss in the passive material between </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00441">441</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  443</span>                            {</div>
-<div class="line"><span class="lineno">  444</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> startZ = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(start.position(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>)).z();</div>
-<div class="line"><span class="lineno">  445</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(start.momentum()).z();</div>
-<div class="line"><span class="lineno">  446</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> forward = (targetZ - startZ) * pz &gt; 0.;</div>
-<div class="line"><span class="lineno">  447</span>    <span class="keyword">auto</span> sequence = <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.materialSequence(startZ, targetZ, pz, target);</div>
-<div class="line"><span class="lineno">  448</span>    DirectPropagator::Options&lt;Acts::ActorList&lt;Acts::MaterialInteractor&gt;&gt;</div>
-<div class="line"><span class="lineno">  449</span>        <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
-<div class="line"><span class="lineno">  450</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.pathLimit = kPathLimit;</div>
-<div class="line"><span class="lineno">  451</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.direction =</div>
-<div class="line"><span class="lineno">  452</span>        forward ? Acts::Direction::Forward() : Acts::Direction::Backward();</div>
-<div class="line"><span class="lineno">  453</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.navigation.surfaceSequence = std::move(sequence);</div>
-<div class="line"><span class="lineno">  454</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_variable" href="#ab629f86f12f5512a646e5a9d63750edd">materialExtrapolator</a>.propagate(start, target, options);</div>
-<div class="line"><span class="lineno">  455</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() &amp;&amp; <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.has_value()) {</div>
-<div class="line"><span class="lineno">  456</span>      <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.value();</div>
-<div class="line"><span class="lineno">  457</span>    }</div>
-<div class="line"><span class="lineno">  458</span>    <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  459</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00420">420</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  422</span>                            {</div>
+<div class="line"><span class="lineno">  423</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> startZ = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(start.position(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>)).z();</div>
+<div class="line"><span class="lineno">  424</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(start.momentum()).z();</div>
+<div class="line"><span class="lineno">  425</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> forward = (targetZ - startZ) * pz &gt; 0.;</div>
+<div class="line"><span class="lineno">  426</span>    <span class="keyword">auto</span> sequence = <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.materialSequence(startZ, targetZ, pz, target);</div>
+<div class="line"><span class="lineno">  427</span>    DirectPropagator::Options&lt;Acts::ActorList&lt;Acts::MaterialInteractor&gt;&gt;</div>
+<div class="line"><span class="lineno">  428</span>        <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
+<div class="line"><span class="lineno">  429</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.pathLimit = kPathLimit;</div>
+<div class="line"><span class="lineno">  430</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.direction =</div>
+<div class="line"><span class="lineno">  431</span>        forward ? Acts::Direction::Forward() : Acts::Direction::Backward();</div>
+<div class="line"><span class="lineno">  432</span>    <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.navigation.surfaceSequence = std::move(sequence);</div>
+<div class="line"><span class="lineno">  433</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_variable" href="#ab629f86f12f5512a646e5a9d63750edd">materialExtrapolator</a>.propagate(start, target, options);</div>
+<div class="line"><span class="lineno">  434</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() &amp;&amp; <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.has_value()) {</div>
+<div class="line"><span class="lineno">  435</span>      <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.value();</div>
+<div class="line"><span class="lineno">  436</span>    }</div>
+<div class="line"><span class="lineno">  437</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  438</span>  }</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a280a38e894f6c0effd73bc08e5e620cb"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">SHiP::ActsFrame::momentumToShip</a></div><div class="ttdeci">Acts::Vector3 momentumToShip(const Acts::Vector3 &amp;momentum)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00051">ActsFrame.hpp:51</a></div></div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a917736bca928342e572d413953f6624a"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">SHiP::ActsFrame::positionToShip</a></div><div class="ttdeci">Acts::Vector3 positionToShip(const Acts::Vector3 &amp;position)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00042">ActsFrame.hpp:42</a></div></div>
 <div class="ttc" id="anamespaceeventDisplay_html_a6820b8d5176d609cefecb49b8176516a"><div class="ttname"><a href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">eventDisplay.options</a></div><div class="ttdeci">options</div><div class="ttdef"><b>Definition</b> <a href="eventDisplay_8py_source.html#l00132">eventDisplay.py:132</a></div></div>
 <div class="ttc" id="anamespacemake__nTuple__SBT_html_a595c352a9b1a3ae33b95fc5937803a60"><div class="ttname"><a href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">make_nTuple_SBT.pz</a></div><div class="ttdeci">pz</div><div class="ttdef"><b>Definition</b> <a href="make__nTuple__SBT_8py_source.html#l00395">make_nTuple_SBT.py:395</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a57359d735f0a2eaa772a51aa4baed40e"><div class="ttname"><a href="#a57359d735f0a2eaa772a51aa4baed40e">SHiP::ActsStrawTracker::Impl::gctx</a></div><div class="ttdeci">Acts::GeometryContext gctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00479">ActsStrawTracker.cxx:479</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_acb0fd73ef6de21cc48e6fc7f0a9c0b78"><div class="ttname"><a href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">SHiP::ActsStrawTracker::Impl::mctx</a></div><div class="ttdeci">Acts::MagneticFieldContext mctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00481">ActsStrawTracker.cxx:481</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a57359d735f0a2eaa772a51aa4baed40e"><div class="ttname"><a href="#a57359d735f0a2eaa772a51aa4baed40e">SHiP::ActsStrawTracker::Impl::gctx</a></div><div class="ttdeci">Acts::GeometryContext gctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00458">ActsStrawTracker.cxx:458</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_acb0fd73ef6de21cc48e6fc7f0a9c0b78"><div class="ttname"><a href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">SHiP::ActsStrawTracker::Impl::mctx</a></div><div class="ttdeci">Acts::MagneticFieldContext mctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00460">ActsStrawTracker.cxx:460</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -478,38 +505,92 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Propagate to <span class="tt">target</span> in whichever direction reaches it, also returning the path length (ACTS units), signed: negative when the target is reached against the momentum direction </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00373">373</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  375</span>                                                         {</div>
-<div class="line"><span class="lineno">  376</span>    <span class="comment">// Try first the direction in which the straight line along the momentum</span></div>
-<div class="line"><span class="lineno">  377</span>    <span class="comment">// meets the target. A propagation the wrong way only stops at the path</span></div>
-<div class="line"><span class="lineno">  378</span>    <span class="comment">// limit, as the void navigator has no world boundary; the other</span></div>
-<div class="line"><span class="lineno">  379</span>    <span class="comment">// direction stays as the fallback in case the field changes the answer.</span></div>
-<div class="line"><span class="lineno">  380</span>    <span class="keyword">const</span> <span class="keyword">auto</span> intersection =</div>
-<div class="line"><span class="lineno">  381</span>        <a class="code hl_variable" href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">target</a>.intersect(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, start.position(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>), start.direction())</div>
-<div class="line"><span class="lineno">  382</span>            .closest();</div>
-<div class="line"><span class="lineno">  383</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> behind =</div>
-<div class="line"><span class="lineno">  384</span>        intersection.isValid() &amp;&amp; intersection.pathLength() &lt; 0.;</div>
-<div class="line"><span class="lineno">  385</span>    <span class="keyword">const</span> <span class="keyword">auto</span> first =</div>
-<div class="line"><span class="lineno">  386</span>        behind ? Acts::Direction::Backward() : Acts::Direction::Forward();</div>
-<div class="line"><span class="lineno">  387</span>    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacehepunit.html#aadfb3bd79ceb0fa7f4b8a28700d2affb">second</a> =</div>
-<div class="line"><span class="lineno">  388</span>        behind ? Acts::Direction::Forward() : Acts::Direction::Backward();</div>
-<div class="line"><span class="lineno">  389</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> direction : {first, <a class="code hl_variable" href="namespacehepunit.html#aadfb3bd79ceb0fa7f4b8a28700d2affb">second</a>}) {</div>
-<div class="line"><span class="lineno">  390</span>      Extrapolator::Options&lt;&gt; <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
-<div class="line"><span class="lineno">  391</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.pathLimit = kPathLimit;</div>
-<div class="line"><span class="lineno">  392</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.direction = direction;</div>
-<div class="line"><span class="lineno">  393</span>      <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = propagator.propagate(start, target, options);</div>
-<div class="line"><span class="lineno">  394</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() &amp;&amp; <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.has_value()) {</div>
-<div class="line"><span class="lineno">  395</span>        <span class="comment">// Take the sign from the direction rather than relying on the</span></div>
-<div class="line"><span class="lineno">  396</span>        <span class="comment">// sign convention of the accumulated path length</span></div>
-<div class="line"><span class="lineno">  397</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> sign = direction == Acts::Direction::Forward() ? 1. : -1.;</div>
-<div class="line"><span class="lineno">  398</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> length = sign * std::abs(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().pathLength);</div>
-<div class="line"><span class="lineno">  399</span>        <span class="keywordflow">return</span> std::make_pair(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.value(), length);</div>
-<div class="line"><span class="lineno">  400</span>      }</div>
-<div class="line"><span class="lineno">  401</span>    }</div>
-<div class="line"><span class="lineno">  402</span>    <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  403</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00352">352</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  354</span>                                                         {</div>
+<div class="line"><span class="lineno">  355</span>    <span class="comment">// Try first the direction in which the straight line along the momentum</span></div>
+<div class="line"><span class="lineno">  356</span>    <span class="comment">// meets the target. A propagation the wrong way only stops at the path</span></div>
+<div class="line"><span class="lineno">  357</span>    <span class="comment">// limit, as the void navigator has no world boundary; the other</span></div>
+<div class="line"><span class="lineno">  358</span>    <span class="comment">// direction stays as the fallback in case the field changes the answer.</span></div>
+<div class="line"><span class="lineno">  359</span>    <span class="keyword">const</span> <span class="keyword">auto</span> intersection =</div>
+<div class="line"><span class="lineno">  360</span>        <a class="code hl_variable" href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">target</a>.intersect(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, start.position(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>), start.direction())</div>
+<div class="line"><span class="lineno">  361</span>            .closest();</div>
+<div class="line"><span class="lineno">  362</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> behind =</div>
+<div class="line"><span class="lineno">  363</span>        intersection.isValid() &amp;&amp; intersection.pathLength() &lt; 0.;</div>
+<div class="line"><span class="lineno">  364</span>    <span class="keyword">const</span> <span class="keyword">auto</span> first =</div>
+<div class="line"><span class="lineno">  365</span>        behind ? Acts::Direction::Backward() : Acts::Direction::Forward();</div>
+<div class="line"><span class="lineno">  366</span>    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacehepunit.html#aadfb3bd79ceb0fa7f4b8a28700d2affb">second</a> =</div>
+<div class="line"><span class="lineno">  367</span>        behind ? Acts::Direction::Forward() : Acts::Direction::Backward();</div>
+<div class="line"><span class="lineno">  368</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> direction : {first, <a class="code hl_variable" href="namespacehepunit.html#aadfb3bd79ceb0fa7f4b8a28700d2affb">second</a>}) {</div>
+<div class="line"><span class="lineno">  369</span>      Extrapolator::Options&lt;&gt; <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
+<div class="line"><span class="lineno">  370</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.pathLimit = kPathLimit;</div>
+<div class="line"><span class="lineno">  371</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.direction = direction;</div>
+<div class="line"><span class="lineno">  372</span>      <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = propagator.propagate(start, target, options);</div>
+<div class="line"><span class="lineno">  373</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() &amp;&amp; <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.has_value()) {</div>
+<div class="line"><span class="lineno">  374</span>        <span class="comment">// Take the sign from the direction rather than relying on the</span></div>
+<div class="line"><span class="lineno">  375</span>        <span class="comment">// sign convention of the accumulated path length</span></div>
+<div class="line"><span class="lineno">  376</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> sign = direction == Acts::Direction::Forward() ? 1. : -1.;</div>
+<div class="line"><span class="lineno">  377</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> length = sign * std::abs(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().pathLength);</div>
+<div class="line"><span class="lineno">  378</span>        <span class="keywordflow">return</span> std::make_pair(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().endParameters.value(), length);</div>
+<div class="line"><span class="lineno">  379</span>      }</div>
+<div class="line"><span class="lineno">  380</span>    }</div>
+<div class="line"><span class="lineno">  381</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  382</span>  }</div>
 <div class="ttc" id="anamespacehepunit_html_aadfb3bd79ceb0fa7f4b8a28700d2affb"><div class="ttname"><a href="namespacehepunit.html#aadfb3bd79ceb0fa7f4b8a28700d2affb">hepunit.second</a></div><div class="ttdeci">float second</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00086">hepunit.py:86</a></div></div>
 <div class="ttc" id="anamespacemakeCascade_html_a84ddf46aec68748aa97d4395eabca427"><div class="ttname"><a href="namespacemakeCascade.html#a84ddf46aec68748aa97d4395eabca427">makeCascade.target</a></div><div class="ttdeci">list target</div><div class="ttdef"><b>Definition</b> <a href="makeCascade_8py_source.html#l00071">makeCascade.py:71</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a31722ccbb414870c5dd95ebbcb513029" name="a31722ccbb414870c5dd95ebbcb513029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31722ccbb414870c5dd95ebbcb513029">&#9670;&#160;</a></span>fieldFreeZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::ActsStrawTracker::Impl::fieldFreeZ </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::pair&lt; double, double &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The most downstream z (cm) upstream of <span class="tt">from</span> from which there is no field at any of the points (x, y), down to the start of the vertex range </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00259">259</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  260</span>                                                                           {</div>
+<div class="line"><span class="lineno">  261</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> lowest = <a class="code hl_variable" href="namespaceSHiP_1_1ActsVertexGeometry.html#afad77a2eea218359ba947fc66d0a0d2b">ActsVertexGeometry::kVertexSeedMinX</a> / u::cm;</div>
+<div class="line"><span class="lineno">  262</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = from;</div>
+<div class="line"><span class="lineno">  263</span>    <span class="keywordflow">for</span> (; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> &gt; lowest; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> -= kFieldStep) {</div>
+<div class="line"><span class="lineno">  264</span>      <span class="keywordtype">double</span> largest = 0.;</div>
+<div class="line"><span class="lineno">  265</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [px, py] : points) {</div>
+<div class="line"><span class="lineno">  266</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>[3] = {<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#acb959a726115115cca6fd66067b7e986">px</a>, <a class="code hl_variable" href="namespacerunPythia8.html#ad6b7ec130f84165691f3d15beb4ac6ea">py</a>, <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a>};</div>
+<div class="line"><span class="lineno">  267</span>        <span class="keywordtype">double</span> b[3] = {0., 0., 0.};</div>
+<div class="line"><span class="lineno">  268</span>        <a class="code hl_variable" href="#adaed0cbd3cf70cfb72b28da692619c4f">shipField</a>-&gt;Field(x, b);</div>
+<div class="line"><span class="lineno">  269</span>        largest = std::max(largest, std::hypot(b[0], b[1], b[2]));</div>
+<div class="line"><span class="lineno">  270</span>      }</div>
+<div class="line"><span class="lineno">  271</span>      <span class="keywordflow">if</span> (largest &lt; kFieldFreeB) {</div>
+<div class="line"><span class="lineno">  272</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  273</span>      }</div>
+<div class="line"><span class="lineno">  274</span>    }</div>
+<div class="line"><span class="lineno">  275</span>    <span class="keywordflow">return</span> std::max(z, lowest);</div>
+<div class="line"><span class="lineno">  276</span>  }</div>
+<div class="ttc" id="anamespaceSHiP_1_1ActsVertexGeometry_html_afad77a2eea218359ba947fc66d0a0d2b"><div class="ttname"><a href="namespaceSHiP_1_1ActsVertexGeometry.html#afad77a2eea218359ba947fc66d0a0d2b">SHiP::ActsVertexGeometry::kVertexSeedMinX</a></div><div class="ttdeci">constexpr double kVertexSeedMinX</div><div class="ttdoc">Range of the vertex seed along the beam (ACTS x).</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00027">ActsVertexGeometry.hpp:27</a></div></div>
+<div class="ttc" id="anamespacemake__nTuple__SBT_html_acb959a726115115cca6fd66067b7e986"><div class="ttname"><a href="namespacemake__nTuple__SBT.html#acb959a726115115cca6fd66067b7e986">make_nTuple_SBT.px</a></div><div class="ttdeci">px</div><div class="ttdef"><b>Definition</b> <a href="make__nTuple__SBT_8py_source.html#l00393">make_nTuple_SBT.py:393</a></div></div>
+<div class="ttc" id="anamespacerunPythia8_html_ad6b7ec130f84165691f3d15beb4ac6ea"><div class="ttname"><a href="namespacerunPythia8.html#ad6b7ec130f84165691f3d15beb4ac6ea">runPythia8.py</a></div><div class="ttdeci">dict py</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00115">runPythia8.py:115</a></div></div>
+<div class="ttc" id="anamespacerun__fixedTarget_html_a68f8e54ebe34ed88a1aff4505c32be7c"><div class="ttname"><a href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">run_fixedTarget.x</a></div><div class="ttdeci">x</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00706">run_fixedTarget.py:706</a></div></div>
+<div class="ttc" id="anamespacerun__simScript_html_a90c25390918b8dd5a6f17d8efa00c9ed"><div class="ttname"><a href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">run_simScript.z</a></div><div class="ttdeci">z</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00820">run_simScript.py:820</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -538,27 +619,25 @@ Public Attributes</h2></td></tr>
 
 <p>Integrals of Bx and By along a straight line through the magnet. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00313">313</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  313</span>                                                               {</div>
-<div class="line"><span class="lineno">  314</span>    FieldIntegrals integrals;</div>
-<div class="line"><span class="lineno">  315</span>    <span class="keywordtype">double</span> moment = 0.;</div>
-<div class="line"><span class="lineno">  316</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> z = <a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a>; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> &lt; <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> += kFieldStep) {</div>
-<div class="line"><span class="lineno">  317</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> zMid = <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> + kFieldStep / 2.;</div>
-<div class="line"><span class="lineno">  318</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>[3] = {line.x(zMid), line.y(zMid), zMid};</div>
-<div class="line"><span class="lineno">  319</span>      <span class="keywordtype">double</span> b[3] = {0., 0., 0.};</div>
-<div class="line"><span class="lineno">  320</span>      <a class="code hl_variable" href="#adaed0cbd3cf70cfb72b28da692619c4f">shipField</a>-&gt;Field(x, b);</div>
-<div class="line"><span class="lineno">  321</span>      <span class="comment">// kGauss to T, cm to m</span></div>
-<div class="line"><span class="lineno">  322</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> bx = 0.1 * b[0] * 0.01 * kFieldStep;</div>
-<div class="line"><span class="lineno">  323</span>      integrals.bx += bx;</div>
-<div class="line"><span class="lineno">  324</span>      integrals.by += 0.1 * b[1] * 0.01 * kFieldStep;</div>
-<div class="line"><span class="lineno">  325</span>      moment += bx * zMid;</div>
-<div class="line"><span class="lineno">  326</span>    }</div>
-<div class="line"><span class="lineno">  327</span>    integrals.centre = integrals.bx != 0. ? moment / integrals.bx</div>
-<div class="line"><span class="lineno">  328</span>                                          : 0.5 * (<a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a> + <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>);</div>
-<div class="line"><span class="lineno">  329</span>    <span class="keywordflow">return</span> integrals;</div>
-<div class="line"><span class="lineno">  330</span>  }</div>
-<div class="ttc" id="anamespacerun__fixedTarget_html_a68f8e54ebe34ed88a1aff4505c32be7c"><div class="ttname"><a href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">run_fixedTarget.x</a></div><div class="ttdeci">x</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00706">run_fixedTarget.py:706</a></div></div>
-<div class="ttc" id="anamespacerun__simScript_html_a90c25390918b8dd5a6f17d8efa00c9ed"><div class="ttname"><a href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">run_simScript.z</a></div><div class="ttdeci">z</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00820">run_simScript.py:820</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00292">292</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  292</span>                                                               {</div>
+<div class="line"><span class="lineno">  293</span>    FieldIntegrals integrals;</div>
+<div class="line"><span class="lineno">  294</span>    <span class="keywordtype">double</span> moment = 0.;</div>
+<div class="line"><span class="lineno">  295</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> z = <a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a>; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> &lt; <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>; <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> += kFieldStep) {</div>
+<div class="line"><span class="lineno">  296</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> zMid = <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> + kFieldStep / 2.;</div>
+<div class="line"><span class="lineno">  297</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>[3] = {line.x(zMid), line.y(zMid), zMid};</div>
+<div class="line"><span class="lineno">  298</span>      <span class="keywordtype">double</span> b[3] = {0., 0., 0.};</div>
+<div class="line"><span class="lineno">  299</span>      <a class="code hl_variable" href="#adaed0cbd3cf70cfb72b28da692619c4f">shipField</a>-&gt;Field(x, b);</div>
+<div class="line"><span class="lineno">  300</span>      <span class="comment">// kGauss to T, cm to m</span></div>
+<div class="line"><span class="lineno">  301</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> bx = 0.1 * b[0] * 0.01 * kFieldStep;</div>
+<div class="line"><span class="lineno">  302</span>      integrals.bx += bx;</div>
+<div class="line"><span class="lineno">  303</span>      integrals.by += 0.1 * b[1] * 0.01 * kFieldStep;</div>
+<div class="line"><span class="lineno">  304</span>      moment += bx * zMid;</div>
+<div class="line"><span class="lineno">  305</span>    }</div>
+<div class="line"><span class="lineno">  306</span>    integrals.centre = integrals.bx != 0. ? moment / integrals.bx</div>
+<div class="line"><span class="lineno">  307</span>                                          : 0.5 * (<a class="code hl_variable" href="#a4c6caa7a9ce37fe529254a423b6ea266">magnetStart</a> + <a class="code hl_variable" href="#a5987b16b660cdb4453a2717fcef3849c">magnetEnd</a>);</div>
+<div class="line"><span class="lineno">  308</span>    <span class="keywordflow">return</span> integrals;</div>
+<div class="line"><span class="lineno">  309</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -582,95 +661,95 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Fit a candidate, refining the sides of the wires and dropping outliers; returns the track index or -1 </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00616">616</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  617</span>                                                                    {</div>
-<div class="line"><span class="lineno">  618</span>  <span class="comment">// The measurements, ordered in z, with the sides of the wires from the</span></div>
-<div class="line"><span class="lineno">  619</span>  <span class="comment">// segment fits</span></div>
-<div class="line"><span class="lineno">  620</span>  std::vector&lt;std::pair&lt;double, Int_t&gt;&gt; ordered;</div>
-<div class="line"><span class="lineno">  621</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> LineSegment* segment :</div>
-<div class="line"><span class="lineno">  622</span>       {&amp;<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.upstream, &amp;<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.downstream}) {</div>
-<div class="line"><span class="lineno">  623</span>    <span class="keywordflow">for</span> (std::size_t k = 0; <a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a> &lt; segment-&gt;hits.size(); ++<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>) {</div>
-<div class="line"><span class="lineno">  624</span>      <span class="keyword">const</span> PatRecHit&amp; hit = hits[segment-&gt;hits[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>]];</div>
-<div class="line"><span class="lineno">  625</span>      <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[hit.index].sign = segment-&gt;signs[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>];</div>
-<div class="line"><span class="lineno">  626</span>      ordered.emplace_back(hit.wire-&gt;z, hit.index);</div>
-<div class="line"><span class="lineno">  627</span>    }</div>
-<div class="line"><span class="lineno">  628</span>  }</div>
-<div class="line"><span class="lineno">  629</span>  std::sort(ordered.begin(), ordered.end());</div>
-<div class="line"><span class="lineno">  630</span>  std::vector&lt;Int_t&gt; indices;</div>
-<div class="line"><span class="lineno">  631</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [z, index] : ordered) {</div>
-<div class="line"><span class="lineno">  632</span>    indices.push_back(index);</div>
-<div class="line"><span class="lineno">  633</span>  }</div>
-<div class="line"><span class="lineno">  634</span> </div>
-<div class="line"><span class="lineno">  635</span>  <span class="comment">// The pattern recognition gives the momentum and charge from the kink</span></div>
-<div class="line"><span class="lineno">  636</span>  Acts::BoundTrackParameters start =</div>
-<div class="line"><span class="lineno">  637</span>      <a class="code hl_function" href="#ac015b7a500daef23e3270394401636e0">seed</a>(candidate, <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()]);</div>
-<div class="line"><span class="lineno">  638</span> </div>
-<div class="line"><span class="lineno">  639</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> refit = 0;; ++refit) {</div>
-<div class="line"><span class="lineno">  640</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(indices.size()) &lt; kMinFitMeasurements) {</div>
-<div class="line"><span class="lineno">  641</span>      <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  642</span>    }</div>
-<div class="line"><span class="lineno">  643</span>    <span class="keyword">const</span> <span class="keyword">auto</span> track = <a class="code hl_function" href="#a7d1ccb2129d57077d71c326c74063e64">fitOnce</a>(indices, start);</div>
-<div class="line"><span class="lineno">  644</span>    <span class="keywordflow">if</span> (!track) {</div>
-<div class="line"><span class="lineno">  645</span>      <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  646</span>    }</div>
-<div class="line"><span class="lineno">  647</span>    <span class="comment">// Check each hit against the fitted track: take the side of the wire it</span></div>
-<div class="line"><span class="lineno">  648</span>    <span class="comment">// passes on, and drop hits that are too far from it</span></div>
-<div class="line"><span class="lineno">  649</span>    <span class="keywordtype">bool</span> changed = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  650</span>    std::vector&lt;std::pair&lt;double, Int_t&gt;&gt; kept;</div>
-<div class="line"><span class="lineno">  651</span>    <span class="keyword">const</span> <span class="keyword">auto</span> proxy = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(*track);</div>
-<div class="line"><span class="lineno">  652</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
-<div class="line"><span class="lineno">  653</span>      <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
-<div class="line"><span class="lineno">  654</span>        <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  655</span>      }</div>
-<div class="line"><span class="lineno">  656</span>      <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a> = <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(</div>
-<div class="line"><span class="lineno">  657</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.getUncalibratedSourceLink().<span class="keyword">template</span> get&lt;std::size_t&gt;());</div>
-<div class="line"><span class="lineno">  658</span>      <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>];</div>
-<div class="line"><span class="lineno">  659</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> predicted = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed()[Acts::eBoundLoc0];</div>
-<div class="line"><span class="lineno">  660</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> =</div>
-<div class="line"><span class="lineno">  661</span>          std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance + <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance()(Acts::eBoundLoc0,</div>
-<div class="line"><span class="lineno">  662</span>                                                            Acts::eBoundLoc0));</div>
-<div class="line"><span class="lineno">  663</span>      <span class="keywordflow">if</span> (std::abs(std::abs(predicted) - <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.driftRadius) &gt;</div>
-<div class="line"><span class="lineno">  664</span>          kOutlierPull * sigma) {</div>
-<div class="line"><span class="lineno">  665</span>        changed = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  666</span>        <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  667</span>      }</div>
-<div class="line"><span class="lineno">  668</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> side = predicted &gt;= 0. ? 1 : -1;</div>
-<div class="line"><span class="lineno">  669</span>      <span class="keywordflow">if</span> (side != <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.sign &amp;&amp; std::abs(predicted) &gt; std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance)) {</div>
-<div class="line"><span class="lineno">  670</span>        <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.sign = side;</div>
-<div class="line"><span class="lineno">  671</span>        changed = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  672</span>      }</div>
-<div class="line"><span class="lineno">  673</span>      kept.emplace_back(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.wire-&gt;z, index);</div>
-<div class="line"><span class="lineno">  674</span>    }</div>
-<div class="line"><span class="lineno">  675</span>    <span class="keywordflow">if</span> (!changed || refit == kMaxRefits) {</div>
-<div class="line"><span class="lineno">  676</span>      <a class="code hl_variable" href="#a0da100fce69ecb63c1c5173e4927f1c3">trackMeasurements</a>.push_back(indices);</div>
-<div class="line"><span class="lineno">  677</span>      <a class="code hl_variable" href="#a2e93f54db23be09d2ae5f24f6726f44d">fittedTrackMeasurements</a>.push_back(<a class="code hl_function" href="#a162bad645ef764573774c548b0a5e1c7">fittedMeasurements</a>(*track));</div>
-<div class="line"><span class="lineno">  678</span>      <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(*track);</div>
-<div class="line"><span class="lineno">  679</span>    }</div>
-<div class="line"><span class="lineno">  680</span>    <span class="comment">// Refit from the fitted parameters, with the seed uncertainties so the</span></div>
-<div class="line"><span class="lineno">  681</span>    <span class="comment">// previous fit does not bias the next</span></div>
-<div class="line"><span class="lineno">  682</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = proxy.createParametersAtReference();</div>
-<div class="line"><span class="lineno">  683</span>    start = Acts::BoundTrackParameters(</div>
-<div class="line"><span class="lineno">  684</span>        <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.referenceSurface().getSharedPtr(), <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.parameters(),</div>
-<div class="line"><span class="lineno">  685</span>        <a class="code hl_function" href="#ac015b7a500daef23e3270394401636e0">seed</a>(candidate, <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()]).covariance(),</div>
-<div class="line"><span class="lineno">  686</span>        <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.particleHypothesis());</div>
-<div class="line"><span class="lineno">  687</span>    <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.removeTrack(*track);</div>
-<div class="line"><span class="lineno">  688</span>    std::sort(kept.begin(), kept.end());</div>
-<div class="line"><span class="lineno">  689</span>    indices.clear();</div>
-<div class="line"><span class="lineno">  690</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [z, index] : kept) {</div>
-<div class="line"><span class="lineno">  691</span>      indices.push_back(index);</div>
-<div class="line"><span class="lineno">  692</span>    }</div>
-<div class="line"><span class="lineno">  693</span>  }</div>
-<div class="line"><span class="lineno">  694</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00602">602</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  603</span>                                                                    {</div>
+<div class="line"><span class="lineno">  604</span>  <span class="comment">// The measurements, ordered in z, with the sides of the wires from the</span></div>
+<div class="line"><span class="lineno">  605</span>  <span class="comment">// segment fits</span></div>
+<div class="line"><span class="lineno">  606</span>  std::vector&lt;std::pair&lt;double, Int_t&gt;&gt; ordered;</div>
+<div class="line"><span class="lineno">  607</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> LineSegment* segment :</div>
+<div class="line"><span class="lineno">  608</span>       {&amp;<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.upstream, &amp;<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.downstream}) {</div>
+<div class="line"><span class="lineno">  609</span>    <span class="keywordflow">for</span> (std::size_t k = 0; <a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a> &lt; segment-&gt;hits.size(); ++<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>) {</div>
+<div class="line"><span class="lineno">  610</span>      <span class="keyword">const</span> PatRecHit&amp; hit = hits[segment-&gt;hits[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>]];</div>
+<div class="line"><span class="lineno">  611</span>      <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[hit.index].sign = segment-&gt;signs[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>];</div>
+<div class="line"><span class="lineno">  612</span>      ordered.emplace_back(hit.wire-&gt;z, hit.index);</div>
+<div class="line"><span class="lineno">  613</span>    }</div>
+<div class="line"><span class="lineno">  614</span>  }</div>
+<div class="line"><span class="lineno">  615</span>  std::sort(ordered.begin(), ordered.end());</div>
+<div class="line"><span class="lineno">  616</span>  std::vector&lt;Int_t&gt; indices;</div>
+<div class="line"><span class="lineno">  617</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [z, index] : ordered) {</div>
+<div class="line"><span class="lineno">  618</span>    indices.push_back(index);</div>
+<div class="line"><span class="lineno">  619</span>  }</div>
+<div class="line"><span class="lineno">  620</span> </div>
+<div class="line"><span class="lineno">  621</span>  <span class="comment">// The pattern recognition gives the momentum and charge from the kink</span></div>
+<div class="line"><span class="lineno">  622</span>  Acts::BoundTrackParameters start =</div>
+<div class="line"><span class="lineno">  623</span>      <a class="code hl_function" href="#ac015b7a500daef23e3270394401636e0">seed</a>(candidate, <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()]);</div>
+<div class="line"><span class="lineno">  624</span> </div>
+<div class="line"><span class="lineno">  625</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> refit = 0;; ++refit) {</div>
+<div class="line"><span class="lineno">  626</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(indices.size()) &lt; kMinFitMeasurements) {</div>
+<div class="line"><span class="lineno">  627</span>      <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">  628</span>    }</div>
+<div class="line"><span class="lineno">  629</span>    <span class="keyword">const</span> <span class="keyword">auto</span> track = <a class="code hl_function" href="#a7d1ccb2129d57077d71c326c74063e64">fitOnce</a>(indices, start);</div>
+<div class="line"><span class="lineno">  630</span>    <span class="keywordflow">if</span> (!track) {</div>
+<div class="line"><span class="lineno">  631</span>      <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">  632</span>    }</div>
+<div class="line"><span class="lineno">  633</span>    <span class="comment">// Check each hit against the fitted track: take the side of the wire it</span></div>
+<div class="line"><span class="lineno">  634</span>    <span class="comment">// passes on, and drop hits that are too far from it</span></div>
+<div class="line"><span class="lineno">  635</span>    <span class="keywordtype">bool</span> changed = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  636</span>    std::vector&lt;std::pair&lt;double, Int_t&gt;&gt; kept;</div>
+<div class="line"><span class="lineno">  637</span>    <span class="keyword">const</span> <span class="keyword">auto</span> proxy = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(*track);</div>
+<div class="line"><span class="lineno">  638</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
+<div class="line"><span class="lineno">  639</span>      <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
+<div class="line"><span class="lineno">  640</span>        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  641</span>      }</div>
+<div class="line"><span class="lineno">  642</span>      <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a> = <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(</div>
+<div class="line"><span class="lineno">  643</span>          <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.getUncalibratedSourceLink().<span class="keyword">template</span> get&lt;std::size_t&gt;());</div>
+<div class="line"><span class="lineno">  644</span>      <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>];</div>
+<div class="line"><span class="lineno">  645</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> predicted = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed()[Acts::eBoundLoc0];</div>
+<div class="line"><span class="lineno">  646</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> =</div>
+<div class="line"><span class="lineno">  647</span>          std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance + <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance()(Acts::eBoundLoc0,</div>
+<div class="line"><span class="lineno">  648</span>                                                            Acts::eBoundLoc0));</div>
+<div class="line"><span class="lineno">  649</span>      <span class="keywordflow">if</span> (std::abs(std::abs(predicted) - <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.driftRadius) &gt;</div>
+<div class="line"><span class="lineno">  650</span>          kOutlierPull * sigma) {</div>
+<div class="line"><span class="lineno">  651</span>        changed = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  652</span>        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  653</span>      }</div>
+<div class="line"><span class="lineno">  654</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> side = predicted &gt;= 0. ? 1 : -1;</div>
+<div class="line"><span class="lineno">  655</span>      <span class="keywordflow">if</span> (side != <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.sign &amp;&amp; std::abs(predicted) &gt; std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance)) {</div>
+<div class="line"><span class="lineno">  656</span>        <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.sign = side;</div>
+<div class="line"><span class="lineno">  657</span>        changed = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  658</span>      }</div>
+<div class="line"><span class="lineno">  659</span>      kept.emplace_back(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.wire-&gt;z, index);</div>
+<div class="line"><span class="lineno">  660</span>    }</div>
+<div class="line"><span class="lineno">  661</span>    <span class="keywordflow">if</span> (!changed || refit == kMaxRefits) {</div>
+<div class="line"><span class="lineno">  662</span>      <a class="code hl_variable" href="#a0da100fce69ecb63c1c5173e4927f1c3">trackMeasurements</a>.push_back(indices);</div>
+<div class="line"><span class="lineno">  663</span>      <a class="code hl_variable" href="#a2e93f54db23be09d2ae5f24f6726f44d">fittedTrackMeasurements</a>.push_back(<a class="code hl_function" href="#a162bad645ef764573774c548b0a5e1c7">fittedMeasurements</a>(*track));</div>
+<div class="line"><span class="lineno">  664</span>      <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(*track);</div>
+<div class="line"><span class="lineno">  665</span>    }</div>
+<div class="line"><span class="lineno">  666</span>    <span class="comment">// Refit from the fitted parameters, with the seed uncertainties so the</span></div>
+<div class="line"><span class="lineno">  667</span>    <span class="comment">// previous fit does not bias the next</span></div>
+<div class="line"><span class="lineno">  668</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = proxy.createParametersAtReference();</div>
+<div class="line"><span class="lineno">  669</span>    start = Acts::BoundTrackParameters(</div>
+<div class="line"><span class="lineno">  670</span>        <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.referenceSurface().getSharedPtr(), <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.parameters(),</div>
+<div class="line"><span class="lineno">  671</span>        <a class="code hl_function" href="#ac015b7a500daef23e3270394401636e0">seed</a>(candidate, <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()]).covariance(),</div>
+<div class="line"><span class="lineno">  672</span>        <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.particleHypothesis());</div>
+<div class="line"><span class="lineno">  673</span>    <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.removeTrack(*track);</div>
+<div class="line"><span class="lineno">  674</span>    std::sort(kept.begin(), kept.end());</div>
+<div class="line"><span class="lineno">  675</span>    indices.clear();</div>
+<div class="line"><span class="lineno">  676</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [z, index] : kept) {</div>
+<div class="line"><span class="lineno">  677</span>      indices.push_back(index);</div>
+<div class="line"><span class="lineno">  678</span>    }</div>
+<div class="line"><span class="lineno">  679</span>  }</div>
+<div class="line"><span class="lineno">  680</span>}</div>
 <div class="ttc" id="aShipBellField_8cxx_html_ae0699ca79e23818d99b9ee18334a9325"><div class="ttname"><a href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a></div><div class="ttdeci">constexpr Double_t m</div><div class="ttdef"><b>Definition</b> <a href="ShipBellField_8cxx_source.html#l00025">ShipBellField.cxx:25</a></div></div>
 <div class="ttc" id="anamespaceeventDisplay_html_a73fd0f3a2dae7cace5750a4973039f53"><div class="ttname"><a href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">eventDisplay.candidate</a></div><div class="ttdeci">candidate</div><div class="ttdef"><b>Definition</b> <a href="eventDisplay_8py_source.html#l00143">eventDisplay.py:143</a></div></div>
 <div class="ttc" id="anamespacemake__nTuple__SBT_html_a1391b7407359c40dbacead1473f5a96b"><div class="ttname"><a href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">make_nTuple_SBT.index</a></div><div class="ttdeci">int index</div><div class="ttdef"><b>Definition</b> <a href="make__nTuple__SBT_8py_source.html#l00291">make_nTuple_SBT.py:291</a></div></div>
 <div class="ttc" id="anamespacerunPythia8_html_a4cd74a33c53eaeef70fcb6b448b9b285"><div class="ttname"><a href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">runPythia8.k</a></div><div class="ttdeci">int k</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00168">runPythia8.py:168</a></div></div>
 <div class="ttc" id="anamespacerunPythia8_html_aa6ccf15df5382fe526735a07d97d3cd4"><div class="ttname"><a href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">runPythia8.sigma</a></div><div class="ttdeci">dict sigma</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00187">runPythia8.py:187</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a0da100fce69ecb63c1c5173e4927f1c3"><div class="ttname"><a href="#a0da100fce69ecb63c1c5173e4927f1c3">SHiP::ActsStrawTracker::Impl::trackMeasurements</a></div><div class="ttdeci">std::vector&lt; std::vector&lt; Int_t &gt; &gt; trackMeasurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00487">ActsStrawTracker.cxx:487</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a162bad645ef764573774c548b0a5e1c7"><div class="ttname"><a href="#a162bad645ef764573774c548b0a5e1c7">SHiP::ActsStrawTracker::Impl::fittedMeasurements</a></div><div class="ttdeci">std::vector&lt; Int_t &gt; fittedMeasurements(std::size_t track) const</div><div class="ttdoc">The measurements of the fitted states of a track, ordered along it.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00357">ActsStrawTracker.cxx:357</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a2e93f54db23be09d2ae5f24f6726f44d"><div class="ttname"><a href="#a2e93f54db23be09d2ae5f24f6726f44d">SHiP::ActsStrawTracker::Impl::fittedTrackMeasurements</a></div><div class="ttdeci">std::vector&lt; std::vector&lt; Int_t &gt; &gt; fittedTrackMeasurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00490">ActsStrawTracker.cxx:490</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a7d1ccb2129d57077d71c326c74063e64"><div class="ttname"><a href="#a7d1ccb2129d57077d71c326c74063e64">SHiP::ActsStrawTracker::Impl::fitOnce</a></div><div class="ttdeci">std::optional&lt; std::size_t &gt; fitOnce(const std::vector&lt; Int_t &gt; &amp;indices, const Acts::BoundTrackParameters &amp;start)</div><div class="ttdoc">One Kalman fit of the given measurements, appended to the tracks.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00576">ActsStrawTracker.cxx:576</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ac015b7a500daef23e3270394401636e0"><div class="ttname"><a href="#ac015b7a500daef23e3270394401636e0">SHiP::ActsStrawTracker::Impl::seed</a></div><div class="ttdeci">Acts::BoundTrackParameters seed(const TrackCandidate &amp;candidate, const StrawMeasurement &amp;first) const</div><div class="ttdoc">Seed for the fit of a candidate, on the surface of its first hit.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00539">ActsStrawTracker.cxx:539</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a0da100fce69ecb63c1c5173e4927f1c3"><div class="ttname"><a href="#a0da100fce69ecb63c1c5173e4927f1c3">SHiP::ActsStrawTracker::Impl::trackMeasurements</a></div><div class="ttdeci">std::vector&lt; std::vector&lt; Int_t &gt; &gt; trackMeasurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00466">ActsStrawTracker.cxx:466</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a162bad645ef764573774c548b0a5e1c7"><div class="ttname"><a href="#a162bad645ef764573774c548b0a5e1c7">SHiP::ActsStrawTracker::Impl::fittedMeasurements</a></div><div class="ttdeci">std::vector&lt; Int_t &gt; fittedMeasurements(std::size_t track) const</div><div class="ttdoc">The measurements of the fitted states of a track, ordered along it.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00336">ActsStrawTracker.cxx:336</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a2e93f54db23be09d2ae5f24f6726f44d"><div class="ttname"><a href="#a2e93f54db23be09d2ae5f24f6726f44d">SHiP::ActsStrawTracker::Impl::fittedTrackMeasurements</a></div><div class="ttdeci">std::vector&lt; std::vector&lt; Int_t &gt; &gt; fittedTrackMeasurements</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00469">ActsStrawTracker.cxx:469</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a7d1ccb2129d57077d71c326c74063e64"><div class="ttname"><a href="#a7d1ccb2129d57077d71c326c74063e64">SHiP::ActsStrawTracker::Impl::fitOnce</a></div><div class="ttdeci">std::optional&lt; std::size_t &gt; fitOnce(const std::vector&lt; Int_t &gt; &amp;indices, const Acts::BoundTrackParameters &amp;start)</div><div class="ttdoc">One Kalman fit of the given measurements, appended to the tracks.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00562">ActsStrawTracker.cxx:562</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_ac015b7a500daef23e3270394401636e0"><div class="ttname"><a href="#ac015b7a500daef23e3270394401636e0">SHiP::ActsStrawTracker::Impl::seed</a></div><div class="ttdeci">Acts::BoundTrackParameters seed(const TrackCandidate &amp;candidate, const StrawMeasurement &amp;first) const</div><div class="ttdoc">Seed for the fit of a candidate, on the surface of its first hit.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00525">ActsStrawTracker.cxx:525</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -695,46 +774,46 @@ Public Attributes</h2></td></tr>
 
 <p>One Kalman fit of the given measurements, appended to the tracks. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00576">576</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  578</span>                                           {</div>
-<div class="line"><span class="lineno">  579</span>  std::vector&lt;Acts::SourceLink&gt; sourceLinks;</div>
-<div class="line"><span class="lineno">  580</span>  <span class="comment">// The measurement surfaces, with the passive material between them, in z</span></div>
-<div class="line"><span class="lineno">  581</span>  std::vector&lt;const Acts::Surface*&gt; surfaces;</div>
-<div class="line"><span class="lineno">  582</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a> = <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.passivePlanes();</div>
-<div class="line"><span class="lineno">  583</span>  <span class="keyword">auto</span> plane = <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.begin();</div>
-<div class="line"><span class="lineno">  584</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> zFirst = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()].wire-&gt;z;</div>
-<div class="line"><span class="lineno">  585</span>  <span class="keywordflow">while</span> (plane != <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.end() &amp;&amp; plane-&gt;z &lt;= zFirst) {</div>
-<div class="line"><span class="lineno">  586</span>    ++plane;</div>
-<div class="line"><span class="lineno">  587</span>  }</div>
-<div class="line"><span class="lineno">  588</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t index : indices) {</div>
-<div class="line"><span class="lineno">  589</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>].wire-&gt;z;</div>
-<div class="line"><span class="lineno">  590</span>    <span class="keywordflow">for</span> (; plane != <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.end() &amp;&amp; plane-&gt;z &lt; z; ++plane) {</div>
-<div class="line"><span class="lineno">  591</span>      surfaces.push_back(plane-&gt;surface.get());</div>
-<div class="line"><span class="lineno">  592</span>    }</div>
-<div class="line"><span class="lineno">  593</span>    sourceLinks.emplace_back(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(index));</div>
-<div class="line"><span class="lineno">  594</span>    surfaces.push_back(<a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[index].surface);</div>
-<div class="line"><span class="lineno">  595</span>  }</div>
-<div class="line"><span class="lineno">  596</span>  Acts::PropagatorPlainOptions propagatorOptions(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
-<div class="line"><span class="lineno">  597</span>  Acts::KalmanFitterOptions&lt;Trajectory&gt; <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>, std::cref(<a class="code hl_variable" href="#a5376bdcd4659257e15c6a393636e27a1">cctx</a>),</div>
-<div class="line"><span class="lineno">  598</span>                                                <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>, propagatorOptions,</div>
-<div class="line"><span class="lineno">  599</span>                                                surfaces.front());</div>
-<div class="line"><span class="lineno">  600</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.referenceSurfaceStrategy = Acts::TrackExtrapolationStrategy::first;</div>
-<div class="line"><span class="lineno">  601</span> </div>
-<div class="line"><span class="lineno">  602</span>  <span class="keyword">const</span> std::size_t nTracksBefore = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size();</div>
-<div class="line"><span class="lineno">  603</span>  <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_variable" href="#ac0d048cecc57489fd24223dc717576b0">fitter</a>.fit(sourceLinks.begin(), sourceLinks.end(), start,</div>
-<div class="line"><span class="lineno">  604</span>                           options, surfaces, <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>);</div>
-<div class="line"><span class="lineno">  605</span>  <span class="keywordflow">if</span> (!<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() || !<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().hasReferenceSurface()) {</div>
-<div class="line"><span class="lineno">  606</span>    <span class="comment">// A failed fit may leave a partial track behind. Drop it, so that track</span></div>
-<div class="line"><span class="lineno">  607</span>    <span class="comment">// indices stay contiguous.</span></div>
-<div class="line"><span class="lineno">  608</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size() &gt; nTracksBefore) {</div>
-<div class="line"><span class="lineno">  609</span>      <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.removeTrack(<a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size() - 1);</div>
-<div class="line"><span class="lineno">  610</span>    }</div>
-<div class="line"><span class="lineno">  611</span>    <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  612</span>  }</div>
-<div class="line"><span class="lineno">  613</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().index();</div>
-<div class="line"><span class="lineno">  614</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00562">562</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  564</span>                                           {</div>
+<div class="line"><span class="lineno">  565</span>  std::vector&lt;Acts::SourceLink&gt; sourceLinks;</div>
+<div class="line"><span class="lineno">  566</span>  <span class="comment">// The measurement surfaces, with the passive material between them, in z</span></div>
+<div class="line"><span class="lineno">  567</span>  std::vector&lt;const Acts::Surface*&gt; surfaces;</div>
+<div class="line"><span class="lineno">  568</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a> = <a class="code hl_variable" href="#ad05e86dd28819bbb17b87fd741b4c971">straws</a>.passivePlanes();</div>
+<div class="line"><span class="lineno">  569</span>  <span class="keyword">auto</span> plane = <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.begin();</div>
+<div class="line"><span class="lineno">  570</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> zFirst = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[indices.front()].wire-&gt;z;</div>
+<div class="line"><span class="lineno">  571</span>  <span class="keywordflow">while</span> (plane != <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.end() &amp;&amp; plane-&gt;z &lt;= zFirst) {</div>
+<div class="line"><span class="lineno">  572</span>    ++plane;</div>
+<div class="line"><span class="lineno">  573</span>  }</div>
+<div class="line"><span class="lineno">  574</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t index : indices) {</div>
+<div class="line"><span class="lineno">  575</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>].wire-&gt;z;</div>
+<div class="line"><span class="lineno">  576</span>    <span class="keywordflow">for</span> (; plane != <a class="code hl_variable" href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">passive</a>.end() &amp;&amp; plane-&gt;z &lt; z; ++plane) {</div>
+<div class="line"><span class="lineno">  577</span>      surfaces.push_back(plane-&gt;surface.get());</div>
+<div class="line"><span class="lineno">  578</span>    }</div>
+<div class="line"><span class="lineno">  579</span>    sourceLinks.emplace_back(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(index));</div>
+<div class="line"><span class="lineno">  580</span>    surfaces.push_back(<a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[index].surface);</div>
+<div class="line"><span class="lineno">  581</span>  }</div>
+<div class="line"><span class="lineno">  582</span>  Acts::PropagatorPlainOptions propagatorOptions(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>);</div>
+<div class="line"><span class="lineno">  583</span>  Acts::KalmanFitterOptions&lt;Trajectory&gt; <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, <a class="code hl_variable" href="#acb0fd73ef6de21cc48e6fc7f0a9c0b78">mctx</a>, std::cref(<a class="code hl_variable" href="#a5376bdcd4659257e15c6a393636e27a1">cctx</a>),</div>
+<div class="line"><span class="lineno">  584</span>                                                <a class="code hl_variable" href="#abe22eb9eca81a47a056f540270b5e7ac">extensions</a>, propagatorOptions,</div>
+<div class="line"><span class="lineno">  585</span>                                                surfaces.front());</div>
+<div class="line"><span class="lineno">  586</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a6820b8d5176d609cefecb49b8176516a">options</a>.referenceSurfaceStrategy = Acts::TrackExtrapolationStrategy::first;</div>
+<div class="line"><span class="lineno">  587</span> </div>
+<div class="line"><span class="lineno">  588</span>  <span class="keyword">const</span> std::size_t nTracksBefore = <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size();</div>
+<div class="line"><span class="lineno">  589</span>  <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = <a class="code hl_variable" href="#ac0d048cecc57489fd24223dc717576b0">fitter</a>.fit(sourceLinks.begin(), sourceLinks.end(), start,</div>
+<div class="line"><span class="lineno">  590</span>                           options, surfaces, <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>);</div>
+<div class="line"><span class="lineno">  591</span>  <span class="keywordflow">if</span> (!<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.ok() || !<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().hasReferenceSurface()) {</div>
+<div class="line"><span class="lineno">  592</span>    <span class="comment">// A failed fit may leave a partial track behind. Drop it, so that track</span></div>
+<div class="line"><span class="lineno">  593</span>    <span class="comment">// indices stay contiguous.</span></div>
+<div class="line"><span class="lineno">  594</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size() &gt; nTracksBefore) {</div>
+<div class="line"><span class="lineno">  595</span>      <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.removeTrack(<a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size() - 1);</div>
+<div class="line"><span class="lineno">  596</span>    }</div>
+<div class="line"><span class="lineno">  597</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  598</span>  }</div>
+<div class="line"><span class="lineno">  599</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>.value().index();</div>
+<div class="line"><span class="lineno">  600</span>}</div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_a6dfe07d26e0a92ea58638a96baf6994e"><div class="ttname"><a href="namespaceana__ShipMuon.html#a6dfe07d26e0a92ea58638a96baf6994e">ana_ShipMuon.passive</a></div><div class="ttdeci">bool passive</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00410">ana_ShipMuon.py:410</a></div></div>
-<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5376bdcd4659257e15c6a393636e27a1"><div class="ttname"><a href="#a5376bdcd4659257e15c6a393636e27a1">SHiP::ActsStrawTracker::Impl::cctx</a></div><div class="ttdeci">Acts::CalibrationContext cctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00482">ActsStrawTracker.cxx:482</a></div></div>
+<div class="ttc" id="astructSHiP_1_1ActsStrawTracker_1_1Impl_html_a5376bdcd4659257e15c6a393636e27a1"><div class="ttname"><a href="#a5376bdcd4659257e15c6a393636e27a1">SHiP::ActsStrawTracker::Impl::cctx</a></div><div class="ttdeci">Acts::CalibrationContext cctx</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00461">ActsStrawTracker.cxx:461</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -763,18 +842,18 @@ Public Attributes</h2></td></tr>
 
 <p>The measurements of the fitted states of a track, ordered along it. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00357">357</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  357</span>                                                             {</div>
-<div class="line"><span class="lineno">  358</span>    std::vector&lt;Int_t&gt; indices;</div>
-<div class="line"><span class="lineno">  359</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track).trackStatesReversed()) {</div>
-<div class="line"><span class="lineno">  360</span>      <span class="keywordflow">if</span> (isFittedMeasurement(state)) {</div>
-<div class="line"><span class="lineno">  361</span>        indices.push_back(<span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(</div>
-<div class="line"><span class="lineno">  362</span>            <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.getUncalibratedSourceLink().template get&lt;std::size_t&gt;()));</div>
-<div class="line"><span class="lineno">  363</span>      }</div>
-<div class="line"><span class="lineno">  364</span>    }</div>
-<div class="line"><span class="lineno">  365</span>    std::reverse(indices.begin(), indices.end());</div>
-<div class="line"><span class="lineno">  366</span>    <span class="keywordflow">return</span> indices;</div>
-<div class="line"><span class="lineno">  367</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00336">336</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  336</span>                                                             {</div>
+<div class="line"><span class="lineno">  337</span>    std::vector&lt;Int_t&gt; indices;</div>
+<div class="line"><span class="lineno">  338</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track).trackStatesReversed()) {</div>
+<div class="line"><span class="lineno">  339</span>      <span class="keywordflow">if</span> (isFittedMeasurement(state)) {</div>
+<div class="line"><span class="lineno">  340</span>        indices.push_back(<span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(</div>
+<div class="line"><span class="lineno">  341</span>            <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.getUncalibratedSourceLink().template get&lt;std::size_t&gt;()));</div>
+<div class="line"><span class="lineno">  342</span>      }</div>
+<div class="line"><span class="lineno">  343</span>    }</div>
+<div class="line"><span class="lineno">  344</span>    std::reverse(indices.begin(), indices.end());</div>
+<div class="line"><span class="lineno">  345</span>    <span class="keywordflow">return</span> indices;</div>
+<div class="line"><span class="lineno">  346</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -795,20 +874,20 @@ Public Attributes</h2></td></tr>
 
 <p>Hits for the pattern recognition, from measurement indices. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00524">524</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  525</span>                                           {</div>
-<div class="line"><span class="lineno">  526</span>  std::vector&lt;PatRecHit&gt; hits;</div>
-<div class="line"><span class="lineno">  527</span>  hits.reserve(indices.size());</div>
-<div class="line"><span class="lineno">  528</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t index : indices) {</div>
-<div class="line"><span class="lineno">  529</span>    <span class="keywordflow">if</span> (index &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(index) &gt;= <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.size()) {</div>
-<div class="line"><span class="lineno">  530</span>      <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: measurement out of range&quot;</span>);</div>
-<div class="line"><span class="lineno">  531</span>    }</div>
-<div class="line"><span class="lineno">  532</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>];</div>
-<div class="line"><span class="lineno">  533</span>    hits.push_back({<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>, <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.wire, <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.driftRadius / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>,</div>
-<div class="line"><span class="lineno">  534</span>                    std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance) / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>});</div>
-<div class="line"><span class="lineno">  535</span>  }</div>
-<div class="line"><span class="lineno">  536</span>  <span class="keywordflow">return</span> hits;</div>
-<div class="line"><span class="lineno">  537</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00510">510</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  511</span>                                           {</div>
+<div class="line"><span class="lineno">  512</span>  std::vector&lt;PatRecHit&gt; hits;</div>
+<div class="line"><span class="lineno">  513</span>  hits.reserve(indices.size());</div>
+<div class="line"><span class="lineno">  514</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t index : indices) {</div>
+<div class="line"><span class="lineno">  515</span>    <span class="keywordflow">if</span> (index &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(index) &gt;= <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.size()) {</div>
+<div class="line"><span class="lineno">  516</span>      <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: measurement out of range&quot;</span>);</div>
+<div class="line"><span class="lineno">  517</span>    }</div>
+<div class="line"><span class="lineno">  518</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>[<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>];</div>
+<div class="line"><span class="lineno">  519</span>    hits.push_back({<a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b">index</a>, <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.wire, <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.driftRadius / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>,</div>
+<div class="line"><span class="lineno">  520</span>                    std::sqrt(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.variance) / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>});</div>
+<div class="line"><span class="lineno">  521</span>  }</div>
+<div class="line"><span class="lineno">  522</span>  <span class="keywordflow">return</span> hits;</div>
+<div class="line"><span class="lineno">  523</span>}</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_ae2c5b2d2a4d15fdbb38277d87b84d59f"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">SHiP::ActsFrame::kShipLength</a></div><div class="ttdeci">constexpr double kShipLength</div><div class="ttdoc">Length unit of the SHiP frame, in ACTS units.</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00036">ActsFrame.hpp:36</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -834,45 +913,46 @@ Public Attributes</h2></td></tr>
 
 <p>Seed for the fit of a candidate, on the surface of its first hit. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00539">539</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  540</span>                                                                          {</div>
-<div class="line"><span class="lineno">  541</span>  <span class="keyword">const</span> LineSegment&amp; line = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.upstream;</div>
-<div class="line"><span class="lineno">  542</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = first.wire-&gt;z;</div>
-<div class="line"><span class="lineno">  543</span>  <span class="keyword">const</span> Acts::Vector3 position =</div>
-<div class="line"><span class="lineno">  544</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(line.x(z), line.y(z), z);</div>
-<div class="line"><span class="lineno">  545</span>  <span class="keyword">const</span> Acts::Vector3 direction =</div>
-<div class="line"><span class="lineno">  546</span>      (<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a4abd203673a6f82b8539a3abd3e3fac4">ActsFrame::toActsRotation</a>() * Acts::Vector3(line.tx, line.ty, 1.))</div>
-<div class="line"><span class="lineno">  547</span>          .normalized();</div>
-<div class="line"><span class="lineno">  548</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hypothesis = Acts::ParticleHypothesis::muon();</div>
-<div class="line"><span class="lineno">  549</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> qOverP = hypothesis.qOverP(</div>
-<div class="line"><span class="lineno">  550</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum * u::GeV, <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.charge));</div>
-<div class="line"><span class="lineno">  551</span> </div>
-<div class="line"><span class="lineno">  552</span>  <span class="comment">// Local coordinates at the point of closest approach to the first straw</span></div>
-<div class="line"><span class="lineno">  553</span>  <span class="keyword">const</span> Acts::Surface&amp; surface = *first.surface;</div>
-<div class="line"><span class="lineno">  554</span>  <span class="keyword">const</span> <span class="keyword">auto</span> intersection =</div>
-<div class="line"><span class="lineno">  555</span>      surface.intersect(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, position, direction).closest();</div>
-<div class="line"><span class="lineno">  556</span>  <span class="keyword">const</span> Acts::Vector3 onSurface =</div>
-<div class="line"><span class="lineno">  557</span>      intersection.isValid() ? intersection.position() : position;</div>
-<div class="line"><span class="lineno">  558</span>  <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a> = surface.globalToLocal(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, onSurface, direction);</div>
-<div class="line"><span class="lineno">  559</span>  <span class="keyword">const</span> Acts::Vector2 localPosition =</div>
-<div class="line"><span class="lineno">  560</span>      <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a>.ok() ? <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a>.value() : Acts::Vector2::Zero();</div>
-<div class="line"><span class="lineno">  561</span> </div>
-<div class="line"><span class="lineno">  562</span>  Acts::BoundVector parameters = Acts::BoundVector::Zero();</div>
-<div class="line"><span class="lineno">  563</span>  parameters[Acts::eBoundLoc0] = localPosition[0];</div>
-<div class="line"><span class="lineno">  564</span>  parameters[Acts::eBoundLoc1] = localPosition[1];</div>
-<div class="line"><span class="lineno">  565</span>  parameters[Acts::eBoundPhi] = Acts::VectorHelpers::phi(direction);</div>
-<div class="line"><span class="lineno">  566</span>  parameters[Acts::eBoundTheta] = Acts::VectorHelpers::theta(direction);</div>
-<div class="line"><span class="lineno">  567</span>  parameters[Acts::eBoundQOverP] = qOverP;</div>
-<div class="line"><span class="lineno">  568</span>  Acts::BoundVector sigmas;</div>
-<div class="line"><span class="lineno">  569</span>  sigmas &lt;&lt; kSeedSigmaLoc0, kSeedSigmaLoc1, kSeedSigmaAngle, kSeedSigmaAngle,</div>
-<div class="line"><span class="lineno">  570</span>      kSeedRelativeSigmaP * std::abs(qOverP), kSeedSigmaTime;</div>
-<div class="line"><span class="lineno">  571</span>  <span class="keyword">const</span> Acts::BoundMatrix covariance = sigmas.cwiseProduct(sigmas).asDiagonal();</div>
-<div class="line"><span class="lineno">  572</span>  <span class="keywordflow">return</span> Acts::BoundTrackParameters(surface.getSharedPtr(), parameters,</div>
-<div class="line"><span class="lineno">  573</span>                                    covariance, hypothesis);</div>
-<div class="line"><span class="lineno">  574</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00525">525</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  526</span>                                                                          {</div>
+<div class="line"><span class="lineno">  527</span>  <span class="keyword">const</span> LineSegment&amp; line = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.upstream;</div>
+<div class="line"><span class="lineno">  528</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = first.wire-&gt;z;</div>
+<div class="line"><span class="lineno">  529</span>  <span class="keyword">const</span> Acts::Vector3 position =</div>
+<div class="line"><span class="lineno">  530</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(line.x(z), line.y(z), z);</div>
+<div class="line"><span class="lineno">  531</span>  <span class="keyword">const</span> Acts::Vector3 direction =</div>
+<div class="line"><span class="lineno">  532</span>      (<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a4abd203673a6f82b8539a3abd3e3fac4">ActsFrame::toActsRotation</a>() * Acts::Vector3(line.tx, line.ty, 1.))</div>
+<div class="line"><span class="lineno">  533</span>          .normalized();</div>
+<div class="line"><span class="lineno">  534</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hypothesis = Acts::ParticleHypothesis::muon();</div>
+<div class="line"><span class="lineno">  535</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> qOverP = hypothesis.qOverP(</div>
+<div class="line"><span class="lineno">  536</span>      <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum * u::GeV, <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.charge));</div>
+<div class="line"><span class="lineno">  537</span> </div>
+<div class="line"><span class="lineno">  538</span>  <span class="comment">// Local coordinates at the point of closest approach to the first straw</span></div>
+<div class="line"><span class="lineno">  539</span>  <span class="keyword">const</span> Acts::Surface&amp; surface = *first.surface;</div>
+<div class="line"><span class="lineno">  540</span>  <span class="keyword">const</span> <span class="keyword">auto</span> intersection =</div>
+<div class="line"><span class="lineno">  541</span>      surface.intersect(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, position, direction).closest();</div>
+<div class="line"><span class="lineno">  542</span>  <span class="keyword">const</span> Acts::Vector3 onSurface =</div>
+<div class="line"><span class="lineno">  543</span>      intersection.isValid() ? intersection.position() : position;</div>
+<div class="line"><span class="lineno">  544</span>  <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a> = surface.globalToLocal(<a class="code hl_variable" href="#a57359d735f0a2eaa772a51aa4baed40e">gctx</a>, onSurface, direction);</div>
+<div class="line"><span class="lineno">  545</span>  <span class="keyword">const</span> Acts::Vector2 localPosition =</div>
+<div class="line"><span class="lineno">  546</span>      <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a>.ok() ? <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a>.value() : Acts::Vector2::Zero();</div>
+<div class="line"><span class="lineno">  547</span> </div>
+<div class="line"><span class="lineno">  548</span>  Acts::BoundVector parameters = Acts::BoundVector::Zero();</div>
+<div class="line"><span class="lineno">  549</span>  parameters[Acts::eBoundLoc0] = localPosition[0];</div>
+<div class="line"><span class="lineno">  550</span>  parameters[Acts::eBoundLoc1] = localPosition[1];</div>
+<div class="line"><span class="lineno">  551</span>  parameters[Acts::eBoundPhi] = Acts::VectorHelpers::phi(direction);</div>
+<div class="line"><span class="lineno">  552</span>  parameters[Acts::eBoundTheta] = Acts::VectorHelpers::theta(direction);</div>
+<div class="line"><span class="lineno">  553</span>  parameters[Acts::eBoundQOverP] = qOverP;</div>
+<div class="line"><span class="lineno">  554</span>  Acts::BoundVector sigmas;</div>
+<div class="line"><span class="lineno">  555</span>  sigmas &lt;&lt; kSeedSigmaLoc0, kSeedSigmaLoc1, kSeedSigmaAngle, kSeedSigmaAngle,</div>
+<div class="line"><span class="lineno">  556</span>      kSeedRelativeSigmaP * std::abs(qOverP), kSeedSigmaTime;</div>
+<div class="line"><span class="lineno">  557</span>  <span class="keyword">const</span> Acts::BoundMatrix <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a> = sigmas.cwiseProduct(sigmas).asDiagonal();</div>
+<div class="line"><span class="lineno">  558</span>  <span class="keywordflow">return</span> Acts::BoundTrackParameters(surface.getSharedPtr(), parameters,</div>
+<div class="line"><span class="lineno">  559</span>                                    covariance, hypothesis);</div>
+<div class="line"><span class="lineno">  560</span>}</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a4abd203673a6f82b8539a3abd3e3fac4"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a4abd203673a6f82b8539a3abd3e3fac4">SHiP::ActsFrame::toActsRotation</a></div><div class="ttdeci">Acts::RotationMatrix3 toActsRotation()</div><div class="ttdoc">Rotation taking SHiP-frame vectors to the ACTS frame.</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00031">ActsFrame.hpp:31</a></div></div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_aa289858ebacbeabf87471ccf21dc0104"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">SHiP::ActsFrame::positionToActs</a></div><div class="ttdeci">Acts::Vector3 positionToActs(double x, double y, double z)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00038">ActsFrame.hpp:38</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_aca3f5e85758a67e98544d3bd0d4cb8ce"><div class="ttname"><a href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">ana_ShipMuon.local</a></div><div class="ttdeci">bool local</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00013">ana_ShipMuon.py:13</a></div></div>
+<div class="ttc" id="anamespacetest__reco__data__io_html_a54eff0f9e03d80811cc2812c03c68ad6"><div class="ttname"><a href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">test_reco_data_io.covariance</a></div><div class="ttdeci">covariance(ROOT, values)</div><div class="ttdef"><b>Definition</b> <a href="test__reco__data__io_8py_source.html#l00035">test_reco_data_io.py:35</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -899,10 +979,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00332">332</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  332</span>                                                                       {</div>
-<div class="line"><span class="lineno">  333</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.at(sourceLink.get&lt;std::size_t&gt;()).surface;</div>
-<div class="line"><span class="lineno">  334</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00311">311</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  311</span>                                                                       {</div>
+<div class="line"><span class="lineno">  312</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#af34202a29410e136d731940318feaa3b">measurements</a>.at(sourceLink.get&lt;std::size_t&gt;()).surface;</div>
+<div class="line"><span class="lineno">  313</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -929,13 +1009,13 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00349">349</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  349</span>                                                              {</div>
-<div class="line"><span class="lineno">  350</span>    <span class="keywordflow">if</span> (track &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(track) &gt;= <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size()) {</div>
-<div class="line"><span class="lineno">  351</span>      <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: track index out of range&quot;</span>);</div>
-<div class="line"><span class="lineno">  352</span>    }</div>
-<div class="line"><span class="lineno">  353</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track).createParametersAtReference();</div>
-<div class="line"><span class="lineno">  354</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00328">328</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  328</span>                                                              {</div>
+<div class="line"><span class="lineno">  329</span>    <span class="keywordflow">if</span> (track &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(track) &gt;= <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.size()) {</div>
+<div class="line"><span class="lineno">  330</span>      <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: track index out of range&quot;</span>);</div>
+<div class="line"><span class="lineno">  331</span>    }</div>
+<div class="line"><span class="lineno">  332</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a3fc72f4dd2046b4ad4f02e5cc7220521">tracks</a>.getTrack(track).createParametersAtReference();</div>
+<div class="line"><span class="lineno">  333</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -952,7 +1032,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00482">482</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00461">461</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -968,7 +1048,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00478">478</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00457">457</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -984,7 +1064,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00468">468</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00447">447</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1000,7 +1080,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00463">463</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00442">442</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1017,7 +1097,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Measurements of the fitted states of each track, ordered along it: those of trackMeasurements less any surface the fit skipped </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00490">490</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00469">469</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1033,7 +1113,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00467">467</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00446">446</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1051,7 +1131,25 @@ Public Attributes</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
 <div class="line">      Acts::GeometryContext::dangerouslyDefaultConstruct()</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00479">479</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00458">458</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+
+</div>
+</div>
+<a id="ae0359b799333bd339dd50efc414f9d53" name="ae0359b799333bd339dd50efc414f9d53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0359b799333bd339dd50efc414f9d53">&#9670;&#160;</a></span>logger</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;const Acts::Logger&gt; SHiP::ActsStrawTracker::Impl::logger</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">      Acts::getDefaultLogger(<span class="stringliteral">&quot;ActsStrawTracker&quot;</span>, Acts::Logging::WARNING)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00472">472</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1067,7 +1165,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00465">465</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00444">444</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1083,7 +1181,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00464">464</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00443">443</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1199,7 @@ Public Attributes</h2></td></tr>
 
 <p>Through the passive material, for the extrapolation to vertices. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00470">470</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00449">449</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1117,7 +1215,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00481">481</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00460">460</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1133,7 +1231,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00483">483</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00462">462</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1149,7 +1247,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00466">466</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00445">445</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1165,7 +1263,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00462">462</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00441">441</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1182,7 +1280,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The gain-matrix smoother inverts the predicted covariance, which is nearly singular in the magnet: there, the bending angle is almost fully correlated with the poorly known q/p. Below about 10 GeV/c the smoothed covariance then stops being positive definite. The modified Bryson-Frazier smoother only inverts the residual covariance. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00477">477</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00456">456</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1198,7 +1296,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00461">461</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00440">440</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1215,7 +1313,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Measurements given to the final fit of each track, ordered in z. The ambiguity resolution in FindTracks counts and compares these. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00487">487</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00466">466</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1231,7 +1329,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00484">484</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00463">463</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>
@@ -1247,7 +1345,40 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00450">450</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+
+</div>
+</div>
+<a id="ae01ada2f23308304072bd3a1df94f29d" name="ae01ada2f23308304072bd3a1df94f29d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae01ada2f23308304072bd3a1df94f29d">&#9670;&#160;</a></span>vertexFinder</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSHiP_1_1ActsVertexFinder.html">ActsVertexFinder</a> SHiP::ActsStrawTracker::Impl::vertexFinder</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 <p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00471">471</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+
+</div>
+</div>
+<a id="aedb41d4c17712ddd473fec0c85b69516" name="aedb41d4c17712ddd473fec0c85b69516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb41d4c17712ddd473fec0c85b69516">&#9670;&#160;</a></span>vertexReferenceZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::ActsStrawTracker::Impl::vertexReferenceZ = 0.</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Plane of constant z (<a class="el" href="namespaceSHiP.html">SHiP</a>, cm) to which tracks are extrapolated before the vertex finding, upstream of the field of the spectrometer </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00476">476</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
 
 </div>
 </div>

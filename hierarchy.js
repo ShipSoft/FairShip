@@ -18,6 +18,7 @@ var hierarchy =
     ] ],
     [ "SHiP::ActsStrawGeometry", "classSHiP_1_1ActsStrawGeometry.html", null ],
     [ "SHiP::ActsStrawTracker", "classSHiP_1_1ActsStrawTracker.html", null ],
+    [ "SHiP::ActsVertexFinder", "classSHiP_1_1ActsVertexFinder.html", null ],
     [ "MagneticTrackPropagator::Box", "structMagneticTrackPropagator_1_1Box.html", null ],
     [ "CaloScoringPlanePID", "classCaloScoringPlanePID.html", null ],
     [ "ShipMuDIS::CBMSimBranches", "structShipMuDIS_1_1CBMSimBranches.html", null ],
@@ -159,12 +160,14 @@ var hierarchy =
     [ "MagneticTrackPropagator::FieldMap", "structMagneticTrackPropagator_1_1FieldMap.html", null ],
     [ "MuDISFilter::FilterCandidate", "structMuDISFilter_1_1FilterCandidate.html", null ],
     [ "MuDISFilter::FilterEfficiencyHistograms", "structMuDISFilter_1_1FilterEfficiencyHistograms.html", null ],
+    [ "SHiP::FoundVertex", "structSHiP_1_1FoundVertex.html", null ],
     [ "ParticleGunGenerator::HistoEntry", "structParticleGunGenerator_1_1HistoEntry.html", null ],
     [ "Histograms", "structHistograms.html", null ],
     [ "hnl.HNLbranchings", "classhnl_1_1HNLbranchings.html", [
       [ "hnl.HNL", "classhnl_1_1HNL.html", null ]
     ] ],
     [ "SHiP::ActsStrawTracker::Impl", "structSHiP_1_1ActsStrawTracker_1_1Impl.html", null ],
+    [ "SHiP::ActsVertexFinder::Impl", "structSHiP_1_1ActsVertexFinder_1_1Impl.html", null ],
     [ "makeCascadePythia8.InclusiveSignalEvents", "classmakeCascadePythia8_1_1InclusiveSignalEvents.html", null ],
     [ "eventDisplay.IO", "classeventDisplay_1_1IO.html", null ],
     [ "ISTLPointContainer", "classISTLPointContainer.html", [
@@ -271,6 +274,7 @@ var hierarchy =
     [ "ValueError", null, [
       [ "caloScoringPlanePID.PIDConfigError", "classcaloScoringPlanePID_1_1PIDConfigError.html", null ]
     ] ],
+    [ "SHiP::VertexTrack", "structSHiP_1_1VertexTrack.html", null ],
     [ "Veto", "classVeto.html", null ],
     [ "exitHadronAbsorber::WeightHistory", "structexitHadronAbsorber_1_1WeightHistory.html", null ]
 ];

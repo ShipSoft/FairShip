@@ -29,8 +29,9 @@ var searchData=
   ['assembly_5fvolume_26',['ASSEMBLY_VOLUME',['../classUpstreamTaggerDetector_1_1UpstreamTaggerDetector.html#a4ea5c6575eeeb1230310a1e40976d84a',1,'UpstreamTaggerDetector::UpstreamTaggerDetector']]],
   ['atmosphere_27',['atmosphere',['../namespacehepunit.html#a41625aad1906dca8e9a7e43df9042c65',1,'hepunit.atmosphere'],['../namespaceshipunit.html#a7fb2582eba822b98fda265569c8dc1ca',1,'shipunit.atmosphere']]],
   ['atracklet_28',['aTracklet',['../classTracklet.html#aee1366b8fd35ca6e40bd47c9c7796ce8',1,'Tracklet']]],
-  ['available_5fevents_29',['available_events',['../namespacerun__simScript.html#a31e30e449e80f6ec8f193f2548f111b1',1,'run_simScript']]],
-  ['available_5fsnd_5fdesigns_30',['available_snd_designs',['../namespacerun__simScript.html#a09a47a1444f396ea256094d6dce75404',1,'run_simScript']]],
-  ['avogadro_31',['Avogadro',['../namespacehepunit.html#aac81f7b697545424c233d6e9a681de99',1,'hepunit.Avogadro'],['../namespaceshipunit.html#a8cba2d1f5bccc613355d7856be1c1df1',1,'shipunit.Avogadro']]],
-  ['ax_32',['ax',['../namespacerun__tracking__scan.html#a37ed282b5bffd0a23c4c8d5edcdaea60',1,'run_tracking_scan']]]
+  ['atvertex_29',['atVertex',['../structSHiP_1_1VertexTrack.html#aefe633e5fb93d711cc25ba43cfc615e1',1,'SHiP::VertexTrack']]],
+  ['available_5fevents_30',['available_events',['../namespacerun__simScript.html#a31e30e449e80f6ec8f193f2548f111b1',1,'run_simScript']]],
+  ['available_5fsnd_5fdesigns_31',['available_snd_designs',['../namespacerun__simScript.html#a09a47a1444f396ea256094d6dce75404',1,'run_simScript']]],
+  ['avogadro_32',['Avogadro',['../namespacehepunit.html#aac81f7b697545424c233d6e9a681de99',1,'hepunit.Avogadro'],['../namespaceshipunit.html#a8cba2d1f5bccc613355d7856be1c1df1',1,'shipunit.Avogadro']]],
+  ['ax_33',['ax',['../namespacerun__tracking__scan.html#a37ed282b5bffd0a23c4c8d5edcdaea60',1,'run_tracking_scan']]]
 ];

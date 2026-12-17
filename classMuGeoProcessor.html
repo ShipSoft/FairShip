@@ -361,7 +361,7 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  122</span>  }</div>
 <div class="line"><span class="lineno">  123</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><span class="lineno">  124</span>}</div>
-<div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00108">ShipAna.py:108</a></div></div>
+<div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00109">ShipAna.py:109</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1087,21 +1087,21 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  387</span>  TVector3 poca1 = <a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a> + <a class="code hl_variable" href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">t</a> * u1;</div>
 <div class="line"><span class="lineno">  388</span>  TVector3 poca2 = <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a> + <a class="code hl_variable" href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">s</a> * u2;</div>
 <div class="line"><span class="lineno">  389</span> </div>
-<div class="line"><span class="lineno">  390</span>  TVector3 vertex = 0.5 * (poca1 + poca2);</div>
+<div class="line"><span class="lineno">  390</span>  TVector3 <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a> = 0.5 * (poca1 + poca2);</div>
 <div class="line"><span class="lineno">  391</span> </div>
 <div class="line"><span class="lineno">  392</span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceevd__addParticleFollower.html#a96a729f423bea86fb187b6785c4b257a">zmin</a> = std::min(<a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a>.Z(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>.Z());</div>
 <div class="line"><span class="lineno">  393</span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceevd__addParticleFollower.html#a765a77f0aff4b62145f0224f95cb09dc">zmax</a> = std::max(<a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a>.Z(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>.Z());</div>
 <div class="line"><span class="lineno">  394</span> </div>
 <div class="line"><span class="lineno">  395</span>  <span class="comment">// Clamp the POCA to the measured interval</span></div>
-<div class="line"><span class="lineno">  396</span>  <span class="keywordflow">if</span> (vertex.Z() &lt; zmin) {</div>
+<div class="line"><span class="lineno">  396</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.Z() &lt; zmin) {</div>
 <div class="line"><span class="lineno">  397</span>    <span class="keywordflow">return</span> (<a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a>.Z() &lt; <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>.Z()) ? <a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a> : <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>;</div>
 <div class="line"><span class="lineno">  398</span>  }</div>
 <div class="line"><span class="lineno">  399</span> </div>
-<div class="line"><span class="lineno">  400</span>  <span class="keywordflow">if</span> (vertex.Z() &gt; zmax) {</div>
+<div class="line"><span class="lineno">  400</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.Z() &gt; zmax) {</div>
 <div class="line"><span class="lineno">  401</span>    <span class="keywordflow">return</span> (<a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a>.Z() &gt; <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>.Z()) ? <a class="code hl_variable" href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">r1</a> : <a class="code hl_variable" href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">r2</a>;</div>
 <div class="line"><span class="lineno">  402</span>  }</div>
 <div class="line"><span class="lineno">  403</span> </div>
-<div class="line"><span class="lineno">  404</span>  <span class="keywordflow">return</span> vertex;</div>
+<div class="line"><span class="lineno">  404</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>;</div>
 <div class="line"><span class="lineno">  405</span>}</div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_a9659d4d32a1cb6cfd4a31d22e63b3a06"><div class="ttname"><a href="namespaceana__ShipMuon.html#a9659d4d32a1cb6cfd4a31d22e63b3a06">ana_ShipMuon.r2</a></div><div class="ttdeci">r2</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00435">ana_ShipMuon.py:435</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_aaebf25eb0ed22ac1e88c3566b5f95945"><div class="ttname"><a href="namespaceana__ShipMuon.html#aaebf25eb0ed22ac1e88c3566b5f95945">ana_ShipMuon.r1</a></div><div class="ttdeci">r1</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00434">ana_ShipMuon.py:434</a></div></div>
@@ -1109,6 +1109,7 @@ Private Attributes</h2></td></tr>
 <div class="ttc" id="anamespaceevd__addParticleFollower_html_a96a729f423bea86fb187b6785c4b257a"><div class="ttname"><a href="namespaceevd__addParticleFollower.html#a96a729f423bea86fb187b6785c4b257a">evd_addParticleFollower.zmin</a></div><div class="ttdeci">zmin</div><div class="ttdef"><b>Definition</b> <a href="evd__addParticleFollower_8py_source.html#l00086">evd_addParticleFollower.py:86</a></div></div>
 <div class="ttc" id="anamespacehepunit_html_ac9062d1123b156eab3ea7d75bfee42ce"><div class="ttname"><a href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">hepunit.s</a></div><div class="ttdeci">float s</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00097">hepunit.py:97</a></div></div>
 <div class="ttc" id="anamespacehnl_html_adb7ba50b8941bf3badea16f97cb665d5"><div class="ttname"><a href="namespacehnl.html#adb7ba50b8941bf3badea16f97cb665d5">hnl.c</a></div><div class="ttdeci">c</div><div class="ttdef"><b>Definition</b> <a href="hnl_8py_source.html#l00118">hnl.py:118</a></div></div>
+<div class="ttc" id="anamespacemake__reco__objects__v3_html_a5266a27be0865256508dc0eae0770a11"><div class="ttname"><a href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">make_reco_objects_v3.vertex</a></div><div class="ttdeci">vertex</div><div class="ttdef"><b>Definition</b> <a href="make__reco__objects__v3_8py_source.html#l00047">make_reco_objects_v3.py:47</a></div></div>
 <div class="ttc" id="anamespacerun__fixedTarget_html_a045016c4a394a8cdd58a6cef4292de46"><div class="ttname"><a href="namespacerun__fixedTarget.html#a045016c4a394a8cdd58a6cef4292de46">run_fixedTarget.d</a></div><div class="ttdeci">d</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00420">run_fixedTarget.py:420</a></div></div>
 <div class="ttc" id="anamespacerun__fixedTarget_html_a5745239ac3de03e89b0deb73f59bb52f"><div class="ttname"><a href="namespacerun__fixedTarget.html#a5745239ac3de03e89b0deb73f59bb52f">run_fixedTarget.t</a></div><div class="ttdeci">t</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00690">run_fixedTarget.py:690</a></div></div>
 </div><!-- fragment -->

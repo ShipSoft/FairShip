@@ -9,6 +9,7 @@ var classSHiP_1_1ActsStrawTracker =
     [ "DistanceToHit", "classSHiP_1_1ActsStrawTracker.html#aac6911ad0aa350f26b84627f539be16c", null ],
     [ "ExtrapolateToZ", "classSHiP_1_1ActsStrawTracker.html#a76d2fdd0bf1d76f9e093cdc599ddf95b", null ],
     [ "FindTracks", "classSHiP_1_1ActsStrawTracker.html#a65160d2483b6e28a7ec6a91eaef11b6c", null ],
+    [ "FindVertices", "classSHiP_1_1ActsStrawTracker.html#a1058d8a8147770f9da4a72b537049295", null ],
     [ "FitCandidate", "classSHiP_1_1ActsStrawTracker.html#a117d637b30c8178c434299928d77c70b", null ],
     [ "FitVertex", "classSHiP_1_1ActsStrawTracker.html#af7112a7b93e0f8c36bb2b99063d94f0c", null ],
     [ "GetNStraws", "classSHiP_1_1ActsStrawTracker.html#ab7e13687e132bdcc9dfaa148965b5a24", null ],

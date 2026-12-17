@@ -10,6 +10,7 @@ var classtracking__benchmark_1_1TrackingBenchmark =
     [ "_get_truth_slopes", "classtracking__benchmark_1_1TrackingBenchmark.html#afee539a40a96722a5d0c0bb9b14d7cfb", null ],
     [ "_is_reconstructible", "classtracking__benchmark_1_1TrackingBenchmark.html#ab40a3bde38677b91fc36e6a91cc1daf6", null ],
     [ "_opposite_pairs", "classtracking__benchmark_1_1TrackingBenchmark.html#a89cb2a7a5f49ff11aa0cb4d6d7b0aba6", null ],
+    [ "_production_vertex", "classtracking__benchmark_1_1TrackingBenchmark.html#ab07714e268aa9bb9ba54da3cde4882e6", null ],
     [ "_rates", "classtracking__benchmark_1_1TrackingBenchmark.html#ae2339c377bbbd8388c7940e03b11b256", null ],
     [ "_truth_charge", "classtracking__benchmark_1_1TrackingBenchmark.html#a32c9285b9dba881263b169e971fe6f6b", null ],
     [ "_truth_vertices", "classtracking__benchmark_1_1TrackingBenchmark.html#afc45cef975b8bf35b505166f564b7bb8", null ],

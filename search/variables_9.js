@@ -27,7 +27,7 @@ var searchData=
   ['including_24',['INCLUDING',['../BSD-3-Clause_8txt.html#a9046f4940a189cc125908847e36a8247',1,'BSD-3-Clause.txt']]],
   ['inclusive_25',['inclusive',['../namespacerun__simScript.html#a4483c0f1750d35b90b961b115d1a77a7',1,'run_simScript']]],
   ['indent_26',['indent',['../namespacerun__tracking__scan.html#a93e059e5e394ecb64aae858e852e1344',1,'run_tracking_scan']]],
-  ['index_27',['index',['../structSHiP_1_1PatRecHit.html#ae9ffa4e248b1c99b3b91b17303d36751',1,'SHiP::PatRecHit::index'],['../classexitHadronAbsorber.html#ada2b8fb2a0d457a50756680805e983f7',1,'exitHadronAbsorber::index'],['../namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b',1,'make_nTuple_SBT.index']]],
+  ['index_27',['index',['../structSHiP_1_1VertexTrack.html#a264d242faa3b9a0890840d069d24e3a2',1,'SHiP::VertexTrack::index'],['../structSHiP_1_1PatRecHit.html#ae9ffa4e248b1c99b3b91b17303d36751',1,'SHiP::PatRecHit::index'],['../classexitHadronAbsorber.html#ada2b8fb2a0d457a50756680805e983f7',1,'exitHadronAbsorber::index'],['../namespacemake__nTuple__SBT.html#a1391b7407359c40dbacead1473f5a96b',1,'make_nTuple_SBT.index']]],
   ['indirect_28',['INDIRECT',['../BSD-3-Clause_8txt.html#afb4f3ca666ff271b836d8d26d034e0de',1,'BSD-3-Clause.txt']]],
   ['infile_29',['inFile',['../namespaceeventDisplay.html#a5a68f0a10abeb90c299b4aef44abdd5a',1,'eventDisplay']]],
   ['info_30',['INFO',['../namespacemake__time__window.html#ad702651157375d054d152e52e2d33ce9',1,'make_time_window']]],
@@ -44,9 +44,10 @@ var searchData=
   ['intree_41',['intree',['../classBaseDetector_1_1BaseDetector.html#ac54365eaaae58490fec19a48f04928b7',1,'BaseDetector::BaseDetector']]],
   ['invalid_42',['invalid',['../structMuGeoProcessor_1_1MuonWeights.html#a49ec44755675aaee928ec65d3c4f2219',1,'MuGeoProcessor::MuonWeights']]],
   ['iobar_43',['ioBar',['../classeventDisplay_1_1EventLoop.html#a5e78e479ac17fb3d25c0a9dbcfd72bbd',1,'eventDisplay::EventLoop']]],
-  ['ironlenght_44',['IronLenght',['../classShipTAUMagneticSpectrometer.html#a7aec3c768bb5b16c975c6fb20cf174d4',1,'ShipTAUMagneticSpectrometer']]],
-  ['is_5fbeauty_45',['is_beauty',['../namespacemakeDecay.html#a9bc97cfee28a9e30fa7a0851a6f0071a',1,'makeDecay']]],
-  ['iscopy_5f_46',['isCopy_',['../classShipBFieldMap.html#a5cf3d9cf22af3b789ec42a2f475bf241',1,'ShipBFieldMap']]],
-  ['isnew_47',['isNew',['../namespacerun__simScript.html#a51f8d075e114482748afb54eb1de165e',1,'run_simScript']]],
-  ['issymmetric_5f_48',['isSymmetric_',['../classShipBFieldMap.html#aeab0b9e6d133106e4ae70efec21b32c5',1,'ShipBFieldMap']]]
+  ['ipestimator_44',['ipEstimator',['../structSHiP_1_1ActsVertexFinder_1_1Impl.html#a4f88041369f4424472b814dc01543892',1,'SHiP::ActsVertexFinder::Impl']]],
+  ['ironlenght_45',['IronLenght',['../classShipTAUMagneticSpectrometer.html#a7aec3c768bb5b16c975c6fb20cf174d4',1,'ShipTAUMagneticSpectrometer']]],
+  ['is_5fbeauty_46',['is_beauty',['../namespacemakeDecay.html#a9bc97cfee28a9e30fa7a0851a6f0071a',1,'makeDecay']]],
+  ['iscopy_5f_47',['isCopy_',['../classShipBFieldMap.html#a5cf3d9cf22af3b789ec42a2f475bf241',1,'ShipBFieldMap']]],
+  ['isnew_48',['isNew',['../namespacerun__simScript.html#a51f8d075e114482748afb54eb1de165e',1,'run_simScript']]],
+  ['issymmetric_5f_49',['isSymmetric_',['../classShipBFieldMap.html#aeab0b9e6d133106e4ae70efec21b32c5',1,'ShipBFieldMap']]]
 ];

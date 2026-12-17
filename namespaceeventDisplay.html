@@ -247,17 +247,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01178">1178</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1178</span><span class="keyword">def </span>debugStraw(n) -&gt; None:</div>
-<div class="line"><span class="lineno"> 1179</span>    sGeo = ROOT.gGeoManager</div>
-<div class="line"><span class="lineno"> 1180</span>    vols = sGeo.GetListOfVolumes()</div>
-<div class="line"><span class="lineno"> 1181</span>    sTree = g.FindObjectAny(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1182</span>    sTree.GetEntry(n)</div>
-<div class="line"><span class="lineno"> 1183</span>    <span class="keywordflow">for</span> s <span class="keywordflow">in</span> sTree.strawtubesPoint:</div>
-<div class="line"><span class="lineno"> 1184</span>        print(vols[s.GetDetectorID() - 1].GetName())</div>
-<div class="line"><span class="lineno"> 1185</span> </div>
-<div class="line"><span class="lineno"> 1186</span> </div>
-<div class="line"><span class="lineno"> 1187</span><span class="comment"># ----Load the default libraries------</span></div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01175">1175</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1175</span><span class="keyword">def </span>debugStraw(n) -&gt; None:</div>
+<div class="line"><span class="lineno"> 1176</span>    sGeo = ROOT.gGeoManager</div>
+<div class="line"><span class="lineno"> 1177</span>    vols = sGeo.GetListOfVolumes()</div>
+<div class="line"><span class="lineno"> 1178</span>    sTree = g.FindObjectAny(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1179</span>    sTree.GetEntry(n)</div>
+<div class="line"><span class="lineno"> 1180</span>    <span class="keywordflow">for</span> s <span class="keywordflow">in</span> sTree.strawtubesPoint:</div>
+<div class="line"><span class="lineno"> 1181</span>        print(vols[s.GetDetectorID() - 1].GetName())</div>
+<div class="line"><span class="lineno"> 1182</span> </div>
+<div class="line"><span class="lineno"> 1183</span> </div>
+<div class="line"><span class="lineno"> 1184</span><span class="comment"># ----Load the default libraries------</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -276,19 +276,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00902">902</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  902</span><span class="keyword">def </span>DisplayNuDetector() -&gt; None:</div>
-<div class="line"><span class="lineno">  903</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;Wall&quot;</span>]:</div>
-<div class="line"><span class="lineno">  904</span>        xvol = sGeo.GetVolume(x)</div>
-<div class="line"><span class="lineno">  905</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> xvol:</div>
-<div class="line"><span class="lineno">  906</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  907</span>        xvol.SetVisDaughters(0)</div>
-<div class="line"><span class="lineno">  908</span>        xvol.SetVisibility(1)</div>
-<div class="line"><span class="lineno">  909</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  910</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  911</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  912</span> </div>
-<div class="line"><span class="lineno">  913</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00899">899</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  899</span><span class="keyword">def </span>DisplayNuDetector() -&gt; None:</div>
+<div class="line"><span class="lineno">  900</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;Wall&quot;</span>]:</div>
+<div class="line"><span class="lineno">  901</span>        xvol = sGeo.GetVolume(x)</div>
+<div class="line"><span class="lineno">  902</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> xvol:</div>
+<div class="line"><span class="lineno">  903</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  904</span>        xvol.SetVisDaughters(0)</div>
+<div class="line"><span class="lineno">  905</span>        xvol.SetVisibility(1)</div>
+<div class="line"><span class="lineno">  906</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  907</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  908</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  909</span> </div>
+<div class="line"><span class="lineno">  910</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -307,20 +307,20 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01330">1330</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1330</span><span class="keyword">def </span>DrawCharmTracks() -&gt; None:</div>
-<div class="line"><span class="lineno"> 1331</span>    i = -1</div>
-<div class="line"><span class="lineno"> 1332</span>    <span class="keywordflow">for</span> aTrack <span class="keywordflow">in</span> sTree.MCTrack:</div>
-<div class="line"><span class="lineno"> 1333</span>        i += 1</div>
-<div class="line"><span class="lineno"> 1334</span>        <span class="keywordflow">if</span> i &lt; 2:</div>
-<div class="line"><span class="lineno"> 1335</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno"> 1336</span>        <span class="keywordflow">if</span> aTrack.GetMotherId() == 1:</div>
-<div class="line"><span class="lineno"> 1337</span>            pdg_code = sTree.MCTrack[i].GetPdgCode()</div>
-<div class="line"><span class="lineno"> 1338</span>            <span class="keywordflow">if</span> is_known_particle(pdg_code) <span class="keywordflow">and</span> get_particle(pdg_code).Lifetime() &gt; 1.0e-12:</div>
-<div class="line"><span class="lineno"> 1339</span>                print(sTree.MCTrack[i])</div>
-<div class="line"><span class="lineno"> 1340</span>                SHiPDisplay.tracks.DrawMCTrack(i)</div>
-<div class="line"><span class="lineno"> 1341</span> </div>
-<div class="line"><span class="lineno"> 1342</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01327">1327</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1327</span><span class="keyword">def </span>DrawCharmTracks() -&gt; None:</div>
+<div class="line"><span class="lineno"> 1328</span>    i = -1</div>
+<div class="line"><span class="lineno"> 1329</span>    <span class="keywordflow">for</span> aTrack <span class="keywordflow">in</span> sTree.MCTrack:</div>
+<div class="line"><span class="lineno"> 1330</span>        i += 1</div>
+<div class="line"><span class="lineno"> 1331</span>        <span class="keywordflow">if</span> i &lt; 2:</div>
+<div class="line"><span class="lineno"> 1332</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno"> 1333</span>        <span class="keywordflow">if</span> aTrack.GetMotherId() == 1:</div>
+<div class="line"><span class="lineno"> 1334</span>            pdg_code = sTree.MCTrack[i].GetPdgCode()</div>
+<div class="line"><span class="lineno"> 1335</span>            <span class="keywordflow">if</span> is_known_particle(pdg_code) <span class="keywordflow">and</span> get_particle(pdg_code).Lifetime() &gt; 1.0e-12:</div>
+<div class="line"><span class="lineno"> 1336</span>                print(sTree.MCTrack[i])</div>
+<div class="line"><span class="lineno"> 1337</span>                SHiPDisplay.tracks.DrawMCTrack(i)</div>
+<div class="line"><span class="lineno"> 1338</span> </div>
+<div class="line"><span class="lineno"> 1339</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -339,44 +339,44 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01343">1343</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1343</span><span class="keyword">def </span>DrawSimpleMCTracks() -&gt; None:</div>
-<div class="line"><span class="lineno"> 1344</span>    comp = SHiPDisplay.tracks.comp</div>
-<div class="line"><span class="lineno"> 1345</span>    comp.OpenCompound()</div>
-<div class="line"><span class="lineno"> 1346</span>    n = -1</div>
-<div class="line"><span class="lineno"> 1347</span>    ntot = 0</div>
-<div class="line"><span class="lineno"> 1348</span>    fPos = ROOT.TVector3()</div>
-<div class="line"><span class="lineno"> 1349</span>    fMom = ROOT.TVector3()</div>
-<div class="line"><span class="lineno"> 1350</span>    delZ = 10 * u.m</div>
-<div class="line"><span class="lineno"> 1351</span>    <span class="keywordflow">for</span> fT <span class="keywordflow">in</span> sTree.MCTrack:</div>
-<div class="line"><span class="lineno"> 1352</span>        n += 1</div>
-<div class="line"><span class="lineno"> 1353</span>        DTrack = ROOT.TEveLine()</div>
-<div class="line"><span class="lineno"> 1354</span>        DTrack.SetPickable(ROOT.kTRUE)</div>
-<div class="line"><span class="lineno"> 1355</span>        DTrack.SetTitle(fT.__repr__())</div>
-<div class="line"><span class="lineno"> 1356</span>        fT.GetStartVertex(fPos)</div>
-<div class="line"><span class="lineno"> 1357</span>        fT.GetMomentum(fMom)</div>
-<div class="line"><span class="lineno"> 1358</span>        hitlist = {}</div>
-<div class="line"><span class="lineno"> 1359</span>        hitlist[fPos.Z()] = [fPos.X(), fPos.Y()]</div>
-<div class="line"><span class="lineno"> 1360</span>        z = fPos.Z() + delZ</div>
-<div class="line"><span class="lineno"> 1361</span>        slx, sly = fMom.X() / fMom.Z(), fMom.Y() / fMom.Z()</div>
-<div class="line"><span class="lineno"> 1362</span>        hitlist[z] = [fPos.X() + slx * delZ, fPos.Y() + sly * delZ]</div>
-<div class="line"><span class="lineno"> 1363</span>        <span class="keywordflow">for</span> z <span class="keywordflow">in</span> hitlist:</div>
-<div class="line"><span class="lineno"> 1364</span>            DTrack.SetNextPoint(hitlist[z][0], hitlist[z][1], z)</div>
-<div class="line"><span class="lineno"> 1365</span>        p = pdg.GetParticle(fT.GetPdgCode())</div>
-<div class="line"><span class="lineno"> 1366</span>        <span class="keywordflow">if</span> p:</div>
-<div class="line"><span class="lineno"> 1367</span>            pName = p.GetName()</div>
-<div class="line"><span class="lineno"> 1368</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno"> 1369</span>            pName = str(fT.GetPdgCode())</div>
-<div class="line"><span class="lineno"> 1370</span>        DTrack.SetName(<span class="stringliteral">&quot;MCTrack_&quot;</span> + str(n) + <span class="stringliteral">&quot;_&quot;</span> + pName)</div>
-<div class="line"><span class="lineno"> 1371</span>        c = ROOT.kYellow</div>
-<div class="line"><span class="lineno"> 1372</span>        DTrack.SetMainColor(c)</div>
-<div class="line"><span class="lineno"> 1373</span>        DTrack.SetLineWidth(3)</div>
-<div class="line"><span class="lineno"> 1374</span>        comp.AddElement(DTrack)</div>
-<div class="line"><span class="lineno"> 1375</span>        ntot += 1</div>
-<div class="line"><span class="lineno"> 1376</span>    comp.CloseCompound()</div>
-<div class="line"><span class="lineno"> 1377</span>    gEve.ElementChanged(SHiPDisplay.tracks.evscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno"> 1378</span> </div>
-<div class="line"><span class="lineno"> 1379</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01340">1340</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1340</span><span class="keyword">def </span>DrawSimpleMCTracks() -&gt; None:</div>
+<div class="line"><span class="lineno"> 1341</span>    comp = SHiPDisplay.tracks.comp</div>
+<div class="line"><span class="lineno"> 1342</span>    comp.OpenCompound()</div>
+<div class="line"><span class="lineno"> 1343</span>    n = -1</div>
+<div class="line"><span class="lineno"> 1344</span>    ntot = 0</div>
+<div class="line"><span class="lineno"> 1345</span>    fPos = ROOT.TVector3()</div>
+<div class="line"><span class="lineno"> 1346</span>    fMom = ROOT.TVector3()</div>
+<div class="line"><span class="lineno"> 1347</span>    delZ = 10 * u.m</div>
+<div class="line"><span class="lineno"> 1348</span>    <span class="keywordflow">for</span> fT <span class="keywordflow">in</span> sTree.MCTrack:</div>
+<div class="line"><span class="lineno"> 1349</span>        n += 1</div>
+<div class="line"><span class="lineno"> 1350</span>        DTrack = ROOT.TEveLine()</div>
+<div class="line"><span class="lineno"> 1351</span>        DTrack.SetPickable(ROOT.kTRUE)</div>
+<div class="line"><span class="lineno"> 1352</span>        DTrack.SetTitle(fT.__repr__())</div>
+<div class="line"><span class="lineno"> 1353</span>        fT.GetStartVertex(fPos)</div>
+<div class="line"><span class="lineno"> 1354</span>        fT.GetMomentum(fMom)</div>
+<div class="line"><span class="lineno"> 1355</span>        hitlist = {}</div>
+<div class="line"><span class="lineno"> 1356</span>        hitlist[fPos.Z()] = [fPos.X(), fPos.Y()]</div>
+<div class="line"><span class="lineno"> 1357</span>        z = fPos.Z() + delZ</div>
+<div class="line"><span class="lineno"> 1358</span>        slx, sly = fMom.X() / fMom.Z(), fMom.Y() / fMom.Z()</div>
+<div class="line"><span class="lineno"> 1359</span>        hitlist[z] = [fPos.X() + slx * delZ, fPos.Y() + sly * delZ]</div>
+<div class="line"><span class="lineno"> 1360</span>        <span class="keywordflow">for</span> z <span class="keywordflow">in</span> hitlist:</div>
+<div class="line"><span class="lineno"> 1361</span>            DTrack.SetNextPoint(hitlist[z][0], hitlist[z][1], z)</div>
+<div class="line"><span class="lineno"> 1362</span>        p = pdg.GetParticle(fT.GetPdgCode())</div>
+<div class="line"><span class="lineno"> 1363</span>        <span class="keywordflow">if</span> p:</div>
+<div class="line"><span class="lineno"> 1364</span>            pName = p.GetName()</div>
+<div class="line"><span class="lineno"> 1365</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno"> 1366</span>            pName = str(fT.GetPdgCode())</div>
+<div class="line"><span class="lineno"> 1367</span>        DTrack.SetName(<span class="stringliteral">&quot;MCTrack_&quot;</span> + str(n) + <span class="stringliteral">&quot;_&quot;</span> + pName)</div>
+<div class="line"><span class="lineno"> 1368</span>        c = ROOT.kYellow</div>
+<div class="line"><span class="lineno"> 1369</span>        DTrack.SetMainColor(c)</div>
+<div class="line"><span class="lineno"> 1370</span>        DTrack.SetLineWidth(3)</div>
+<div class="line"><span class="lineno"> 1371</span>        comp.AddElement(DTrack)</div>
+<div class="line"><span class="lineno"> 1372</span>        ntot += 1</div>
+<div class="line"><span class="lineno"> 1373</span>    comp.CloseCompound()</div>
+<div class="line"><span class="lineno"> 1374</span>    gEve.ElementChanged(SHiPDisplay.tracks.evscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno"> 1375</span> </div>
+<div class="line"><span class="lineno"> 1376</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -451,21 +451,21 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00937">937</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  937</span><span class="keyword">def </span>hidePlasticScintillator() -&gt; None:</div>
-<div class="line"><span class="lineno">  938</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  939</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  940</span>    v = sGeo.FindVolumeFast(<span class="stringliteral">&quot;vleft&quot;</span>)</div>
-<div class="line"><span class="lineno">  941</span>    v.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  942</span>    v.SetVisDaughters(0)</div>
-<div class="line"><span class="lineno">  943</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> sGeo.GetListOfVolumes():</div>
-<div class="line"><span class="lineno">  944</span>        <span class="keywordflow">if</span> v.GetName().find(<span class="stringliteral">&quot;wallVeto&quot;</span>) &gt; 0:</div>
-<div class="line"><span class="lineno">  945</span>            v.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  946</span>            v.SetVisDaughters(0)</div>
-<div class="line"><span class="lineno">  947</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  948</span> </div>
-<div class="line"><span class="lineno">  949</span> </div>
-<div class="line"><span class="lineno">  950</span><span class="comment"># switch off drawing of rock</span></div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00934">934</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  934</span><span class="keyword">def </span>hidePlasticScintillator() -&gt; None:</div>
+<div class="line"><span class="lineno">  935</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  936</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  937</span>    v = sGeo.FindVolumeFast(<span class="stringliteral">&quot;vleft&quot;</span>)</div>
+<div class="line"><span class="lineno">  938</span>    v.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  939</span>    v.SetVisDaughters(0)</div>
+<div class="line"><span class="lineno">  940</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> sGeo.GetListOfVolumes():</div>
+<div class="line"><span class="lineno">  941</span>        <span class="keywordflow">if</span> v.GetName().find(<span class="stringliteral">&quot;wallVeto&quot;</span>) &gt; 0:</div>
+<div class="line"><span class="lineno">  942</span>            v.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  943</span>            v.SetVisDaughters(0)</div>
+<div class="line"><span class="lineno">  944</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  945</span> </div>
+<div class="line"><span class="lineno">  946</span> </div>
+<div class="line"><span class="lineno">  947</span><span class="comment"># switch off drawing of rock</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -484,56 +484,56 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01129">1129</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1129</span><span class="keyword">def </span>mydebug() -&gt; None:</div>
-<div class="line"><span class="lineno"> 1130</span>    t = g.FindObjectAny(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1131</span>    nev = t.GetEntriesFast()</div>
-<div class="line"><span class="lineno"> 1132</span>    t.GetEntry(0)</div>
-<div class="line"><span class="lineno"> 1133</span>    <span class="comment"># Loop over Geo tracks</span></div>
-<div class="line"><span class="lineno"> 1134</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(min(5, nev)):</div>
-<div class="line"><span class="lineno"> 1135</span>        t.GetEntry(i)</div>
-<div class="line"><span class="lineno"> 1136</span>        <span class="keywordflow">for</span> gTr <span class="keywordflow">in</span> t.GeoTracks:</div>
-<div class="line"><span class="lineno"> 1137</span>            gTr.Print()</div>
-<div class="line"><span class="lineno"> 1138</span>            gTr.GetParticle()</div>
-<div class="line"><span class="lineno"> 1139</span>            lorv = ROOT.TLorentzVector()</div>
-<div class="line"><span class="lineno"> 1140</span>            print(</div>
-<div class="line"><span class="lineno"> 1141</span>                <span class="stringliteral">&quot;xyz E pxpypz&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1142</span>                gTr.GetPoint(0)[0],</div>
-<div class="line"><span class="lineno"> 1143</span>                gTr.GetPoint(0)[1],</div>
-<div class="line"><span class="lineno"> 1144</span>                gTr.GetPoint(0)[2],</div>
-<div class="line"><span class="lineno"> 1145</span>                lorv.E(),</div>
-<div class="line"><span class="lineno"> 1146</span>                lorv.Px(),</div>
-<div class="line"><span class="lineno"> 1147</span>                lorv.Py(),</div>
-<div class="line"><span class="lineno"> 1148</span>                lorv.Pz(),</div>
-<div class="line"><span class="lineno"> 1149</span>            )</div>
-<div class="line"><span class="lineno"> 1150</span>    <span class="comment"># Loop over MC tracks</span></div>
-<div class="line"><span class="lineno"> 1151</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(min(5, nev)):</div>
-<div class="line"><span class="lineno"> 1152</span>        t.GetEntry(i)</div>
-<div class="line"><span class="lineno"> 1153</span>        <span class="keywordflow">for</span> gMCTr <span class="keywordflow">in</span> t.MCTrack:</div>
-<div class="line"><span class="lineno"> 1154</span>            gMCTr.Print()</div>
-<div class="line"><span class="lineno"> 1155</span>            print(gMCTr.GetPdgCode(), gMCTr.GetMass(), gMCTr.GetP())</div>
-<div class="line"><span class="lineno"> 1156</span>    <span class="comment"># MC event header</span></div>
-<div class="line"><span class="lineno"> 1157</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(nev):</div>
-<div class="line"><span class="lineno"> 1158</span>        t.GetEntry(i)</div>
-<div class="line"><span class="lineno"> 1159</span>        print(</div>
-<div class="line"><span class="lineno"> 1160</span>            t.MCEventHeader.GetEventID(),</div>
-<div class="line"><span class="lineno"> 1161</span>            t.MCEventHeader.GetRunID(),</div>
-<div class="line"><span class="lineno"> 1162</span>            t.MCEventHeader.GetZ(),</div>
-<div class="line"><span class="lineno"> 1163</span>        )</div>
-<div class="line"><span class="lineno"> 1164</span>    <span class="comment"># Load geometry</span></div>
-<div class="line"><span class="lineno"> 1165</span>    sGeo = ROOT.gGeoManager</div>
-<div class="line"><span class="lineno"> 1166</span>    cave = sGeo.GetTopVolume()</div>
-<div class="line"><span class="lineno"> 1167</span>    cave.Draw(<span class="stringliteral">&quot;ogl&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1168</span>    <span class="comment"># eve</span></div>
-<div class="line"><span class="lineno"> 1169</span>    gEve = ROOT.gEve</div>
-<div class="line"><span class="lineno"> 1170</span>    <span class="comment">#</span></div>
-<div class="line"><span class="lineno"> 1171</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno"> 1172</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1173</span>    topnode = geoscene.FindChild(<span class="stringliteral">&quot;cave_1&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1174</span>    topnode.SetVisLevel(4)</div>
-<div class="line"><span class="lineno"> 1175</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno"> 1176</span> </div>
-<div class="line"><span class="lineno"> 1177</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01126">1126</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1126</span><span class="keyword">def </span>mydebug() -&gt; None:</div>
+<div class="line"><span class="lineno"> 1127</span>    t = g.FindObjectAny(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1128</span>    nev = t.GetEntriesFast()</div>
+<div class="line"><span class="lineno"> 1129</span>    t.GetEntry(0)</div>
+<div class="line"><span class="lineno"> 1130</span>    <span class="comment"># Loop over Geo tracks</span></div>
+<div class="line"><span class="lineno"> 1131</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(min(5, nev)):</div>
+<div class="line"><span class="lineno"> 1132</span>        t.GetEntry(i)</div>
+<div class="line"><span class="lineno"> 1133</span>        <span class="keywordflow">for</span> gTr <span class="keywordflow">in</span> t.GeoTracks:</div>
+<div class="line"><span class="lineno"> 1134</span>            gTr.Print()</div>
+<div class="line"><span class="lineno"> 1135</span>            gTr.GetParticle()</div>
+<div class="line"><span class="lineno"> 1136</span>            lorv = ROOT.TLorentzVector()</div>
+<div class="line"><span class="lineno"> 1137</span>            print(</div>
+<div class="line"><span class="lineno"> 1138</span>                <span class="stringliteral">&quot;xyz E pxpypz&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1139</span>                gTr.GetPoint(0)[0],</div>
+<div class="line"><span class="lineno"> 1140</span>                gTr.GetPoint(0)[1],</div>
+<div class="line"><span class="lineno"> 1141</span>                gTr.GetPoint(0)[2],</div>
+<div class="line"><span class="lineno"> 1142</span>                lorv.E(),</div>
+<div class="line"><span class="lineno"> 1143</span>                lorv.Px(),</div>
+<div class="line"><span class="lineno"> 1144</span>                lorv.Py(),</div>
+<div class="line"><span class="lineno"> 1145</span>                lorv.Pz(),</div>
+<div class="line"><span class="lineno"> 1146</span>            )</div>
+<div class="line"><span class="lineno"> 1147</span>    <span class="comment"># Loop over MC tracks</span></div>
+<div class="line"><span class="lineno"> 1148</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(min(5, nev)):</div>
+<div class="line"><span class="lineno"> 1149</span>        t.GetEntry(i)</div>
+<div class="line"><span class="lineno"> 1150</span>        <span class="keywordflow">for</span> gMCTr <span class="keywordflow">in</span> t.MCTrack:</div>
+<div class="line"><span class="lineno"> 1151</span>            gMCTr.Print()</div>
+<div class="line"><span class="lineno"> 1152</span>            print(gMCTr.GetPdgCode(), gMCTr.GetMass(), gMCTr.GetP())</div>
+<div class="line"><span class="lineno"> 1153</span>    <span class="comment"># MC event header</span></div>
+<div class="line"><span class="lineno"> 1154</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(nev):</div>
+<div class="line"><span class="lineno"> 1155</span>        t.GetEntry(i)</div>
+<div class="line"><span class="lineno"> 1156</span>        print(</div>
+<div class="line"><span class="lineno"> 1157</span>            t.MCEventHeader.GetEventID(),</div>
+<div class="line"><span class="lineno"> 1158</span>            t.MCEventHeader.GetRunID(),</div>
+<div class="line"><span class="lineno"> 1159</span>            t.MCEventHeader.GetZ(),</div>
+<div class="line"><span class="lineno"> 1160</span>        )</div>
+<div class="line"><span class="lineno"> 1161</span>    <span class="comment"># Load geometry</span></div>
+<div class="line"><span class="lineno"> 1162</span>    sGeo = ROOT.gGeoManager</div>
+<div class="line"><span class="lineno"> 1163</span>    cave = sGeo.GetTopVolume()</div>
+<div class="line"><span class="lineno"> 1164</span>    cave.Draw(<span class="stringliteral">&quot;ogl&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1165</span>    <span class="comment"># eve</span></div>
+<div class="line"><span class="lineno"> 1166</span>    gEve = ROOT.gEve</div>
+<div class="line"><span class="lineno"> 1167</span>    <span class="comment">#</span></div>
+<div class="line"><span class="lineno"> 1168</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno"> 1169</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1170</span>    topnode = geoscene.FindChild(<span class="stringliteral">&quot;cave_1&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1171</span>    topnode.SetVisLevel(4)</div>
+<div class="line"><span class="lineno"> 1172</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno"> 1173</span> </div>
+<div class="line"><span class="lineno"> 1174</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -596,18 +596,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01380">1380</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1391</span>) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno"> 1392</span>    tt = ROOT.TEveText(txt)</div>
-<div class="line"><span class="lineno"> 1393</span>    tt.SetFontSize(size)</div>
-<div class="line"><span class="lineno"> 1394</span>    tt.RefMainTrans().SetPos(x, y, z)</div>
-<div class="line"><span class="lineno"> 1395</span>    tt.PtrMainTrans().RotateLF(1, 3, angle)</div>
-<div class="line"><span class="lineno"> 1396</span>    tt.SetMainColor(color)</div>
-<div class="line"><span class="lineno"> 1397</span>    tt.SetFontMode(mode)</div>
-<div class="line"><span class="lineno"> 1398</span>    tt.SetLighting(light)</div>
-<div class="line"><span class="lineno"> 1399</span>    r.AddElement(tt)</div>
-<div class="line"><span class="lineno"> 1400</span> </div>
-<div class="line"><span class="lineno"> 1401</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01377">1377</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1388</span>) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno"> 1389</span>    tt = ROOT.TEveText(txt)</div>
+<div class="line"><span class="lineno"> 1390</span>    tt.SetFontSize(size)</div>
+<div class="line"><span class="lineno"> 1391</span>    tt.RefMainTrans().SetPos(x, y, z)</div>
+<div class="line"><span class="lineno"> 1392</span>    tt.PtrMainTrans().RotateLF(1, 3, angle)</div>
+<div class="line"><span class="lineno"> 1393</span>    tt.SetMainColor(color)</div>
+<div class="line"><span class="lineno"> 1394</span>    tt.SetFontMode(mode)</div>
+<div class="line"><span class="lineno"> 1395</span>    tt.SetLighting(light)</div>
+<div class="line"><span class="lineno"> 1396</span>    r.AddElement(tt)</div>
+<div class="line"><span class="lineno"> 1397</span> </div>
+<div class="line"><span class="lineno"> 1398</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -710,7 +710,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00198">198</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  198</span><span class="keyword">def </span>printParticles() -&gt; None:</div>
-<div class="line"><span class="lineno">  199</span>    print(<span class="stringliteral">&quot;  #    P    Pt[GeV/c]   DOCA[mm]    Rsq    Vz[m]    d1    d2&quot;</span>)</div>
+<div class="line"><span class="lineno">  199</span>    print(<span class="stringliteral">&quot;  #    P    Pt[GeV/c]   DOCA[mm]    Rsq    Vz[m]    daughters&quot;</span>)</div>
 <div class="line"><span class="lineno">  200</span>    n = -1</div>
 <div class="line"><span class="lineno">  201</span>    <span class="keywordflow">for</span> aP <span class="keywordflow">in</span> sTree.Particles:</div>
 <div class="line"><span class="lineno">  202</span>        n += 1</div>
@@ -719,7 +719,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  205</span>            doca = aP.T()</div>
 <div class="line"><span class="lineno">  206</span>        Rsq = (aP.Vx() / (2.45 * u.m)) ** 2 + (aP.Vy() / ((10.0 / 2.0 - 0.05) * u.m)) ** 2</div>
 <div class="line"><span class="lineno">  207</span>        print(</div>
-<div class="line"><span class="lineno">  208</span>            <span class="stringliteral">&quot;%3i %6.3F  %6.3F  %9.3F    %6.3F   %6.3F %4i  %4i &quot;</span></div>
+<div class="line"><span class="lineno">  208</span>            <span class="stringliteral">&quot;%3i %6.3F  %6.3F  %9.3F    %6.3F   %6.3F  %s&quot;</span></div>
 <div class="line"><span class="lineno">  209</span>            % (</div>
 <div class="line"><span class="lineno">  210</span>                n,</div>
 <div class="line"><span class="lineno">  211</span>                aP.P() / u.GeV,</div>
@@ -727,12 +727,11 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  213</span>                doca / u.mm,</div>
 <div class="line"><span class="lineno">  214</span>                Rsq,</div>
 <div class="line"><span class="lineno">  215</span>                aP.Vz() / u.m,</div>
-<div class="line"><span class="lineno">  216</span>                aP.GetDaughter(0),</div>
-<div class="line"><span class="lineno">  217</span>                aP.GetDaughter(1),</div>
-<div class="line"><span class="lineno">  218</span>            )</div>
-<div class="line"><span class="lineno">  219</span>        )</div>
+<div class="line"><span class="lineno">  216</span>                <span class="stringliteral">&quot; &quot;</span>.join(<span class="stringliteral">&quot;%4i&quot;</span> % d <span class="keywordflow">for</span> d <span class="keywordflow">in</span> aP.GetDaughters()),</div>
+<div class="line"><span class="lineno">  217</span>            )</div>
+<div class="line"><span class="lineno">  218</span>        )</div>
+<div class="line"><span class="lineno">  219</span> </div>
 <div class="line"><span class="lineno">  220</span> </div>
-<div class="line"><span class="lineno">  221</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -751,26 +750,26 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00821">821</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  821</span><span class="keyword">def </span>projection() -&gt; None:</div>
-<div class="line"><span class="lineno">  822</span>    <span class="comment"># if 1&gt;0:</span></div>
-<div class="line"><span class="lineno">  823</span>    <span class="comment"># camera</span></div>
-<div class="line"><span class="lineno">  824</span>    s = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Projected Event&quot;</span>)</div>
-<div class="line"><span class="lineno">  825</span>    ROOT.gEve.GetDefaultViewer().AddScene(s)</div>
-<div class="line"><span class="lineno">  826</span>    v = ROOT.gEve.GetDefaultGLViewer()</div>
-<div class="line"><span class="lineno">  827</span>    v.SetCurrentCamera(ROOT.TGLViewer.kCameraOrthoXOY)</div>
-<div class="line"><span class="lineno">  828</span>    cam = v.CurrentCamera()</div>
-<div class="line"><span class="lineno">  829</span>    cam.SetZoomMinMax(0.2, 20)</div>
-<div class="line"><span class="lineno">  830</span>    <span class="comment"># projections</span></div>
-<div class="line"><span class="lineno">  831</span>    mng = ROOT.TEveProjectionManager(ROOT.TEveProjection.kPT_RPhi)</div>
-<div class="line"><span class="lineno">  832</span>    s.AddElement(mng)</div>
-<div class="line"><span class="lineno">  833</span>    axes = ROOT.TEveProjectionAxes(mng)</div>
-<div class="line"><span class="lineno">  834</span>    axes.SetTitle(<span class="stringliteral">&quot;TEveProjections demo&quot;</span>)</div>
-<div class="line"><span class="lineno">  835</span>    s.AddElement(axes)</div>
-<div class="line"><span class="lineno">  836</span>    ROOT.gEve.AddToListTree(axes, ROOT.kTRUE)</div>
-<div class="line"><span class="lineno">  837</span>    ROOT.gEve.AddToListTree(mng, ROOT.kTRUE)</div>
-<div class="line"><span class="lineno">  838</span> </div>
-<div class="line"><span class="lineno">  839</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00818">818</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  818</span><span class="keyword">def </span>projection() -&gt; None:</div>
+<div class="line"><span class="lineno">  819</span>    <span class="comment"># if 1&gt;0:</span></div>
+<div class="line"><span class="lineno">  820</span>    <span class="comment"># camera</span></div>
+<div class="line"><span class="lineno">  821</span>    s = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Projected Event&quot;</span>)</div>
+<div class="line"><span class="lineno">  822</span>    ROOT.gEve.GetDefaultViewer().AddScene(s)</div>
+<div class="line"><span class="lineno">  823</span>    v = ROOT.gEve.GetDefaultGLViewer()</div>
+<div class="line"><span class="lineno">  824</span>    v.SetCurrentCamera(ROOT.TGLViewer.kCameraOrthoXOY)</div>
+<div class="line"><span class="lineno">  825</span>    cam = v.CurrentCamera()</div>
+<div class="line"><span class="lineno">  826</span>    cam.SetZoomMinMax(0.2, 20)</div>
+<div class="line"><span class="lineno">  827</span>    <span class="comment"># projections</span></div>
+<div class="line"><span class="lineno">  828</span>    mng = ROOT.TEveProjectionManager(ROOT.TEveProjection.kPT_RPhi)</div>
+<div class="line"><span class="lineno">  829</span>    s.AddElement(mng)</div>
+<div class="line"><span class="lineno">  830</span>    axes = ROOT.TEveProjectionAxes(mng)</div>
+<div class="line"><span class="lineno">  831</span>    axes.SetTitle(<span class="stringliteral">&quot;TEveProjections demo&quot;</span>)</div>
+<div class="line"><span class="lineno">  832</span>    s.AddElement(axes)</div>
+<div class="line"><span class="lineno">  833</span>    ROOT.gEve.AddToListTree(axes, ROOT.kTRUE)</div>
+<div class="line"><span class="lineno">  834</span>    ROOT.gEve.AddToListTree(mng, ROOT.kTRUE)</div>
+<div class="line"><span class="lineno">  835</span> </div>
+<div class="line"><span class="lineno">  836</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -789,32 +788,32 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00840">840</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  840</span><span class="keyword">def </span>projection_prescale() -&gt; None:</div>
-<div class="line"><span class="lineno">  841</span>    <span class="comment"># if 1&gt;0:</span></div>
-<div class="line"><span class="lineno">  842</span>    v = gEve.GetViewers()</div>
-<div class="line"><span class="lineno">  843</span>    vw = v.FindChild(<span class="stringliteral">&quot;Viewer 1&quot;</span>)</div>
-<div class="line"><span class="lineno">  844</span>    <span class="keywordflow">if</span> vw:</div>
-<div class="line"><span class="lineno">  845</span>        vw.SetName(<span class="stringliteral">&quot;3d&quot;</span>)</div>
-<div class="line"><span class="lineno">  846</span>    sev = ROOT.gEve.SpawnNewViewer(<span class="stringliteral">&quot;Scaled 2D&quot;</span>)</div>
-<div class="line"><span class="lineno">  847</span>    smng = ROOT.TEveProjectionManager(ROOT.TEveProjection.kPP_Plane)</div>
-<div class="line"><span class="lineno">  848</span>    sp = smng.GetProjection()</div>
-<div class="line"><span class="lineno">  849</span>    sp.SetUsePreScale(ROOT.kTRUE)</div>
-<div class="line"><span class="lineno">  850</span>    sp.AddPreScaleEntry(2, 100000000.0, 0.1)</div>
-<div class="line"><span class="lineno">  851</span>    ss = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Scaled Geom&quot;</span>)</div>
-<div class="line"><span class="lineno">  852</span>    sev.AddScene(ss)</div>
-<div class="line"><span class="lineno">  853</span>    ss.AddElement(smng)</div>
-<div class="line"><span class="lineno">  854</span>    N = sGeo.GetTopNode()</div>
-<div class="line"><span class="lineno">  855</span>    TNod = ROOT.TEveGeoTopNode(sGeo, N, 1, 3, 10)</div>
-<div class="line"><span class="lineno">  856</span>    ss.AddElement(TNod)</div>
-<div class="line"><span class="lineno">  857</span>    eventscene = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Scaled event&quot;</span>)</div>
-<div class="line"><span class="lineno">  858</span>    eventscene.AddElement(ROOT.FairEventManager.Instance())</div>
-<div class="line"><span class="lineno">  859</span>    sev.AddScene(eventscene)</div>
-<div class="line"><span class="lineno">  860</span>    eventscene.AddElement(smng)</div>
-<div class="line"><span class="lineno">  861</span>    ROOT.gEve.GetBrowser().GetTabRight().SetTab(1)</div>
-<div class="line"><span class="lineno">  862</span>    ROOT.gEve.FullRedraw3D(ROOT.kTRUE)</div>
-<div class="line"><span class="lineno">  863</span> </div>
-<div class="line"><span class="lineno">  864</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00837">837</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  837</span><span class="keyword">def </span>projection_prescale() -&gt; None:</div>
+<div class="line"><span class="lineno">  838</span>    <span class="comment"># if 1&gt;0:</span></div>
+<div class="line"><span class="lineno">  839</span>    v = gEve.GetViewers()</div>
+<div class="line"><span class="lineno">  840</span>    vw = v.FindChild(<span class="stringliteral">&quot;Viewer 1&quot;</span>)</div>
+<div class="line"><span class="lineno">  841</span>    <span class="keywordflow">if</span> vw:</div>
+<div class="line"><span class="lineno">  842</span>        vw.SetName(<span class="stringliteral">&quot;3d&quot;</span>)</div>
+<div class="line"><span class="lineno">  843</span>    sev = ROOT.gEve.SpawnNewViewer(<span class="stringliteral">&quot;Scaled 2D&quot;</span>)</div>
+<div class="line"><span class="lineno">  844</span>    smng = ROOT.TEveProjectionManager(ROOT.TEveProjection.kPP_Plane)</div>
+<div class="line"><span class="lineno">  845</span>    sp = smng.GetProjection()</div>
+<div class="line"><span class="lineno">  846</span>    sp.SetUsePreScale(ROOT.kTRUE)</div>
+<div class="line"><span class="lineno">  847</span>    sp.AddPreScaleEntry(2, 100000000.0, 0.1)</div>
+<div class="line"><span class="lineno">  848</span>    ss = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Scaled Geom&quot;</span>)</div>
+<div class="line"><span class="lineno">  849</span>    sev.AddScene(ss)</div>
+<div class="line"><span class="lineno">  850</span>    ss.AddElement(smng)</div>
+<div class="line"><span class="lineno">  851</span>    N = sGeo.GetTopNode()</div>
+<div class="line"><span class="lineno">  852</span>    TNod = ROOT.TEveGeoTopNode(sGeo, N, 1, 3, 10)</div>
+<div class="line"><span class="lineno">  853</span>    ss.AddElement(TNod)</div>
+<div class="line"><span class="lineno">  854</span>    eventscene = ROOT.gEve.SpawnNewScene(<span class="stringliteral">&quot;Scaled event&quot;</span>)</div>
+<div class="line"><span class="lineno">  855</span>    eventscene.AddElement(ROOT.FairEventManager.Instance())</div>
+<div class="line"><span class="lineno">  856</span>    sev.AddScene(eventscene)</div>
+<div class="line"><span class="lineno">  857</span>    eventscene.AddElement(smng)</div>
+<div class="line"><span class="lineno">  858</span>    ROOT.gEve.GetBrowser().GetTabRight().SetTab(1)</div>
+<div class="line"><span class="lineno">  859</span>    ROOT.gEve.FullRedraw3D(ROOT.kTRUE)</div>
+<div class="line"><span class="lineno">  860</span> </div>
+<div class="line"><span class="lineno">  861</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -833,150 +832,150 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01402">1402</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1402</span><span class="keyword">def </span>PRVersion() -&gt; None:</div>
-<div class="line"><span class="lineno"> 1403</span>    readCameraSetting()</div>
-<div class="line"><span class="lineno"> 1404</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [</div>
-<div class="line"><span class="lineno"> 1405</span>        <span class="stringliteral">&quot;moreShieldingSide&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1406</span>        <span class="stringliteral">&quot;moreShieldingTopBot&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1407</span>        <span class="stringliteral">&quot;CoatWall&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1408</span>        <span class="stringliteral">&quot;CoatVol&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1409</span>        <span class="stringliteral">&quot;AbsorberVol&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1410</span>    ]:</div>
-<div class="line"><span class="lineno"> 1411</span>        vol = ROOT.gGeoManager.FindVolumeFast(x)</div>
-<div class="line"><span class="lineno"> 1412</span>        vol.SetVisibility(0)</div>
-<div class="line"><span class="lineno"> 1413</span>    ROOT.gGeoManager.GetMaterial(<span class="stringliteral">&quot;Concrete&quot;</span>).SetTransparency(0)</div>
-<div class="line"><span class="lineno"> 1414</span>    r = rulers.ruler</div>
-<div class="line"><span class="lineno"> 1415</span>    ticks = 5</div>
-<div class="line"><span class="lineno"> 1416</span>    r.DestroyElements()</div>
-<div class="line"><span class="lineno"> 1417</span>    r.OpenCompound()</div>
-<div class="line"><span class="lineno"> 1418</span>    xpos, ypos = -500.0, -1500.0</div>
-<div class="line"><span class="lineno"> 1419</span>    zstart = ShipGeo.target.z0</div>
-<div class="line"><span class="lineno"> 1420</span>    zlength = z_end_of_detector(ShipGeo) - zstart + 10 * u.m</div>
-<div class="line"><span class="lineno"> 1421</span>    z = zstart</div>
-<div class="line"><span class="lineno"> 1422</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(int(zlength / 100 / ticks)):</div>
-<div class="line"><span class="lineno"> 1423</span>        m = ROOT.TEveLine()</div>
-<div class="line"><span class="lineno"> 1424</span>        m.SetNextPoint(xpos, ypos, z)</div>
-<div class="line"><span class="lineno"> 1425</span>        m.SetNextPoint(xpos - 1 * u.m, ypos, z)</div>
-<div class="line"><span class="lineno"> 1426</span>        m.SetMainColor(ROOT.kRed)</div>
-<div class="line"><span class="lineno"> 1427</span>        m.SetLineWidth(5)</div>
-<div class="line"><span class="lineno"> 1428</span>        r.AddElement(m)</div>
-<div class="line"><span class="lineno"> 1429</span>        t1 = ROOT.TEveText(str(i * ticks) + <span class="stringliteral">&quot;m&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1430</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
-<div class="line"><span class="lineno"> 1431</span>        t1.SetFontSize(5)</div>
-<div class="line"><span class="lineno"> 1432</span>        t1.RefMainTrans().SetPos(xpos - 0.1 * u.m, ypos + 0.2 * u.m, z)</div>
-<div class="line"><span class="lineno"> 1433</span>        r.AddElement(t1)</div>
-<div class="line"><span class="lineno"> 1434</span>        z += ticks * u.m</div>
-<div class="line"><span class="lineno"> 1435</span>    xpos, ypos = 0.0, 0.0</div>
-<div class="line"><span class="lineno"> 1436</span>    z = z_end_of_detector(ShipGeo) + 6 * u.m</div>
-<div class="line"><span class="lineno"> 1437</span>    ylength = 7 * u.m</div>
-<div class="line"><span class="lineno"> 1438</span>    ypos = -ylength</div>
-<div class="line"><span class="lineno"> 1439</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(-int(ylength / 100), int(ylength / 100), 1):</div>
-<div class="line"><span class="lineno"> 1440</span>        m = ROOT.TEveLine()</div>
-<div class="line"><span class="lineno"> 1441</span>        m.SetNextPoint(xpos, ypos, z)</div>
-<div class="line"><span class="lineno"> 1442</span>        m.SetNextPoint(xpos + 0.05 * u.m, ypos, z)</div>
-<div class="line"><span class="lineno"> 1443</span>        m.SetMainColor(ROOT.kRed)</div>
-<div class="line"><span class="lineno"> 1444</span>        m.SetLineWidth(3)</div>
-<div class="line"><span class="lineno"> 1445</span>        r.AddElement(m)</div>
-<div class="line"><span class="lineno"> 1446</span>        t1 = ROOT.TEveText(str(i) + <span class="stringliteral">&quot;m&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1447</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
-<div class="line"><span class="lineno"> 1448</span>        t1.SetFontSize(5)</div>
-<div class="line"><span class="lineno"> 1449</span>        t1.RefMainTrans().SetPos(xpos - 0.5 * u.m, ypos, z)</div>
-<div class="line"><span class="lineno"> 1450</span>        r.AddElement(t1)</div>
-<div class="line"><span class="lineno"> 1451</span>        ypos += 1 * u.m</div>
-<div class="line"><span class="lineno"> 1452</span>    ty = ROOT.TEveText(<span class="stringliteral">&quot;y-axis&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1453</span>    ty.SetFontSize(10)</div>
-<div class="line"><span class="lineno"> 1454</span>    ty.RefMainTrans().SetPos(0.0, ypos + 1 * u.m, z)</div>
-<div class="line"><span class="lineno"> 1455</span>    ty.SetMainColor(ROOT.kRed - 2)</div>
-<div class="line"><span class="lineno"> 1456</span>    r.AddElement(ty)</div>
-<div class="line"><span class="lineno"> 1457</span>    xpos, ypos = 0.0, 0.0</div>
-<div class="line"><span class="lineno"> 1458</span>    z = z_end_of_detector(ShipGeo) + 10 * u.m</div>
-<div class="line"><span class="lineno"> 1459</span>    xlength = 3 * u.m</div>
-<div class="line"><span class="lineno"> 1460</span>    xpos = -xlength</div>
-<div class="line"><span class="lineno"> 1461</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(-int(xlength / 100), int(xlength / 100), 1):</div>
-<div class="line"><span class="lineno"> 1462</span>        m = ROOT.TEveLine()</div>
-<div class="line"><span class="lineno"> 1463</span>        m.SetNextPoint(xpos, ypos, z)</div>
-<div class="line"><span class="lineno"> 1464</span>        m.SetNextPoint(xpos, ypos - 0.05 * u.m, z)</div>
-<div class="line"><span class="lineno"> 1465</span>        m.SetMainColor(ROOT.kRed)</div>
-<div class="line"><span class="lineno"> 1466</span>        m.SetLineWidth(3)</div>
-<div class="line"><span class="lineno"> 1467</span>        r.AddElement(m)</div>
-<div class="line"><span class="lineno"> 1468</span>        t1 = ROOT.TEveText(str(i) + <span class="stringliteral">&quot;m&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1469</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
-<div class="line"><span class="lineno"> 1470</span>        t1.SetFontSize(5)</div>
-<div class="line"><span class="lineno"> 1471</span>        t1.RefMainTrans().SetPos(xpos, ypos - 0.1 * u.m, z)</div>
-<div class="line"><span class="lineno"> 1472</span>        r.AddElement(t1)</div>
-<div class="line"><span class="lineno"> 1473</span>        xpos += 1 * u.m</div>
-<div class="line"><span class="lineno"> 1474</span>    tx = ROOT.TEveText(<span class="stringliteral">&quot;x-axis&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1475</span>    tx.SetFontSize(10)</div>
-<div class="line"><span class="lineno"> 1476</span>    tx.RefMainTrans().SetPos(xpos + 1 * u.m, 0.0, z)</div>
-<div class="line"><span class="lineno"> 1477</span>    tx.SetMainColor(ROOT.kRed - 2)</div>
-<div class="line"><span class="lineno"> 1478</span>    r.AddElement(tx)</div>
-<div class="line"><span class="lineno"> 1479</span>    rotAngle = ROOT.TMath.Pi() + ROOT.TMath.PiOver2() * 5.0 / 2.0</div>
-<div class="line"><span class="lineno"> 1480</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1481</span>        r,</div>
-<div class="line"><span class="lineno"> 1482</span>        0.0,</div>
-<div class="line"><span class="lineno"> 1483</span>        900.0,</div>
-<div class="line"><span class="lineno"> 1484</span>        ShipGeo.TrackStation1.z - 20 * u.m,</div>
-<div class="line"><span class="lineno"> 1485</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1486</span>        <span class="stringliteral">&quot;SHiP&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1487</span>        200,</div>
-<div class="line"><span class="lineno"> 1488</span>        ROOT.kOrange - 2,</div>
-<div class="line"><span class="lineno"> 1489</span>    )</div>
-<div class="line"><span class="lineno"> 1490</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1491</span>        r,</div>
-<div class="line"><span class="lineno"> 1492</span>        0.0,</div>
-<div class="line"><span class="lineno"> 1493</span>        750.0,</div>
-<div class="line"><span class="lineno"> 1494</span>        ShipGeo.TrackStation1.z - 40 * u.m,</div>
-<div class="line"><span class="lineno"> 1495</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1496</span>        <span class="stringliteral">&quot;Vacuum decay vessel&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1497</span>        200,</div>
-<div class="line"><span class="lineno"> 1498</span>        ROOT.kGray + 1,</div>
-<div class="line"><span class="lineno"> 1499</span>    )</div>
-<div class="line"><span class="lineno"> 1500</span>    positionText(r, 0.0, 100.0, ShipGeo.target.z - 6 * u.m, rotAngle, <span class="stringliteral">&quot;Target&quot;</span>, 200, ROOT.kBlue)</div>
-<div class="line"><span class="lineno"> 1501</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1502</span>        r,</div>
-<div class="line"><span class="lineno"> 1503</span>        0.0,</div>
-<div class="line"><span class="lineno"> 1504</span>        600.0,</div>
-<div class="line"><span class="lineno"> 1505</span>        ShipGeo.muShield.z - 10 * u.m,</div>
-<div class="line"><span class="lineno"> 1506</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1507</span>        <span class="stringliteral">&quot;Active muon shield&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1508</span>        200,</div>
-<div class="line"><span class="lineno"> 1509</span>        ROOT.kGreen - 2,</div>
-<div class="line"><span class="lineno"> 1510</span>    )</div>
-<div class="line"><span class="lineno"> 1511</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1512</span>        r,</div>
-<div class="line"><span class="lineno"> 1513</span>        0.0,</div>
-<div class="line"><span class="lineno"> 1514</span>        600.0,</div>
-<div class="line"><span class="lineno"> 1515</span>        ShipGeo.tauMudet.zMudetC - 10 * u.m,</div>
-<div class="line"><span class="lineno"> 1516</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1517</span>        <span class="stringliteral">&quot;Tau neutrino detector&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1518</span>        200,</div>
-<div class="line"><span class="lineno"> 1519</span>        ROOT.kRed - 2,</div>
-<div class="line"><span class="lineno"> 1520</span>    )</div>
-<div class="line"><span class="lineno"> 1521</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1522</span>        r,</div>
-<div class="line"><span class="lineno"> 1523</span>        0.0,</div>
-<div class="line"><span class="lineno"> 1524</span>        900.0,</div>
-<div class="line"><span class="lineno"> 1525</span>        ShipGeo.Bfield.z - 5 * u.m,</div>
-<div class="line"><span class="lineno"> 1526</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1527</span>        <span class="stringliteral">&quot;Dipole Magnet&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1528</span>        200,</div>
-<div class="line"><span class="lineno"> 1529</span>        ROOT.kBlue + 2,</div>
-<div class="line"><span class="lineno"> 1530</span>    )</div>
-<div class="line"><span class="lineno"> 1531</span>    positionText(</div>
-<div class="line"><span class="lineno"> 1532</span>        r,</div>
-<div class="line"><span class="lineno"> 1533</span>        -1500.0,</div>
-<div class="line"><span class="lineno"> 1534</span>        -800.0,</div>
-<div class="line"><span class="lineno"> 1535</span>        ShipGeo.TrackStation3.z - 2 * u.m,</div>
-<div class="line"><span class="lineno"> 1536</span>        rotAngle,</div>
-<div class="line"><span class="lineno"> 1537</span>        <span class="stringliteral">&quot;Strawtracker&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1538</span>        200,</div>
-<div class="line"><span class="lineno"> 1539</span>        ROOT.kRed + 2,</div>
-<div class="line"><span class="lineno"> 1540</span>    )</div>
-<div class="line"><span class="lineno"> 1541</span>    r.CloseCompound()</div>
-<div class="line"><span class="lineno"> 1542</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno"> 1543</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1544</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01399">1399</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1399</span><span class="keyword">def </span>PRVersion() -&gt; None:</div>
+<div class="line"><span class="lineno"> 1400</span>    readCameraSetting()</div>
+<div class="line"><span class="lineno"> 1401</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [</div>
+<div class="line"><span class="lineno"> 1402</span>        <span class="stringliteral">&quot;moreShieldingSide&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1403</span>        <span class="stringliteral">&quot;moreShieldingTopBot&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1404</span>        <span class="stringliteral">&quot;CoatWall&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1405</span>        <span class="stringliteral">&quot;CoatVol&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1406</span>        <span class="stringliteral">&quot;AbsorberVol&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1407</span>    ]:</div>
+<div class="line"><span class="lineno"> 1408</span>        vol = ROOT.gGeoManager.FindVolumeFast(x)</div>
+<div class="line"><span class="lineno"> 1409</span>        vol.SetVisibility(0)</div>
+<div class="line"><span class="lineno"> 1410</span>    ROOT.gGeoManager.GetMaterial(<span class="stringliteral">&quot;Concrete&quot;</span>).SetTransparency(0)</div>
+<div class="line"><span class="lineno"> 1411</span>    r = rulers.ruler</div>
+<div class="line"><span class="lineno"> 1412</span>    ticks = 5</div>
+<div class="line"><span class="lineno"> 1413</span>    r.DestroyElements()</div>
+<div class="line"><span class="lineno"> 1414</span>    r.OpenCompound()</div>
+<div class="line"><span class="lineno"> 1415</span>    xpos, ypos = -500.0, -1500.0</div>
+<div class="line"><span class="lineno"> 1416</span>    zstart = ShipGeo.target.z0</div>
+<div class="line"><span class="lineno"> 1417</span>    zlength = z_end_of_detector(ShipGeo) - zstart + 10 * u.m</div>
+<div class="line"><span class="lineno"> 1418</span>    z = zstart</div>
+<div class="line"><span class="lineno"> 1419</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(int(zlength / 100 / ticks)):</div>
+<div class="line"><span class="lineno"> 1420</span>        m = ROOT.TEveLine()</div>
+<div class="line"><span class="lineno"> 1421</span>        m.SetNextPoint(xpos, ypos, z)</div>
+<div class="line"><span class="lineno"> 1422</span>        m.SetNextPoint(xpos - 1 * u.m, ypos, z)</div>
+<div class="line"><span class="lineno"> 1423</span>        m.SetMainColor(ROOT.kRed)</div>
+<div class="line"><span class="lineno"> 1424</span>        m.SetLineWidth(5)</div>
+<div class="line"><span class="lineno"> 1425</span>        r.AddElement(m)</div>
+<div class="line"><span class="lineno"> 1426</span>        t1 = ROOT.TEveText(str(i * ticks) + <span class="stringliteral">&quot;m&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1427</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
+<div class="line"><span class="lineno"> 1428</span>        t1.SetFontSize(5)</div>
+<div class="line"><span class="lineno"> 1429</span>        t1.RefMainTrans().SetPos(xpos - 0.1 * u.m, ypos + 0.2 * u.m, z)</div>
+<div class="line"><span class="lineno"> 1430</span>        r.AddElement(t1)</div>
+<div class="line"><span class="lineno"> 1431</span>        z += ticks * u.m</div>
+<div class="line"><span class="lineno"> 1432</span>    xpos, ypos = 0.0, 0.0</div>
+<div class="line"><span class="lineno"> 1433</span>    z = z_end_of_detector(ShipGeo) + 6 * u.m</div>
+<div class="line"><span class="lineno"> 1434</span>    ylength = 7 * u.m</div>
+<div class="line"><span class="lineno"> 1435</span>    ypos = -ylength</div>
+<div class="line"><span class="lineno"> 1436</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(-int(ylength / 100), int(ylength / 100), 1):</div>
+<div class="line"><span class="lineno"> 1437</span>        m = ROOT.TEveLine()</div>
+<div class="line"><span class="lineno"> 1438</span>        m.SetNextPoint(xpos, ypos, z)</div>
+<div class="line"><span class="lineno"> 1439</span>        m.SetNextPoint(xpos + 0.05 * u.m, ypos, z)</div>
+<div class="line"><span class="lineno"> 1440</span>        m.SetMainColor(ROOT.kRed)</div>
+<div class="line"><span class="lineno"> 1441</span>        m.SetLineWidth(3)</div>
+<div class="line"><span class="lineno"> 1442</span>        r.AddElement(m)</div>
+<div class="line"><span class="lineno"> 1443</span>        t1 = ROOT.TEveText(str(i) + <span class="stringliteral">&quot;m&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1444</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
+<div class="line"><span class="lineno"> 1445</span>        t1.SetFontSize(5)</div>
+<div class="line"><span class="lineno"> 1446</span>        t1.RefMainTrans().SetPos(xpos - 0.5 * u.m, ypos, z)</div>
+<div class="line"><span class="lineno"> 1447</span>        r.AddElement(t1)</div>
+<div class="line"><span class="lineno"> 1448</span>        ypos += 1 * u.m</div>
+<div class="line"><span class="lineno"> 1449</span>    ty = ROOT.TEveText(<span class="stringliteral">&quot;y-axis&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1450</span>    ty.SetFontSize(10)</div>
+<div class="line"><span class="lineno"> 1451</span>    ty.RefMainTrans().SetPos(0.0, ypos + 1 * u.m, z)</div>
+<div class="line"><span class="lineno"> 1452</span>    ty.SetMainColor(ROOT.kRed - 2)</div>
+<div class="line"><span class="lineno"> 1453</span>    r.AddElement(ty)</div>
+<div class="line"><span class="lineno"> 1454</span>    xpos, ypos = 0.0, 0.0</div>
+<div class="line"><span class="lineno"> 1455</span>    z = z_end_of_detector(ShipGeo) + 10 * u.m</div>
+<div class="line"><span class="lineno"> 1456</span>    xlength = 3 * u.m</div>
+<div class="line"><span class="lineno"> 1457</span>    xpos = -xlength</div>
+<div class="line"><span class="lineno"> 1458</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(-int(xlength / 100), int(xlength / 100), 1):</div>
+<div class="line"><span class="lineno"> 1459</span>        m = ROOT.TEveLine()</div>
+<div class="line"><span class="lineno"> 1460</span>        m.SetNextPoint(xpos, ypos, z)</div>
+<div class="line"><span class="lineno"> 1461</span>        m.SetNextPoint(xpos, ypos - 0.05 * u.m, z)</div>
+<div class="line"><span class="lineno"> 1462</span>        m.SetMainColor(ROOT.kRed)</div>
+<div class="line"><span class="lineno"> 1463</span>        m.SetLineWidth(3)</div>
+<div class="line"><span class="lineno"> 1464</span>        r.AddElement(m)</div>
+<div class="line"><span class="lineno"> 1465</span>        t1 = ROOT.TEveText(str(i) + <span class="stringliteral">&quot;m&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1466</span>        t1.SetMainColor(ROOT.kGray + 3)</div>
+<div class="line"><span class="lineno"> 1467</span>        t1.SetFontSize(5)</div>
+<div class="line"><span class="lineno"> 1468</span>        t1.RefMainTrans().SetPos(xpos, ypos - 0.1 * u.m, z)</div>
+<div class="line"><span class="lineno"> 1469</span>        r.AddElement(t1)</div>
+<div class="line"><span class="lineno"> 1470</span>        xpos += 1 * u.m</div>
+<div class="line"><span class="lineno"> 1471</span>    tx = ROOT.TEveText(<span class="stringliteral">&quot;x-axis&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1472</span>    tx.SetFontSize(10)</div>
+<div class="line"><span class="lineno"> 1473</span>    tx.RefMainTrans().SetPos(xpos + 1 * u.m, 0.0, z)</div>
+<div class="line"><span class="lineno"> 1474</span>    tx.SetMainColor(ROOT.kRed - 2)</div>
+<div class="line"><span class="lineno"> 1475</span>    r.AddElement(tx)</div>
+<div class="line"><span class="lineno"> 1476</span>    rotAngle = ROOT.TMath.Pi() + ROOT.TMath.PiOver2() * 5.0 / 2.0</div>
+<div class="line"><span class="lineno"> 1477</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1478</span>        r,</div>
+<div class="line"><span class="lineno"> 1479</span>        0.0,</div>
+<div class="line"><span class="lineno"> 1480</span>        900.0,</div>
+<div class="line"><span class="lineno"> 1481</span>        ShipGeo.TrackStation1.z - 20 * u.m,</div>
+<div class="line"><span class="lineno"> 1482</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1483</span>        <span class="stringliteral">&quot;SHiP&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1484</span>        200,</div>
+<div class="line"><span class="lineno"> 1485</span>        ROOT.kOrange - 2,</div>
+<div class="line"><span class="lineno"> 1486</span>    )</div>
+<div class="line"><span class="lineno"> 1487</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1488</span>        r,</div>
+<div class="line"><span class="lineno"> 1489</span>        0.0,</div>
+<div class="line"><span class="lineno"> 1490</span>        750.0,</div>
+<div class="line"><span class="lineno"> 1491</span>        ShipGeo.TrackStation1.z - 40 * u.m,</div>
+<div class="line"><span class="lineno"> 1492</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1493</span>        <span class="stringliteral">&quot;Vacuum decay vessel&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1494</span>        200,</div>
+<div class="line"><span class="lineno"> 1495</span>        ROOT.kGray + 1,</div>
+<div class="line"><span class="lineno"> 1496</span>    )</div>
+<div class="line"><span class="lineno"> 1497</span>    positionText(r, 0.0, 100.0, ShipGeo.target.z - 6 * u.m, rotAngle, <span class="stringliteral">&quot;Target&quot;</span>, 200, ROOT.kBlue)</div>
+<div class="line"><span class="lineno"> 1498</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1499</span>        r,</div>
+<div class="line"><span class="lineno"> 1500</span>        0.0,</div>
+<div class="line"><span class="lineno"> 1501</span>        600.0,</div>
+<div class="line"><span class="lineno"> 1502</span>        ShipGeo.muShield.z - 10 * u.m,</div>
+<div class="line"><span class="lineno"> 1503</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1504</span>        <span class="stringliteral">&quot;Active muon shield&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1505</span>        200,</div>
+<div class="line"><span class="lineno"> 1506</span>        ROOT.kGreen - 2,</div>
+<div class="line"><span class="lineno"> 1507</span>    )</div>
+<div class="line"><span class="lineno"> 1508</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1509</span>        r,</div>
+<div class="line"><span class="lineno"> 1510</span>        0.0,</div>
+<div class="line"><span class="lineno"> 1511</span>        600.0,</div>
+<div class="line"><span class="lineno"> 1512</span>        ShipGeo.tauMudet.zMudetC - 10 * u.m,</div>
+<div class="line"><span class="lineno"> 1513</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1514</span>        <span class="stringliteral">&quot;Tau neutrino detector&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1515</span>        200,</div>
+<div class="line"><span class="lineno"> 1516</span>        ROOT.kRed - 2,</div>
+<div class="line"><span class="lineno"> 1517</span>    )</div>
+<div class="line"><span class="lineno"> 1518</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1519</span>        r,</div>
+<div class="line"><span class="lineno"> 1520</span>        0.0,</div>
+<div class="line"><span class="lineno"> 1521</span>        900.0,</div>
+<div class="line"><span class="lineno"> 1522</span>        ShipGeo.Bfield.z - 5 * u.m,</div>
+<div class="line"><span class="lineno"> 1523</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1524</span>        <span class="stringliteral">&quot;Dipole Magnet&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1525</span>        200,</div>
+<div class="line"><span class="lineno"> 1526</span>        ROOT.kBlue + 2,</div>
+<div class="line"><span class="lineno"> 1527</span>    )</div>
+<div class="line"><span class="lineno"> 1528</span>    positionText(</div>
+<div class="line"><span class="lineno"> 1529</span>        r,</div>
+<div class="line"><span class="lineno"> 1530</span>        -1500.0,</div>
+<div class="line"><span class="lineno"> 1531</span>        -800.0,</div>
+<div class="line"><span class="lineno"> 1532</span>        ShipGeo.TrackStation3.z - 2 * u.m,</div>
+<div class="line"><span class="lineno"> 1533</span>        rotAngle,</div>
+<div class="line"><span class="lineno"> 1534</span>        <span class="stringliteral">&quot;Strawtracker&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1535</span>        200,</div>
+<div class="line"><span class="lineno"> 1536</span>        ROOT.kRed + 2,</div>
+<div class="line"><span class="lineno"> 1537</span>    )</div>
+<div class="line"><span class="lineno"> 1538</span>    r.CloseCompound()</div>
+<div class="line"><span class="lineno"> 1539</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno"> 1540</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1541</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -995,16 +994,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00872">872</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  872</span><span class="keyword">def </span>readCameraSetting(fname: str = <span class="stringliteral">&quot;camSetting.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  873</span>    f = ROOT.TFile.Open(fname)</div>
-<div class="line"><span class="lineno">  874</span>    cam = ROOT.gEve.GetDefaultGLViewer().CurrentCamera()</div>
-<div class="line"><span class="lineno">  875</span>    f.GetKey(cam.ClassName()).Read(cam)</div>
-<div class="line"><span class="lineno">  876</span>    cam.IncTimeStamp()</div>
-<div class="line"><span class="lineno">  877</span>    gEve.GetDefaultGLViewer().RequestDraw()</div>
-<div class="line"><span class="lineno">  878</span>    f.Close()</div>
-<div class="line"><span class="lineno">  879</span> </div>
-<div class="line"><span class="lineno">  880</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00869">869</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  869</span><span class="keyword">def </span>readCameraSetting(fname: str = <span class="stringliteral">&quot;camSetting.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  870</span>    f = ROOT.TFile.Open(fname)</div>
+<div class="line"><span class="lineno">  871</span>    cam = ROOT.gEve.GetDefaultGLViewer().CurrentCamera()</div>
+<div class="line"><span class="lineno">  872</span>    f.GetKey(cam.ClassName()).Read(cam)</div>
+<div class="line"><span class="lineno">  873</span>    cam.IncTimeStamp()</div>
+<div class="line"><span class="lineno">  874</span>    gEve.GetDefaultGLViewer().RequestDraw()</div>
+<div class="line"><span class="lineno">  875</span>    f.Close()</div>
+<div class="line"><span class="lineno">  876</span> </div>
+<div class="line"><span class="lineno">  877</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1023,17 +1022,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01009">1009</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1009</span><span class="keyword">def </span>rename(name: str = <span class="stringliteral">&quot;ship.TGeant4.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno"> 1010</span>    f = ROOT.TFile(name, <span class="stringliteral">&quot;UPDATE&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1011</span>    t = f.Get(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1012</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> t.GetListOfBranches():</div>
-<div class="line"><span class="lineno"> 1013</span>        nm = x.GetName().replace(<span class="stringliteral">&quot;_1&quot;</span>, <span class="stringliteral">&quot;&quot;</span>)</div>
-<div class="line"><span class="lineno"> 1014</span>        x.SetName(nm)</div>
-<div class="line"><span class="lineno"> 1015</span>    t.Write()</div>
-<div class="line"><span class="lineno"> 1016</span>    f.Close()</div>
-<div class="line"><span class="lineno"> 1017</span> </div>
-<div class="line"><span class="lineno"> 1018</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01006">1006</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1006</span><span class="keyword">def </span>rename(name: str = <span class="stringliteral">&quot;ship.TGeant4.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno"> 1007</span>    f = ROOT.TFile(name, <span class="stringliteral">&quot;UPDATE&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1008</span>    t = f.Get(<span class="stringliteral">&quot;cbmsim&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1009</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> t.GetListOfBranches():</div>
+<div class="line"><span class="lineno"> 1010</span>        nm = x.GetName().replace(<span class="stringliteral">&quot;_1&quot;</span>, <span class="stringliteral">&quot;&quot;</span>)</div>
+<div class="line"><span class="lineno"> 1011</span>        x.SetName(nm)</div>
+<div class="line"><span class="lineno"> 1012</span>    t.Write()</div>
+<div class="line"><span class="lineno"> 1013</span>    f.Close()</div>
+<div class="line"><span class="lineno"> 1014</span> </div>
+<div class="line"><span class="lineno"> 1015</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1056,13 +1055,13 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01003">1003</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1003</span><span class="keyword">def </span>search(lvdict, tag) -&gt; None:</div>
-<div class="line"><span class="lineno"> 1004</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> lvdict:</div>
-<div class="line"><span class="lineno"> 1005</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> x.find(tag) &lt; 0:</div>
-<div class="line"><span class="lineno"> 1006</span>            print(x)</div>
-<div class="line"><span class="lineno"> 1007</span> </div>
-<div class="line"><span class="lineno"> 1008</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01000">1000</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1000</span><span class="keyword">def </span>search(lvdict, tag) -&gt; None:</div>
+<div class="line"><span class="lineno"> 1001</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> lvdict:</div>
+<div class="line"><span class="lineno"> 1002</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> x.find(tag) &lt; 0:</div>
+<div class="line"><span class="lineno"> 1003</span>            print(x)</div>
+<div class="line"><span class="lineno"> 1004</span> </div>
+<div class="line"><span class="lineno"> 1005</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1081,16 +1080,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00994">994</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  994</span><span class="keyword">def </span>select(pattern):</div>
-<div class="line"><span class="lineno">  995</span>    exc = []</div>
-<div class="line"><span class="lineno">  996</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> sGeo.GetListOfVolumes():</div>
-<div class="line"><span class="lineno">  997</span>        vname = v.GetName()</div>
-<div class="line"><span class="lineno">  998</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(pattern) &lt; 0:</div>
-<div class="line"><span class="lineno">  999</span>            exc.append(vname)</div>
-<div class="line"><span class="lineno"> 1000</span>    <span class="keywordflow">return</span> exc</div>
-<div class="line"><span class="lineno"> 1001</span> </div>
-<div class="line"><span class="lineno"> 1002</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00991">991</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  991</span><span class="keyword">def </span>select(pattern):</div>
+<div class="line"><span class="lineno">  992</span>    exc = []</div>
+<div class="line"><span class="lineno">  993</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> sGeo.GetListOfVolumes():</div>
+<div class="line"><span class="lineno">  994</span>        vname = v.GetName()</div>
+<div class="line"><span class="lineno">  995</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(pattern) &lt; 0:</div>
+<div class="line"><span class="lineno">  996</span>            exc.append(vname)</div>
+<div class="line"><span class="lineno">  997</span>    <span class="keywordflow">return</span> exc</div>
+<div class="line"><span class="lineno">  998</span> </div>
+<div class="line"><span class="lineno">  999</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1109,28 +1108,28 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00881">881</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  881</span><span class="keyword">def </span>speedUp() -&gt; None:</div>
-<div class="line"><span class="lineno">  882</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;wire&quot;</span>, <span class="stringliteral">&quot;gas&quot;</span>, <span class="stringliteral">&quot;rockD&quot;</span>, <span class="stringliteral">&quot;rockS&quot;</span>, <span class="stringliteral">&quot;rockSFe&quot;</span>]:</div>
-<div class="line"><span class="lineno">  883</span>        xvol = sGeo.GetVolume(x)</div>
-<div class="line"><span class="lineno">  884</span>        <span class="keywordflow">if</span> xvol:</div>
-<div class="line"><span class="lineno">  885</span>            xvol.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  886</span>    <span class="keywordflow">for</span> k <span class="keywordflow">in</span> range(1, 7):</div>
-<div class="line"><span class="lineno">  887</span>        va = sGeo.GetVolume(<span class="stringliteral">&quot;T&quot;</span> + str(k))</div>
-<div class="line"><span class="lineno">  888</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> va:</div>
-<div class="line"><span class="lineno">  889</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  890</span>        <span class="keywordflow">for</span> x <span class="keywordflow">in</span> va.GetNodes():</div>
-<div class="line"><span class="lineno">  891</span>            nm = x.GetName()</div>
-<div class="line"><span class="lineno">  892</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;Inner&quot;</span>) &lt; 0 <span class="keywordflow">and</span> k &lt; 3:</div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00878">878</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  878</span><span class="keyword">def </span>speedUp() -&gt; None:</div>
+<div class="line"><span class="lineno">  879</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;wire&quot;</span>, <span class="stringliteral">&quot;gas&quot;</span>, <span class="stringliteral">&quot;rockD&quot;</span>, <span class="stringliteral">&quot;rockS&quot;</span>, <span class="stringliteral">&quot;rockSFe&quot;</span>]:</div>
+<div class="line"><span class="lineno">  880</span>        xvol = sGeo.GetVolume(x)</div>
+<div class="line"><span class="lineno">  881</span>        <span class="keywordflow">if</span> xvol:</div>
+<div class="line"><span class="lineno">  882</span>            xvol.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  883</span>    <span class="keywordflow">for</span> k <span class="keywordflow">in</span> range(1, 7):</div>
+<div class="line"><span class="lineno">  884</span>        va = sGeo.GetVolume(<span class="stringliteral">&quot;T&quot;</span> + str(k))</div>
+<div class="line"><span class="lineno">  885</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> va:</div>
+<div class="line"><span class="lineno">  886</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  887</span>        <span class="keywordflow">for</span> x <span class="keywordflow">in</span> va.GetNodes():</div>
+<div class="line"><span class="lineno">  888</span>            nm = x.GetName()</div>
+<div class="line"><span class="lineno">  889</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;Inner&quot;</span>) &lt; 0 <span class="keywordflow">and</span> k &lt; 3:</div>
+<div class="line"><span class="lineno">  890</span>                x.SetVisDaughters(<span class="keyword">False</span>)</div>
+<div class="line"><span class="lineno">  891</span>                x.SetVisibility(<span class="keyword">False</span>)</div>
+<div class="line"><span class="lineno">  892</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;LiSc&quot;</span>) &lt; 0:</div>
 <div class="line"><span class="lineno">  893</span>                x.SetVisDaughters(<span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  894</span>                x.SetVisibility(<span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  895</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;LiSc&quot;</span>) &lt; 0:</div>
-<div class="line"><span class="lineno">  896</span>                x.SetVisDaughters(<span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  897</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;RibPhi&quot;</span>) &lt; 0:</div>
-<div class="line"><span class="lineno">  898</span>                x.SetVisDaughters(<span class="keyword">False</span>)</div>
-<div class="line"><span class="lineno">  899</span> </div>
-<div class="line"><span class="lineno">  900</span> </div>
-<div class="line"><span class="lineno">  901</span><span class="comment"># set display properties for tau nu target</span></div>
+<div class="line"><span class="lineno">  894</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> nm.find(<span class="stringliteral">&quot;RibPhi&quot;</span>) &lt; 0:</div>
+<div class="line"><span class="lineno">  895</span>                x.SetVisDaughters(<span class="keyword">False</span>)</div>
+<div class="line"><span class="lineno">  896</span> </div>
+<div class="line"><span class="lineno">  897</span> </div>
+<div class="line"><span class="lineno">  898</span><span class="comment"># set display properties for tau nu target</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1149,14 +1148,14 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00865">865</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  865</span><span class="keyword">def </span>storeCameraSetting(fname: str = <span class="stringliteral">&quot;camSetting.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  866</span>    f = ROOT.TFile.Open(fname, <span class="stringliteral">&quot;RECREATE&quot;</span>)</div>
-<div class="line"><span class="lineno">  867</span>    cam = ROOT.gEve.GetDefaultGLViewer().CurrentCamera()</div>
-<div class="line"><span class="lineno">  868</span>    cam.Write()</div>
-<div class="line"><span class="lineno">  869</span>    f.Close()</div>
-<div class="line"><span class="lineno">  870</span> </div>
-<div class="line"><span class="lineno">  871</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00862">862</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  862</span><span class="keyword">def </span>storeCameraSetting(fname: str = <span class="stringliteral">&quot;camSetting.root&quot;</span>) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  863</span>    f = ROOT.TFile.Open(fname, <span class="stringliteral">&quot;RECREATE&quot;</span>)</div>
+<div class="line"><span class="lineno">  864</span>    cam = ROOT.gEve.GetDefaultGLViewer().CurrentCamera()</div>
+<div class="line"><span class="lineno">  865</span>    cam.Write()</div>
+<div class="line"><span class="lineno">  866</span>    f.Close()</div>
+<div class="line"><span class="lineno">  867</span> </div>
+<div class="line"><span class="lineno">  868</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1175,18 +1174,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00914">914</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  914</span><span class="keyword">def </span>switchOff(tag) -&gt; None:</div>
-<div class="line"><span class="lineno">  915</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  916</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  917</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
-<div class="line"><span class="lineno">  918</span>        vname = v.GetName()</div>
-<div class="line"><span class="lineno">  919</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(tag) &lt; 0:</div>
-<div class="line"><span class="lineno">  920</span>            v.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  921</span>            v.SetVisDaughters(0)</div>
-<div class="line"><span class="lineno">  922</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  923</span> </div>
-<div class="line"><span class="lineno">  924</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00911">911</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  911</span><span class="keyword">def </span>switchOff(tag) -&gt; None:</div>
+<div class="line"><span class="lineno">  912</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  913</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  914</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
+<div class="line"><span class="lineno">  915</span>        vname = v.GetName()</div>
+<div class="line"><span class="lineno">  916</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(tag) &lt; 0:</div>
+<div class="line"><span class="lineno">  917</span>            v.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  918</span>            v.SetVisDaughters(0)</div>
+<div class="line"><span class="lineno">  919</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  920</span> </div>
+<div class="line"><span class="lineno">  921</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1205,24 +1204,24 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00960">960</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  960</span><span class="keyword">def </span>switchOffAll(exc) -&gt; None:</div>
-<div class="line"><span class="lineno">  961</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  962</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  963</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
-<div class="line"><span class="lineno">  964</span>        vname = v.GetName()</div>
-<div class="line"><span class="lineno">  965</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(<span class="stringliteral">&quot;cave&quot;</span>) &lt; 0:</div>
-<div class="line"><span class="lineno">  966</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  967</span>        todo = <span class="keyword">True</span></div>
-<div class="line"><span class="lineno">  968</span>        <span class="keywordflow">for</span> tag <span class="keywordflow">in</span> exc:</div>
-<div class="line"><span class="lineno">  969</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> tag.find(vname) &lt; 0:</div>
-<div class="line"><span class="lineno">  970</span>                todo = <span class="keyword">False</span></div>
-<div class="line"><span class="lineno">  971</span>        <span class="keywordflow">if</span> todo:</div>
-<div class="line"><span class="lineno">  972</span>            v.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  973</span>            v.SetVisDaughters(0)</div>
-<div class="line"><span class="lineno">  974</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  975</span> </div>
-<div class="line"><span class="lineno">  976</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00957">957</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  957</span><span class="keyword">def </span>switchOffAll(exc) -&gt; None:</div>
+<div class="line"><span class="lineno">  958</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  959</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  960</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
+<div class="line"><span class="lineno">  961</span>        vname = v.GetName()</div>
+<div class="line"><span class="lineno">  962</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(<span class="stringliteral">&quot;cave&quot;</span>) &lt; 0:</div>
+<div class="line"><span class="lineno">  963</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  964</span>        todo = <span class="keyword">True</span></div>
+<div class="line"><span class="lineno">  965</span>        <span class="keywordflow">for</span> tag <span class="keywordflow">in</span> exc:</div>
+<div class="line"><span class="lineno">  966</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> tag.find(vname) &lt; 0:</div>
+<div class="line"><span class="lineno">  967</span>                todo = <span class="keyword">False</span></div>
+<div class="line"><span class="lineno">  968</span>        <span class="keywordflow">if</span> todo:</div>
+<div class="line"><span class="lineno">  969</span>            v.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  970</span>            v.SetVisDaughters(0)</div>
+<div class="line"><span class="lineno">  971</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  972</span> </div>
+<div class="line"><span class="lineno">  973</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1241,16 +1240,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00951">951</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  951</span><span class="keyword">def </span>switchOffRock() -&gt; None:</div>
-<div class="line"><span class="lineno">  952</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  953</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  954</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;rockD&quot;</span>, <span class="stringliteral">&quot;rockS&quot;</span>]:</div>
-<div class="line"><span class="lineno">  955</span>        v = sGeo.FindVolumeFast(x)</div>
-<div class="line"><span class="lineno">  956</span>        v.SetVisibility(0)</div>
-<div class="line"><span class="lineno">  957</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  958</span> </div>
-<div class="line"><span class="lineno">  959</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00948">948</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  948</span><span class="keyword">def </span>switchOffRock() -&gt; None:</div>
+<div class="line"><span class="lineno">  949</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  950</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  951</span>    <span class="keywordflow">for</span> x <span class="keywordflow">in</span> [<span class="stringliteral">&quot;rockD&quot;</span>, <span class="stringliteral">&quot;rockS&quot;</span>]:</div>
+<div class="line"><span class="lineno">  952</span>        v = sGeo.FindVolumeFast(x)</div>
+<div class="line"><span class="lineno">  953</span>        v.SetVisibility(0)</div>
+<div class="line"><span class="lineno">  954</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  955</span> </div>
+<div class="line"><span class="lineno">  956</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1269,19 +1268,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00925">925</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  925</span><span class="keyword">def </span>switchOn(tag) -&gt; None:</div>
-<div class="line"><span class="lineno">  926</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  927</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  928</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
-<div class="line"><span class="lineno">  929</span>        vname = v.GetName()</div>
-<div class="line"><span class="lineno">  930</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(tag) &lt; 0:</div>
-<div class="line"><span class="lineno">  931</span>            print(<span class="stringliteral">&quot;switch on &quot;</span>, vname)</div>
-<div class="line"><span class="lineno">  932</span>            v.SetVisibility(1)</div>
-<div class="line"><span class="lineno">  933</span>            v.SetVisDaughters(1)</div>
-<div class="line"><span class="lineno">  934</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  935</span> </div>
-<div class="line"><span class="lineno">  936</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00922">922</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  922</span><span class="keyword">def </span>switchOn(tag) -&gt; None:</div>
+<div class="line"><span class="lineno">  923</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  924</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  925</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
+<div class="line"><span class="lineno">  926</span>        vname = v.GetName()</div>
+<div class="line"><span class="lineno">  927</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(tag) &lt; 0:</div>
+<div class="line"><span class="lineno">  928</span>            print(<span class="stringliteral">&quot;switch on &quot;</span>, vname)</div>
+<div class="line"><span class="lineno">  929</span>            v.SetVisibility(1)</div>
+<div class="line"><span class="lineno">  930</span>            v.SetVisDaughters(1)</div>
+<div class="line"><span class="lineno">  931</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  932</span> </div>
+<div class="line"><span class="lineno">  933</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1300,24 +1299,24 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00977">977</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  977</span><span class="keyword">def </span>switchOnAll(exc) -&gt; None:</div>
-<div class="line"><span class="lineno">  978</span>    sc = gEve.GetScenes()</div>
-<div class="line"><span class="lineno">  979</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
-<div class="line"><span class="lineno">  980</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
-<div class="line"><span class="lineno">  981</span>        vname = v.GetName()</div>
-<div class="line"><span class="lineno">  982</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(<span class="stringliteral">&quot;cave&quot;</span>) &lt; 0:</div>
-<div class="line"><span class="lineno">  983</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><span class="lineno">  984</span>        todo = <span class="keyword">True</span></div>
-<div class="line"><span class="lineno">  985</span>        <span class="keywordflow">for</span> tag <span class="keywordflow">in</span> exc:</div>
-<div class="line"><span class="lineno">  986</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> tag.find(vname) &lt; 0:</div>
-<div class="line"><span class="lineno">  987</span>                todo = <span class="keyword">False</span></div>
-<div class="line"><span class="lineno">  988</span>        <span class="keywordflow">if</span> todo:</div>
-<div class="line"><span class="lineno">  989</span>            v.SetVisibility(1)</div>
-<div class="line"><span class="lineno">  990</span>            v.SetVisDaughters(1)</div>
-<div class="line"><span class="lineno">  991</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
-<div class="line"><span class="lineno">  992</span> </div>
-<div class="line"><span class="lineno">  993</span> </div>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l00974">974</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  974</span><span class="keyword">def </span>switchOnAll(exc) -&gt; None:</div>
+<div class="line"><span class="lineno">  975</span>    sc = gEve.GetScenes()</div>
+<div class="line"><span class="lineno">  976</span>    geoscene = sc.FindChild(<span class="stringliteral">&quot;Geometry scene&quot;</span>)</div>
+<div class="line"><span class="lineno">  977</span>    <span class="keywordflow">for</span> v <span class="keywordflow">in</span> top.GetNodes():</div>
+<div class="line"><span class="lineno">  978</span>        vname = v.GetName()</div>
+<div class="line"><span class="lineno">  979</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> vname.find(<span class="stringliteral">&quot;cave&quot;</span>) &lt; 0:</div>
+<div class="line"><span class="lineno">  980</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><span class="lineno">  981</span>        todo = <span class="keyword">True</span></div>
+<div class="line"><span class="lineno">  982</span>        <span class="keywordflow">for</span> tag <span class="keywordflow">in</span> exc:</div>
+<div class="line"><span class="lineno">  983</span>            <span class="keywordflow">if</span> <span class="keywordflow">not</span> tag.find(vname) &lt; 0:</div>
+<div class="line"><span class="lineno">  984</span>                todo = <span class="keyword">False</span></div>
+<div class="line"><span class="lineno">  985</span>        <span class="keywordflow">if</span> todo:</div>
+<div class="line"><span class="lineno">  986</span>            v.SetVisibility(1)</div>
+<div class="line"><span class="lineno">  987</span>            v.SetVisDaughters(1)</div>
+<div class="line"><span class="lineno">  988</span>    gEve.ElementChanged(geoscene, <span class="keyword">True</span>, <span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  989</span> </div>
+<div class="line"><span class="lineno">  990</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1385,7 +1384,7 @@ made before the SplitCal removal.
 <div class="line"><span class="lineno">    8</span>    <span class="stringliteral">&quot;SiliconTargetPoint&quot;</span>: (<span class="stringliteral">&quot;SiliconTargetPoint&quot;</span>, ROOT.kCyan, ROOT.kFullSquare),</div>
 <div class="line"><span class="lineno">    9</span>}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01238">1238</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01235">1235</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1409,7 +1408,7 @@ made before the SplitCal removal.
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01234">1234</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01231">1231</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1433,7 +1432,7 @@ made before the SplitCal removal.
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01235">1235</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01232">1232</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1468,7 +1467,7 @@ made before the SplitCal removal.
 <div class="line"><span class="lineno">    2</span>            <span class="stringliteral">&quot;bellfield&quot;</span>, ShipGeo.Bfield.max, ShipGeo.Bfield.z, 2, ShipGeo.Bfield.y / 2.0 * u.m</div>
 <div class="line"><span class="lineno">    3</span>        )</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01286">1286</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01283">1283</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1484,7 +1483,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01283">1283</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01280">1280</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1500,7 +1499,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01299">1299</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01296">1296</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1532,7 +1531,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01289">1289</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01286">1286</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1580,7 +1579,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01282">1282</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01279">1279</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1596,7 +1595,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01294">1294</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01291">1291</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1628,7 +1627,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01265">1265</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01262">1262</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1692,7 +1691,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01292">1292</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01289">1289</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1708,7 +1707,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01275">1275</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01272">1272</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1724,7 +1723,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01226">1226</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01223">1223</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1756,7 +1755,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01199">1199</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01196">1196</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1788,7 +1787,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01269">1269</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01266">1266</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1820,7 +1819,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01237">1237</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01234">1234</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1852,7 +1851,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01205">1205</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01202">1202</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1868,7 +1867,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01212">1212</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01209">1209</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1948,7 +1947,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01211">1211</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01208">1208</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1964,7 +1963,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01306">1306</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01303">1303</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1980,7 +1979,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01271">1271</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01268">1268</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -1996,7 +1995,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01307">1307</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01304">1304</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2012,7 +2011,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01231">1231</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01228">1228</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2044,7 +2043,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01206">1206</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01203">1203</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2060,7 +2059,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01249">1249</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01246">1246</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2076,7 +2075,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01266">1266</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01263">1263</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2092,7 +2091,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01205">1205</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01202">1202</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2108,7 +2107,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01272">1272</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01269">1269</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2124,7 +2123,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01225">1225</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01222">1222</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>
@@ -2188,7 +2187,7 @@ made before the SplitCal removal.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01223">1223</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eventDisplay_8py_source.html#l01220">1220</a> of file <a class="el" href="eventDisplay_8py_source.html">eventDisplay.py</a>.</p>
 
 </div>
 </div>

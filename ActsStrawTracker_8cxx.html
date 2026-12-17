@@ -132,13 +132,15 @@ $(function(){initNavTree('ActsStrawTracker_8cxx.html','',''); });
 <code>#include &quot;<a class="el" href="ActsFrame_8hpp_source.html">ActsFrame.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ActsShipField_8hpp_source.html">ActsShipField.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ActsStrawGeometry_8hpp_source.html">ActsStrawGeometry.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ActsVertexing_8hpp_source.html">ActsVertexing.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>&quot;</code><br />
 <code>#include &quot;TGeoManager.h&quot;</code><br />
 <code>#include &quot;TVirtualMagField.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for ActsStrawTracker.cxx:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ActsStrawTracker_8cxx__incl.svg" width="7563" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ActsStrawTracker_8cxx__incl.svg" width="7220" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="ActsStrawTracker_8cxx_source.html">Go to the source code of this file.</a></p>
@@ -150,6 +152,19 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:SHiP" id="r_SHiP"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html">SHiP</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a53c11d4584935506bc277ebae470dbbe" id="r_a53c11d4584935506bc277ebae470dbbe"><td class="memItemLeft" align="right" valign="top">Acts::Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#a53c11d4584935506bc277ebae470dbbe">SHiP::closestPoint</a> (const std::vector&lt; Tangent &gt; &amp;lines)</td></tr>
+<tr class="memdesc:a53c11d4584935506bc277ebae470dbbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">The point closest to a set of lines, in the least-squares sense.  <br /></td></tr>
+<tr class="memitem:a75e3bce7307eee6c15b8934d9cb2bfa9" id="r_a75e3bce7307eee6c15b8934d9cb2bfa9"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Acts::PlaneSurface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">SHiP::constantZPlane</a> (const Acts::Vector3 &amp;point)</td></tr>
+<tr class="memdesc:a75e3bce7307eee6c15b8934d9cb2bfa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plane of constant z (<a class="el" href="namespaceSHiP.html">SHiP</a>), i.e. constant x (ACTS), through a point.  <br /></td></tr>
+<tr class="memitem:ab65091baa5160b6278a636dab1e8df28" id="r_ab65091baa5160b6278a636dab1e8df28"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28">SHiP::lineDistance</a> (const Acts::Vector3 &amp;p1, const Acts::Vector3 &amp;d1, const Acts::Vector3 &amp;p2, const Acts::Vector3 &amp;d2)</td></tr>
+<tr class="memdesc:ab65091baa5160b6278a636dab1e8df28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance of closest approach between two straight lines.  <br /></td></tr>
+<tr class="memitem:a63905daf84da96e41ce779268e8e831a" id="r_a63905daf84da96e41ce779268e8e831a"><td class="memItemLeft" align="right" valign="top">Tangent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a">SHiP::tangent</a> (const Acts::Surface &amp;surface, const Acts::BoundVector &amp;params, const Acts::GeometryContext &amp;gctx)</td></tr>
+<tr class="memdesc:a63905daf84da96e41ce779268e8e831a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tangent of a track with the given bound parameters on a surface.  <br /></td></tr>
+<tr class="memitem:a101b26c3b11d0a5b600a19824459349b" id="r_a101b26c3b11d0a5b600a19824459349b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Tangent &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#a101b26c3b11d0a5b600a19824459349b">SHiP::tangents</a> (const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</td></tr>
+<tr class="memitem:af30b19907a334a719aa01b4a754faeb8" id="r_af30b19907a334a719aa01b4a754faeb8"><td class="memItemLeft" align="right" valign="top">Acts::Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP.html#af30b19907a334a719aa01b4a754faeb8">SHiP::vertexSeed</a> (const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

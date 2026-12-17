@@ -711,6 +711,15 @@ var namespaces_dup =
       [ "y", "namespacemake__nTuple__Tr.html#a3562a98b75521c312dbf74ba57ba9332", null ],
       [ "z", "namespacemake__nTuple__Tr.html#a6d39cc4b19e6b04e99fd8c3788ea9db0", null ]
     ] ],
+    [ "make_reco_objects_v3", "namespacemake__reco__objects__v3.html", [
+      [ "cls", "namespacemake__reco__objects__v3.html#ad7c5bee8d3615edd0ed2fae4765b6393", null ],
+      [ "cov", "namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26", null ],
+      [ "f", "namespacemake__reco__objects__v3.html#a28bd721d4a23cb7630dd58182bd84efb", null ],
+      [ "particles", "namespacemake__reco__objects__v3.html#ae2b238cc679736b4f0671c9af142381f", null ],
+      [ "tree", "namespacemake__reco__objects__v3.html#acae2c7e520588cbbab6616faa05a0ad3", null ],
+      [ "vertex", "namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11", null ],
+      [ "vertices", "namespacemake__reco__objects__v3.html#a81148991bcd414b08cb949e02b670e3a", null ]
+    ] ],
     [ "make_time_window", "namespacemake__time__window.html", [
       [ "discover_point_branches", "namespacemake__time__window.html#afda1a6f3fb6cb9bc575146730c927cfb", null ],
       [ "generate_cpp", "namespacemake__time__window.html#a9fd034f68a85ceb24de893405815d202", null ],
@@ -1709,7 +1718,6 @@ var namespaces_dup =
       [ "tmp", "namespaceShipReco.html#ac8b44ebebde083d26d062978f205ead9", null ],
       [ "trackFitter", "namespaceShipReco.html#a10ff7da532c2440cc9aa03a46cf8f270", null ],
       [ "type", "namespaceShipReco.html#a9a338a5daf2d5cc378b238f64e270e9a", null ],
-      [ "vertexAllTracks", "namespaceShipReco.html#a2286fb47efa14fba77b8d08cab68915d", null ],
       [ "vertexing", "namespaceShipReco.html#a49d6219219d01a1d3260df48c2a40c09", null ],
       [ "withHists", "namespaceShipReco.html#a4cc8c323c3b85bdbb198ab178da862b7", null ],
       [ "withNoStrawSmearing", "namespaceShipReco.html#a4563247f8c82a82f64d3c921dd359728", null ],
@@ -2029,6 +2037,16 @@ var namespaces_dup =
       [ "ROOT", "namespacetest__mudis__postprocessing.html#a3018b5eaa47c5056e9649ae4370a5bab", null ],
       [ "SECOND_FILE", "namespacetest__mudis__postprocessing.html#acf8965596c1fc710bc339a49e18385d5", null ],
       [ "SIMULATED_Z", "namespacetest__mudis__postprocessing.html#aa879d04453cd82dd4e17088918e2f9e0", null ]
+    ] ],
+    [ "test_reco_data_io", "namespacetest__reco__data__io.html", [
+      [ "covariance", "namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6", null ],
+      [ "test_old_class_versions_are_read", "namespacetest__reco__data__io.html#a36737ebbe02ed7dc5394aefb747a7a1e", null ],
+      [ "test_particle_with_three_daughters", "namespacetest__reco__data__io.html#a6e16bd2df918b243d42cc1f82aee0bc9", null ],
+      [ "test_two_daughter_constructor", "namespacetest__reco__data__io.html#a29941e61526459ed48148faed0052710", null ],
+      [ "test_vertex_daughter_momenta", "namespacetest__reco__data__io.html#a5db4cdfa6eb312f51f7565e9fa436121", null ],
+      [ "test_vertex_track_weights", "namespacetest__reco__data__io.html#a1a8185d3bce3d4304c1c8e583345d5d4", null ],
+      [ "write_and_read", "namespacetest__reco__data__io.html#acf28da278e96d58a2373dd1b607ef646", null ],
+      [ "DATA", "namespacetest__reco__data__io.html#a3beea15029d89c5e8abc1162ba3d67c9", null ]
     ] ],
     [ "test_signal_particle", "namespacetest__signal__particle.html", "namespacetest__signal__particle" ],
     [ "test_split_provenance", "namespacetest__split__provenance.html", [

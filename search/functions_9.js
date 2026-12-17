@@ -7,7 +7,7 @@ var searchData=
   ['impact_5fparameter_5fxy_4',['impact_parameter_xy',['../classexperimental_1_1analysis__toolkit_1_1selection__check.html#a9b2001d1516639607d1fb86679b7ba9b',1,'experimental::analysis_toolkit::selection_check']]],
   ['impactparameter_5',['ImpactParameter',['../namespaceShipAna.html#a9fd214635803d1754bb70d65b6c28665',1,'ShipAna']]],
   ['impactparametervector_6',['ImpactParameterVector',['../namespaceShipAna.html#ae7b5e64de8bbdc15b517271afec89f3e',1,'ShipAna']]],
-  ['impl_7',['Impl',['../structSHiP_1_1ActsStrawTracker_1_1Impl.html#a24be7d8f5eba14411a20b796be1fb434',1,'SHiP::ActsStrawTracker::Impl']]],
+  ['impl_7',['Impl',['../structSHiP_1_1ActsStrawTracker_1_1Impl.html#a24be7d8f5eba14411a20b796be1fb434',1,'SHiP::ActsStrawTracker::Impl::Impl()'],['../structSHiP_1_1ActsVertexFinder_1_1Impl.html#a726a910dd39536a6504e04ed3af473ea',1,'SHiP::ActsVertexFinder::Impl::Impl()']]],
   ['importparticles_8',['ImportParticles',['../classTEvtGenDecayer.html#a2924cca38526f7b93595b8b52a4259b3',1,'TEvtGenDecayer']]],
   ['include_9',['include',['../CMakeLists_8txt.html#a125ddcc78dd96c9eed68e865a974845f',1,'CMakeLists.txt']]],
   ['includesparticle_10',['IncludesParticle',['../classMuDISFilter.html#ad679a3d29b8b21a7b1c877adeb0acd29',1,'MuDISFilter']]],

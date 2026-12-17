@@ -1,5 +1,11 @@
 var NAVTREEINDEX1 =
 {
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a3a5f17af29cf4a80d9e20f448c7fc96d":[7,0,14,8,0,11],
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a57c6121976b83844b6fbb594f25bc7ba":[7,0,14,8,0,15],
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a5d92804f9926307f43e1cb6827ae0e80":[7,0,14,8,0,12],
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a614063d893e517df9b074827fa7206ca":[7,0,14,8,0,22],
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a61497344932b214083d15169b4f06e26":[7,0,14,8,0,3],
+"ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a62cf4a744fec236a91e51893814a99df":[7,0,14,8,0,19],
 "ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a7dab255937fa6a88fcb024184485bbc5":[7,0,14,8,0,21],
 "ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680a95d4e15538db337d7d209dd9f84127fd":[7,0,14,8,0,8],
 "ShipDetectorList_8h.html#a1806da1a0fbae8ab81f7330906f65680aa289a1b27d8c77391b88e9a794da84c2":[7,0,14,8,0,0],
@@ -99,10 +105,10 @@ var NAVTREEINDEX1 =
 "SiliconTarget_8cxx_source.html":[7,0,16,2,0],
 "SiliconTarget_8h.html":[7,0,16,2,1],
 "SiliconTarget_8h_source.html":[7,0,16,2,1],
-"StrawPatRec_8cpp.html":[7,0,0,8],
-"StrawPatRec_8cpp_source.html":[7,0,0,8],
-"StrawPatRec_8hpp.html":[7,0,0,9],
-"StrawPatRec_8hpp_source.html":[7,0,0,9],
+"StrawPatRec_8cpp.html":[7,0,0,11],
+"StrawPatRec_8cpp_source.html":[7,0,0,11],
+"StrawPatRec_8hpp.html":[7,0,0,12],
+"StrawPatRec_8hpp_source.html":[7,0,0,12],
 "TEvtGenDecayer_8cxx.html":[7,0,15,31],
 "TEvtGenDecayer_8cxx_source.html":[7,0,15,31],
 "TEvtGenDecayer_8h.html":[7,0,15,32],
@@ -243,11 +249,5 @@ var NAVTREEINDEX1 =
 "classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a40b2e8e48a2d1e8ab4f6f917e22a3199":[5,0,7,0,2],
 "classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a40b2e8e48a2d1e8ab4f6f917e22a3199":[6,0,1,0,2],
 "classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a4f8cadcf338032a62f55ad967e2e3d4e":[5,0,7,0,3],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a4f8cadcf338032a62f55ad967e2e3d4e":[6,0,1,0,3],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a5bfa7b5fc5810d0618082e2123d5c10b":[5,0,7,0,5],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a5bfa7b5fc5810d0618082e2123d5c10b":[6,0,1,0,5],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a5de8e074642b24b052dbf77e019e3fe8":[5,0,7,0,6],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a5de8e074642b24b052dbf77e019e3fe8":[6,0,1,0,6],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a769edb6466535090ad8d799c8ef62eab":[5,0,7,0,4],
-"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a769edb6466535090ad8d799c8ef62eab":[6,0,1,0,4]
+"classCaloScoringPlaneDetector_1_1CaloScoringPlaneDetector.html#a4f8cadcf338032a62f55ad967e2e3d4e":[6,0,1,0,3]
 };

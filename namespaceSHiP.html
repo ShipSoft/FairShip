@@ -100,6 +100,7 @@ $(function(){initNavTree('namespaceSHiP.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:ActsFrame" id="r_ActsFrame"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP_1_1ActsFrame.html">ActsFrame</a></td></tr>
+<tr class="memitem:ActsVertexGeometry" id="r_ActsVertexGeometry"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html">ActsVertexGeometry</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -109,6 +110,11 @@ Classes</h2></td></tr>
 <tr class="memitem:PassivePlane" id="r_PassivePlane"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1PassivePlane.html">PassivePlane</a></td></tr>
 <tr class="memitem:ActsStrawGeometry" id="r_ActsStrawGeometry"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSHiP_1_1ActsStrawGeometry.html">ActsStrawGeometry</a></td></tr>
 <tr class="memitem:ActsStrawTracker" id="r_ActsStrawTracker"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSHiP_1_1ActsStrawTracker.html">ActsStrawTracker</a></td></tr>
+<tr class="memitem:VertexTrack" id="r_VertexTrack"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1VertexTrack.html">VertexTrack</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A track of a found vertex.  <a href="structSHiP_1_1VertexTrack.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FoundVertex" id="r_FoundVertex"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1FoundVertex.html">FoundVertex</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A vertex found by <a class="el" href="classSHiP_1_1ActsVertexFinder.html">ActsVertexFinder</a>, in the ACTS frame.  <a href="structSHiP_1_1FoundVertex.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ActsVertexFinder" id="r_ActsVertexFinder"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSHiP_1_1ActsVertexFinder.html">ActsVertexFinder</a></td></tr>
 <tr class="memitem:PatRecHit" id="r_PatRecHit"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1PatRecHit.html">PatRecHit</a></td></tr>
 <tr class="memitem:LineSegment" id="r_LineSegment"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a></td></tr>
 <tr class="memitem:FieldIntegrals" id="r_FieldIntegrals"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a></td></tr>
@@ -129,8 +135,146 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a9317b681d7c278bf6ecebb3d43564cda" id="r_a9317b681d7c278bf6ecebb3d43564cda"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9317b681d7c278bf6ecebb3d43564cda">signedWireDistance</a> (const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;line, const <a class="el" href="structSHiP_1_1StrawWire.html">StrawWire</a> &amp;wire)</td></tr>
+<tr class="memitem:a53c11d4584935506bc277ebae470dbbe" id="r_a53c11d4584935506bc277ebae470dbbe"><td class="memItemLeft" align="right" valign="top">Acts::Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53c11d4584935506bc277ebae470dbbe">closestPoint</a> (const std::vector&lt; Tangent &gt; &amp;lines)</td></tr>
+<tr class="memdesc:a53c11d4584935506bc277ebae470dbbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">The point closest to a set of lines, in the least-squares sense.  <br /></td></tr>
+<tr class="memitem:a75e3bce7307eee6c15b8934d9cb2bfa9" id="r_a75e3bce7307eee6c15b8934d9cb2bfa9"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Acts::PlaneSurface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a> (const Acts::Vector3 &amp;point)</td></tr>
+<tr class="memdesc:a75e3bce7307eee6c15b8934d9cb2bfa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plane of constant z (<a class="el" href="namespaceSHiP.html">SHiP</a>), i.e. constant x (ACTS), through a point.  <br /></td></tr>
+<tr class="memitem:ab65091baa5160b6278a636dab1e8df28" id="r_ab65091baa5160b6278a636dab1e8df28"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab65091baa5160b6278a636dab1e8df28">lineDistance</a> (const Acts::Vector3 &amp;p1, const Acts::Vector3 &amp;d1, const Acts::Vector3 &amp;p2, const Acts::Vector3 &amp;d2)</td></tr>
+<tr class="memdesc:ab65091baa5160b6278a636dab1e8df28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance of closest approach between two straight lines.  <br /></td></tr>
+<tr class="memitem:a63905daf84da96e41ce779268e8e831a" id="r_a63905daf84da96e41ce779268e8e831a"><td class="memItemLeft" align="right" valign="top">Tangent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63905daf84da96e41ce779268e8e831a">tangent</a> (const Acts::Surface &amp;surface, const Acts::BoundVector &amp;params, const Acts::GeometryContext &amp;gctx)</td></tr>
+<tr class="memdesc:a63905daf84da96e41ce779268e8e831a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tangent of a track with the given bound parameters on a surface.  <br /></td></tr>
+<tr class="memitem:a101b26c3b11d0a5b600a19824459349b" id="r_a101b26c3b11d0a5b600a19824459349b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Tangent &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a101b26c3b11d0a5b600a19824459349b">tangents</a> (const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</td></tr>
+<tr class="memitem:af30b19907a334a719aa01b4a754faeb8" id="r_af30b19907a334a719aa01b4a754faeb8"><td class="memItemLeft" align="right" valign="top">Acts::Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af30b19907a334a719aa01b4a754faeb8">vertexSeed</a> (const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a53c11d4584935506bc277ebae470dbbe" name="a53c11d4584935506bc277ebae470dbbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53c11d4584935506bc277ebae470dbbe">&#9670;&#160;</a></span>closestPoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Acts::Vector3 <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#a53c11d4584935506bc277ebae470dbbe">SHiP::ActsVertexGeometry::closestPoint</a> </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; Tangent &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lines</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The point closest to a set of lines, in the least-squares sense. </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00058">58</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>                                                                 {</div>
+<div class="line"><span class="lineno">   59</span>  Acts::SquareMatrix3 a = Acts::SquareMatrix3::Zero();</div>
+<div class="line"><span class="lineno">   60</span>  Acts::Vector3 b = Acts::Vector3::Zero();</div>
+<div class="line"><span class="lineno">   61</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [position, direction] : lines) {</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keyword">const</span> Acts::SquareMatrix3 projection =</div>
+<div class="line"><span class="lineno">   63</span>        Acts::SquareMatrix3::Identity() - direction * direction.transpose();</div>
+<div class="line"><span class="lineno">   64</span>    a += projection;</div>
+<div class="line"><span class="lineno">   65</span>    b += projection * position;</div>
+<div class="line"><span class="lineno">   66</span>  }</div>
+<div class="line"><span class="lineno">   67</span>  <span class="keywordflow">return</span> a.colPivHouseholderQr().solve(b);</div>
+<div class="line"><span class="lineno">   68</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a75e3bce7307eee6c15b8934d9cb2bfa9" name="a75e3bce7307eee6c15b8934d9cb2bfa9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75e3bce7307eee6c15b8934d9cb2bfa9">&#9670;&#160;</a></span>constantZPlane()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; Acts::PlaneSurface &gt; <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#a75e3bce7307eee6c15b8934d9cb2bfa9">SHiP::ActsVertexGeometry::constantZPlane</a> </td>
+          <td>(</td>
+          <td class="paramtype">const Acts::Vector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>point</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plane of constant z (<a class="el" href="namespaceSHiP.html">SHiP</a>), i.e. constant x (ACTS), through a point. </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00084">84</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   85</span>                              {</div>
+<div class="line"><span class="lineno">   86</span>  Acts::Transform3 transform = Acts::Transform3::Identity();</div>
+<div class="line"><span class="lineno">   87</span>  transform.linear().col(0) = Acts::Vector3::UnitY();</div>
+<div class="line"><span class="lineno">   88</span>  transform.linear().col(1) = Acts::Vector3::UnitZ();</div>
+<div class="line"><span class="lineno">   89</span>  transform.linear().col(2) = Acts::Vector3::UnitX();</div>
+<div class="line"><span class="lineno">   90</span>  transform.translation() = point;</div>
+<div class="line"><span class="lineno">   91</span>  <span class="keywordflow">return</span> Acts::Surface::makeShared&lt;Acts::PlaneSurface&gt;(transform);</div>
+<div class="line"><span class="lineno">   92</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ab65091baa5160b6278a636dab1e8df28" name="ab65091baa5160b6278a636dab1e8df28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab65091baa5160b6278a636dab1e8df28">&#9670;&#160;</a></span>lineDistance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#ab65091baa5160b6278a636dab1e8df28">SHiP::ActsVertexGeometry::lineDistance</a> </td>
+          <td>(</td>
+          <td class="paramtype">const Acts::Vector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::Vector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>d1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::Vector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>p2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::Vector3 &amp;</td>          <td class="paramname"><span class="paramname"><em>d2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Distance of closest approach between two straight lines. </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00095">95</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   96</span>                                                                         {</div>
+<div class="line"><span class="lineno">   97</span>  <span class="keyword">const</span> Acts::Vector3 delta = p1 - p2;</div>
+<div class="line"><span class="lineno">   98</span>  <span class="keyword">const</span> Acts::Vector3 normal = d1.cross(d2);</div>
+<div class="line"><span class="lineno">   99</span>  <span class="keywordflow">if</span> (normal.norm() &gt; 1e-12) {</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">return</span> std::abs(delta.dot(normal)) / normal.norm();</div>
+<div class="line"><span class="lineno">  101</span>  }</div>
+<div class="line"><span class="lineno">  102</span>  <span class="keywordflow">return</span> delta.cross(d1.normalized()).norm();</div>
+<div class="line"><span class="lineno">  103</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="a9317b681d7c278bf6ecebb3d43564cda" name="a9317b681d7c278bf6ecebb3d43564cda"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9317b681d7c278bf6ecebb3d43564cda">&#9670;&#160;</a></span>signedWireDistance()</h2>
 
@@ -162,6 +306,135 @@ Functions</h2></td></tr>
 <div class="ttc" id="astructSHiP_1_1StrawWire_html_a17421e24510c7cc132a15af36ed94bcc"><div class="ttname"><a href="structSHiP_1_1StrawWire.html#a17421e24510c7cc132a15af36ed94bcc">SHiP::StrawWire::z</a></div><div class="ttdeci">double z</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawGeometry_8hpp_source.html#l00025">ActsStrawGeometry.hpp:25</a></div></div>
 <div class="ttc" id="astructSHiP_1_1StrawWire_html_a17bd708de986cbc7e1200a0c650b1244"><div class="ttname"><a href="structSHiP_1_1StrawWire.html#a17bd708de986cbc7e1200a0c650b1244">SHiP::StrawWire::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawGeometry_8hpp_source.html#l00025">ActsStrawGeometry.hpp:25</a></div></div>
 <div class="ttc" id="astructSHiP_1_1StrawWire_html_a5e29af3f8675f4c826ce1f8536448f18"><div class="ttname"><a href="structSHiP_1_1StrawWire.html#a5e29af3f8675f4c826ce1f8536448f18">SHiP::StrawWire::x</a></div><div class="ttdeci">double x</div><div class="ttdoc">Wire centre.</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawGeometry_8hpp_source.html#l00025">ActsStrawGeometry.hpp:25</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a63905daf84da96e41ce779268e8e831a" name="a63905daf84da96e41ce779268e8e831a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63905daf84da96e41ce779268e8e831a">&#9670;&#160;</a></span>tangent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Tangent <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#a63905daf84da96e41ce779268e8e831a">SHiP::ActsVertexGeometry::tangent</a> </td>
+          <td>(</td>
+          <td class="paramtype">const Acts::Surface &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::BoundVector &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::GeometryContext &amp;</td>          <td class="paramname"><span class="paramname"><em>gctx</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tangent of a track with the given bound parameters on a surface. </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00034">34</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   36</span>                                                        {</div>
+<div class="line"><span class="lineno">   37</span>  <span class="keyword">const</span> Acts::Vector3 direction = Acts::makeDirectionFromPhiTheta(</div>
+<div class="line"><span class="lineno">   38</span>      params[Acts::eBoundPhi], params[Acts::eBoundTheta]);</div>
+<div class="line"><span class="lineno">   39</span>  <span class="keywordflow">return</span> {surface.localToGlobal(</div>
+<div class="line"><span class="lineno">   40</span>              gctx,</div>
+<div class="line"><span class="lineno">   41</span>              Acts::Vector2(params[Acts::eBoundLoc0], params[Acts::eBoundLoc1]),</div>
+<div class="line"><span class="lineno">   42</span>              direction),</div>
+<div class="line"><span class="lineno">   43</span>          direction};</div>
+<div class="line"><span class="lineno">   44</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a101b26c3b11d0a5b600a19824459349b" name="a101b26c3b11d0a5b600a19824459349b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a101b26c3b11d0a5b600a19824459349b">&#9670;&#160;</a></span>tangents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; Tangent &gt; <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#a101b26c3b11d0a5b600a19824459349b">SHiP::ActsVertexGeometry::tangents</a> </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tracks</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::GeometryContext &amp;</td>          <td class="paramname"><span class="paramname"><em>gctx</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00046">46</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>                                     {</div>
+<div class="line"><span class="lineno">   49</span>  std::vector&lt;Tangent&gt; lines;</div>
+<div class="line"><span class="lineno">   50</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; track : tracks) {</div>
+<div class="line"><span class="lineno">   51</span>    lines.push_back(</div>
+<div class="line"><span class="lineno">   52</span>        <a class="code hl_function" href="#a63905daf84da96e41ce779268e8e831a">tangent</a>(track.referenceSurface(), track.parameters(), gctx));</div>
+<div class="line"><span class="lineno">   53</span>  }</div>
+<div class="line"><span class="lineno">   54</span>  <span class="keywordflow">return</span> lines;</div>
+<div class="line"><span class="lineno">   55</span>}</div>
+<div class="ttc" id="anamespaceSHiP_html_a63905daf84da96e41ce779268e8e831a"><div class="ttname"><a href="#a63905daf84da96e41ce779268e8e831a">SHiP::tangent</a></div><div class="ttdeci">Tangent tangent(const Acts::Surface &amp;surface, const Acts::BoundVector &amp;params, const Acts::GeometryContext &amp;gctx)</div><div class="ttdoc">Tangent of a track with the given bound parameters on a surface.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00034">ActsVertexGeometry.hpp:34</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="af30b19907a334a719aa01b4a754faeb8" name="af30b19907a334a719aa01b4a754faeb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af30b19907a334a719aa01b4a754faeb8">&#9670;&#160;</a></span>vertexSeed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Acts::Vector3 <a class="el" href="namespaceSHiP_1_1ActsVertexGeometry.html#af30b19907a334a719aa01b4a754faeb8">SHiP::ActsVertexGeometry::vertexSeed</a> </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tracks</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Acts::GeometryContext &amp;</td>          <td class="paramname"><span class="paramname"><em>gctx</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Starting point of the vertex fit: the closest point of the straight tracks, kept within the range along the beam where vertices are </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsVertexGeometry_8hpp_source.html#l00072">72</a> of file <a class="el" href="ActsVertexGeometry_8hpp_source.html">ActsVertexGeometry.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   74</span>                                     {</div>
+<div class="line"><span class="lineno">   75</span>  Acts::Vector3 seed = <a class="code hl_function" href="#a53c11d4584935506bc277ebae470dbbe">closestPoint</a>(<a class="code hl_function" href="#a101b26c3b11d0a5b600a19824459349b">tangents</a>(tracks, gctx));</div>
+<div class="line"><span class="lineno">   76</span>  <span class="keywordflow">if</span> (!seed.allFinite()) {</div>
+<div class="line"><span class="lineno">   77</span>    seed = Acts::Vector3(0.5 * (kVertexSeedMinX + kVertexSeedMaxX), 0., 0.);</div>
+<div class="line"><span class="lineno">   78</span>  }</div>
+<div class="line"><span class="lineno">   79</span>  seed.x() = std::clamp(seed.x(), kVertexSeedMinX, kVertexSeedMaxX);</div>
+<div class="line"><span class="lineno">   80</span>  <span class="keywordflow">return</span> seed;</div>
+<div class="line"><span class="lineno">   81</span>}</div>
+<div class="ttc" id="anamespaceSHiP_html_a101b26c3b11d0a5b600a19824459349b"><div class="ttname"><a href="#a101b26c3b11d0a5b600a19824459349b">SHiP::tangents</a></div><div class="ttdeci">std::vector&lt; Tangent &gt; tangents(const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00046">ActsVertexGeometry.hpp:46</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_a53c11d4584935506bc277ebae470dbbe"><div class="ttname"><a href="#a53c11d4584935506bc277ebae470dbbe">SHiP::closestPoint</a></div><div class="ttdeci">Acts::Vector3 closestPoint(const std::vector&lt; Tangent &gt; &amp;lines)</div><div class="ttdoc">The point closest to a set of lines, in the least-squares sense.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00058">ActsVertexGeometry.hpp:58</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

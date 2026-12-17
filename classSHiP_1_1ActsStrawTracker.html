@@ -119,6 +119,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a50589b423d08a84f710381d0ae0fe466" id="r_a50589b423d08a84f710381d0ae0fe466"><td class="memItemLeft" align="right" valign="top">Int_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50589b423d08a84f710381d0ae0fe466">GetNTracks</a> () const</td></tr>
 <tr class="memitem:aac0fb9ac3ca074b8de16b19256546afc" id="r_aac0fb9ac3ca074b8de16b19256546afc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSHiP_1_1RecoTrack.html">RecoTrack</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac0fb9ac3ca074b8de16b19256546afc">GetTrack</a> (Int_t track) const</td></tr>
 <tr class="memitem:af7112a7b93e0f8c36bb2b99063d94f0c" id="r_af7112a7b93e0f8c36bb2b99063d94f0c"><td class="memItemLeft" align="right" valign="top">Bool_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7112a7b93e0f8c36bb2b99063d94f0c">FitVertex</a> (const std::vector&lt; Int_t &gt; &amp;tracks, <a class="el" href="classSHiP_1_1RecoVertex.html">RecoVertex</a> &amp;vertex) const</td></tr>
+<tr class="memitem:a1058d8a8147770f9da4a72b537049295" id="r_a1058d8a8147770f9da4a72b537049295"><td class="memItemLeft" align="right" valign="top">Int_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1058d8a8147770f9da4a72b537049295">FindVertices</a> (const std::vector&lt; Int_t &gt; &amp;tracks, std::vector&lt; <a class="el" href="classSHiP_1_1RecoVertex.html">RecoVertex</a> &gt; &amp;vertices) const</td></tr>
 <tr class="memitem:aac6911ad0aa350f26b84627f539be16c" id="r_aac6911ad0aa350f26b84627f539be16c"><td class="memItemLeft" align="right" valign="top">Double_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac6911ad0aa350f26b84627f539be16c">DistanceToHit</a> (Int_t track, const TVector3 &amp;hit) const</td></tr>
 <tr class="memitem:a76d2fdd0bf1d76f9e093cdc599ddf95b" id="r_a76d2fdd0bf1d76f9e093cdc599ddf95b"><td class="memItemLeft" align="right" valign="top">Bool_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76d2fdd0bf1d76f9e093cdc599ddf95b">ExtrapolateToZ</a> (Int_t track, Double_t z, Bool_t fromLastHit, TVector3 &amp;position, TVector3 &amp;momentum, std::vector&lt; Double_t &gt; &amp;covariance, Double_t &amp;pathLength) const</td></tr>
 <tr class="memitem:a3ea3143d04491f2740d787351c70fc91" id="r_a3ea3143d04491f2740d787351c70fc91"><td class="memItemLeft" align="right" valign="top">Double_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ea3143d04491f2740d787351c70fc91">TrackLength</a> (Int_t track) const</td></tr>
@@ -131,8 +132,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Straw tracker track and vertex fitting with ACTS.</p>
-<p>Finds tracks with its own pattern recognition (<a class="el" href="classSHiP_1_1StrawPatRec.html">StrawPatRec</a>), or fits track candidates from another pattern recognition (or MC truth), with the ACTS Kalman filter; the left/right ambiguity of each straw hit is resolved in the fit. Also fits vertices with the Billoir vertex fitter and extrapolates fitted tracks to arbitrary planes. All inputs and outputs are in the <a class="el" href="namespaceSHiP.html">SHiP</a> frame (cm, GeV); ACTS is an implementation detail.</p>
-<p>Usage per event: <a class="el" href="#ac348b6d85568897d9755a89882a8b6e5" title="Forget the measurements and tracks of the previous event.">ClearEvent()</a>, <a class="el" href="#a9f4bf5bcef6df04c345c92635b152b9c">AddMeasurement()</a> for each straw hit, then <a class="el" href="#a65160d2483b6e28a7ec6a91eaef11b6c" title="Find and fit all tracks among the measurements; returns their number.">FindTracks()</a> or <a class="el" href="#a117d637b30c8178c434299928d77c70b">FitCandidate()</a> for each candidate, then <a class="el" href="#aac0fb9ac3ca074b8de16b19256546afc">GetTrack()</a>/FitVertex()/DistanceToHit(). </p>
+<p>Finds tracks with its own pattern recognition (<a class="el" href="classSHiP_1_1StrawPatRec.html">StrawPatRec</a>), or fits track candidates from another pattern recognition (or MC truth), with the ACTS Kalman filter; the left/right ambiguity of each straw hit is resolved in the fit. Also finds and fits vertices, and extrapolates fitted tracks to arbitrary planes. All inputs and outputs are in the <a class="el" href="namespaceSHiP.html">SHiP</a> frame (cm, GeV); ACTS is an implementation detail.</p>
+<p>Usage per event: <a class="el" href="#ac348b6d85568897d9755a89882a8b6e5" title="Forget the measurements and tracks of the previous event.">ClearEvent()</a>, <a class="el" href="#a9f4bf5bcef6df04c345c92635b152b9c">AddMeasurement()</a> for each straw hit, then <a class="el" href="#a65160d2483b6e28a7ec6a91eaef11b6c" title="Find and fit all tracks among the measurements; returns their number.">FindTracks()</a> or <a class="el" href="#a117d637b30c8178c434299928d77c70b">FitCandidate()</a> for each candidate, then <a class="el" href="#aac0fb9ac3ca074b8de16b19256546afc">GetTrack()</a>/FindVertices()/FitVertex()/DistanceToHit(). </p>
 
 <p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8h_source.html#l00033">33</a> of file <a class="el" href="ActsStrawTracker_8h_source.html">ActsStrawTracker.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -157,14 +158,14 @@ Private Attributes</h2></td></tr>
 <p>Build the straw surfaces from <span class="tt">geometry</span> and use <span class="tt">field</span> for the fit.</p>
 <p>Neither is owned; both must outlive the tracker. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00493">493</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  494</span>                                                            {</div>
-<div class="line"><span class="lineno">  495</span>  <span class="keywordflow">if</span> (geometry == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><span class="lineno">  496</span>    <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;ActsStrawTracker: geometry is null&quot;</span>);</div>
-<div class="line"><span class="lineno">  497</span>  }</div>
-<div class="line"><span class="lineno">  498</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a> = std::make_unique&lt;Impl&gt;(*geometry, field);</div>
-<div class="line"><span class="lineno">  499</span>}</div>
-<div class="ttc" id="aclassSHiP_1_1ActsStrawTracker_html_a58a5d971ff31022dd77620988b73681c"><div class="ttname"><a href="#a58a5d971ff31022dd77620988b73681c">SHiP::ActsStrawTracker::fImpl</a></div><div class="ttdeci">std::unique_ptr&lt; Impl &gt; fImpl</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8h_source.html#l00111">ActsStrawTracker.h:111</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00479">479</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  480</span>                                                            {</div>
+<div class="line"><span class="lineno">  481</span>  <span class="keywordflow">if</span> (geometry == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">  482</span>    <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;ActsStrawTracker: geometry is null&quot;</span>);</div>
+<div class="line"><span class="lineno">  483</span>  }</div>
+<div class="line"><span class="lineno">  484</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a> = std::make_unique&lt;Impl&gt;(*geometry, field);</div>
+<div class="line"><span class="lineno">  485</span>}</div>
+<div class="ttc" id="aclassSHiP_1_1ActsStrawTracker_html_a58a5d971ff31022dd77620988b73681c"><div class="ttname"><a href="#a58a5d971ff31022dd77620988b73681c">SHiP::ActsStrawTracker::fImpl</a></div><div class="ttdeci">std::unique_ptr&lt; Impl &gt; fImpl</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8h_source.html#l00120">ActsStrawTracker.h:120</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -245,19 +246,19 @@ Private Attributes</h2></td></tr>
 <p>Add a straw measurement and return its index.</p>
 <p><span class="tt">driftRadius</span> is the (unsigned) drift distance in cm and <span class="tt">resolution</span> its uncertainty. Returns -1 if the detector ID does not belong to a straw. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00510">510</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  511</span>                                                            {</div>
-<div class="line"><span class="lineno">  512</span>  <span class="keyword">const</span> Acts::Surface* surface = <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.surface(detectorId);</div>
-<div class="line"><span class="lineno">  513</span>  <span class="keyword">const</span> StrawWire* wire = <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.wire(detectorId);</div>
-<div class="line"><span class="lineno">  514</span>  <span class="keywordflow">if</span> (surface == <span class="keyword">nullptr</span> || wire == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><span class="lineno">  515</span>    <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  516</span>  }</div>
-<div class="line"><span class="lineno">  517</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> = resolution * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
-<div class="line"><span class="lineno">  518</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.push_back({surface, wire,</div>
-<div class="line"><span class="lineno">  519</span>                                 std::abs(driftRadius) * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>,</div>
-<div class="line"><span class="lineno">  520</span>                                 <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> * <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>});</div>
-<div class="line"><span class="lineno">  521</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.size() - 1);</div>
-<div class="line"><span class="lineno">  522</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00496">496</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  497</span>                                                            {</div>
+<div class="line"><span class="lineno">  498</span>  <span class="keyword">const</span> Acts::Surface* surface = <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.surface(detectorId);</div>
+<div class="line"><span class="lineno">  499</span>  <span class="keyword">const</span> StrawWire* wire = <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.wire(detectorId);</div>
+<div class="line"><span class="lineno">  500</span>  <span class="keywordflow">if</span> (surface == <span class="keyword">nullptr</span> || wire == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">  501</span>    <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">  502</span>  }</div>
+<div class="line"><span class="lineno">  503</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> = resolution * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
+<div class="line"><span class="lineno">  504</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.push_back({surface, wire,</div>
+<div class="line"><span class="lineno">  505</span>                                 std::abs(driftRadius) * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>,</div>
+<div class="line"><span class="lineno">  506</span>                                 <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> * <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>});</div>
+<div class="line"><span class="lineno">  507</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.size() - 1);</div>
+<div class="line"><span class="lineno">  508</span>}</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_ae2c5b2d2a4d15fdbb38277d87b84d59f"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">SHiP::ActsFrame::kShipLength</a></div><div class="ttdeci">constexpr double kShipLength</div><div class="ttdoc">Length unit of the SHiP frame, in ACTS units.</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00036">ActsFrame.hpp:36</a></div></div>
 <div class="ttc" id="anamespacerunPythia8_html_aa6ccf15df5382fe526735a07d97d3cd4"><div class="ttname"><a href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">runPythia8.sigma</a></div><div class="ttdeci">dict sigma</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00187">runPythia8.py:187</a></div></div>
 </div><!-- fragment -->
@@ -280,13 +281,13 @@ Private Attributes</h2></td></tr>
 
 <p>Forget the measurements and tracks of the previous event. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00503">503</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  503</span>                                  {</div>
-<div class="line"><span class="lineno">  504</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.clear();</div>
-<div class="line"><span class="lineno">  505</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;tracks.clear();</div>
-<div class="line"><span class="lineno">  506</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;trackMeasurements.clear();</div>
-<div class="line"><span class="lineno">  507</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements.clear();</div>
-<div class="line"><span class="lineno">  508</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00489">489</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  489</span>                                  {</div>
+<div class="line"><span class="lineno">  490</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;measurements.clear();</div>
+<div class="line"><span class="lineno">  491</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;tracks.clear();</div>
+<div class="line"><span class="lineno">  492</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;trackMeasurements.clear();</div>
+<div class="line"><span class="lineno">  493</span>  <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements.clear();</div>
+<div class="line"><span class="lineno">  494</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -310,23 +311,24 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Distance in cm between a hit and a fitted track at the plane of constant z through the hit, or -1 if the extrapolation fails </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00944">944</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  945</span>                                                                    {</div>
-<div class="line"><span class="lineno">  946</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  947</span>  <span class="comment">// Plane of constant z centred on the hit</span></div>
-<div class="line"><span class="lineno">  948</span>  <span class="keyword">const</span> <span class="keyword">auto</span> plane =</div>
-<div class="line"><span class="lineno">  949</span>      constantZPlane(<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(hit.X(), hit.Y(), hit.Z()));</div>
-<div class="line"><span class="lineno">  950</span> </div>
-<div class="line"><span class="lineno">  951</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> =</div>
-<div class="line"><span class="lineno">  952</span>      impl.extrapolate(impl.extrapolator, impl.trackParameters(track), *plane);</div>
-<div class="line"><span class="lineno">  953</span>  <span class="keywordflow">if</span> (!result) {</div>
-<div class="line"><span class="lineno">  954</span>    <span class="keywordflow">return</span> -1.;</div>
-<div class="line"><span class="lineno">  955</span>  }</div>
-<div class="line"><span class="lineno">  956</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a> = <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;parameters();</div>
-<div class="line"><span class="lineno">  957</span>  <span class="keywordflow">return</span> std::hypot(local[Acts::eBoundLoc0], local[Acts::eBoundLoc1]) /</div>
-<div class="line"><span class="lineno">  958</span>         <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
-<div class="line"><span class="lineno">  959</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l01043">1043</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1044</span>                                                                    {</div>
+<div class="line"><span class="lineno"> 1045</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno"> 1046</span>  <span class="comment">// Plane of constant z centred on the hit</span></div>
+<div class="line"><span class="lineno"> 1047</span>  <span class="keyword">const</span> <span class="keyword">auto</span> plane =</div>
+<div class="line"><span class="lineno"> 1048</span>      <a class="code hl_function" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a>(<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(hit.X(), hit.Y(), hit.Z()));</div>
+<div class="line"><span class="lineno"> 1049</span> </div>
+<div class="line"><span class="lineno"> 1050</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> =</div>
+<div class="line"><span class="lineno"> 1051</span>      impl.extrapolate(impl.extrapolator, impl.trackParameters(track), *plane);</div>
+<div class="line"><span class="lineno"> 1052</span>  <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><span class="lineno"> 1053</span>    <span class="keywordflow">return</span> -1.;</div>
+<div class="line"><span class="lineno"> 1054</span>  }</div>
+<div class="line"><span class="lineno"> 1055</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">local</a> = <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;parameters();</div>
+<div class="line"><span class="lineno"> 1056</span>  <span class="keywordflow">return</span> std::hypot(local[Acts::eBoundLoc0], local[Acts::eBoundLoc1]) /</div>
+<div class="line"><span class="lineno"> 1057</span>         <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
+<div class="line"><span class="lineno"> 1058</span>}</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_aa289858ebacbeabf87471ccf21dc0104"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">SHiP::ActsFrame::positionToActs</a></div><div class="ttdeci">Acts::Vector3 positionToActs(double x, double y, double z)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00038">ActsFrame.hpp:38</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_a75e3bce7307eee6c15b8934d9cb2bfa9"><div class="ttname"><a href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">SHiP::constantZPlane</a></div><div class="ttdeci">std::shared_ptr&lt; Acts::PlaneSurface &gt; constantZPlane(const Acts::Vector3 &amp;point)</div><div class="ttdoc">Plane of constant z (SHiP), i.e. constant x (ACTS), through a point.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00084">ActsVertexGeometry.hpp:84</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_aca3f5e85758a67e98544d3bd0d4cb8ce"><div class="ttname"><a href="namespaceana__ShipMuon.html#aca3f5e85758a67e98544d3bd0d4cb8ce">ana_ShipMuon.local</a></div><div class="ttdeci">bool local</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00013">ana_ShipMuon.py:13</a></div></div>
 <div class="ttc" id="anamespacerun__tracking__scan_html_aefd0a105108077accad31b51b4f0647e"><div class="ttname"><a href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">run_tracking_scan.result</a></div><div class="ttdeci">result</div><div class="ttdef"><b>Definition</b> <a href="run__tracking__scan_8py_source.html#l00156">run_tracking_scan.py:156</a></div></div>
 </div><!-- fragment -->
@@ -378,35 +380,36 @@ Private Attributes</h2></td></tr>
 <p>Propagate a fitted track through the field to the plane of constant <span class="tt">z</span> (cm), e.g. the UBT or the timing detector.</p>
 <p>Starts from the smoothed state of the first fitted measurement, or of the last one with <span class="tt">fromLastHit</span>, and steps with the Runge-Kutta stepper in either direction. Material is not included (no energy loss or multiple scattering). Fills the position (cm) and momentum (GeV) on the plane, the 6x6 (x, y, z, px, py, pz) covariance as its upper triangle in row-major order (as in <a class="el" href="classSHiP_1_1RecoTrack.html">RecoTrack</a>; empty if the track has none), and the path length in cm from the starting hit, negative when the plane is reached against the momentum direction. Returns false if the plane cannot be reached. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00961">961</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  965</span>                                                                    {</div>
-<div class="line"><span class="lineno">  966</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  967</span>  <span class="keyword">const</span> <span class="keyword">auto</span> start = impl.endSmoothedParameters(track, fromLastHit);</div>
-<div class="line"><span class="lineno">  968</span>  <span class="keyword">const</span> <span class="keyword">auto</span> plane = constantZPlane(<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(0., 0., z));</div>
-<div class="line"><span class="lineno">  969</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> =</div>
-<div class="line"><span class="lineno">  970</span>      impl.extrapolateWithLength(impl.extrapolator, start, *plane);</div>
-<div class="line"><span class="lineno">  971</span>  <span class="keywordflow">if</span> (!result) {</div>
-<div class="line"><span class="lineno">  972</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  973</span>  }</div>
-<div class="line"><span class="lineno">  974</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>, length] = *<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>;</div>
-<div class="line"><span class="lineno">  975</span>  <span class="keyword">const</span> Acts::Vector3 <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a> =</div>
-<div class="line"><span class="lineno">  976</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.position(impl.gctx));</div>
-<div class="line"><span class="lineno">  977</span>  <span class="keyword">const</span> Acts::Vector3 <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a> = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.momentum());</div>
-<div class="line"><span class="lineno">  978</span>  position.SetXYZ(<a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.x(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.y(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.z());</div>
-<div class="line"><span class="lineno">  979</span>  momentum.SetXYZ(<a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.x(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.y(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.z());</div>
-<div class="line"><span class="lineno">  980</span>  covariance.clear();</div>
-<div class="line"><span class="lineno">  981</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.covariance().has_value()) {</div>
-<div class="line"><span class="lineno">  982</span>    <span class="keyword">const</span> <span class="keyword">auto</span> elements = upperTriangle&lt;6&gt;(shipCovariance(params, impl.gctx));</div>
-<div class="line"><span class="lineno">  983</span>    covariance.assign(elements.begin(), elements.end());</div>
-<div class="line"><span class="lineno">  984</span>  }</div>
-<div class="line"><span class="lineno">  985</span>  pathLength = length / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
-<div class="line"><span class="lineno">  986</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  987</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l01060">1060</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1064</span>                                                                    {</div>
+<div class="line"><span class="lineno"> 1065</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno"> 1066</span>  <span class="keyword">const</span> <span class="keyword">auto</span> start = impl.endSmoothedParameters(track, fromLastHit);</div>
+<div class="line"><span class="lineno"> 1067</span>  <span class="keyword">const</span> <span class="keyword">auto</span> plane = <a class="code hl_function" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a>(<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(0., 0., z));</div>
+<div class="line"><span class="lineno"> 1068</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> =</div>
+<div class="line"><span class="lineno"> 1069</span>      impl.extrapolateWithLength(impl.extrapolator, start, *plane);</div>
+<div class="line"><span class="lineno"> 1070</span>  <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><span class="lineno"> 1071</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno"> 1072</span>  }</div>
+<div class="line"><span class="lineno"> 1073</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>, length] = *<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>;</div>
+<div class="line"><span class="lineno"> 1074</span>  <span class="keyword">const</span> Acts::Vector3 <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a> =</div>
+<div class="line"><span class="lineno"> 1075</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.position(impl.gctx));</div>
+<div class="line"><span class="lineno"> 1076</span>  <span class="keyword">const</span> Acts::Vector3 <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a> = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.momentum());</div>
+<div class="line"><span class="lineno"> 1077</span>  position.SetXYZ(<a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.x(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.y(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">pos</a>.z());</div>
+<div class="line"><span class="lineno"> 1078</span>  momentum.SetXYZ(<a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.x(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.y(), <a class="code hl_variable" href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">mom</a>.z());</div>
+<div class="line"><span class="lineno"> 1079</span>  <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a>.clear();</div>
+<div class="line"><span class="lineno"> 1080</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.covariance().has_value()) {</div>
+<div class="line"><span class="lineno"> 1081</span>    <span class="keyword">const</span> <span class="keyword">auto</span> elements = upperTriangle&lt;6&gt;(shipCovariance(params, impl.gctx));</div>
+<div class="line"><span class="lineno"> 1082</span>    <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a>.assign(elements.begin(), elements.end());</div>
+<div class="line"><span class="lineno"> 1083</span>  }</div>
+<div class="line"><span class="lineno"> 1084</span>  pathLength = length / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
+<div class="line"><span class="lineno"> 1085</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno"> 1086</span>}</div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a280a38e894f6c0effd73bc08e5e620cb"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">SHiP::ActsFrame::momentumToShip</a></div><div class="ttdeci">Acts::Vector3 momentumToShip(const Acts::Vector3 &amp;momentum)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00051">ActsFrame.hpp:51</a></div></div>
 <div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a917736bca928342e572d413953f6624a"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">SHiP::ActsFrame::positionToShip</a></div><div class="ttdeci">Acts::Vector3 positionToShip(const Acts::Vector3 &amp;position)</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00042">ActsFrame.hpp:42</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_ad2e89313b1af7c8c6f4c5f89f723635d"><div class="ttname"><a href="namespaceana__ShipMuon.html#ad2e89313b1af7c8c6f4c5f89f723635d">ana_ShipMuon.pos</a></div><div class="ttdeci">pos</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00564">ana_ShipMuon.py:564</a></div></div>
 <div class="ttc" id="anamespaceana__ShipMuon_html_ae6991624b16a4b2b551cc6baf20e54e9"><div class="ttname"><a href="namespaceana__ShipMuon.html#ae6991624b16a4b2b551cc6baf20e54e9">ana_ShipMuon.mom</a></div><div class="ttdeci">mom</div><div class="ttdef"><b>Definition</b> <a href="ana__ShipMuon_8py_source.html#l00563">ana_ShipMuon.py:563</a></div></div>
 <div class="ttc" id="anamespacerun__fixedTarget_html_ad83c31f0696cc6c2129af09325c7ef08"><div class="ttname"><a href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">run_fixedTarget.params</a></div><div class="ttdeci">params</div><div class="ttdef"><b>Definition</b> <a href="run__fixedTarget_8py_source.html#l00455">run_fixedTarget.py:455</a></div></div>
+<div class="ttc" id="anamespacetest__reco__data__io_html_a54eff0f9e03d80811cc2812c03c68ad6"><div class="ttname"><a href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">test_reco_data_io.covariance</a></div><div class="ttdeci">covariance(ROOT, values)</div><div class="ttdef"><b>Definition</b> <a href="test__reco__data__io_8py_source.html#l00035">test_reco_data_io.py:35</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -427,83 +430,226 @@ Private Attributes</h2></td></tr>
 
 <p>Find and fit all tracks among the measurements; returns their number. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00696">696</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  696</span>                                   {</div>
-<div class="line"><span class="lineno">  697</span>  <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  698</span>  std::vector&lt;Int_t&gt; all(impl.measurements.size());</div>
-<div class="line"><span class="lineno">  699</span>  std::iota(all.begin(), all.end(), 0);</div>
-<div class="line"><span class="lineno">  700</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hits = impl.patRecHits(all);</div>
-<div class="line"><span class="lineno">  701</span>  <span class="keyword">const</span> <span class="keyword">auto</span> candidates = impl.patRec-&gt;findTracks(hits);</div>
-<div class="line"><span class="lineno">  702</span> </div>
-<div class="line"><span class="lineno">  703</span>  <span class="comment">// Fit every candidate, then resolve the ambiguities between the fitted</span></div>
-<div class="line"><span class="lineno">  704</span>  <span class="comment">// tracks: best first, rejecting tracks that share too many hits with an</span></div>
-<div class="line"><span class="lineno">  705</span>  <span class="comment">// accepted one or fit badly</span></div>
-<div class="line"><span class="lineno">  706</span>  <span class="keyword">struct </span>Fitted {</div>
-<div class="line"><span class="lineno">  707</span>    std::size_t <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>;</div>
-<div class="line"><span class="lineno">  708</span>    <span class="keywordtype">double</span> chi2PerNdf;</div>
-<div class="line"><span class="lineno">  709</span>    std::vector&lt;Int_t&gt; measurements;</div>
-<div class="line"><span class="lineno">  710</span>  };</div>
-<div class="line"><span class="lineno">  711</span>  std::vector&lt;Fitted&gt; fitted;</div>
-<div class="line"><span class="lineno">  712</span>  <span class="keywordflow">for</span> (std::size_t i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; candidates.size(); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
-<div class="line"><span class="lineno">  713</span>    <span class="keyword">const</span> Int_t track = impl.fit(candidates[i], hits);</div>
-<div class="line"><span class="lineno">  714</span>    <span class="keywordflow">if</span> (track &gt;= 0) {</div>
-<div class="line"><span class="lineno">  715</span>      <span class="keyword">const</span> <span class="keyword">auto</span> proxy = impl.tracks.getTrack(track);</div>
-<div class="line"><span class="lineno">  716</span>      <span class="keywordflow">if</span> (proxy.nDoF() &gt; 0) {</div>
-<div class="line"><span class="lineno">  717</span>        fitted.push_back(</div>
-<div class="line"><span class="lineno">  718</span>            {<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>, proxy.chi2() / proxy.nDoF(), impl.trackMeasurements[track]});</div>
-<div class="line"><span class="lineno">  719</span>      }</div>
-<div class="line"><span class="lineno">  720</span>    }</div>
-<div class="line"><span class="lineno">  721</span>    <span class="comment">// Only the fit quality and the hits are needed here, and the accepted</span></div>
-<div class="line"><span class="lineno">  722</span>    <span class="comment">// tracks are refitted below, so the fitted states are dropped at once:</span></div>
-<div class="line"><span class="lineno">  723</span>    <span class="comment">// a busy event has thousands of candidates</span></div>
-<div class="line"><span class="lineno">  724</span>    impl.tracks.clear();</div>
-<div class="line"><span class="lineno">  725</span>    impl.trackMeasurements.clear();</div>
-<div class="line"><span class="lineno">  726</span>  }</div>
-<div class="line"><span class="lineno">  727</span>  <span class="keyword">const</span> <span class="keyword">auto</span> rank = [](<span class="keyword">const</span> Fitted&amp; <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>) {</div>
-<div class="line"><span class="lineno">  728</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.chi2PerNdf -</div>
-<div class="line"><span class="lineno">  729</span>           kTrackHitWeight * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size());</div>
-<div class="line"><span class="lineno">  730</span>  };</div>
-<div class="line"><span class="lineno">  731</span>  std::sort(fitted.begin(), fitted.end(),</div>
-<div class="line"><span class="lineno">  732</span>            [&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; a, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; b) { return rank(a) &lt; rank(b); });</div>
-<div class="line"><span class="lineno">  733</span>  std::vector&lt;const Fitted*&gt; accepted;</div>
-<div class="line"><span class="lineno">  734</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; f : fitted) {</div>
-<div class="line"><span class="lineno">  735</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.chi2PerNdf &gt; kMaxTrackChi2PerNdf ||</div>
-<div class="line"><span class="lineno">  736</span>        <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size() &lt; kMinTrackHits) {</div>
-<div class="line"><span class="lineno">  737</span>      <span class="keywordflow">continue</span>;</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00682">682</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  682</span>                                   {</div>
+<div class="line"><span class="lineno">  683</span>  <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno">  684</span>  std::vector&lt;Int_t&gt; all(impl.measurements.size());</div>
+<div class="line"><span class="lineno">  685</span>  std::iota(all.begin(), all.end(), 0);</div>
+<div class="line"><span class="lineno">  686</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hits = impl.patRecHits(all);</div>
+<div class="line"><span class="lineno">  687</span>  <span class="keyword">const</span> <span class="keyword">auto</span> candidates = impl.patRec-&gt;findTracks(hits);</div>
+<div class="line"><span class="lineno">  688</span> </div>
+<div class="line"><span class="lineno">  689</span>  <span class="comment">// Fit every candidate, then resolve the ambiguities between the fitted</span></div>
+<div class="line"><span class="lineno">  690</span>  <span class="comment">// tracks: best first, rejecting tracks that share too many hits with an</span></div>
+<div class="line"><span class="lineno">  691</span>  <span class="comment">// accepted one or fit badly</span></div>
+<div class="line"><span class="lineno">  692</span>  <span class="keyword">struct </span>Fitted {</div>
+<div class="line"><span class="lineno">  693</span>    std::size_t <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>;</div>
+<div class="line"><span class="lineno">  694</span>    <span class="keywordtype">double</span> chi2PerNdf;</div>
+<div class="line"><span class="lineno">  695</span>    std::vector&lt;Int_t&gt; measurements;</div>
+<div class="line"><span class="lineno">  696</span>  };</div>
+<div class="line"><span class="lineno">  697</span>  std::vector&lt;Fitted&gt; fitted;</div>
+<div class="line"><span class="lineno">  698</span>  <span class="keywordflow">for</span> (std::size_t i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; candidates.size(); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno">  699</span>    <span class="keyword">const</span> Int_t track = impl.fit(candidates[i], hits);</div>
+<div class="line"><span class="lineno">  700</span>    <span class="keywordflow">if</span> (track &gt;= 0) {</div>
+<div class="line"><span class="lineno">  701</span>      <span class="keyword">const</span> <span class="keyword">auto</span> proxy = impl.tracks.getTrack(track);</div>
+<div class="line"><span class="lineno">  702</span>      <span class="keywordflow">if</span> (proxy.nDoF() &gt; 0) {</div>
+<div class="line"><span class="lineno">  703</span>        fitted.push_back(</div>
+<div class="line"><span class="lineno">  704</span>            {<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>, proxy.chi2() / proxy.nDoF(), impl.trackMeasurements[track]});</div>
+<div class="line"><span class="lineno">  705</span>      }</div>
+<div class="line"><span class="lineno">  706</span>    }</div>
+<div class="line"><span class="lineno">  707</span>    <span class="comment">// Only the fit quality and the hits are needed here, and the accepted</span></div>
+<div class="line"><span class="lineno">  708</span>    <span class="comment">// tracks are refitted below, so the fitted states are dropped at once:</span></div>
+<div class="line"><span class="lineno">  709</span>    <span class="comment">// a busy event has thousands of candidates</span></div>
+<div class="line"><span class="lineno">  710</span>    impl.tracks.clear();</div>
+<div class="line"><span class="lineno">  711</span>    impl.trackMeasurements.clear();</div>
+<div class="line"><span class="lineno">  712</span>  }</div>
+<div class="line"><span class="lineno">  713</span>  <span class="keyword">const</span> <span class="keyword">auto</span> rank = [](<span class="keyword">const</span> Fitted&amp; <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>) {</div>
+<div class="line"><span class="lineno">  714</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.chi2PerNdf -</div>
+<div class="line"><span class="lineno">  715</span>           kTrackHitWeight * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size());</div>
+<div class="line"><span class="lineno">  716</span>  };</div>
+<div class="line"><span class="lineno">  717</span>  std::sort(fitted.begin(), fitted.end(),</div>
+<div class="line"><span class="lineno">  718</span>            [&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; a, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; b) { return rank(a) &lt; rank(b); });</div>
+<div class="line"><span class="lineno">  719</span>  std::vector&lt;const Fitted*&gt; accepted;</div>
+<div class="line"><span class="lineno">  720</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; f : fitted) {</div>
+<div class="line"><span class="lineno">  721</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.chi2PerNdf &gt; kMaxTrackChi2PerNdf ||</div>
+<div class="line"><span class="lineno">  722</span>        <a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size() &lt; kMinTrackHits) {</div>
+<div class="line"><span class="lineno">  723</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  724</span>    }</div>
+<div class="line"><span class="lineno">  725</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> conflict =</div>
+<div class="line"><span class="lineno">  726</span>        std::any_of(accepted.begin(), accepted.end(), [&amp;](<span class="keyword">const</span> Fitted* a) {</div>
+<div class="line"><span class="lineno">  727</span>          int shared = 0;</div>
+<div class="line"><span class="lineno">  728</span>          for (const Int_t m : f.measurements) {</div>
+<div class="line"><span class="lineno">  729</span>            shared +=</div>
+<div class="line"><span class="lineno">  730</span>                std::count(a-&gt;measurements.begin(), a-&gt;measurements.end(), m);</div>
+<div class="line"><span class="lineno">  731</span>          }</div>
+<div class="line"><span class="lineno">  732</span>          <span class="keyword">const</span> <span class="keyword">auto</span> shorter =</div>
+<div class="line"><span class="lineno">  733</span>              std::min(<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size(), a-&gt;measurements.size());</div>
+<div class="line"><span class="lineno">  734</span>          <span class="keywordflow">return</span> shared &gt; kMaxSharedFraction * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shorter);</div>
+<div class="line"><span class="lineno">  735</span>        });</div>
+<div class="line"><span class="lineno">  736</span>    <span class="keywordflow">if</span> (!conflict) {</div>
+<div class="line"><span class="lineno">  737</span>      accepted.push_back(&amp;f);</div>
 <div class="line"><span class="lineno">  738</span>    }</div>
-<div class="line"><span class="lineno">  739</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> conflict =</div>
-<div class="line"><span class="lineno">  740</span>        std::any_of(accepted.begin(), accepted.end(), [&amp;](<span class="keyword">const</span> Fitted* a) {</div>
-<div class="line"><span class="lineno">  741</span>          int shared = 0;</div>
-<div class="line"><span class="lineno">  742</span>          for (const Int_t m : f.measurements) {</div>
-<div class="line"><span class="lineno">  743</span>            shared +=</div>
-<div class="line"><span class="lineno">  744</span>                std::count(a-&gt;measurements.begin(), a-&gt;measurements.end(), m);</div>
-<div class="line"><span class="lineno">  745</span>          }</div>
-<div class="line"><span class="lineno">  746</span>          <span class="keyword">const</span> <span class="keyword">auto</span> shorter =</div>
-<div class="line"><span class="lineno">  747</span>              std::min(<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>.measurements.size(), a-&gt;measurements.size());</div>
-<div class="line"><span class="lineno">  748</span>          <span class="keywordflow">return</span> shared &gt; kMaxSharedFraction * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shorter);</div>
-<div class="line"><span class="lineno">  749</span>        });</div>
-<div class="line"><span class="lineno">  750</span>    <span class="keywordflow">if</span> (!conflict) {</div>
-<div class="line"><span class="lineno">  751</span>      accepted.push_back(&amp;f);</div>
-<div class="line"><span class="lineno">  752</span>    }</div>
-<div class="line"><span class="lineno">  753</span>  }</div>
-<div class="line"><span class="lineno">  754</span>  <span class="comment">// Refit the accepted tracks into an empty container, in candidate order,</span></div>
-<div class="line"><span class="lineno">  755</span>  <span class="comment">// so the track indices are contiguous</span></div>
-<div class="line"><span class="lineno">  756</span>  std::sort(accepted.begin(), accepted.end(),</div>
-<div class="line"><span class="lineno">  757</span>            [](<span class="keyword">const</span> Fitted* a, <span class="keyword">const</span> Fitted* b) {</div>
-<div class="line"><span class="lineno">  758</span>              return a-&gt;candidate &lt; b-&gt;candidate;</div>
-<div class="line"><span class="lineno">  759</span>            });</div>
-<div class="line"><span class="lineno">  760</span>  impl.tracks.clear();</div>
-<div class="line"><span class="lineno">  761</span>  impl.trackMeasurements.clear();</div>
-<div class="line"><span class="lineno">  762</span>  impl.fittedTrackMeasurements.clear();</div>
-<div class="line"><span class="lineno">  763</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Fitted* f : accepted) {</div>
-<div class="line"><span class="lineno">  764</span>    impl.fit(candidates[<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>-&gt;candidate], hits);</div>
-<div class="line"><span class="lineno">  765</span>  }</div>
-<div class="line"><span class="lineno">  766</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a50589b423d08a84f710381d0ae0fe466">GetNTracks</a>();</div>
-<div class="line"><span class="lineno">  767</span>}</div>
-<div class="ttc" id="aclassSHiP_1_1ActsStrawTracker_html_a50589b423d08a84f710381d0ae0fe466"><div class="ttname"><a href="#a50589b423d08a84f710381d0ae0fe466">SHiP::ActsStrawTracker::GetNTracks</a></div><div class="ttdeci">Int_t GetNTracks() const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00784">ActsStrawTracker.cxx:784</a></div></div>
-<div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00108">ShipAna.py:108</a></div></div>
+<div class="line"><span class="lineno">  739</span>  }</div>
+<div class="line"><span class="lineno">  740</span>  <span class="comment">// Refit the accepted tracks into an empty container, in candidate order,</span></div>
+<div class="line"><span class="lineno">  741</span>  <span class="comment">// so the track indices are contiguous</span></div>
+<div class="line"><span class="lineno">  742</span>  std::sort(accepted.begin(), accepted.end(),</div>
+<div class="line"><span class="lineno">  743</span>            [](<span class="keyword">const</span> Fitted* a, <span class="keyword">const</span> Fitted* b) {</div>
+<div class="line"><span class="lineno">  744</span>              return a-&gt;candidate &lt; b-&gt;candidate;</div>
+<div class="line"><span class="lineno">  745</span>            });</div>
+<div class="line"><span class="lineno">  746</span>  impl.tracks.clear();</div>
+<div class="line"><span class="lineno">  747</span>  impl.trackMeasurements.clear();</div>
+<div class="line"><span class="lineno">  748</span>  impl.fittedTrackMeasurements.clear();</div>
+<div class="line"><span class="lineno">  749</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Fitted* f : accepted) {</div>
+<div class="line"><span class="lineno">  750</span>    impl.fit(candidates[<a class="code hl_variable" href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">f</a>-&gt;candidate], hits);</div>
+<div class="line"><span class="lineno">  751</span>  }</div>
+<div class="line"><span class="lineno">  752</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a50589b423d08a84f710381d0ae0fe466">GetNTracks</a>();</div>
+<div class="line"><span class="lineno">  753</span>}</div>
+<div class="ttc" id="aclassSHiP_1_1ActsStrawTracker_html_a50589b423d08a84f710381d0ae0fe466"><div class="ttname"><a href="#a50589b423d08a84f710381d0ae0fe466">SHiP::ActsStrawTracker::GetNTracks</a></div><div class="ttdeci">Int_t GetNTracks() const</div><div class="ttdef"><b>Definition</b> <a href="ActsStrawTracker_8cxx_source.html#l00770">ActsStrawTracker.cxx:770</a></div></div>
+<div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00109">ShipAna.py:109</a></div></div>
 <div class="ttc" id="anamespacecalo__scoring__plane__pid__example_html_acbae59de564979e119cfd20a3285a787"><div class="ttname"><a href="namespacecalo__scoring__plane__pid__example.html#acbae59de564979e119cfd20a3285a787">calo_scoring_plane_pid_example.f</a></div><div class="ttdeci">f</div><div class="ttdef"><b>Definition</b> <a href="calo__scoring__plane__pid__example_8py_source.html#l00024">calo_scoring_plane_pid_example.py:24</a></div></div>
 <div class="ttc" id="anamespaceeventDisplay_html_a73fd0f3a2dae7cace5750a4973039f53"><div class="ttname"><a href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">eventDisplay.candidate</a></div><div class="ttdeci">candidate</div><div class="ttdef"><b>Definition</b> <a href="eventDisplay_8py_source.html#l00143">eventDisplay.py:143</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a1058d8a8147770f9da4a72b537049295" name="a1058d8a8147770f9da4a72b537049295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1058d8a8147770f9da4a72b537049295">&#9670;&#160;</a></span>FindVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Int_t SHiP::ActsStrawTracker::FindVertices </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; Int_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tracks</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classSHiP_1_1RecoVertex.html">RecoVertex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>vertices</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Find any number of vertices among the given tracks (track indices) with the ACTS adaptive multi-vertex finder, and return their number.</p>
+<p>A track can belong to more than one vertex, with a weight in each (<a class="el" href="classSHiP_1_1RecoVertex.html#a778b95fb970a953b160b56149c45218d">RecoVertex::trackWeights()</a>). Track IDs in <span class="tt">vertices</span> are the indices passed in. </p>
+
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00930">930</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  931</span>                                                                            {</div>
+<div class="line"><span class="lineno">  932</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno">  933</span>  <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a81148991bcd414b08cb949e02b670e3a">vertices</a>.clear();</div>
+<div class="line"><span class="lineno">  934</span> </div>
+<div class="line"><span class="lineno">  935</span>  <span class="comment">// The vertex finding takes tracks as straight lines, so first bring them</span></div>
+<div class="line"><span class="lineno">  936</span>  <span class="comment">// through the field and the material to a plane upstream of the field</span></div>
+<div class="line"><span class="lineno">  937</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> referenceZ = impl.vertexReferenceZ;</div>
+<div class="line"><span class="lineno">  938</span>  <span class="keyword">const</span> <span class="keyword">auto</span> referencePlane =</div>
+<div class="line"><span class="lineno">  939</span>      <a class="code hl_function" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a>(<a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#aa289858ebacbeabf87471ccf21dc0104">ActsFrame::positionToActs</a>(0., 0., referenceZ));</div>
+<div class="line"><span class="lineno">  940</span>  std::vector&lt;Int_t&gt; used;</div>
+<div class="line"><span class="lineno">  941</span>  std::vector&lt;Acts::BoundTrackParameters&gt; original;</div>
+<div class="line"><span class="lineno">  942</span>  std::vector&lt;Acts::BoundTrackParameters&gt; atReference;</div>
+<div class="line"><span class="lineno">  943</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t track : tracks) {</div>
+<div class="line"><span class="lineno">  944</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = impl.trackParameters(track);</div>
+<div class="line"><span class="lineno">  945</span>    <span class="keyword">auto</span> extrapolated =</div>
+<div class="line"><span class="lineno">  946</span>        impl.extrapolateThroughMaterial(params, *referencePlane, referenceZ);</div>
+<div class="line"><span class="lineno">  947</span>    <span class="keywordflow">if</span> (extrapolated) {</div>
+<div class="line"><span class="lineno">  948</span>      used.push_back(track);</div>
+<div class="line"><span class="lineno">  949</span>      original.push_back(std::move(params));</div>
+<div class="line"><span class="lineno">  950</span>      atReference.push_back(std::move(*extrapolated));</div>
+<div class="line"><span class="lineno">  951</span>    }</div>
+<div class="line"><span class="lineno">  952</span>  }</div>
+<div class="line"><span class="lineno">  953</span>  <span class="keywordflow">if</span> (used.size() &lt; tracks.size()) {</div>
+<div class="line"><span class="lineno">  954</span>    ACTS_LOG_WITH_LOGGER(*impl.logger, Acts::Logging::WARNING,</div>
+<div class="line"><span class="lineno">  955</span>                         tracks.size() - used.size()</div>
+<div class="line"><span class="lineno">  956</span>                             &lt;&lt; <span class="stringliteral">&quot; of &quot;</span> &lt;&lt; tracks.size()</div>
+<div class="line"><span class="lineno">  957</span>                             &lt;&lt; <span class="stringliteral">&quot; tracks left out of the vertex finding: &quot;</span></div>
+<div class="line"><span class="lineno">  958</span>                                <span class="stringliteral">&quot;no extrapolation to z = &quot;</span></div>
+<div class="line"><span class="lineno">  959</span>                             &lt;&lt; referenceZ &lt;&lt; <span class="stringliteral">&quot; cm&quot;</span>);</div>
+<div class="line"><span class="lineno">  960</span>  }</div>
+<div class="line"><span class="lineno">  961</span>  <span class="keyword">auto</span> found = impl.vertexFinder.find(atReference, impl.gctx, impl.mctx);</div>
+<div class="line"><span class="lineno">  962</span>  <span class="keywordflow">if</span> (found.empty()) {</div>
+<div class="line"><span class="lineno">  963</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  964</span>  }</div>
+<div class="line"><span class="lineno">  965</span> </div>
+<div class="line"><span class="lineno">  966</span>  <span class="comment">// Then once more, with each track brought through the material of the</span></div>
+<div class="line"><span class="lineno">  967</span>  <span class="comment">// decay volume to the plane of the vertex in which it has the largest</span></div>
+<div class="line"><span class="lineno">  968</span>  <span class="comment">// weight, so that the scattering on the way is accounted for</span></div>
+<div class="line"><span class="lineno">  969</span>  std::vector&lt;Acts::BoundTrackParameters&gt; atVertex;</div>
+<div class="line"><span class="lineno">  970</span>  atVertex.reserve(used.size());</div>
+<div class="line"><span class="lineno">  971</span>  <span class="keywordflow">for</span> (std::size_t i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; used.size(); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno">  972</span>    <span class="keyword">const</span> FoundVertex* best = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  973</span>    <span class="keywordtype">double</span> bestWeight = 0.;</div>
+<div class="line"><span class="lineno">  974</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; vertex : found) {</div>
+<div class="line"><span class="lineno">  975</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; track : <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.tracks) {</div>
+<div class="line"><span class="lineno">  976</span>        <span class="keywordflow">if</span> (track.index == i &amp;&amp; track.weight &gt; bestWeight) {</div>
+<div class="line"><span class="lineno">  977</span>          best = &amp;<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>;</div>
+<div class="line"><span class="lineno">  978</span>          bestWeight = track.weight;</div>
+<div class="line"><span class="lineno">  979</span>        }</div>
+<div class="line"><span class="lineno">  980</span>      }</div>
+<div class="line"><span class="lineno">  981</span>    }</div>
+<div class="line"><span class="lineno">  982</span>    std::optional&lt;Acts::BoundTrackParameters&gt; extrapolated;</div>
+<div class="line"><span class="lineno">  983</span>    <span class="keywordflow">if</span> (best != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">  984</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> vertexZ = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(best-&gt;position).z();</div>
+<div class="line"><span class="lineno">  985</span>      extrapolated = impl.extrapolateThroughMaterial(</div>
+<div class="line"><span class="lineno">  986</span>          original[i], *<a class="code hl_function" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a>(best-&gt;position), vertexZ);</div>
+<div class="line"><span class="lineno">  987</span>    }</div>
+<div class="line"><span class="lineno">  988</span>    atVertex.push_back(extrapolated ? std::move(*extrapolated)</div>
+<div class="line"><span class="lineno">  989</span>                                    : atReference[i]);</div>
+<div class="line"><span class="lineno">  990</span>  }</div>
+<div class="line"><span class="lineno">  991</span>  <span class="comment">// If the second search finds nothing, keep the vertices of the first,</span></div>
+<div class="line"><span class="lineno">  992</span>  <span class="comment">// with the tracks it was given</span></div>
+<div class="line"><span class="lineno">  993</span>  <span class="keyword">auto</span> refined = impl.vertexFinder.find(atVertex, impl.gctx, impl.mctx);</div>
+<div class="line"><span class="lineno">  994</span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> refinedFound = !refined.empty();</div>
+<div class="line"><span class="lineno">  995</span>  <span class="keywordflow">if</span> (refinedFound) {</div>
+<div class="line"><span class="lineno">  996</span>    found = std::move(refined);</div>
+<div class="line"><span class="lineno">  997</span>  }</div>
+<div class="line"><span class="lineno">  998</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_function" href="namespacetest__mudis__postprocessing.html#a5eeef6da467c022260daa2c594cd8018">inputs</a> = refinedFound ? atVertex : atReference;</div>
+<div class="line"><span class="lineno">  999</span> </div>
+<div class="line"><span class="lineno"> 1000</span>  <span class="keyword">const</span> Acts::RotationMatrix3 rotation = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a2a3aee2ed76aec992c66f8aee17711f1">ActsFrame::toShipRotation</a>();</div>
+<div class="line"><span class="lineno"> 1001</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; vertex : found) {</div>
+<div class="line"><span class="lineno"> 1002</span>    <span class="keyword">const</span> Acts::Vector3 position = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.position);</div>
+<div class="line"><span class="lineno"> 1003</span>    <span class="keyword">const</span> Acts::SquareMatrix3 <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a> =</div>
+<div class="line"><span class="lineno"> 1004</span>        rotation * <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.covariance * rotation.transpose() /</div>
+<div class="line"><span class="lineno"> 1005</span>        (<a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a> * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
+<div class="line"><span class="lineno"> 1006</span>    RecoVertex out(TVector3(position.x(), position.y(), position.z()),</div>
+<div class="line"><span class="lineno"> 1007</span>                   upperTriangle&lt;3&gt;(covariance), <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.chi2, <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.nDoF);</div>
+<div class="line"><span class="lineno"> 1008</span>    std::vector&lt;ActsVertexGeometry::Tangent&gt; daughters;</div>
+<div class="line"><span class="lineno"> 1009</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; track : <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.tracks) {</div>
+<div class="line"><span class="lineno"> 1010</span>      <span class="comment">// The track refitted at the vertex, if the fit gave its covariance</span></div>
+<div class="line"><span class="lineno"> 1011</span>      <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = track.atVertex.covariance().has_value()</div>
+<div class="line"><span class="lineno"> 1012</span>                               ? track.atVertex</div>
+<div class="line"><span class="lineno"> 1013</span>                               : <a class="code hl_function" href="namespacetest__mudis__postprocessing.html#a5eeef6da467c022260daa2c594cd8018">inputs</a>[track.index];</div>
+<div class="line"><span class="lineno"> 1014</span>      <span class="keyword">const</span> Acts::Vector3 momentum =</div>
+<div class="line"><span class="lineno"> 1015</span>          <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.momentum());</div>
+<div class="line"><span class="lineno"> 1016</span>      out.AddTrack(</div>
+<div class="line"><span class="lineno"> 1017</span>          used[track.index], TVector3(momentum.x(), momentum.y(), momentum.z()),</div>
+<div class="line"><span class="lineno"> 1018</span>          upperTriangle&lt;3&gt;(shipMomentumCovariance(params)), track.weight);</div>
+<div class="line"><span class="lineno"> 1019</span>      <span class="keywordflow">if</span> (track.weight &gt;= <a class="code hl_variable" href="classSHiP_1_1RecoVertex.html#a203d6c0c6a4945076045ac9f057cbdbe">RecoVertex::kMinTrackWeight</a>) {</div>
+<div class="line"><span class="lineno"> 1020</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; input = <a class="code hl_function" href="namespacetest__mudis__postprocessing.html#a5eeef6da467c022260daa2c594cd8018">inputs</a>[track.index];</div>
+<div class="line"><span class="lineno"> 1021</span>        daughters.push_back(</div>
+<div class="line"><span class="lineno"> 1022</span>            <a class="code hl_function" href="namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a">tangent</a>(input.referenceSurface(), input.parameters(), impl.gctx));</div>
+<div class="line"><span class="lineno"> 1023</span>      }</div>
+<div class="line"><span class="lineno"> 1024</span>    }</div>
+<div class="line"><span class="lineno"> 1025</span>    <span class="comment">// The largest distance of closest approach between two tracks of the</span></div>
+<div class="line"><span class="lineno"> 1026</span>    <span class="comment">// vertex, before the fit</span></div>
+<div class="line"><span class="lineno"> 1027</span>    <span class="keywordtype">double</span> doca = -1.;</div>
+<div class="line"><span class="lineno"> 1028</span>    <span class="keywordflow">for</span> (std::size_t i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; daughters.size(); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno"> 1029</span>      <span class="keywordflow">for</span> (std::size_t j = i + 1; j &lt; daughters.size(); ++j) {</div>
+<div class="line"><span class="lineno"> 1030</span>        doca = std::max(doca,</div>
+<div class="line"><span class="lineno"> 1031</span>                        <a class="code hl_function" href="namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28">lineDistance</a>(daughters[i].first, daughters[i].second,</div>
+<div class="line"><span class="lineno"> 1032</span>                                     daughters[j].first, daughters[j].second));</div>
+<div class="line"><span class="lineno"> 1033</span>      }</div>
+<div class="line"><span class="lineno"> 1034</span>    }</div>
+<div class="line"><span class="lineno"> 1035</span>    <span class="keywordflow">if</span> (doca &gt;= 0.) {</div>
+<div class="line"><span class="lineno"> 1036</span>      out.SetDoca(doca / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
+<div class="line"><span class="lineno"> 1037</span>    }</div>
+<div class="line"><span class="lineno"> 1038</span>    <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a81148991bcd414b08cb949e02b670e3a">vertices</a>.push_back(std::move(out));</div>
+<div class="line"><span class="lineno"> 1039</span>  }</div>
+<div class="line"><span class="lineno"> 1040</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a81148991bcd414b08cb949e02b670e3a">vertices</a>.size());</div>
+<div class="line"><span class="lineno"> 1041</span>}</div>
+<div class="ttc" id="aclassSHiP_1_1RecoVertex_html_a203d6c0c6a4945076045ac9f057cbdbe"><div class="ttname"><a href="classSHiP_1_1RecoVertex.html#a203d6c0c6a4945076045ac9f057cbdbe">SHiP::RecoVertex::kMinTrackWeight</a></div><div class="ttdeci">static constexpr Double_t kMinTrackWeight</div><div class="ttdoc">Weight above which a track counts as coming from the vertex.</div><div class="ttdef"><b>Definition</b> <a href="RecoVertex_8h_source.html#l00042">RecoVertex.h:42</a></div></div>
+<div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a2a3aee2ed76aec992c66f8aee17711f1"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a2a3aee2ed76aec992c66f8aee17711f1">SHiP::ActsFrame::toShipRotation</a></div><div class="ttdeci">Acts::RotationMatrix3 toShipRotation()</div><div class="ttdoc">Rotation taking ACTS-frame vectors to the SHiP frame.</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00022">ActsFrame.hpp:22</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_a63905daf84da96e41ce779268e8e831a"><div class="ttname"><a href="namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a">SHiP::tangent</a></div><div class="ttdeci">Tangent tangent(const Acts::Surface &amp;surface, const Acts::BoundVector &amp;params, const Acts::GeometryContext &amp;gctx)</div><div class="ttdoc">Tangent of a track with the given bound parameters on a surface.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00034">ActsVertexGeometry.hpp:34</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_ab65091baa5160b6278a636dab1e8df28"><div class="ttname"><a href="namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28">SHiP::lineDistance</a></div><div class="ttdeci">double lineDistance(const Acts::Vector3 &amp;p1, const Acts::Vector3 &amp;d1, const Acts::Vector3 &amp;p2, const Acts::Vector3 &amp;d2)</div><div class="ttdoc">Distance of closest approach between two straight lines.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00095">ActsVertexGeometry.hpp:95</a></div></div>
+<div class="ttc" id="anamespacemake__reco__objects__v3_html_a5266a27be0865256508dc0eae0770a11"><div class="ttname"><a href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">make_reco_objects_v3.vertex</a></div><div class="ttdeci">vertex</div><div class="ttdef"><b>Definition</b> <a href="make__reco__objects__v3_8py_source.html#l00047">make_reco_objects_v3.py:47</a></div></div>
+<div class="ttc" id="anamespacemake__reco__objects__v3_html_a81148991bcd414b08cb949e02b670e3a"><div class="ttname"><a href="namespacemake__reco__objects__v3.html#a81148991bcd414b08cb949e02b670e3a">make_reco_objects_v3.vertices</a></div><div class="ttdeci">vertices</div><div class="ttdef"><b>Definition</b> <a href="make__reco__objects__v3_8py_source.html#l00028">make_reco_objects_v3.py:28</a></div></div>
+<div class="ttc" id="anamespacetest__mudis__postprocessing_html_a5eeef6da467c022260daa2c594cd8018"><div class="ttname"><a href="namespacetest__mudis__postprocessing.html#a5eeef6da467c022260daa2c594cd8018">test_mudis_postprocessing.inputs</a></div><div class="ttdeci">inputs(tmp_path)</div><div class="ttdef"><b>Definition</b> <a href="test__mudis__postprocessing_8py_source.html#l00137">test_mudis_postprocessing.py:137</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -523,13 +669,13 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Fit the measurements of one track candidate (indices returned by AddMeasurement), and return the index of the fitted track, or -1 if the candidate cannot be fitted. Measurements that do not fit the track are dropped. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00769">769</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  769</span>                                                                         {</div>
-<div class="line"><span class="lineno">  770</span>  <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  771</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hits = impl.patRecHits(measurements);</div>
-<div class="line"><span class="lineno">  772</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> = impl.patRec-&gt;fitCandidate(hits);</div>
-<div class="line"><span class="lineno">  773</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> ? impl.fit(*candidate, hits) : -1;</div>
-<div class="line"><span class="lineno">  774</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00755">755</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  755</span>                                                                         {</div>
+<div class="line"><span class="lineno">  756</span>  <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno">  757</span>  <span class="keyword">const</span> <span class="keyword">auto</span> hits = impl.patRecHits(measurements);</div>
+<div class="line"><span class="lineno">  758</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> = impl.patRec-&gt;fitCandidate(hits);</div>
+<div class="line"><span class="lineno">  759</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> ? impl.fit(*candidate, hits) : -1;</div>
+<div class="line"><span class="lineno">  760</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -555,114 +701,117 @@ Private Attributes</h2></td></tr>
 <p>Track IDs in <span class="tt">vertex</span> are the indices passed in. Returns false if the fit fails.</p>
 <p>The fit quality of a two-track vertex is the DOCA against its uncertainty, with one degree of freedom. A vertex of more tracks has no fit quality: its chi2 and nDoF are both 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00838">838</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  839</span>                                                             {</div>
-<div class="line"><span class="lineno">  840</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  841</span>  <span class="keywordflow">if</span> (tracks.size() &lt; 2) {</div>
-<div class="line"><span class="lineno">  842</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  843</span>  }</div>
-<div class="line"><span class="lineno">  844</span>  std::vector&lt;Acts::BoundTrackParameters&gt; fitted;</div>
-<div class="line"><span class="lineno">  845</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t track : tracks) {</div>
-<div class="line"><span class="lineno">  846</span>    fitted.push_back(impl.trackParameters(track));</div>
-<div class="line"><span class="lineno">  847</span>  }</div>
-<div class="line"><span class="lineno">  848</span> </div>
-<div class="line"><span class="lineno">  849</span>  <span class="comment">// As in the GenFit vertexing: start from the closest approach of the</span></div>
-<div class="line"><span class="lineno">  850</span>  <span class="comment">// straight tracks, then extrapolate them through the field to the plane of</span></div>
-<div class="line"><span class="lineno">  851</span>  <span class="comment">// constant z through the current estimate, and take the closest approach</span></div>
-<div class="line"><span class="lineno">  852</span>  <span class="comment">// of their tangents there, until it no longer moves</span></div>
-<div class="line"><span class="lineno">  853</span>  Acts::Vector3 point = vertexSeed(fitted, impl.gctx);</div>
-<div class="line"><span class="lineno">  854</span>  std::vector&lt;Acts::BoundTrackParameters&gt; atPlane;</div>
-<div class="line"><span class="lineno">  855</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> iteration = 0; iteration &lt; kVertexIterations; ++iteration) {</div>
-<div class="line"><span class="lineno">  856</span>    <span class="keyword">const</span> <span class="keyword">auto</span> plane = constantZPlane(point);</div>
-<div class="line"><span class="lineno">  857</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> planeZ = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(point).z();</div>
-<div class="line"><span class="lineno">  858</span>    atPlane.clear();</div>
-<div class="line"><span class="lineno">  859</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; params : fitted) {</div>
-<div class="line"><span class="lineno">  860</span>      <span class="keyword">auto</span> extrapolated =</div>
-<div class="line"><span class="lineno">  861</span>          impl.extrapolateThroughMaterial(params, *plane, planeZ);</div>
-<div class="line"><span class="lineno">  862</span>      <span class="keywordflow">if</span> (!extrapolated) {</div>
-<div class="line"><span class="lineno">  863</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  864</span>      }</div>
-<div class="line"><span class="lineno">  865</span>      atPlane.push_back(std::move(*extrapolated));</div>
-<div class="line"><span class="lineno">  866</span>    }</div>
-<div class="line"><span class="lineno">  867</span>    <span class="keyword">const</span> Acts::Vector3 next = closestPoint(tangents(atPlane, impl.gctx));</div>
-<div class="line"><span class="lineno">  868</span>    <span class="keywordflow">if</span> (!next.allFinite()) {</div>
-<div class="line"><span class="lineno">  869</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  870</span>    }</div>
-<div class="line"><span class="lineno">  871</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceadd__noise__to__field.html#a96cf5cc2cc008d7422009cb2ad93cb51">step</a> = (next - point).norm();</div>
-<div class="line"><span class="lineno">  872</span>    point = next;</div>
-<div class="line"><span class="lineno">  873</span>    <span class="keywordflow">if</span> (step &lt; kVertexTolerance) {</div>
-<div class="line"><span class="lineno">  874</span>      <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  875</span>    }</div>
-<div class="line"><span class="lineno">  876</span>  }</div>
-<div class="line"><span class="lineno">  877</span> </div>
-<div class="line"><span class="lineno">  878</span>  <span class="comment">// Covariance of the vertex (and of the DOCA) from the covariances of the</span></div>
-<div class="line"><span class="lineno">  879</span>  <span class="comment">// tangents&#39; positions and directions on the plane, by linear propagation</span></div>
-<div class="line"><span class="lineno">  880</span>  <span class="comment">// with numerical derivatives</span></div>
-<div class="line"><span class="lineno">  881</span>  <span class="keyword">const</span> <span class="keyword">auto</span> base = tangents(atPlane, impl.gctx);</div>
-<div class="line"><span class="lineno">  882</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nPar = 4;  <span class="comment">// loc0, loc1, phi, theta</span></div>
-<div class="line"><span class="lineno">  883</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(atPlane.size());</div>
-<div class="line"><span class="lineno">  884</span>  Eigen::MatrixXd jacobian = Eigen::MatrixXd::Zero(4, nPar * n);</div>
-<div class="line"><span class="lineno">  885</span>  Eigen::MatrixXd covariance = Eigen::MatrixXd::Zero(nPar * n, nPar * n);</div>
-<div class="line"><span class="lineno">  886</span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> twoTracks = <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a> == 2;</div>
-<div class="line"><span class="lineno">  887</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> baseDoca = twoTracks</div>
-<div class="line"><span class="lineno">  888</span>                              ? lineDistance(base[0].first, base[0].second,</div>
-<div class="line"><span class="lineno">  889</span>                                             base[1].first, base[1].second)</div>
-<div class="line"><span class="lineno">  890</span>                              : 0.;</div>
-<div class="line"><span class="lineno">  891</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a>; ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
-<div class="line"><span class="lineno">  892</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; cov = atPlane[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].covariance().value();</div>
-<div class="line"><span class="lineno">  893</span>    covariance.block(nPar * i, nPar * i, nPar, nPar) =</div>
-<div class="line"><span class="lineno">  894</span>        cov.topLeftCorner(nPar, nPar);</div>
-<div class="line"><span class="lineno">  895</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; <a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a> &lt; nPar; ++<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>) {</div>
-<div class="line"><span class="lineno">  896</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> epsilon = std::max(1e-3 * std::sqrt(cov(k, k)), 1e-12);</div>
-<div class="line"><span class="lineno">  897</span>      Acts::BoundVector shifted = atPlane[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].parameters();</div>
-<div class="line"><span class="lineno">  898</span>      shifted[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>] += epsilon;</div>
-<div class="line"><span class="lineno">  899</span>      <span class="keyword">auto</span> lines = base;</div>
-<div class="line"><span class="lineno">  900</span>      lines[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>] = tangent(atPlane[i].referenceSurface(), shifted, impl.gctx);</div>
-<div class="line"><span class="lineno">  901</span>      jacobian.block(0, nPar * i + k, 3, 1) =</div>
-<div class="line"><span class="lineno">  902</span>          (closestPoint(lines) - point) / epsilon;</div>
-<div class="line"><span class="lineno">  903</span>      <span class="keywordflow">if</span> (twoTracks) {</div>
-<div class="line"><span class="lineno">  904</span>        jacobian(3, nPar * i + k) =</div>
-<div class="line"><span class="lineno">  905</span>            (lineDistance(lines[0].first, lines[0].second, lines[1].first,</div>
-<div class="line"><span class="lineno">  906</span>                          lines[1].second) -</div>
-<div class="line"><span class="lineno">  907</span>             baseDoca) /</div>
-<div class="line"><span class="lineno">  908</span>            epsilon;</div>
-<div class="line"><span class="lineno">  909</span>      }</div>
-<div class="line"><span class="lineno">  910</span>    }</div>
-<div class="line"><span class="lineno">  911</span>  }</div>
-<div class="line"><span class="lineno">  912</span>  <span class="keyword">const</span> Eigen::MatrixXd propagated =</div>
-<div class="line"><span class="lineno">  913</span>      jacobian * covariance * jacobian.transpose();</div>
-<div class="line"><span class="lineno">  914</span>  <span class="keyword">const</span> Acts::SquareMatrix3 actsCovariance = propagated.topLeftCorner(3, 3);</div>
-<div class="line"><span class="lineno">  915</span> </div>
-<div class="line"><span class="lineno">  916</span>  <span class="keyword">const</span> Acts::RotationMatrix3 rotation = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a2a3aee2ed76aec992c66f8aee17711f1">ActsFrame::toShipRotation</a>();</div>
-<div class="line"><span class="lineno">  917</span>  <span class="keyword">const</span> Acts::Vector3 position = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(point);</div>
-<div class="line"><span class="lineno">  918</span>  <span class="keyword">const</span> Acts::SquareMatrix3 positionCovariance =</div>
-<div class="line"><span class="lineno">  919</span>      rotation * actsCovariance * rotation.transpose() /</div>
-<div class="line"><span class="lineno">  920</span>      (<a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a> * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
-<div class="line"><span class="lineno">  921</span>  <span class="comment">// Fit quality: the DOCA against its uncertainty for two tracks. There is</span></div>
-<div class="line"><span class="lineno">  922</span>  <span class="comment">// none for more tracks, so chi2 and nDoF are 0 and the vertex does not</span></div>
-<div class="line"><span class="lineno">  923</span>  <span class="comment">// look like a perfect fit.</span></div>
-<div class="line"><span class="lineno">  924</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> docaVariance = propagated(3, 3);</div>
-<div class="line"><span class="lineno">  925</span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> hasChi2 = twoTracks &amp;&amp; docaVariance &gt; 0.;</div>
-<div class="line"><span class="lineno">  926</span>  vertex = RecoVertex(TVector3(position.x(), position.y(), position.z()),</div>
-<div class="line"><span class="lineno">  927</span>                      upperTriangle&lt;3&gt;(positionCovariance),</div>
-<div class="line"><span class="lineno">  928</span>                      hasChi2 ? baseDoca * baseDoca / docaVariance : 0.,</div>
-<div class="line"><span class="lineno">  929</span>                      hasChi2 ? 1. : 0.);</div>
-<div class="line"><span class="lineno">  930</span> </div>
-<div class="line"><span class="lineno">  931</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a>; ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
-<div class="line"><span class="lineno">  932</span>    <span class="keyword">const</span> Acts::Vector3 momentum =</div>
-<div class="line"><span class="lineno">  933</span>        <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(atPlane[i].momentum());</div>
-<div class="line"><span class="lineno">  934</span>    vertex.AddTrack(tracks[i],</div>
-<div class="line"><span class="lineno">  935</span>                    TVector3(momentum.x(), momentum.y(), momentum.z()),</div>
-<div class="line"><span class="lineno">  936</span>                    upperTriangle&lt;3&gt;(shipMomentumCovariance(atPlane[i])));</div>
-<div class="line"><span class="lineno">  937</span>  }</div>
-<div class="line"><span class="lineno">  938</span>  <span class="keywordflow">if</span> (twoTracks) {</div>
-<div class="line"><span class="lineno">  939</span>    vertex.SetDoca(baseDoca / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
-<div class="line"><span class="lineno">  940</span>  }</div>
-<div class="line"><span class="lineno">  941</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  942</span>}</div>
-<div class="ttc" id="anamespaceSHiP_1_1ActsFrame_html_a2a3aee2ed76aec992c66f8aee17711f1"><div class="ttname"><a href="namespaceSHiP_1_1ActsFrame.html#a2a3aee2ed76aec992c66f8aee17711f1">SHiP::ActsFrame::toShipRotation</a></div><div class="ttdeci">Acts::RotationMatrix3 toShipRotation()</div><div class="ttdoc">Rotation taking ACTS-frame vectors to the SHiP frame.</div><div class="ttdef"><b>Definition</b> <a href="ActsFrame_8hpp_source.html#l00022">ActsFrame.hpp:22</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00824">824</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  825</span>                                                             {</div>
+<div class="line"><span class="lineno">  826</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno">  827</span>  <span class="keywordflow">if</span> (tracks.size() &lt; 2) {</div>
+<div class="line"><span class="lineno">  828</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  829</span>  }</div>
+<div class="line"><span class="lineno">  830</span>  std::vector&lt;Acts::BoundTrackParameters&gt; fitted;</div>
+<div class="line"><span class="lineno">  831</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t track : tracks) {</div>
+<div class="line"><span class="lineno">  832</span>    fitted.push_back(impl.trackParameters(track));</div>
+<div class="line"><span class="lineno">  833</span>  }</div>
+<div class="line"><span class="lineno">  834</span> </div>
+<div class="line"><span class="lineno">  835</span>  <span class="comment">// As in the GenFit vertexing: start from the closest approach of the</span></div>
+<div class="line"><span class="lineno">  836</span>  <span class="comment">// straight tracks, then extrapolate them through the field to the plane of</span></div>
+<div class="line"><span class="lineno">  837</span>  <span class="comment">// constant z through the current estimate, and take the closest approach</span></div>
+<div class="line"><span class="lineno">  838</span>  <span class="comment">// of their tangents there, until it no longer moves</span></div>
+<div class="line"><span class="lineno">  839</span>  Acts::Vector3 point = <a class="code hl_function" href="namespaceSHiP.html#af30b19907a334a719aa01b4a754faeb8">vertexSeed</a>(fitted, impl.gctx);</div>
+<div class="line"><span class="lineno">  840</span>  std::vector&lt;Acts::BoundTrackParameters&gt; atPlane;</div>
+<div class="line"><span class="lineno">  841</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> iteration = 0; iteration &lt; kVertexIterations; ++iteration) {</div>
+<div class="line"><span class="lineno">  842</span>    <span class="keyword">const</span> <span class="keyword">auto</span> plane = <a class="code hl_function" href="namespaceSHiP.html#a75e3bce7307eee6c15b8934d9cb2bfa9">constantZPlane</a>(point);</div>
+<div class="line"><span class="lineno">  843</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> planeZ = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(point).z();</div>
+<div class="line"><span class="lineno">  844</span>    atPlane.clear();</div>
+<div class="line"><span class="lineno">  845</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; params : fitted) {</div>
+<div class="line"><span class="lineno">  846</span>      <span class="keyword">auto</span> extrapolated =</div>
+<div class="line"><span class="lineno">  847</span>          impl.extrapolateThroughMaterial(params, *plane, planeZ);</div>
+<div class="line"><span class="lineno">  848</span>      <span class="keywordflow">if</span> (!extrapolated) {</div>
+<div class="line"><span class="lineno">  849</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  850</span>      }</div>
+<div class="line"><span class="lineno">  851</span>      atPlane.push_back(std::move(*extrapolated));</div>
+<div class="line"><span class="lineno">  852</span>    }</div>
+<div class="line"><span class="lineno">  853</span>    <span class="keyword">const</span> Acts::Vector3 next = <a class="code hl_function" href="namespaceSHiP.html#a53c11d4584935506bc277ebae470dbbe">closestPoint</a>(<a class="code hl_function" href="namespaceSHiP.html#a101b26c3b11d0a5b600a19824459349b">tangents</a>(atPlane, impl.gctx));</div>
+<div class="line"><span class="lineno">  854</span>    <span class="keywordflow">if</span> (!next.allFinite()) {</div>
+<div class="line"><span class="lineno">  855</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  856</span>    }</div>
+<div class="line"><span class="lineno">  857</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceadd__noise__to__field.html#a96cf5cc2cc008d7422009cb2ad93cb51">step</a> = (next - point).norm();</div>
+<div class="line"><span class="lineno">  858</span>    point = next;</div>
+<div class="line"><span class="lineno">  859</span>    <span class="keywordflow">if</span> (step &lt; kVertexTolerance) {</div>
+<div class="line"><span class="lineno">  860</span>      <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  861</span>    }</div>
+<div class="line"><span class="lineno">  862</span>  }</div>
+<div class="line"><span class="lineno">  863</span> </div>
+<div class="line"><span class="lineno">  864</span>  <span class="comment">// Covariance of the vertex (and of the DOCA) from the covariances of the</span></div>
+<div class="line"><span class="lineno">  865</span>  <span class="comment">// tangents&#39; positions and directions on the plane, by linear propagation</span></div>
+<div class="line"><span class="lineno">  866</span>  <span class="comment">// with numerical derivatives</span></div>
+<div class="line"><span class="lineno">  867</span>  <span class="keyword">const</span> <span class="keyword">auto</span> base = <a class="code hl_function" href="namespaceSHiP.html#a101b26c3b11d0a5b600a19824459349b">tangents</a>(atPlane, impl.gctx);</div>
+<div class="line"><span class="lineno">  868</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nPar = 4;  <span class="comment">// loc0, loc1, phi, theta</span></div>
+<div class="line"><span class="lineno">  869</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(atPlane.size());</div>
+<div class="line"><span class="lineno">  870</span>  Eigen::MatrixXd jacobian = Eigen::MatrixXd::Zero(4, nPar * n);</div>
+<div class="line"><span class="lineno">  871</span>  Eigen::MatrixXd <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a> = Eigen::MatrixXd::Zero(nPar * n, nPar * n);</div>
+<div class="line"><span class="lineno">  872</span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> twoTracks = <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a> == 2;</div>
+<div class="line"><span class="lineno">  873</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> baseDoca = twoTracks</div>
+<div class="line"><span class="lineno">  874</span>                              ? <a class="code hl_function" href="namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28">lineDistance</a>(base[0].first, base[0].second,</div>
+<div class="line"><span class="lineno">  875</span>                                             base[1].first, base[1].second)</div>
+<div class="line"><span class="lineno">  876</span>                              : 0.;</div>
+<div class="line"><span class="lineno">  877</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a>; ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno">  878</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">cov</a> = atPlane[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].covariance().value();</div>
+<div class="line"><span class="lineno">  879</span>    <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a>.block(nPar * i, nPar * i, nPar, nPar) =</div>
+<div class="line"><span class="lineno">  880</span>        <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">cov</a>.topLeftCorner(nPar, nPar);</div>
+<div class="line"><span class="lineno">  881</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; <a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a> &lt; nPar; ++<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>) {</div>
+<div class="line"><span class="lineno">  882</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> epsilon = std::max(1e-3 * std::sqrt(<a class="code hl_variable" href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">cov</a>(k, k)), 1e-12);</div>
+<div class="line"><span class="lineno">  883</span>      Acts::BoundVector shifted = atPlane[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].parameters();</div>
+<div class="line"><span class="lineno">  884</span>      shifted[<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>] += epsilon;</div>
+<div class="line"><span class="lineno">  885</span>      <span class="keyword">auto</span> lines = base;</div>
+<div class="line"><span class="lineno">  886</span>      lines[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>] = <a class="code hl_function" href="namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a">tangent</a>(atPlane[i].referenceSurface(), shifted, impl.gctx);</div>
+<div class="line"><span class="lineno">  887</span>      jacobian.block(0, nPar * i + k, 3, 1) =</div>
+<div class="line"><span class="lineno">  888</span>          (<a class="code hl_function" href="namespaceSHiP.html#a53c11d4584935506bc277ebae470dbbe">closestPoint</a>(lines) - point) / epsilon;</div>
+<div class="line"><span class="lineno">  889</span>      <span class="keywordflow">if</span> (twoTracks) {</div>
+<div class="line"><span class="lineno">  890</span>        jacobian(3, nPar * i + k) =</div>
+<div class="line"><span class="lineno">  891</span>            (<a class="code hl_function" href="namespaceSHiP.html#ab65091baa5160b6278a636dab1e8df28">lineDistance</a>(lines[0].first, lines[0].second, lines[1].first,</div>
+<div class="line"><span class="lineno">  892</span>                          lines[1].second) -</div>
+<div class="line"><span class="lineno">  893</span>             baseDoca) /</div>
+<div class="line"><span class="lineno">  894</span>            epsilon;</div>
+<div class="line"><span class="lineno">  895</span>      }</div>
+<div class="line"><span class="lineno">  896</span>    }</div>
+<div class="line"><span class="lineno">  897</span>  }</div>
+<div class="line"><span class="lineno">  898</span>  <span class="keyword">const</span> Eigen::MatrixXd propagated =</div>
+<div class="line"><span class="lineno">  899</span>      jacobian * <a class="code hl_function" href="namespacetest__reco__data__io.html#a54eff0f9e03d80811cc2812c03c68ad6">covariance</a> * jacobian.transpose();</div>
+<div class="line"><span class="lineno">  900</span>  <span class="keyword">const</span> Acts::SquareMatrix3 actsCovariance = propagated.topLeftCorner(3, 3);</div>
+<div class="line"><span class="lineno">  901</span> </div>
+<div class="line"><span class="lineno">  902</span>  <span class="keyword">const</span> Acts::RotationMatrix3 rotation = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a2a3aee2ed76aec992c66f8aee17711f1">ActsFrame::toShipRotation</a>();</div>
+<div class="line"><span class="lineno">  903</span>  <span class="keyword">const</span> Acts::Vector3 position = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(point);</div>
+<div class="line"><span class="lineno">  904</span>  <span class="keyword">const</span> Acts::SquareMatrix3 positionCovariance =</div>
+<div class="line"><span class="lineno">  905</span>      rotation * actsCovariance * rotation.transpose() /</div>
+<div class="line"><span class="lineno">  906</span>      (<a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a> * <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
+<div class="line"><span class="lineno">  907</span>  <span class="comment">// Fit quality: the DOCA against its uncertainty for two tracks. There is</span></div>
+<div class="line"><span class="lineno">  908</span>  <span class="comment">// none for more tracks, so chi2 and nDoF are 0 and the vertex does not</span></div>
+<div class="line"><span class="lineno">  909</span>  <span class="comment">// look like a perfect fit.</span></div>
+<div class="line"><span class="lineno">  910</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> docaVariance = propagated(3, 3);</div>
+<div class="line"><span class="lineno">  911</span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> hasChi2 = twoTracks &amp;&amp; docaVariance &gt; 0.;</div>
+<div class="line"><span class="lineno">  912</span>  <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a> = RecoVertex(TVector3(position.x(), position.y(), position.z()),</div>
+<div class="line"><span class="lineno">  913</span>                      upperTriangle&lt;3&gt;(positionCovariance),</div>
+<div class="line"><span class="lineno">  914</span>                      hasChi2 ? baseDoca * baseDoca / docaVariance : 0.,</div>
+<div class="line"><span class="lineno">  915</span>                      hasChi2 ? 1. : 0.);</div>
+<div class="line"><span class="lineno">  916</span> </div>
+<div class="line"><span class="lineno">  917</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; <a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a> &lt; <a class="code hl_variable" href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">n</a>; ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno">  918</span>    <span class="keyword">const</span> Acts::Vector3 momentum =</div>
+<div class="line"><span class="lineno">  919</span>        <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(atPlane[i].momentum());</div>
+<div class="line"><span class="lineno">  920</span>    <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.AddTrack(tracks[i],</div>
+<div class="line"><span class="lineno">  921</span>                    TVector3(momentum.x(), momentum.y(), momentum.z()),</div>
+<div class="line"><span class="lineno">  922</span>                    upperTriangle&lt;3&gt;(shipMomentumCovariance(atPlane[i])));</div>
+<div class="line"><span class="lineno">  923</span>  }</div>
+<div class="line"><span class="lineno">  924</span>  <span class="keywordflow">if</span> (twoTracks) {</div>
+<div class="line"><span class="lineno">  925</span>    <a class="code hl_variable" href="namespacemake__reco__objects__v3.html#a5266a27be0865256508dc0eae0770a11">vertex</a>.SetDoca(baseDoca / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
+<div class="line"><span class="lineno">  926</span>  }</div>
+<div class="line"><span class="lineno">  927</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  928</span>}</div>
+<div class="ttc" id="anamespaceSHiP_html_a101b26c3b11d0a5b600a19824459349b"><div class="ttname"><a href="namespaceSHiP.html#a101b26c3b11d0a5b600a19824459349b">SHiP::tangents</a></div><div class="ttdeci">std::vector&lt; Tangent &gt; tangents(const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00046">ActsVertexGeometry.hpp:46</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_a53c11d4584935506bc277ebae470dbbe"><div class="ttname"><a href="namespaceSHiP.html#a53c11d4584935506bc277ebae470dbbe">SHiP::closestPoint</a></div><div class="ttdeci">Acts::Vector3 closestPoint(const std::vector&lt; Tangent &gt; &amp;lines)</div><div class="ttdoc">The point closest to a set of lines, in the least-squares sense.</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00058">ActsVertexGeometry.hpp:58</a></div></div>
+<div class="ttc" id="anamespaceSHiP_html_af30b19907a334a719aa01b4a754faeb8"><div class="ttname"><a href="namespaceSHiP.html#af30b19907a334a719aa01b4a754faeb8">SHiP::vertexSeed</a></div><div class="ttdeci">Acts::Vector3 vertexSeed(const std::vector&lt; Acts::BoundTrackParameters &gt; &amp;tracks, const Acts::GeometryContext &amp;gctx)</div><div class="ttdef"><b>Definition</b> <a href="ActsVertexGeometry_8hpp_source.html#l00072">ActsVertexGeometry.hpp:72</a></div></div>
 <div class="ttc" id="anamespaceadd__noise__to__field_html_a96cf5cc2cc008d7422009cb2ad93cb51"><div class="ttname"><a href="namespaceadd__noise__to__field.html#a96cf5cc2cc008d7422009cb2ad93cb51">add_noise_to_field.step</a></div><div class="ttdeci">step</div><div class="ttdef"><b>Definition</b> <a href="add__noise__to__field_8py_source.html#l00082">add_noise_to_field.py:82</a></div></div>
 <div class="ttc" id="anamespacemakeDecay_html_af2fe9da99a6c13f5bdd6d42663620c39"><div class="ttname"><a href="namespacemakeDecay.html#af2fe9da99a6c13f5bdd6d42663620c39">makeDecay.n</a></div><div class="ttdeci">int n</div><div class="ttdef"><b>Definition</b> <a href="makeDecay_8py_source.html#l00089">makeDecay.py:89</a></div></div>
+<div class="ttc" id="anamespacemake__reco__objects__v3_html_ad2ccfc5065ac9c9b58d8237c7cfb2a26"><div class="ttname"><a href="namespacemake__reco__objects__v3.html#ad2ccfc5065ac9c9b58d8237c7cfb2a26">make_reco_objects_v3.cov</a></div><div class="ttdeci">cov</div><div class="ttdef"><b>Definition</b> <a href="make__reco__objects__v3_8py_source.html#l00044">make_reco_objects_v3.py:44</a></div></div>
 <div class="ttc" id="anamespacerunPythia8_html_a4cd74a33c53eaeef70fcb6b448b9b285"><div class="ttname"><a href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">runPythia8.k</a></div><div class="ttdeci">int k</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00168">runPythia8.py:168</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -684,10 +833,10 @@ Private Attributes</h2></td></tr>
 
 <p>Number of straws found in the geometry. </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l01005">1005</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1005</span>                                         {</div>
-<div class="line"><span class="lineno"> 1006</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.size());</div>
-<div class="line"><span class="lineno"> 1007</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l01104">1104</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1104</span>                                         {</div>
+<div class="line"><span class="lineno"> 1105</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;straws.size());</div>
+<div class="line"><span class="lineno"> 1106</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -706,10 +855,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00784">784</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  784</span>                                         {</div>
-<div class="line"><span class="lineno">  785</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;tracks.size());</div>
-<div class="line"><span class="lineno">  786</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00770">770</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  770</span>                                         {</div>
+<div class="line"><span class="lineno">  771</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;tracks.size());</div>
+<div class="line"><span class="lineno">  772</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -728,56 +877,56 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00788">788</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  788</span>                                                      {</div>
-<div class="line"><span class="lineno">  789</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  790</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = impl.trackParameters(track);</div>
-<div class="line"><span class="lineno">  791</span>  <span class="keyword">const</span> <span class="keyword">auto</span> proxy = impl.tracks.getTrack(track);</div>
-<div class="line"><span class="lineno">  792</span> </div>
-<div class="line"><span class="lineno">  793</span>  std::vector&lt;Double_t&gt; residuals;</div>
-<div class="line"><span class="lineno">  794</span>  std::vector&lt;Double_t&gt; pulls;</div>
-<div class="line"><span class="lineno">  795</span>  std::vector&lt;Double_t&gt; xFittedPoints;</div>
-<div class="line"><span class="lineno">  796</span>  std::vector&lt;Double_t&gt; yFittedPoints;</div>
-<div class="line"><span class="lineno">  797</span>  std::vector&lt;Double_t&gt; zFittedPoints;</div>
-<div class="line"><span class="lineno">  798</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
-<div class="line"><span class="lineno">  799</span>    <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
-<div class="line"><span class="lineno">  800</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  801</span>    }</div>
-<div class="line"><span class="lineno">  802</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> measured = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibrated&lt;1&gt;()(0);</div>
-<div class="line"><span class="lineno">  803</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> variance = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibratedCovariance&lt;1&gt;()(0, 0);</div>
-<div class="line"><span class="lineno">  804</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> smoothed = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed()[Acts::eBoundLoc0];</div>
-<div class="line"><span class="lineno">  805</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> smoothedVariance =</div>
-<div class="line"><span class="lineno">  806</span>        <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance()(Acts::eBoundLoc0, Acts::eBoundLoc0);</div>
-<div class="line"><span class="lineno">  807</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> residual = measured - smoothed;</div>
-<div class="line"><span class="lineno">  808</span>    <span class="comment">// Residuals of smoothed states have variance V - HCH^T</span></div>
-<div class="line"><span class="lineno">  809</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> residualVariance = variance - smoothedVariance;</div>
-<div class="line"><span class="lineno">  810</span>    residuals.push_back(residual / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
-<div class="line"><span class="lineno">  811</span>    pulls.push_back(</div>
-<div class="line"><span class="lineno">  812</span>        residualVariance &gt; 0. ? residual / std::sqrt(residualVariance) : 0.);</div>
-<div class="line"><span class="lineno">  813</span>    <span class="keyword">const</span> Acts::Vector3 fittedPosition = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(</div>
-<div class="line"><span class="lineno">  814</span>        tangent(<a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.referenceSurface(), <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed(), impl.gctx).first);</div>
-<div class="line"><span class="lineno">  815</span>    xFittedPoints.push_back(fittedPosition.x());</div>
-<div class="line"><span class="lineno">  816</span>    yFittedPoints.push_back(fittedPosition.y());</div>
-<div class="line"><span class="lineno">  817</span>    zFittedPoints.push_back(fittedPosition.z());</div>
-<div class="line"><span class="lineno">  818</span>  }</div>
-<div class="line"><span class="lineno">  819</span>  std::reverse(residuals.begin(), residuals.end());</div>
-<div class="line"><span class="lineno">  820</span>  std::reverse(pulls.begin(), pulls.end());</div>
-<div class="line"><span class="lineno">  821</span>  std::reverse(xFittedPoints.begin(), xFittedPoints.end());</div>
-<div class="line"><span class="lineno">  822</span>  std::reverse(yFittedPoints.begin(), yFittedPoints.end());</div>
-<div class="line"><span class="lineno">  823</span>  std::reverse(zFittedPoints.begin(), zFittedPoints.end());</div>
-<div class="line"><span class="lineno">  824</span> </div>
-<div class="line"><span class="lineno">  825</span>  <span class="keyword">const</span> Acts::Vector3 position =</div>
-<div class="line"><span class="lineno">  826</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.position(impl.gctx));</div>
-<div class="line"><span class="lineno">  827</span>  <span class="keyword">const</span> Acts::Vector3 momentum = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.momentum());</div>
-<div class="line"><span class="lineno">  828</span>  <span class="keywordflow">return</span> RecoTrack(TVector3(position.x(), position.y(), position.z()),</div>
-<div class="line"><span class="lineno">  829</span>                   TVector3(momentum.x(), momentum.y(), momentum.z()),</div>
-<div class="line"><span class="lineno">  830</span>                   <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(std::lround(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.charge())),</div>
-<div class="line"><span class="lineno">  831</span>                   upperTriangle&lt;6&gt;(shipCovariance(params, impl.gctx)),</div>
-<div class="line"><span class="lineno">  832</span>                   proxy.chi2(), proxy.nDoF(), proxy.nMeasurements(),</div>
-<div class="line"><span class="lineno">  833</span>                   std::move(xFittedPoints), std::move(yFittedPoints),</div>
-<div class="line"><span class="lineno">  834</span>                   std::move(zFittedPoints), std::move(residuals),</div>
-<div class="line"><span class="lineno">  835</span>                   std::move(pulls));</div>
-<div class="line"><span class="lineno">  836</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00774">774</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  774</span>                                                      {</div>
+<div class="line"><span class="lineno">  775</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno">  776</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a> = impl.trackParameters(track);</div>
+<div class="line"><span class="lineno">  777</span>  <span class="keyword">const</span> <span class="keyword">auto</span> proxy = impl.tracks.getTrack(track);</div>
+<div class="line"><span class="lineno">  778</span> </div>
+<div class="line"><span class="lineno">  779</span>  std::vector&lt;Double_t&gt; residuals;</div>
+<div class="line"><span class="lineno">  780</span>  std::vector&lt;Double_t&gt; pulls;</div>
+<div class="line"><span class="lineno">  781</span>  std::vector&lt;Double_t&gt; xFittedPoints;</div>
+<div class="line"><span class="lineno">  782</span>  std::vector&lt;Double_t&gt; yFittedPoints;</div>
+<div class="line"><span class="lineno">  783</span>  std::vector&lt;Double_t&gt; zFittedPoints;</div>
+<div class="line"><span class="lineno">  784</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> state : proxy.trackStatesReversed()) {</div>
+<div class="line"><span class="lineno">  785</span>    <span class="keywordflow">if</span> (!isFittedMeasurement(state)) {</div>
+<div class="line"><span class="lineno">  786</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  787</span>    }</div>
+<div class="line"><span class="lineno">  788</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> measured = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibrated&lt;1&gt;()(0);</div>
+<div class="line"><span class="lineno">  789</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> variance = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.template calibratedCovariance&lt;1&gt;()(0, 0);</div>
+<div class="line"><span class="lineno">  790</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> smoothed = <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed()[Acts::eBoundLoc0];</div>
+<div class="line"><span class="lineno">  791</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> smoothedVariance =</div>
+<div class="line"><span class="lineno">  792</span>        <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothedCovariance()(Acts::eBoundLoc0, Acts::eBoundLoc0);</div>
+<div class="line"><span class="lineno">  793</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> residual = measured - smoothed;</div>
+<div class="line"><span class="lineno">  794</span>    <span class="comment">// Residuals of smoothed states have variance V - HCH^T</span></div>
+<div class="line"><span class="lineno">  795</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> residualVariance = variance - smoothedVariance;</div>
+<div class="line"><span class="lineno">  796</span>    residuals.push_back(residual / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>);</div>
+<div class="line"><span class="lineno">  797</span>    pulls.push_back(</div>
+<div class="line"><span class="lineno">  798</span>        residualVariance &gt; 0. ? residual / std::sqrt(residualVariance) : 0.);</div>
+<div class="line"><span class="lineno">  799</span>    <span class="keyword">const</span> Acts::Vector3 fittedPosition = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(</div>
+<div class="line"><span class="lineno">  800</span>        <a class="code hl_function" href="namespaceSHiP.html#a63905daf84da96e41ce779268e8e831a">tangent</a>(<a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.referenceSurface(), <a class="code hl_function" href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">state</a>.smoothed(), impl.gctx).first);</div>
+<div class="line"><span class="lineno">  801</span>    xFittedPoints.push_back(fittedPosition.x());</div>
+<div class="line"><span class="lineno">  802</span>    yFittedPoints.push_back(fittedPosition.y());</div>
+<div class="line"><span class="lineno">  803</span>    zFittedPoints.push_back(fittedPosition.z());</div>
+<div class="line"><span class="lineno">  804</span>  }</div>
+<div class="line"><span class="lineno">  805</span>  std::reverse(residuals.begin(), residuals.end());</div>
+<div class="line"><span class="lineno">  806</span>  std::reverse(pulls.begin(), pulls.end());</div>
+<div class="line"><span class="lineno">  807</span>  std::reverse(xFittedPoints.begin(), xFittedPoints.end());</div>
+<div class="line"><span class="lineno">  808</span>  std::reverse(yFittedPoints.begin(), yFittedPoints.end());</div>
+<div class="line"><span class="lineno">  809</span>  std::reverse(zFittedPoints.begin(), zFittedPoints.end());</div>
+<div class="line"><span class="lineno">  810</span> </div>
+<div class="line"><span class="lineno">  811</span>  <span class="keyword">const</span> Acts::Vector3 position =</div>
+<div class="line"><span class="lineno">  812</span>      <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a917736bca928342e572d413953f6624a">ActsFrame::positionToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.position(impl.gctx));</div>
+<div class="line"><span class="lineno">  813</span>  <span class="keyword">const</span> Acts::Vector3 momentum = <a class="code hl_function" href="namespaceSHiP_1_1ActsFrame.html#a280a38e894f6c0effd73bc08e5e620cb">ActsFrame::momentumToShip</a>(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.momentum());</div>
+<div class="line"><span class="lineno">  814</span>  <span class="keywordflow">return</span> RecoTrack(TVector3(position.x(), position.y(), position.z()),</div>
+<div class="line"><span class="lineno">  815</span>                   TVector3(momentum.x(), momentum.y(), momentum.z()),</div>
+<div class="line"><span class="lineno">  816</span>                   <span class="keyword">static_cast&lt;</span>Int_t<span class="keyword">&gt;</span>(std::lround(<a class="code hl_variable" href="namespacerun__fixedTarget.html#ad83c31f0696cc6c2129af09325c7ef08">params</a>.charge())),</div>
+<div class="line"><span class="lineno">  817</span>                   upperTriangle&lt;6&gt;(shipCovariance(params, impl.gctx)),</div>
+<div class="line"><span class="lineno">  818</span>                   proxy.chi2(), proxy.nDoF(), proxy.nMeasurements(),</div>
+<div class="line"><span class="lineno">  819</span>                   std::move(xFittedPoints), std::move(yFittedPoints),</div>
+<div class="line"><span class="lineno">  820</span>                   std::move(zFittedPoints), std::move(residuals),</div>
+<div class="line"><span class="lineno">  821</span>                   std::move(pulls));</div>
+<div class="line"><span class="lineno">  822</span>}</div>
 <div class="ttc" id="anamespacetest__event__histogram_html_a2d0b11f1b378a771928b160b98e1e172"><div class="ttname"><a href="namespacetest__event__histogram.html#a2d0b11f1b378a771928b160b98e1e172">test_event_histogram.state</a></div><div class="ttdeci">state(h)</div><div class="ttdef"><b>Definition</b> <a href="test__event__histogram_8py_source.html#l00079">test_event_histogram.py:79</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -798,14 +947,14 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Measurements of the fitted states of a track, one per entry of the fitted points, residuals and pulls of <a class="el" href="#aac0fb9ac3ca074b8de16b19256546afc">GetTrack()</a>, in the same order </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00776">776</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  776</span>                                                                         {</div>
-<div class="line"><span class="lineno">  777</span>  <span class="keywordflow">if</span> (track &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(track) &gt;=</div>
-<div class="line"><span class="lineno">  778</span>                       <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements.size()) {</div>
-<div class="line"><span class="lineno">  779</span>    <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: track index out of range&quot;</span>);</div>
-<div class="line"><span class="lineno">  780</span>  }</div>
-<div class="line"><span class="lineno">  781</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements[track];</div>
-<div class="line"><span class="lineno">  782</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00762">762</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  762</span>                                                                         {</div>
+<div class="line"><span class="lineno">  763</span>  <span class="keywordflow">if</span> (track &lt; 0 || <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(track) &gt;=</div>
+<div class="line"><span class="lineno">  764</span>                       <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements.size()) {</div>
+<div class="line"><span class="lineno">  765</span>    <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;ActsStrawTracker: track index out of range&quot;</span>);</div>
+<div class="line"><span class="lineno">  766</span>  }</div>
+<div class="line"><span class="lineno">  767</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>-&gt;fittedTrackMeasurements[track];</div>
+<div class="line"><span class="lineno">  768</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -850,22 +999,22 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Path length in cm through the field from the first to the last fitted measurement of a track, or NaN if it has fewer than two or the propagation fails (as <a class="el" href="classSHiP_1_1RecoTrack.html#aa933e689e8fd99acfea57d73e930a5ab">RecoTrack::GetTrackLength</a> reports a missing value) </p>
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l00989">989</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  989</span>                                                        {</div>
-<div class="line"><span class="lineno">  990</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
-<div class="line"><span class="lineno">  991</span>  <span class="keyword">const</span> <span class="keyword">auto</span> first = impl.endSmoothedParameters(track, <span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">  992</span>  <span class="keyword">const</span> <span class="keyword">auto</span> last = impl.endSmoothedParameters(track, <span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">  993</span>  <span class="keywordflow">if</span> (&amp;first.referenceSurface() == &amp;last.referenceSurface()) {</div>
-<div class="line"><span class="lineno">  994</span>    <span class="comment">// a single fitted measurement</span></div>
-<div class="line"><span class="lineno">  995</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;Double_t&gt;::quiet_NaN();</div>
-<div class="line"><span class="lineno">  996</span>  }</div>
-<div class="line"><span class="lineno">  997</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = impl.extrapolateWithLength(impl.extrapolator, first,</div>
-<div class="line"><span class="lineno">  998</span>                                                 last.referenceSurface());</div>
-<div class="line"><span class="lineno">  999</span>  <span class="keywordflow">if</span> (!result) {</div>
-<div class="line"><span class="lineno"> 1000</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;Double_t&gt;::quiet_NaN();</div>
-<div class="line"><span class="lineno"> 1001</span>  }</div>
-<div class="line"><span class="lineno"> 1002</span>  <span class="keywordflow">return</span> std::abs(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;second) / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
-<div class="line"><span class="lineno"> 1003</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8cxx_source.html#l01088">1088</a> of file <a class="el" href="ActsStrawTracker_8cxx_source.html">ActsStrawTracker.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1088</span>                                                        {</div>
+<div class="line"><span class="lineno"> 1089</span>  <span class="keyword">const</span> <span class="keyword">auto</span>&amp; impl = *<a class="code hl_variable" href="#a58a5d971ff31022dd77620988b73681c">fImpl</a>;</div>
+<div class="line"><span class="lineno"> 1090</span>  <span class="keyword">const</span> <span class="keyword">auto</span> first = impl.endSmoothedParameters(track, <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno"> 1091</span>  <span class="keyword">const</span> <span class="keyword">auto</span> last = impl.endSmoothedParameters(track, <span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno"> 1092</span>  <span class="keywordflow">if</span> (&amp;first.referenceSurface() == &amp;last.referenceSurface()) {</div>
+<div class="line"><span class="lineno"> 1093</span>    <span class="comment">// a single fitted measurement</span></div>
+<div class="line"><span class="lineno"> 1094</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;Double_t&gt;::quiet_NaN();</div>
+<div class="line"><span class="lineno"> 1095</span>  }</div>
+<div class="line"><span class="lineno"> 1096</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a> = impl.extrapolateWithLength(impl.extrapolator, first,</div>
+<div class="line"><span class="lineno"> 1097</span>                                                 last.referenceSurface());</div>
+<div class="line"><span class="lineno"> 1098</span>  <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><span class="lineno"> 1099</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;Double_t&gt;::quiet_NaN();</div>
+<div class="line"><span class="lineno"> 1100</span>  }</div>
+<div class="line"><span class="lineno"> 1101</span>  <span class="keywordflow">return</span> std::abs(<a class="code hl_variable" href="namespacerun__tracking__scan.html#aefd0a105108077accad31b51b4f0647e">result</a>-&gt;second) / <a class="code hl_variable" href="namespaceSHiP_1_1ActsFrame.html#ae2c5b2d2a4d15fdbb38277d87b84d59f">ActsFrame::kShipLength</a>;</div>
+<div class="line"><span class="lineno"> 1102</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -890,7 +1039,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8h_source.html#l00111">111</a> of file <a class="el" href="ActsStrawTracker_8h_source.html">ActsStrawTracker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ActsStrawTracker_8h_source.html#l00120">120</a> of file <a class="el" href="ActsStrawTracker_8h_source.html">ActsStrawTracker.h</a>.</p>
 
 </div>
 </div>

@@ -1,13 +1,16 @@
 <map id="shipdata/RecoVertex.h" name="shipdata/RecoVertex.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="385,5,552,33"/>
-<area shape="rect" id="Node000002" href="$ActsStrawTracker_8h.html" title=" " alt="" coords="125,90,354,117"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,40,277,91,275,86,420,38"/>
-<area shape="rect" id="Node000005" href="$RecoVertex_8cxx.html" title=" " alt="" coords="378,90,560,117"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="471,47,471,91,467,88,467,51"/>
-<area shape="rect" id="Node000006" href="$test__data__class__io_8cxx.html" title=" " alt="" coords="584,81,743,126"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="514,37,614,80,609,80,514,42"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="501,5,668,33"/>
+<area shape="rect" id="Node000002" href="$ActsStrawTracker_8h.html" title=" " alt="" coords="249,90,478,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="538,38,400,91,398,86,533,40"/>
+<area shape="rect" id="Node000004" href="$test__acts__find__vertices_8cxx.html" title=" " alt="" coords="454,174,601,218"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="568,44,549,82,536,130,530,175,526,171,531,129,544,80,563,47"/>
+<area shape="rect" id="Node000006" href="$RecoVertex_8cxx.html" title=" " alt="" coords="558,90,740,117"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="605,43,641,90,636,88,603,48"/>
+<area shape="rect" id="Node000007" href="$test__data__class__io_8cxx.html" title=" " alt="" coords="764,81,923,126"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="641,35,777,80,772,81,640,41"/>
 <area shape="rect" id="Node000003" href="$ActsStrawTracker_8cxx.html" title=" " alt="" coords="5,182,250,210"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,126,145,184,142,179,209,127"/>
-<area shape="rect" id="Node000004" href="$test__acts__track__fit_8cxx.html" title=" " alt="" coords="273,174,430,218"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="268,124,327,173,322,173,266,130"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="317,124,163,184,161,179,313,122"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="401,122,491,173,486,173,400,128"/>
+<area shape="rect" id="Node000005" href="$test__acts__track__fit_8cxx.html" title=" " alt="" coords="273,174,430,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="362,131,356,175,352,171,358,134"/>
 </map>
