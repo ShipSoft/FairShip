@@ -121,6 +121,23 @@ def set_upstream_tagger(c) -> None:
     ms.KeepTracks = True  # muons only: their points keep their tracks
 
 
+def portable_config_path(path: str) -> str:
+    """The path to store for a configuration file that a later run reads again.
+
+    Expands environment variables and anchors a relative path at the current
+    directory, so that a run with -g from another directory still finds the
+    file. A file inside $FAIRSHIP is stored as $FAIRSHIP/..., so that a run in
+    another installation reads that installation's copy.
+    """
+    resolved = os.path.abspath(os.path.expandvars(path))
+    fairship = os.environ.get("FAIRSHIP")
+    if fairship:
+        root = os.path.abspath(fairship)
+        if os.path.commonpath([resolved, root]) == root:
+            return os.path.join("$FAIRSHIP", os.path.relpath(resolved, root))
+    return resolved
+
+
 def create_config(
     DecayVolumeMedium: str = "helium",
     Yheight: float = 6.0,
@@ -156,7 +173,7 @@ def create_config(
     if TARGET_YAML is None:
         TARGET_YAML = os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml")
     if STRAWTUBES_YAML is None:
-        STRAWTUBES_YAML = os.path.expandvars("$FAIRSHIP/geometry/strawtubes_config.yaml")
+        STRAWTUBES_YAML = "$FAIRSHIP/geometry/strawtubes_config.yaml"
 
     # Create configuration object
     c = Config()
@@ -168,11 +185,8 @@ def create_config(
     c.SND_design = SND_design
     c.target_yaml = TARGET_YAML
     print("Info: Target using configuration:", c.target_yaml)
-    # Stored in the geometry file: anchor a relative path, so that a later run
-    # from another directory (-g) still finds it. $FAIRSHIP paths stay as given.
-    if not os.path.isabs(os.path.expandvars(STRAWTUBES_YAML)):
-        STRAWTUBES_YAML = os.path.abspath(STRAWTUBES_YAML)
-    c.strawtubes_yaml = STRAWTUBES_YAML
+    # Stored in the geometry file and read again by runs with -g.
+    c.strawtubes_yaml = portable_config_path(STRAWTUBES_YAML)
 
     if not shieldName:
         raise ValueError("shieldName must not be empty!")
