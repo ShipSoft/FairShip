@@ -18,8 +18,9 @@ import ROOT
 
 if ROOT.gSystem.Load(sys.argv[1]) < 0:
     sys.exit(f"cannot load {sys.argv[1]}")
-assert ROOT.TClass.GetClass("ShipParticle").GetClassVersion() == 3
-assert ROOT.TClass.GetClass("SHiP::RecoVertex").GetClassVersion() == 1
+for name, version in (("ShipParticle", 3), ("SHiP::RecoVertex", 1)):
+    cls = ROOT.TClass.GetClass(name)
+    assert cls is not None and cls.GetClassVersion() == version, name
 
 f = ROOT.TFile("reco_objects_v3.root", "RECREATE")
 tree = ROOT.TTree("cbmsim", "reco objects of old class versions")
