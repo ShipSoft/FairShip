@@ -155,6 +155,7 @@ var hierarchy =
     [ "test_straw_reco.FakeTrack", "classtest__straw__reco_1_1FakeTrack.html", null ],
     [ "test_straw_reco.FakeTracker", "classtest__straw__reco_1_1FakeTracker.html", null ],
     [ "ShipFieldMaker::fieldInfo", "structShipFieldMaker_1_1fieldInfo.html", null ],
+    [ "SHiP::FieldIntegrals", "structSHiP_1_1FieldIntegrals.html", null ],
     [ "MagneticTrackPropagator::FieldMap", "structMagneticTrackPropagator_1_1FieldMap.html", null ],
     [ "MuDISFilter::FilterCandidate", "structMuDISFilter_1_1FilterCandidate.html", null ],
     [ "MuDISFilter::FilterEfficiencyHistograms", "structMuDISFilter_1_1FilterEfficiencyHistograms.html", null ],
@@ -202,6 +203,7 @@ var hierarchy =
       [ "makeCascadePythia8.SignalConfig", "classmakeCascadePythia8_1_1SignalConfig.html", null ]
     ] ],
     [ "ParticleGunParticle", "structParticleGunParticle.html", null ],
+    [ "SHiP::PassivePlane", "structSHiP_1_1PassivePlane.html", null ],
     [ "SHiP::PatRecHit", "structSHiP_1_1PatRecHit.html", null ],
     [ "caloScoringPlanePID.PIDModel", "classcaloScoringPlanePID_1_1PIDModel.html", null ],
     [ "SHiP::ScoringPlane&lt; PointType &gt;::Plane", "structSHiP_1_1ScoringPlane_1_1Plane.html", null ],

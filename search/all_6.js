@@ -132,7 +132,8 @@ var searchData=
   ['attrdict_129',['AttrDict',['../classShipGeoConfig_1_1AttrDict.html',1,'ShipGeoConfig']]],
   ['available_5fevents_130',['available_events',['../namespacerun__simScript.html#a31e30e449e80f6ec8f193f2548f111b1',1,'run_simScript']]],
   ['available_5fsnd_5fdesigns_131',['available_snd_designs',['../namespacerun__simScript.html#a09a47a1444f396ea256094d6dce75404',1,'run_simScript']]],
-  ['avogadro_132',['Avogadro',['../namespacehepunit.html#aac81f7b697545424c233d6e9a681de99',1,'hepunit.Avogadro'],['../namespaceshipunit.html#a8cba2d1f5bccc613355d7856be1c1df1',1,'shipunit.Avogadro']]],
-  ['ax_133',['ax',['../namespacerun__tracking__scan.html#a37ed282b5bffd0a23c4c8d5edcdaea60',1,'run_tracking_scan']]],
-  ['axis_5fvalues_134',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
+  ['averagefield_132',['averageField',['../classSHiP_1_1StrawPatRec.html#ab463b011c37a6d4f56cdbc9d6616f795',1,'SHiP::StrawPatRec']]],
+  ['avogadro_133',['Avogadro',['../namespacehepunit.html#aac81f7b697545424c233d6e9a681de99',1,'hepunit.Avogadro'],['../namespaceshipunit.html#a8cba2d1f5bccc613355d7856be1c1df1',1,'shipunit.Avogadro']]],
+  ['ax_134',['ax',['../namespacerun__tracking__scan.html#a37ed282b5bffd0a23c4c8d5edcdaea60',1,'run_tracking_scan']]],
+  ['axis_5fvalues_135',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
 ];

@@ -1,5 +1,14 @@
 var NAVTREEINDEX24 =
 {
+"namespacemake__nTuple__SBT.html#ab56dccda72801982ea17934e87b857f1":[5,0,53,38],
+"namespacemake__nTuple__SBT.html#ab6bb5504f3453b22daf8f7f3572a1cc7":[5,0,53,29],
+"namespacemake__nTuple__SBT.html#ab94108ec7dc822703c4e63fad2c6c371":[5,0,53,32],
+"namespacemake__nTuple__SBT.html#abf4155fc67a8e22daa201493ba9865cf":[5,0,53,54],
+"namespacemake__nTuple__SBT.html#acb959a726115115cca6fd66067b7e986":[5,0,53,41],
+"namespacemake__nTuple__SBT.html#ad0555d76ded3d9343fbe31388290d00d":[5,0,53,30],
+"namespacemake__nTuple__SBT.html#ad91a304752bf8cac6a1bffa8efdfa346":[5,0,53,6],
+"namespacemake__nTuple__SBT.html#ad9cbca9f2ac1d12791d6293d80405706":[5,0,53,26],
+"namespacemake__nTuple__SBT.html#adad3143572780a2fde967f05ef62ba37":[5,0,53,8],
 "namespacemake__nTuple__SBT.html#ae2208ddc7075376e9b26686adda2083f":[5,0,53,4],
 "namespacemake__nTuple__SBT.html#ae253ecd47d4365b6e93f2d72f287a41f":[5,0,53,46],
 "namespacemake__nTuple__SBT.html#ae2b72e30746626801799445d8712891f":[5,0,53,20],
@@ -240,14 +249,5 @@ var NAVTREEINDEX24 =
 "namespaceproton__bremsstrahlung.html#a3779ff27265babd92dc0a1c43321ba08":[5,0,70,11],
 "namespaceproton__bremsstrahlung.html#a4a7ab8940c1a8fe1f2e16c15c5d57e40":[5,0,70,14],
 "namespaceproton__bremsstrahlung.html#a695ec6be4f232306b1c304ab8bfc2eef":[5,0,70,18],
-"namespaceproton__bremsstrahlung.html#a6d26ae53f2d9569530430a1b66b1a085":[5,0,70,17],
-"namespaceproton__bremsstrahlung.html#a6e9b9b7b5a56d5acd10c07c2436299bb":[5,0,70,16],
-"namespaceproton__bremsstrahlung.html#a7a9c0c61414b735f42f7c7117a92ed28":[5,0,70,1],
-"namespaceproton__bremsstrahlung.html#a8317f12f6cfbdda00f7c16e7f1bef570":[5,0,70,2],
-"namespaceproton__bremsstrahlung.html#a98393a97ecd39a4cce33e138fcc07584":[5,0,70,3],
-"namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d":[5,0,70,20],
-"namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659":[5,0,70,21],
-"namespaceproton__bremsstrahlung.html#aad8a33cd3d889bef7f25142f8489dbd4":[5,0,70,6],
-"namespaceproton__bremsstrahlung.html#ab60c4f9c4c1c795b40709d9f41ae0a77":[5,0,70,9],
-"namespaceproton__bremsstrahlung.html#abcb3a72611c1a17d989c096c777046dc":[5,0,70,12]
+"namespaceproton__bremsstrahlung.html#a6d26ae53f2d9569530430a1b66b1a085":[5,0,70,17]
 };

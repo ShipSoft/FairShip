@@ -11,7 +11,10 @@ var structSHiP_1_1StrawPatRec_1_1Config =
     [ "maxMatchChi2", "structSHiP_1_1StrawPatRec_1_1Config.html#a0e095d5d7fa4d75b306da69ae5084623", null ],
     [ "maxSharedHits", "structSHiP_1_1StrawPatRec_1_1Config.html#ab629b68286da3e1abf2e96e514e95146", null ],
     [ "maxSlope", "structSHiP_1_1StrawPatRec_1_1Config.html#a1e93856218f4831ea746892a1a1606e9", null ],
+    [ "maxSlopeX", "structSHiP_1_1StrawPatRec_1_1Config.html#a6a0bfcf721984b1edda4aa38291c4285", null ],
+    [ "maxYLines", "structSHiP_1_1StrawPatRec_1_1Config.html#a905daaa1e912b30e26b11dd38ecf9a8f", null ],
     [ "minHitsPerStereoView", "structSHiP_1_1StrawPatRec_1_1Config.html#a1b38fb4461787c0a84258975e4edc2bc", null ],
+    [ "minMomentum", "structSHiP_1_1StrawPatRec_1_1Config.html#a6d818e01ba75ea92ffd0c06ae501cf10", null ],
     [ "minStereoHits", "structSHiP_1_1StrawPatRec_1_1Config.html#ac7b59813a5da71635b996ec5facd3c2e", null ],
     [ "minYHits", "structSHiP_1_1StrawPatRec_1_1Config.html#af783af691c24e5812421ec78ae81eba0", null ],
     [ "tolerance", "structSHiP_1_1StrawPatRec_1_1Config.html#abb5ec799c1626d1143feb5746eefa374", null ]

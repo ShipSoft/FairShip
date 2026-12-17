@@ -9,6 +9,9 @@ var namespacetest__straw__reco =
     [ "test_found_tracks_map_back_to_hits", "namespacetest__straw__reco.html#ae9a96013c6a378eb0a33526fbb3aea21", null ],
     [ "test_planes_of_missing_detectors_are_not_extrapolated", "namespacetest__straw__reco.html#a8e983a1992682d2197b130373c5ded55", null ],
     [ "test_too_few_hits_are_not_fitted", "namespacetest__straw__reco.html#adbfdc0f1c313f0f6785c513d706204cb", null ],
+    [ "test_vertex_of_all_tracks_is_added_on_request", "namespacetest__straw__reco.html#afb9960f186c008f6ccbf88a15782a011", null ],
+    [ "test_vertex_of_two_same_charge_tracks_is_fitted_on_request", "namespacetest__straw__reco.html#a8e0f47e547f74389cfdb590b86e4f942", null ],
+    [ "test_vertex_of_two_tracks_is_not_repeated", "namespacetest__straw__reco.html#a17864fc99fa6aa43288c3707785e8d49", null ],
     [ "test_vertices_are_fitted_for_opposite_charge_pairs", "namespacetest__straw__reco.html#a4c49de9450ad3cfb7b6acc9abf0d1d7e", null ],
     [ "UNKNOWN_STRAW", "namespacetest__straw__reco.html#a993b1f22aacb1286079fcb7ee9246da0", null ]
 ];

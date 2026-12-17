@@ -36,6 +36,7 @@ var ShipReco_8py =
     [ "ShipReco.tmp", "namespaceShipReco.html#ac8b44ebebde083d26d062978f205ead9", null ],
     [ "ShipReco.trackFitter", "namespaceShipReco.html#a10ff7da532c2440cc9aa03a46cf8f270", null ],
     [ "ShipReco.type", "namespaceShipReco.html#a9a338a5daf2d5cc378b238f64e270e9a", null ],
+    [ "ShipReco.vertexAllTracks", "namespaceShipReco.html#a2286fb47efa14fba77b8d08cab68915d", null ],
     [ "ShipReco.vertexing", "namespaceShipReco.html#a49d6219219d01a1d3260df48c2a40c09", null ],
     [ "ShipReco.withHists", "namespaceShipReco.html#a4cc8c323c3b85bdbb198ab178da862b7", null ],
     [ "ShipReco.withNoStrawSmearing", "namespaceShipReco.html#a4563247f8c82a82f64d3c921dd359728", null ],

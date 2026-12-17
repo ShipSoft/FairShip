@@ -108,8 +108,14 @@ Collaboration diagram for SHiP::StrawPatRec:</div>
 Classes</h2></td></tr>
 <tr class="memitem:Config" id="r_Config"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSHiP_1_1StrawPatRec_1_1Config.html">Config</a></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a456c21c749dd922877d2b5ff4c265eba" id="r_a456c21c749dd922877d2b5ff4c265eba"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">FieldAlong</a> = std::function&lt;<a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a>(const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a>&amp;)&gt;</td></tr>
+<tr class="memdesc:a456c21c749dd922877d2b5ff4c265eba"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field integrals along a straight line through the magnet.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a9938ceb8a26a0913430ab98e8dc5494e" id="r_a9938ceb8a26a0913430ab98e8dc5494e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9938ceb8a26a0913430ab98e8dc5494e">StrawPatRec</a> (const <a class="el" href="structSHiP_1_1StrawPatRec_1_1Config.html">Config</a> &amp;config, <a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">FieldAlong</a> fieldAlong)</td></tr>
 <tr class="memitem:add361583be222c67a66cc805ba799b9b" id="r_add361583be222c67a66cc805ba799b9b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add361583be222c67a66cc805ba799b9b">StrawPatRec</a> (const <a class="el" href="structSHiP_1_1StrawPatRec_1_1Config.html">Config</a> &amp;config, double bendingZ, double fieldIntegral)</td></tr>
 <tr class="memitem:a0e5b5d35f659db24b0c7ba3441f9152f" id="r_a0e5b5d35f659db24b0c7ba3441f9152f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structSHiP_1_1TrackCandidate.html">TrackCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e5b5d35f659db24b0c7ba3441f9152f">findTracks</a> (const std::vector&lt; <a class="el" href="structSHiP_1_1PatRecHit.html">PatRecHit</a> &gt; &amp;hits) const</td></tr>
 <tr class="memdesc:a0e5b5d35f659db24b0c7ba3441f9152f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find tracks among all hits of the event.  <br /></td></tr>
@@ -119,22 +125,71 @@ Public Member Functions</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a3d5deedf44308b60fe4a585e8fc5cbe4" id="r_a3d5deedf44308b60fe4a585e8fc5cbe4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a> (const std::vector&lt; <a class="el" href="structSHiP_1_1PatRecHit.html">PatRecHit</a> &gt; &amp;hits, bool upstream, int maxSegments) const</td></tr>
 <tr class="memitem:a73942880669aa7508d657b9098344585" id="r_a73942880669aa7508d657b9098344585"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structSHiP_1_1TrackCandidate.html">TrackCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73942880669aa7508d657b9098344585">matchSegments</a> (const std::vector&lt; <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &gt; &amp;upstream, const std::vector&lt; <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &gt; &amp;downstream) const</td></tr>
-<tr class="memitem:a92d973fda9735fad8d38985d6a94c34e" id="r_a92d973fda9735fad8d38985d6a94c34e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structSHiP_1_1TrackCandidate.html">TrackCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92d973fda9735fad8d38985d6a94c34e">match</a> (const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;upstream, const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;downstream) const</td></tr>
+<tr class="memitem:a3fe9b7c05ddd8b16cd9736612b8fcfe2" id="r_a3fe9b7c05ddd8b16cd9736612b8fcfe2"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structSHiP_1_1TrackCandidate.html">TrackCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fe9b7c05ddd8b16cd9736612b8fcfe2">match</a> (const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;upstream, const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;downstream, const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;field) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:ab463b011c37a6d4f56cdbc9d6616f795" id="r_ab463b011c37a6d4f56cdbc9d6616f795"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab463b011c37a6d4f56cdbc9d6616f795">averageField</a> (const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;upstream, const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;downstream)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:aae69474e6cd65c481a589ccec73f00d3" id="r_aae69474e6cd65c481a589ccec73f00d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSHiP_1_1StrawPatRec_1_1Config.html">Config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a></td></tr>
-<tr class="memitem:a5a85781d3cca4fc410dbf9831b678c4e" id="r_a5a85781d3cca4fc410dbf9831b678c4e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a85781d3cca4fc410dbf9831b678c4e">m_bendingZ</a></td></tr>
-<tr class="memitem:a43e107f7824bbbfd09140bcc3aa917ca" id="r_a43e107f7824bbbfd09140bcc3aa917ca"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43e107f7824bbbfd09140bcc3aa917ca">m_fieldIntegral</a></td></tr>
+<tr class="memitem:ae24d85c6d66979e6134534ceeed29688" id="r_ae24d85c6d66979e6134534ceeed29688"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">FieldAlong</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Straw tracker pattern recognition from drift circles.</p>
 <p>The spectrometer has two stations before and two after the magnet, whose field (mostly Bx) bends tracks in y. Within each pair of stations tracks are straight lines, which are found from the drift circles of the hits: first in the y views, then, for each y line, in the stereo views. The segments before and after the magnet are then matched, which also gives the momentum and charge. </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00058">58</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00079">79</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a456c21c749dd922877d2b5ff4c265eba" name="a456c21c749dd922877d2b5ff4c265eba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a456c21c749dd922877d2b5ff4c265eba">&#9670;&#160;</a></span>FieldAlong</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">SHiP::StrawPatRec::FieldAlong</a> = std::function&lt;<a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a>(const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The field integrals along a straight line through the magnet. </p>
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00130">130</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9938ceb8a26a0913430ab98e8dc5494e" name="a9938ceb8a26a0913430ab98e8dc5494e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9938ceb8a26a0913430ab98e8dc5494e">&#9670;&#160;</a></span>StrawPatRec() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SHiP::StrawPatRec::StrawPatRec </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSHiP_1_1StrawPatRec_1_1Config.html">Config</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">FieldAlong</a></td>          <td class="paramname"><span class="paramname"><em>fieldAlong</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Segments are matched with the field integrals along the pair: away from the axis the magnet also kicks tracks in x (By), and the centre of the kick in y moves. The track bends between the two straight lines, so the integrals along both are averaged. </p>
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00462">462</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  463</span>    : <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>(config), <a class="code hl_variable" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a>(std::move(fieldAlong)) {}</div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_aae69474e6cd65c481a589ccec73f00d3"><div class="ttname"><a href="#aae69474e6cd65c481a589ccec73f00d3">SHiP::StrawPatRec::m_cfg</a></div><div class="ttdeci">Config m_cfg</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00162">StrawPatRec.hpp:162</a></div></div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_ae24d85c6d66979e6134534ceeed29688"><div class="ttname"><a href="#ae24d85c6d66979e6134534ceeed29688">SHiP::StrawPatRec::m_fieldAlong</a></div><div class="ttdeci">FieldAlong m_fieldAlong</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00163">StrawPatRec.hpp:163</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="add361583be222c67a66cc805ba799b9b" name="add361583be222c67a66cc805ba799b9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add361583be222c67a66cc805ba799b9b">&#9670;&#160;</a></span>StrawPatRec()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#add361583be222c67a66cc805ba799b9b">&#9670;&#160;</a></span>StrawPatRec() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -156,17 +211,57 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p><span class="tt">bendingZ</span> is the centre of the field integral along z (cm) and <span class="tt">fieldIntegral</span> the integral of Bx along z through the magnet (T m). </p>
+<p>The same field integrals for every segment: <span class="tt">bendingZ</span> is the centre of the Bx integral (cm) and <span class="tt">fieldIntegral</span> the integral (T m) </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00267">267</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  269</span>    : <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>(config), <a class="code hl_variable" href="#a5a85781d3cca4fc410dbf9831b678c4e">m_bendingZ</a>(bendingZ), <a class="code hl_variable" href="#a43e107f7824bbbfd09140bcc3aa917ca">m_fieldIntegral</a>(fieldIntegral) {}</div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a43e107f7824bbbfd09140bcc3aa917ca"><div class="ttname"><a href="#a43e107f7824bbbfd09140bcc3aa917ca">SHiP::StrawPatRec::m_fieldIntegral</a></div><div class="ttdeci">double m_fieldIntegral</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00119">StrawPatRec.hpp:119</a></div></div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a5a85781d3cca4fc410dbf9831b678c4e"><div class="ttname"><a href="#a5a85781d3cca4fc410dbf9831b678c4e">SHiP::StrawPatRec::m_bendingZ</a></div><div class="ttdeci">double m_bendingZ</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00118">StrawPatRec.hpp:118</a></div></div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_aae69474e6cd65c481a589ccec73f00d3"><div class="ttname"><a href="#aae69474e6cd65c481a589ccec73f00d3">SHiP::StrawPatRec::m_cfg</a></div><div class="ttdeci">Config m_cfg</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00117">StrawPatRec.hpp:117</a></div></div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00465">465</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  467</span>    : <a class="code hl_function" href="#a9938ceb8a26a0913430ab98e8dc5494e">StrawPatRec</a>(config, [bendingZ, fieldIntegral](<span class="keyword">const</span> LineSegment&amp;) {</div>
+<div class="line"><span class="lineno">  468</span>        <span class="keywordflow">return</span> FieldIntegrals{fieldIntegral, 0., bendingZ};</div>
+<div class="line"><span class="lineno">  469</span>      }) {}</div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a9938ceb8a26a0913430ab98e8dc5494e"><div class="ttname"><a href="#a9938ceb8a26a0913430ab98e8dc5494e">SHiP::StrawPatRec::StrawPatRec</a></div><div class="ttdeci">StrawPatRec(const Config &amp;config, FieldAlong fieldAlong)</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00462">StrawPatRec.cpp:462</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab463b011c37a6d4f56cdbc9d6616f795" name="ab463b011c37a6d4f56cdbc9d6616f795"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab463b011c37a6d4f56cdbc9d6616f795">&#9670;&#160;</a></span>averageField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> SHiP::StrawPatRec::averageField </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>upstream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>downstream</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00686">686</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  687</span>                                                                           {</div>
+<div class="line"><span class="lineno">  688</span>  <span class="comment">// The centre is the Bx-weighted mean, as in each of the two integrals</span></div>
+<div class="line"><span class="lineno">  689</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> bx = upstream.bx + downstream.bx;</div>
+<div class="line"><span class="lineno">  690</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> centre = bx != 0. ? (upstream.bx * upstream.centre +</div>
+<div class="line"><span class="lineno">  691</span>                                    downstream.bx * downstream.centre) /</div>
+<div class="line"><span class="lineno">  692</span>                                       bx</div>
+<div class="line"><span class="lineno">  693</span>                                 : 0.5 * (upstream.centre + downstream.centre);</div>
+<div class="line"><span class="lineno">  694</span>  <span class="keywordflow">return</span> {0.5 * bx, 0.5 * (upstream.by + downstream.by), centre};</div>
+<div class="line"><span class="lineno">  695</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="a3d5deedf44308b60fe4a585e8fc5cbe4" name="a3d5deedf44308b60fe4a585e8fc5cbe4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3d5deedf44308b60fe4a585e8fc5cbe4">&#9670;&#160;</a></span>findSegments()</h2>
 
@@ -199,159 +294,179 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00271">271</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  272</span>                                                                            {</div>
-<div class="line"><span class="lineno">  273</span>  std::vector&lt;int&gt; yHits;</div>
-<div class="line"><span class="lineno">  274</span>  std::vector&lt;int&gt; stereoHits;</div>
-<div class="line"><span class="lineno">  275</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; static_cast&lt;int&gt;(hits.size()); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
-<div class="line"><span class="lineno">  276</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a> = *hits[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].wire;</div>
-<div class="line"><span class="lineno">  277</span>    <span class="keywordflow">if</span> (isUpstream(w) != upstream) {</div>
-<div class="line"><span class="lineno">  278</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  279</span>    }</div>
-<div class="line"><span class="lineno">  280</span>    (isStereo(w) ? stereoHits : yHits).push_back(i);</div>
-<div class="line"><span class="lineno">  281</span>  }</div>
-<div class="line"><span class="lineno">  282</span>  <span class="keyword">const</span> Layers yLayers = groupLayers(hits, yHits);</div>
-<div class="line"><span class="lineno">  283</span>  <span class="keyword">const</span> Layers stereoLayers = groupLayers(hits, stereoHits);</div>
-<div class="line"><span class="lineno">  284</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nY = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(yLayers.size());</div>
-<div class="line"><span class="lineno">  285</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nStereo = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(stereoLayers.size());</div>
-<div class="line"><span class="lineno">  286</span>  <span class="keywordflow">if</span> (nY &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits || nStereo &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits) {</div>
-<div class="line"><span class="lineno">  287</span>    <span class="keywordflow">return</span> {};</div>
-<div class="line"><span class="lineno">  288</span>  }</div>
-<div class="line"><span class="lineno">  289</span>  <span class="comment">// Seeds pair a hit in one of the first two layers with one in the last two,</span></div>
-<div class="line"><span class="lineno">  290</span>  <span class="comment">// of the pair of stations and of each station</span></div>
-<div class="line"><span class="lineno">  291</span> </div>
-<div class="line"><span class="lineno">  292</span>  <span class="comment">// y lines from pairs of drift circles: the two candidate y positions of</span></div>
-<div class="line"><span class="lineno">  293</span>  <span class="comment">// each hit give four lines per pair</span></div>
-<div class="line"><span class="lineno">  294</span>  std::vector&lt;LineSegment&gt; yLines;</div>
-<div class="line"><span class="lineno">  295</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [la, lb] : seedLayerPairs(yLayers, hits)) {</div>
-<div class="line"><span class="lineno">  296</span>    {</div>
-<div class="line"><span class="lineno">  297</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> a : yLayers[la]) {</div>
-<div class="line"><span class="lineno">  298</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> b : yLayers[lb]) {</div>
-<div class="line"><span class="lineno">  299</span>          <span class="keyword">const</span> <span class="keyword">auto</span>&amp; wa = *hits[a].wire;</div>
-<div class="line"><span class="lineno">  300</span>          <span class="keyword">const</span> <span class="keyword">auto</span>&amp; wb = *hits[b].wire;</div>
-<div class="line"><span class="lineno">  301</span>          <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> sa : {-1, 1}) {</div>
-<div class="line"><span class="lineno">  302</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> sb : {-1, 1}) {</div>
-<div class="line"><span class="lineno">  303</span>              LineSegment line;</div>
-<div class="line"><span class="lineno">  304</span>              line.z0 = wa.z;</div>
-<div class="line"><span class="lineno">  305</span>              line.y0 = wa.y + sa * hits[a].drift;</div>
-<div class="line"><span class="lineno">  306</span>              line.ty = (wb.y + sb * hits[b].drift - line.y0) / (wb.z - wa.z);</div>
-<div class="line"><span class="lineno">  307</span>              <span class="keywordflow">if</span> (std::abs(line.ty) &gt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSlope) {</div>
-<div class="line"><span class="lineno">  308</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  309</span>              }</div>
-<div class="line"><span class="lineno">  310</span>              line.hits = {a, b};</div>
-<div class="line"><span class="lineno">  311</span>              <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nY; ++l) {</div>
-<div class="line"><span class="lineno">  312</span>                <span class="keywordflow">if</span> (l == la || l == lb) {</div>
-<div class="line"><span class="lineno">  313</span>                  <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  314</span>                }</div>
-<div class="line"><span class="lineno">  315</span>                <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a> =</div>
-<div class="line"><span class="lineno">  316</span>                    closestHit(line, yLayers[l], hits, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance);</div>
-<div class="line"><span class="lineno">  317</span>                <span class="keywordflow">if</span> (h &gt;= 0) {</div>
-<div class="line"><span class="lineno">  318</span>                  line.hits.push_back(h);</div>
-<div class="line"><span class="lineno">  319</span>                }</div>
-<div class="line"><span class="lineno">  320</span>              }</div>
-<div class="line"><span class="lineno">  321</span>              <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(line.hits.size()) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits) {</div>
-<div class="line"><span class="lineno">  322</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  323</span>              }</div>
-<div class="line"><span class="lineno">  324</span>              <span class="keywordflow">if</span> (fitLine(line, hits, <span class="keyword">false</span>, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance) &amp;&amp;</div>
-<div class="line"><span class="lineno">  325</span>                  <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(line.hits.size()) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits) {</div>
-<div class="line"><span class="lineno">  326</span>                yLines.push_back(std::move(line));</div>
-<div class="line"><span class="lineno">  327</span>              }</div>
-<div class="line"><span class="lineno">  328</span>            }</div>
-<div class="line"><span class="lineno">  329</span>          }</div>
-<div class="line"><span class="lineno">  330</span>        }</div>
-<div class="line"><span class="lineno">  331</span>      }</div>
-<div class="line"><span class="lineno">  332</span>    }</div>
-<div class="line"><span class="lineno">  333</span>  }</div>
-<div class="line"><span class="lineno">  334</span>  <span class="comment">// The y lines are not deduplicated: tracks that overlap in y have similar</span></div>
-<div class="line"><span class="lineno">  335</span>  <span class="comment">// y lines, and are told apart only in the stereo views, and the same hits</span></div>
-<div class="line"><span class="lineno">  336</span>  <span class="comment">// can fit with the sides of some wires mirrored, which projects the stereo</span></div>
-<div class="line"><span class="lineno">  337</span>  <span class="comment">// hits differently. Duplicate segments are removed after the stereo views.</span></div>
-<div class="line"><span class="lineno">  338</span> </div>
-<div class="line"><span class="lineno">  339</span>  <span class="comment">// For each y line, find the x line in the stereo views. Each stereo hit</span></div>
-<div class="line"><span class="lineno">  340</span>  <span class="comment">// gives two x positions, one for each side of the wire.</span></div>
-<div class="line"><span class="lineno">  341</span>  <span class="keyword">struct </span>XPoint {</div>
-<div class="line"><span class="lineno">  342</span>    <span class="keywordtype">int</span> hit;</div>
-<div class="line"><span class="lineno">  343</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a>;</div>
-<div class="line"><span class="lineno">  344</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>;</div>
-<div class="line"><span class="lineno">  345</span>  };</div>
-<div class="line"><span class="lineno">  346</span>  std::vector&lt;LineSegment&gt; segments;</div>
-<div class="line"><span class="lineno">  347</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; yLine : yLines) {</div>
-<div class="line"><span class="lineno">  348</span>    std::vector&lt;std::vector&lt;XPoint&gt;&gt; points(nStereo);</div>
-<div class="line"><span class="lineno">  349</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nStereo; ++l) {</div>
-<div class="line"><span class="lineno">  350</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> h : stereoLayers[l]) {</div>
-<div class="line"><span class="lineno">  351</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a> = *hits[<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>].wire;</div>
-<div class="line"><span class="lineno">  352</span>        <span class="keyword">const</span> Eigen::Vector3d <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = signDirection(yLine, w);</div>
-<div class="line"><span class="lineno">  353</span>        <span class="keywordflow">if</span> (std::abs(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.x()) &lt; 1e-3) {</div>
-<div class="line"><span class="lineno">  354</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  355</span>        }</div>
-<div class="line"><span class="lineno">  356</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> s : {-1, 1}) {</div>
-<div class="line"><span class="lineno">  357</span>          <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a> =</div>
-<div class="line"><span class="lineno">  358</span>              <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.x + (<a class="code hl_variable" href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">s</a> * hits[<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>].drift - <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.y() * (yLine.y(<a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z) - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.y)) / <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.x();</div>
-<div class="line"><span class="lineno">  359</span>          <span class="comment">// Only where the wire actually is</span></div>
-<div class="line"><span class="lineno">  360</span>          <span class="keyword">const</span> <span class="keywordtype">double</span> along = (<a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a> - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.x) * <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.dx + (yLine.y(<a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z) - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.y) * <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.dy;</div>
-<div class="line"><span class="lineno">  361</span>          <span class="keywordflow">if</span> (std::abs(along) &lt;= <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.halfLength) {</div>
-<div class="line"><span class="lineno">  362</span>            points[l].push_back({<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>, <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z, <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>});</div>
-<div class="line"><span class="lineno">  363</span>          }</div>
-<div class="line"><span class="lineno">  364</span>        }</div>
-<div class="line"><span class="lineno">  365</span>      }</div>
-<div class="line"><span class="lineno">  366</span>    }</div>
-<div class="line"><span class="lineno">  367</span>    <span class="comment">// Several x lines per y line (see kXLinesPerYLine)</span></div>
-<div class="line"><span class="lineno">  368</span>    std::vector&lt;LineSegment&gt; xLines;</div>
-<div class="line"><span class="lineno">  369</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [la, lb] : seedLayerPairs(stereoLayers, hits)) {</div>
-<div class="line"><span class="lineno">  370</span>      {</div>
-<div class="line"><span class="lineno">  371</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pa : points[la]) {</div>
-<div class="line"><span class="lineno">  372</span>          <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pb : points[lb]) {</div>
-<div class="line"><span class="lineno">  373</span>            LineSegment line = yLine;</div>
-<div class="line"><span class="lineno">  374</span>            line.tx = (pb.x - pa.x) / (pb.z - pa.z);</div>
-<div class="line"><span class="lineno">  375</span>            <span class="keywordflow">if</span> (std::abs(line.tx) &gt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSlope) {</div>
-<div class="line"><span class="lineno">  376</span>              <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  377</span>            }</div>
-<div class="line"><span class="lineno">  378</span>            line.x0 = pa.x + line.tx * (line.z0 - pa.z);</div>
-<div class="line"><span class="lineno">  379</span>            line.signs.clear();</div>
-<div class="line"><span class="lineno">  380</span>            line.hits.push_back(pa.hit);</div>
-<div class="line"><span class="lineno">  381</span>            line.hits.push_back(pb.hit);</div>
-<div class="line"><span class="lineno">  382</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nStereo; ++l) {</div>
-<div class="line"><span class="lineno">  383</span>              <span class="keywordflow">if</span> (l == la || l == lb) {</div>
-<div class="line"><span class="lineno">  384</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  385</span>              }</div>
-<div class="line"><span class="lineno">  386</span>              <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a> =</div>
-<div class="line"><span class="lineno">  387</span>                  closestHit(line, stereoLayers[l], hits, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance);</div>
-<div class="line"><span class="lineno">  388</span>              <span class="keywordflow">if</span> (h &gt;= 0) {</div>
-<div class="line"><span class="lineno">  389</span>                line.hits.push_back(h);</div>
-<div class="line"><span class="lineno">  390</span>              }</div>
-<div class="line"><span class="lineno">  391</span>            }</div>
-<div class="line"><span class="lineno">  392</span>            <span class="keywordflow">if</span> (countHits(line, hits, isStereo) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits) {</div>
-<div class="line"><span class="lineno">  393</span>              <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  394</span>            }</div>
-<div class="line"><span class="lineno">  395</span>            <span class="keywordflow">if</span> (fitLine(line, hits, <span class="keyword">true</span>, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance) &amp;&amp;</div>
-<div class="line"><span class="lineno">  396</span>                countHits(line, hits, isY) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits &amp;&amp;</div>
-<div class="line"><span class="lineno">  397</span>                countHits(line, hits, isStereo) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits &amp;&amp;</div>
-<div class="line"><span class="lineno">  398</span>                countHits(line, hits, isU) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView &amp;&amp;</div>
-<div class="line"><span class="lineno">  399</span>                countHits(line, hits, isV) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView) {</div>
-<div class="line"><span class="lineno">  400</span>              xLines.push_back(std::move(line));</div>
-<div class="line"><span class="lineno">  401</span>            }</div>
-<div class="line"><span class="lineno">  402</span>          }</div>
-<div class="line"><span class="lineno">  403</span>        }</div>
-<div class="line"><span class="lineno">  404</span>      }</div>
-<div class="line"><span class="lineno">  405</span>    }</div>
-<div class="line"><span class="lineno">  406</span>    xLines = removeDuplicates(</div>
-<div class="line"><span class="lineno">  407</span>        std::move(xLines), std::numeric_limits&lt;int&gt;::max(), kSameLineFraction);</div>
-<div class="line"><span class="lineno">  408</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(xLines.size()) &gt; kXLinesPerYLine) {</div>
-<div class="line"><span class="lineno">  409</span>      xLines.resize(kXLinesPerYLine);</div>
-<div class="line"><span class="lineno">  410</span>    }</div>
-<div class="line"><span class="lineno">  411</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; line : xLines) {</div>
-<div class="line"><span class="lineno">  412</span>      segments.push_back(std::move(line));</div>
-<div class="line"><span class="lineno">  413</span>    }</div>
-<div class="line"><span class="lineno">  414</span>  }</div>
-<div class="line"><span class="lineno">  415</span>  <span class="comment">// Only near-duplicates are removed here. Neighbouring tracks share</span></div>
-<div class="line"><span class="lineno">  416</span>  <span class="comment">// straws, and the choice between conflicting candidates is left to the</span></div>
-<div class="line"><span class="lineno">  417</span>  <span class="comment">// fit of the whole track.</span></div>
-<div class="line"><span class="lineno">  418</span>  segments = removeDuplicates(std::move(segments), <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSharedHits);</div>
-<div class="line"><span class="lineno">  419</span>  <span class="keywordflow">if</span> (maxSegments &gt; 0 &amp;&amp; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(segments.size()) &gt; maxSegments) {</div>
-<div class="line"><span class="lineno">  420</span>    segments.resize(maxSegments);</div>
-<div class="line"><span class="lineno">  421</span>  }</div>
-<div class="line"><span class="lineno">  422</span>  <span class="keywordflow">return</span> segments;</div>
-<div class="line"><span class="lineno">  423</span>}</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00471">471</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  472</span>                                                                            {</div>
+<div class="line"><span class="lineno">  473</span>  std::vector&lt;int&gt; yHits;</div>
+<div class="line"><span class="lineno">  474</span>  std::vector&lt;int&gt; stereoHits;</div>
+<div class="line"><span class="lineno">  475</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; static_cast&lt;int&gt;(hits.size()); ++<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>) {</div>
+<div class="line"><span class="lineno">  476</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a> = *hits[<a class="code hl_variable" href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">i</a>].wire;</div>
+<div class="line"><span class="lineno">  477</span>    <span class="keywordflow">if</span> (isUpstream(w) != upstream) {</div>
+<div class="line"><span class="lineno">  478</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  479</span>    }</div>
+<div class="line"><span class="lineno">  480</span>    (isStereo(w) ? stereoHits : yHits).push_back(i);</div>
+<div class="line"><span class="lineno">  481</span>  }</div>
+<div class="line"><span class="lineno">  482</span>  <span class="keyword">const</span> Layers yLayers = groupLayers(hits, yHits);</div>
+<div class="line"><span class="lineno">  483</span>  <span class="keyword">const</span> Layers stereoLayers = groupLayers(hits, stereoHits);</div>
+<div class="line"><span class="lineno">  484</span>  <span class="keyword">const</span> <span class="keyword">auto</span> yIndex = indexLayers(yLayers, hits);</div>
+<div class="line"><span class="lineno">  485</span>  <span class="keyword">const</span> <span class="keyword">auto</span> stereoIndex = indexLayers(stereoLayers, hits);</div>
+<div class="line"><span class="lineno">  486</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nY = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(yLayers.size());</div>
+<div class="line"><span class="lineno">  487</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> nStereo = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(stereoLayers.size());</div>
+<div class="line"><span class="lineno">  488</span>  <span class="keywordflow">if</span> (nY &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits || nStereo &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits) {</div>
+<div class="line"><span class="lineno">  489</span>    <span class="keywordflow">return</span> {};</div>
+<div class="line"><span class="lineno">  490</span>  }</div>
+<div class="line"><span class="lineno">  491</span>  <span class="comment">// Seeds pair a hit in one of the first two layers with one in the last two,</span></div>
+<div class="line"><span class="lineno">  492</span>  <span class="comment">// of the pair of stations and of each station</span></div>
+<div class="line"><span class="lineno">  493</span> </div>
+<div class="line"><span class="lineno">  494</span>  <span class="comment">// y lines from pairs of drift circles: the two candidate y positions of</span></div>
+<div class="line"><span class="lineno">  495</span>  <span class="comment">// each hit give four lines per pair</span></div>
+<div class="line"><span class="lineno">  496</span>  std::vector&lt;LineSegment&gt; yLines;</div>
+<div class="line"><span class="lineno">  497</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [la, lb] : seedLayerPairs(yLayers, hits)) {</div>
+<div class="line"><span class="lineno">  498</span>    {</div>
+<div class="line"><span class="lineno">  499</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> a : yLayers[la]) {</div>
+<div class="line"><span class="lineno">  500</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> b : yLayers[lb]) {</div>
+<div class="line"><span class="lineno">  501</span>          <span class="keyword">const</span> <span class="keyword">auto</span>&amp; wa = *hits[a].wire;</div>
+<div class="line"><span class="lineno">  502</span>          <span class="keyword">const</span> <span class="keyword">auto</span>&amp; wb = *hits[b].wire;</div>
+<div class="line"><span class="lineno">  503</span>          <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> sa : {-1, 1}) {</div>
+<div class="line"><span class="lineno">  504</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> sb : {-1, 1}) {</div>
+<div class="line"><span class="lineno">  505</span>              LineSegment line;</div>
+<div class="line"><span class="lineno">  506</span>              line.z0 = wa.z;</div>
+<div class="line"><span class="lineno">  507</span>              line.y0 = wa.y + sa * hits[a].drift;</div>
+<div class="line"><span class="lineno">  508</span>              line.ty = (wb.y + sb * hits[b].drift - line.y0) / (wb.z - wa.z);</div>
+<div class="line"><span class="lineno">  509</span>              <span class="keywordflow">if</span> (std::abs(line.ty) &gt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSlope) {</div>
+<div class="line"><span class="lineno">  510</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  511</span>              }</div>
+<div class="line"><span class="lineno">  512</span>              line.hits = {a, b};</div>
+<div class="line"><span class="lineno">  513</span>              SignDirections sign(line);</div>
+<div class="line"><span class="lineno">  514</span>              <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nY; ++l) {</div>
+<div class="line"><span class="lineno">  515</span>                <span class="keywordflow">if</span> (l == la || l == lb) {</div>
+<div class="line"><span class="lineno">  516</span>                  <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  517</span>                }</div>
+<div class="line"><span class="lineno">  518</span>                <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a> = closestHit(line, yLayers[l], yIndex[l], hits,</div>
+<div class="line"><span class="lineno">  519</span>                                         <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance, sign);</div>
+<div class="line"><span class="lineno">  520</span>                <span class="keywordflow">if</span> (h &gt;= 0) {</div>
+<div class="line"><span class="lineno">  521</span>                  line.hits.push_back(h);</div>
+<div class="line"><span class="lineno">  522</span>                }</div>
+<div class="line"><span class="lineno">  523</span>              }</div>
+<div class="line"><span class="lineno">  524</span>              <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(line.hits.size()) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits) {</div>
+<div class="line"><span class="lineno">  525</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  526</span>              }</div>
+<div class="line"><span class="lineno">  527</span>              <span class="keywordflow">if</span> (fitLine(line, hits, <span class="keyword">false</span>, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance) &amp;&amp;</div>
+<div class="line"><span class="lineno">  528</span>                  <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(line.hits.size()) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits) {</div>
+<div class="line"><span class="lineno">  529</span>                yLines.push_back(std::move(line));</div>
+<div class="line"><span class="lineno">  530</span>              }</div>
+<div class="line"><span class="lineno">  531</span>            }</div>
+<div class="line"><span class="lineno">  532</span>          }</div>
+<div class="line"><span class="lineno">  533</span>        }</div>
+<div class="line"><span class="lineno">  534</span>      }</div>
+<div class="line"><span class="lineno">  535</span>    }</div>
+<div class="line"><span class="lineno">  536</span>  }</div>
+<div class="line"><span class="lineno">  537</span>  <span class="comment">// A track crossing all layers is seeded by every pair of seed layers, and</span></div>
+<div class="line"><span class="lineno">  538</span>  <span class="comment">// the seeds converge to the same line: one line per set of hits and sides</span></div>
+<div class="line"><span class="lineno">  539</span>  <span class="comment">// is kept. Lines sharing only some hits are kept: tracks that overlap in y</span></div>
+<div class="line"><span class="lineno">  540</span>  <span class="comment">// have similar y lines, and are told apart only in the stereo views, and</span></div>
+<div class="line"><span class="lineno">  541</span>  <span class="comment">// the same hits can fit with the sides of some wires mirrored, which</span></div>
+<div class="line"><span class="lineno">  542</span>  <span class="comment">// projects the stereo hits differently. Duplicate segments are removed</span></div>
+<div class="line"><span class="lineno">  543</span>  <span class="comment">// after the stereo views.</span></div>
+<div class="line"><span class="lineno">  544</span>  yLines = uniqueLines(std::move(yLines));</div>
+<div class="line"><span class="lineno">  545</span>  <span class="comment">// The search in the stereo views grows with the number of y lines; in</span></div>
+<div class="line"><span class="lineno">  546</span>  <span class="comment">// showers, with thousands of hits, only the best are searched</span></div>
+<div class="line"><span class="lineno">  547</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxYLines &gt; 0 &amp;&amp;</div>
+<div class="line"><span class="lineno">  548</span>      <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(yLines.size()) &gt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxYLines) {</div>
+<div class="line"><span class="lineno">  549</span>    std::stable_sort(yLines.begin(), yLines.end(), better);</div>
+<div class="line"><span class="lineno">  550</span>    yLines.resize(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxYLines);</div>
+<div class="line"><span class="lineno">  551</span>  }</div>
+<div class="line"><span class="lineno">  552</span> </div>
+<div class="line"><span class="lineno">  553</span>  <span class="comment">// For each y line, find the x line in the stereo views. Each stereo hit</span></div>
+<div class="line"><span class="lineno">  554</span>  <span class="comment">// gives two x positions, one for each side of the wire.</span></div>
+<div class="line"><span class="lineno">  555</span>  <span class="keyword">struct </span>XPoint {</div>
+<div class="line"><span class="lineno">  556</span>    <span class="keywordtype">int</span> hit;</div>
+<div class="line"><span class="lineno">  557</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a>;</div>
+<div class="line"><span class="lineno">  558</span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>;</div>
+<div class="line"><span class="lineno">  559</span>  };</div>
+<div class="line"><span class="lineno">  560</span>  std::vector&lt;LineSegment&gt; segments;</div>
+<div class="line"><span class="lineno">  561</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; yLine : yLines) {</div>
+<div class="line"><span class="lineno">  562</span>    std::vector&lt;std::vector&lt;XPoint&gt;&gt; points(nStereo);</div>
+<div class="line"><span class="lineno">  563</span>    SignDirections ySign(yLine);</div>
+<div class="line"><span class="lineno">  564</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nStereo; ++l) {</div>
+<div class="line"><span class="lineno">  565</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> h : stereoLayers[l]) {</div>
+<div class="line"><span class="lineno">  566</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a> = *hits[<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>].wire;</div>
+<div class="line"><span class="lineno">  567</span>        <span class="keyword">const</span> Eigen::Vector3d <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a> = ySign(w);</div>
+<div class="line"><span class="lineno">  568</span>        <span class="keywordflow">if</span> (std::abs(<a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.x()) &lt; 1e-3) {</div>
+<div class="line"><span class="lineno">  569</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  570</span>        }</div>
+<div class="line"><span class="lineno">  571</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> s : {-1, 1}) {</div>
+<div class="line"><span class="lineno">  572</span>          <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a> =</div>
+<div class="line"><span class="lineno">  573</span>              <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.x + (<a class="code hl_variable" href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">s</a> * hits[<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>].drift - <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.y() * (yLine.y(<a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z) - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.y)) / <a class="code hl_variable" href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a>.x();</div>
+<div class="line"><span class="lineno">  574</span>          <span class="comment">// Only where the wire actually is</span></div>
+<div class="line"><span class="lineno">  575</span>          <span class="keyword">const</span> <span class="keywordtype">double</span> along = (<a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a> - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.x) * <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.dx + (yLine.y(<a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z) - <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.y) * <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.dy;</div>
+<div class="line"><span class="lineno">  576</span>          <span class="keywordflow">if</span> (std::abs(along) &lt;= <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.halfLength) {</div>
+<div class="line"><span class="lineno">  577</span>            points[l].push_back({<a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a>, <a class="code hl_variable" href="namespacemakeMuonEM.html#a04298ed1d5fc7dbec7e764537bfec5d5">w</a>.z, <a class="code hl_variable" href="namespacerun__fixedTarget.html#a68f8e54ebe34ed88a1aff4505c32be7c">x</a>});</div>
+<div class="line"><span class="lineno">  578</span>          }</div>
+<div class="line"><span class="lineno">  579</span>        }</div>
+<div class="line"><span class="lineno">  580</span>      }</div>
+<div class="line"><span class="lineno">  581</span>    }</div>
+<div class="line"><span class="lineno">  582</span>    <span class="comment">// Several x lines per y line (see kXLinesPerYLine)</span></div>
+<div class="line"><span class="lineno">  583</span>    std::vector&lt;LineSegment&gt; xLines;</div>
+<div class="line"><span class="lineno">  584</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [la, lb] : seedLayerPairs(stereoLayers, hits)) {</div>
+<div class="line"><span class="lineno">  585</span>      {</div>
+<div class="line"><span class="lineno">  586</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pa : points[la]) {</div>
+<div class="line"><span class="lineno">  587</span>          <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pb : points[lb]) {</div>
+<div class="line"><span class="lineno">  588</span>            LineSegment line = yLine;</div>
+<div class="line"><span class="lineno">  589</span>            line.tx = (pb.x - pa.x) / (pb.z - pa.z);</div>
+<div class="line"><span class="lineno">  590</span>            <span class="keywordflow">if</span> (std::abs(line.tx) &gt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSlopeX) {</div>
+<div class="line"><span class="lineno">  591</span>              <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  592</span>            }</div>
+<div class="line"><span class="lineno">  593</span>            line.x0 = pa.x + line.tx * (line.z0 - pa.z);</div>
+<div class="line"><span class="lineno">  594</span>            line.signs.clear();</div>
+<div class="line"><span class="lineno">  595</span>            line.hits.push_back(pa.hit);</div>
+<div class="line"><span class="lineno">  596</span>            line.hits.push_back(pb.hit);</div>
+<div class="line"><span class="lineno">  597</span>            SignDirections sign(line);</div>
+<div class="line"><span class="lineno">  598</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l = 0; l &lt; nStereo; ++l) {</div>
+<div class="line"><span class="lineno">  599</span>              <span class="keywordflow">if</span> (l == la || l == lb) {</div>
+<div class="line"><span class="lineno">  600</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  601</span>              }</div>
+<div class="line"><span class="lineno">  602</span>              <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="namespacemakeCascade.html#a78ae249a99e21af222779c33a741d7b8">h</a> = closestHit(line, stereoLayers[l], stereoIndex[l],</div>
+<div class="line"><span class="lineno">  603</span>                                       hits, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance, sign);</div>
+<div class="line"><span class="lineno">  604</span>              <span class="keywordflow">if</span> (h &gt;= 0) {</div>
+<div class="line"><span class="lineno">  605</span>                line.hits.push_back(h);</div>
+<div class="line"><span class="lineno">  606</span>              }</div>
+<div class="line"><span class="lineno">  607</span>            }</div>
+<div class="line"><span class="lineno">  608</span>            <span class="comment">// The fit only drops hits, so lines short of hits before the fit</span></div>
+<div class="line"><span class="lineno">  609</span>            <span class="comment">// fail after it</span></div>
+<div class="line"><span class="lineno">  610</span>            <span class="keywordflow">if</span> (countHits(line, hits, isStereo) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits ||</div>
+<div class="line"><span class="lineno">  611</span>                countHits(line, hits, isU) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView ||</div>
+<div class="line"><span class="lineno">  612</span>                countHits(line, hits, isV) &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView) {</div>
+<div class="line"><span class="lineno">  613</span>              <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  614</span>            }</div>
+<div class="line"><span class="lineno">  615</span>            <span class="keywordflow">if</span> (fitLine(line, hits, <span class="keyword">true</span>, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.tolerance) &amp;&amp;</div>
+<div class="line"><span class="lineno">  616</span>                countHits(line, hits, isY) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minYHits &amp;&amp;</div>
+<div class="line"><span class="lineno">  617</span>                countHits(line, hits, isStereo) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minStereoHits &amp;&amp;</div>
+<div class="line"><span class="lineno">  618</span>                countHits(line, hits, isU) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView &amp;&amp;</div>
+<div class="line"><span class="lineno">  619</span>                countHits(line, hits, isV) &gt;= <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minHitsPerStereoView) {</div>
+<div class="line"><span class="lineno">  620</span>              xLines.push_back(std::move(line));</div>
+<div class="line"><span class="lineno">  621</span>            }</div>
+<div class="line"><span class="lineno">  622</span>          }</div>
+<div class="line"><span class="lineno">  623</span>        }</div>
+<div class="line"><span class="lineno">  624</span>      }</div>
+<div class="line"><span class="lineno">  625</span>    }</div>
+<div class="line"><span class="lineno">  626</span>    xLines = removeDuplicates(</div>
+<div class="line"><span class="lineno">  627</span>        std::move(xLines), std::numeric_limits&lt;int&gt;::max(), kSameLineFraction);</div>
+<div class="line"><span class="lineno">  628</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(xLines.size()) &gt; kXLinesPerYLine) {</div>
+<div class="line"><span class="lineno">  629</span>      xLines.resize(kXLinesPerYLine);</div>
+<div class="line"><span class="lineno">  630</span>    }</div>
+<div class="line"><span class="lineno">  631</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; line : xLines) {</div>
+<div class="line"><span class="lineno">  632</span>      segments.push_back(std::move(line));</div>
+<div class="line"><span class="lineno">  633</span>    }</div>
+<div class="line"><span class="lineno">  634</span>  }</div>
+<div class="line"><span class="lineno">  635</span>  <span class="comment">// Only near-duplicates are removed here. Neighbouring tracks share</span></div>
+<div class="line"><span class="lineno">  636</span>  <span class="comment">// straws, and the choice between conflicting candidates is left to the</span></div>
+<div class="line"><span class="lineno">  637</span>  <span class="comment">// fit of the whole track.</span></div>
+<div class="line"><span class="lineno">  638</span>  segments = removeDuplicates(std::move(segments), <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxSharedHits);</div>
+<div class="line"><span class="lineno">  639</span>  <span class="keywordflow">if</span> (maxSegments &gt; 0 &amp;&amp; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(segments.size()) &gt; maxSegments) {</div>
+<div class="line"><span class="lineno">  640</span>    segments.resize(maxSegments);</div>
+<div class="line"><span class="lineno">  641</span>  }</div>
+<div class="line"><span class="lineno">  642</span>  <span class="keywordflow">return</span> segments;</div>
+<div class="line"><span class="lineno">  643</span>}</div>
 <div class="ttc" id="aShipBellField_8cxx_html_ae0699ca79e23818d99b9ee18334a9325"><div class="ttname"><a href="ShipBellField_8cxx.html#ae0699ca79e23818d99b9ee18334a9325">m</a></div><div class="ttdeci">constexpr Double_t m</div><div class="ttdef"><b>Definition</b> <a href="ShipBellField_8cxx_source.html#l00025">ShipBellField.cxx:25</a></div></div>
 <div class="ttc" id="anamespaceShipAna_html_aa4bf87f4d17f9d38b1d8f4d009bb54b3"><div class="ttname"><a href="namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3">ShipAna.i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> <a href="ShipAna_8py_source.html#l00108">ShipAna.py:108</a></div></div>
 <div class="ttc" id="anamespacehepunit_html_ac9062d1123b156eab3ea7d75bfee42ce"><div class="ttname"><a href="namespacehepunit.html#ac9062d1123b156eab3ea7d75bfee42ce">hepunit.s</a></div><div class="ttdeci">float s</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00097">hepunit.py:97</a></div></div>
@@ -379,13 +494,13 @@ Private Attributes</h2></td></tr>
 
 <p>Find tracks among all hits of the event. </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00486">486</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  487</span>                                            {</div>
-<div class="line"><span class="lineno">  488</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a73942880669aa7508d657b9098344585">matchSegments</a>(<a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">true</span>, 0),</div>
-<div class="line"><span class="lineno">  489</span>                       <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">false</span>, 0));</div>
-<div class="line"><span class="lineno">  490</span>}</div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a3d5deedf44308b60fe4a585e8fc5cbe4"><div class="ttname"><a href="#a3d5deedf44308b60fe4a585e8fc5cbe4">SHiP::StrawPatRec::findSegments</a></div><div class="ttdeci">std::vector&lt; LineSegment &gt; findSegments(const std::vector&lt; PatRecHit &gt; &amp;hits, bool upstream, int maxSegments) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00271">StrawPatRec.cpp:271</a></div></div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a73942880669aa7508d657b9098344585"><div class="ttname"><a href="#a73942880669aa7508d657b9098344585">SHiP::StrawPatRec::matchSegments</a></div><div class="ttdeci">std::vector&lt; TrackCandidate &gt; matchSegments(const std::vector&lt; LineSegment &gt; &amp;upstream, const std::vector&lt; LineSegment &gt; &amp;downstream) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00452">StrawPatRec.cpp:452</a></div></div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00728">728</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  729</span>                                            {</div>
+<div class="line"><span class="lineno">  730</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a73942880669aa7508d657b9098344585">matchSegments</a>(<a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">true</span>, 0),</div>
+<div class="line"><span class="lineno">  731</span>                       <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">false</span>, 0));</div>
+<div class="line"><span class="lineno">  732</span>}</div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a3d5deedf44308b60fe4a585e8fc5cbe4"><div class="ttname"><a href="#a3d5deedf44308b60fe4a585e8fc5cbe4">SHiP::StrawPatRec::findSegments</a></div><div class="ttdeci">std::vector&lt; LineSegment &gt; findSegments(const std::vector&lt; PatRecHit &gt; &amp;hits, bool upstream, int maxSegments) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00471">StrawPatRec.cpp:471</a></div></div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a73942880669aa7508d657b9098344585"><div class="ttname"><a href="#a73942880669aa7508d657b9098344585">SHiP::StrawPatRec::matchSegments</a></div><div class="ttdeci">std::vector&lt; TrackCandidate &gt; matchSegments(const std::vector&lt; LineSegment &gt; &amp;upstream, const std::vector&lt; LineSegment &gt; &amp;downstream) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00697">StrawPatRec.cpp:697</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -405,21 +520,24 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Fit the hits of one given candidate, resolving the left/right ambiguity. Returns nothing if the hits do not form segments on both sides. </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00492">492</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  493</span>                                            {</div>
-<div class="line"><span class="lineno">  494</span>  <span class="keyword">const</span> <span class="keyword">auto</span> upstream = <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">true</span>, 1);</div>
-<div class="line"><span class="lineno">  495</span>  <span class="keyword">const</span> <span class="keyword">auto</span> downstream = <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">false</span>, 1);</div>
-<div class="line"><span class="lineno">  496</span>  <span class="keywordflow">if</span> (upstream.empty() || downstream.empty()) {</div>
-<div class="line"><span class="lineno">  497</span>    <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  498</span>  }</div>
-<div class="line"><span class="lineno">  499</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a92d973fda9735fad8d38985d6a94c34e">match</a>(upstream.front(), downstream.front());</div>
-<div class="line"><span class="lineno">  500</span>}</div>
-<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a92d973fda9735fad8d38985d6a94c34e"><div class="ttname"><a href="#a92d973fda9735fad8d38985d6a94c34e">SHiP::StrawPatRec::match</a></div><div class="ttdeci">std::optional&lt; TrackCandidate &gt; match(const LineSegment &amp;upstream, const LineSegment &amp;downstream) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00425">StrawPatRec.cpp:425</a></div></div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00734">734</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  735</span>                                            {</div>
+<div class="line"><span class="lineno">  736</span>  <span class="keyword">const</span> <span class="keyword">auto</span> upstream = <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">true</span>, 1);</div>
+<div class="line"><span class="lineno">  737</span>  <span class="keyword">const</span> <span class="keyword">auto</span> downstream = <a class="code hl_function" href="#a3d5deedf44308b60fe4a585e8fc5cbe4">findSegments</a>(hits, <span class="keyword">false</span>, 1);</div>
+<div class="line"><span class="lineno">  738</span>  <span class="keywordflow">if</span> (upstream.empty() || downstream.empty()) {</div>
+<div class="line"><span class="lineno">  739</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  740</span>  }</div>
+<div class="line"><span class="lineno">  741</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a3fe9b7c05ddd8b16cd9736612b8fcfe2">match</a>(upstream.front(), downstream.front(),</div>
+<div class="line"><span class="lineno">  742</span>               <a class="code hl_function" href="#ab463b011c37a6d4f56cdbc9d6616f795">averageField</a>(<a class="code hl_variable" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a>(upstream.front()),</div>
+<div class="line"><span class="lineno">  743</span>                            <a class="code hl_variable" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a>(downstream.front())));</div>
+<div class="line"><span class="lineno">  744</span>}</div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_a3fe9b7c05ddd8b16cd9736612b8fcfe2"><div class="ttname"><a href="#a3fe9b7c05ddd8b16cd9736612b8fcfe2">SHiP::StrawPatRec::match</a></div><div class="ttdeci">std::optional&lt; TrackCandidate &gt; match(const LineSegment &amp;upstream, const LineSegment &amp;downstream, const FieldIntegrals &amp;field) const</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00645">StrawPatRec.cpp:645</a></div></div>
+<div class="ttc" id="aclassSHiP_1_1StrawPatRec_html_ab463b011c37a6d4f56cdbc9d6616f795"><div class="ttname"><a href="#ab463b011c37a6d4f56cdbc9d6616f795">SHiP::StrawPatRec::averageField</a></div><div class="ttdeci">static FieldIntegrals averageField(const FieldIntegrals &amp;upstream, const FieldIntegrals &amp;downstream)</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8cpp_source.html#l00686">StrawPatRec.cpp:686</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a92d973fda9735fad8d38985d6a94c34e" name="a92d973fda9735fad8d38985d6a94c34e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a92d973fda9735fad8d38985d6a94c34e">&#9670;&#160;</a></span>match()</h2>
+<a id="a3fe9b7c05ddd8b16cd9736612b8fcfe2" name="a3fe9b7c05ddd8b16cd9736612b8fcfe2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fe9b7c05ddd8b16cd9736612b8fcfe2">&#9670;&#160;</a></span>match()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -435,7 +553,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>downstream</em></span>&#160;) const</td>
+          <td class="paramtype">const <a class="el" href="structSHiP_1_1LineSegment.html">LineSegment</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>downstream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structSHiP_1_1FieldIntegrals.html">FieldIntegrals</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -445,32 +568,45 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00425">425</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  426</span>                                                                      {</div>
-<div class="line"><span class="lineno">  427</span>  TrackCandidate <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>{upstream, downstream};</div>
-<div class="line"><span class="lineno">  428</span>  <span class="comment">// The field kicks the track in y by q * kKick * integral(Bx dz) / pz</span></div>
-<div class="line"><span class="lineno">  429</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> kink = downstream.ty - upstream.ty;</div>
-<div class="line"><span class="lineno">  430</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> kick = kKick * <a class="code hl_variable" href="#a43e107f7824bbbfd09140bcc3aa917ca">m_fieldIntegral</a>;</div>
-<div class="line"><span class="lineno">  431</span>  <span class="keywordflow">if</span> (kink == 0. || kick == 0.) {</div>
-<div class="line"><span class="lineno">  432</span>    <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">  433</span>  }</div>
-<div class="line"><span class="lineno">  434</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> = std::min(std::abs(kick / kink), kMaxMomentum);</div>
-<div class="line"><span class="lineno">  435</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum = <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> * std::sqrt(1. + upstream.tx * upstream.tx +</div>
-<div class="line"><span class="lineno">  436</span>                                      upstream.ty * upstream.ty);</div>
-<div class="line"><span class="lineno">  437</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.charge = kink / kick &gt; 0. ? 1 : -1;</div>
-<div class="line"><span class="lineno">  438</span> </div>
-<div class="line"><span class="lineno">  439</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = <a class="code hl_variable" href="#a5a85781d3cca4fc410dbf9831b678c4e">m_bendingZ</a>;</div>
-<div class="line"><span class="lineno">  440</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a> = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum;</div>
-<div class="line"><span class="lineno">  441</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> = [<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>](<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b) { <span class="keywordflow">return</span> std::hypot(a, b / p); };</div>
-<div class="line"><span class="lineno">  442</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> dx = (upstream.x(z) - downstream.x(z)) /</div>
-<div class="line"><span class="lineno">  443</span>                    <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaX, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaXPerP);</div>
-<div class="line"><span class="lineno">  444</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> dtx = (upstream.tx - downstream.tx) /</div>
-<div class="line"><span class="lineno">  445</span>                     <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaTx, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaTxPerP);</div>
-<div class="line"><span class="lineno">  446</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a> = (upstream.y(z) - downstream.y(z)) /</div>
-<div class="line"><span class="lineno">  447</span>                    <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaY, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaYPerP);</div>
-<div class="line"><span class="lineno">  448</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.matchChi2 = dx * dx + dtx * dtx + <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a> * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a>;</div>
-<div class="line"><span class="lineno">  449</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>;</div>
-<div class="line"><span class="lineno">  450</span>}</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00645">645</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  647</span>                                       {</div>
+<div class="line"><span class="lineno">  648</span>  TrackCandidate <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>{upstream, downstream};</div>
+<div class="line"><span class="lineno">  649</span>  <span class="comment">// The field kicks the track in y by q * kKick * integral(Bx dz) / pz</span></div>
+<div class="line"><span class="lineno">  650</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> kink = downstream.ty - upstream.ty;</div>
+<div class="line"><span class="lineno">  651</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> kick = kKick * field.bx;</div>
+<div class="line"><span class="lineno">  652</span>  <span class="keywordflow">if</span> (kink == 0. || kick == 0.) {</div>
+<div class="line"><span class="lineno">  653</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  654</span>  }</div>
+<div class="line"><span class="lineno">  655</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> = std::min(std::abs(kick / kink), kMaxMomentum);</div>
+<div class="line"><span class="lineno">  656</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum = <a class="code hl_variable" href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">pz</a> * std::sqrt(1. + upstream.tx * upstream.tx +</div>
+<div class="line"><span class="lineno">  657</span>                                      upstream.ty * upstream.ty);</div>
+<div class="line"><span class="lineno">  658</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.charge = kink / kick &gt; 0. ? 1 : -1;</div>
+<div class="line"><span class="lineno">  659</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.minMomentum) {</div>
+<div class="line"><span class="lineno">  660</span>    <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><span class="lineno">  661</span>  }</div>
+<div class="line"><span class="lineno">  662</span> </div>
+<div class="line"><span class="lineno">  663</span>  <span class="comment">// and in x by -q * kKick * integral(By dz) / pz: the kink in y scaled by</span></div>
+<div class="line"><span class="lineno">  664</span>  <span class="comment">// -By/Bx. Positions are compared at the centre of the kick in y.</span></div>
+<div class="line"><span class="lineno">  665</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> kinkX = -kink * field.by / field.bx;</div>
+<div class="line"><span class="lineno">  666</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> = field.centre;</div>
+<div class="line"><span class="lineno">  667</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a> = <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.momentum;</div>
+<div class="line"><span class="lineno">  668</span>  <span class="comment">// The model uncertainty, sqrt(a^2 + (b / p)^2), and the fit</span></div>
+<div class="line"><span class="lineno">  669</span>  <span class="comment">// uncertainties of the two segments, in quadrature</span></div>
+<div class="line"><span class="lineno">  670</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a> = [<a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>](<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> fitVariance) {</div>
+<div class="line"><span class="lineno">  671</span>    <span class="keywordflow">return</span> std::sqrt(a * a + b * b / (p * p) + fitVariance);</div>
+<div class="line"><span class="lineno">  672</span>  };</div>
+<div class="line"><span class="lineno">  673</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> dx = (upstream.x(z) - downstream.x(z)) /</div>
+<div class="line"><span class="lineno">  674</span>                    <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaX, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaXPerP,</div>
+<div class="line"><span class="lineno">  675</span>                          upstream.varX(z) + downstream.varX(z));</div>
+<div class="line"><span class="lineno">  676</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> dtx = (upstream.tx + kinkX - downstream.tx) /</div>
+<div class="line"><span class="lineno">  677</span>                     <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaTx, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaTxPerP,</div>
+<div class="line"><span class="lineno">  678</span>                           upstream.varTx + downstream.varTx);</div>
+<div class="line"><span class="lineno">  679</span>  <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a> = (upstream.y(z) - downstream.y(z)) /</div>
+<div class="line"><span class="lineno">  680</span>                    <a class="code hl_variable" href="namespacerunPythia8.html#aa6ccf15df5382fe526735a07d97d3cd4">sigma</a>(<a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaY, <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.matchSigmaYPerP,</div>
+<div class="line"><span class="lineno">  681</span>                          upstream.varY(z) + downstream.varY(z));</div>
+<div class="line"><span class="lineno">  682</span>  <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>.matchChi2 = dx * dx + dtx * dtx + <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a> * <a class="code hl_variable" href="namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c">dy</a>;</div>
+<div class="line"><span class="lineno">  683</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>;</div>
+<div class="line"><span class="lineno">  684</span>}</div>
 <div class="ttc" id="anamespaceeventDisplay_html_a73fd0f3a2dae7cace5750a4973039f53"><div class="ttname"><a href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">eventDisplay.candidate</a></div><div class="ttdeci">candidate</div><div class="ttdef"><b>Definition</b> <a href="eventDisplay_8py_source.html#l00143">eventDisplay.py:143</a></div></div>
 <div class="ttc" id="anamespacemakeDecay_html_a9c90b95001a4909a6c5383da1b3066d9"><div class="ttname"><a href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">makeDecay.p</a></div><div class="ttdeci">p</div><div class="ttdef"><b>Definition</b> <a href="makeDecay_8py_source.html#l00092">makeDecay.py:92</a></div></div>
 <div class="ttc" id="anamespacemake__nTuple__SBT_html_a595c352a9b1a3ae33b95fc5937803a60"><div class="ttname"><a href="namespacemake__nTuple__SBT.html#a595c352a9b1a3ae33b95fc5937803a60">make_nTuple_SBT.pz</a></div><div class="ttdeci">pz</div><div class="ttdef"><b>Definition</b> <a href="make__nTuple__SBT_8py_source.html#l00395">make_nTuple_SBT.py:395</a></div></div>
@@ -506,66 +642,40 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00452">452</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  454</span>                                                    {</div>
-<div class="line"><span class="lineno">  455</span>  std::vector&lt;TrackCandidate&gt; pairs;</div>
-<div class="line"><span class="lineno">  456</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; u : upstream) {</div>
-<div class="line"><span class="lineno">  457</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; d : downstream) {</div>
-<div class="line"><span class="lineno">  458</span>      <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> = <a class="code hl_function" href="#a92d973fda9735fad8d38985d6a94c34e">match</a>(u, d);</div>
-<div class="line"><span class="lineno">  459</span>      <span class="keywordflow">if</span> (candidate &amp;&amp;</div>
-<div class="line"><span class="lineno">  460</span>          (<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;matchChi2 &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxMatchChi2 ||</div>
-<div class="line"><span class="lineno">  461</span>           (<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;momentum &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.lowMomentum &amp;&amp;</div>
-<div class="line"><span class="lineno">  462</span>            <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;matchChi2 &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxLowMomentumMatchChi2))) {</div>
-<div class="line"><span class="lineno">  463</span>        pairs.push_back(std::move(*candidate));</div>
-<div class="line"><span class="lineno">  464</span>      }</div>
-<div class="line"><span class="lineno">  465</span>    }</div>
-<div class="line"><span class="lineno">  466</span>  }</div>
-<div class="line"><span class="lineno">  467</span>  <span class="comment">// Greedy one-to-one assignment, best match first</span></div>
-<div class="line"><span class="lineno">  468</span>  std::sort(pairs.begin(), pairs.end(), [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; a, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; b) {</div>
-<div class="line"><span class="lineno">  469</span>    return a.matchChi2 &lt; b.matchChi2;</div>
-<div class="line"><span class="lineno">  470</span>  });</div>
-<div class="line"><span class="lineno">  471</span>  std::vector&lt;TrackCandidate&gt; tracks;</div>
-<div class="line"><span class="lineno">  472</span>  std::set&lt;std::vector&lt;int&gt;&gt; usedUp;</div>
-<div class="line"><span class="lineno">  473</span>  std::set&lt;std::vector&lt;int&gt;&gt; usedDown;</div>
-<div class="line"><span class="lineno">  474</span>  <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; pair : pairs) {</div>
-<div class="line"><span class="lineno">  475</span>    <span class="keywordflow">if</span> (usedUp.count(pair.upstream.hits) ||</div>
-<div class="line"><span class="lineno">  476</span>        usedDown.count(pair.downstream.hits)) {</div>
-<div class="line"><span class="lineno">  477</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  478</span>    }</div>
-<div class="line"><span class="lineno">  479</span>    usedUp.insert(pair.upstream.hits);</div>
-<div class="line"><span class="lineno">  480</span>    usedDown.insert(pair.downstream.hits);</div>
-<div class="line"><span class="lineno">  481</span>    tracks.push_back(std::move(pair));</div>
-<div class="line"><span class="lineno">  482</span>  }</div>
-<div class="line"><span class="lineno">  483</span>  <span class="keywordflow">return</span> tracks;</div>
-<div class="line"><span class="lineno">  484</span>}</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8cpp_source.html#l00697">697</a> of file <a class="el" href="StrawPatRec_8cpp_source.html">StrawPatRec.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  699</span>                                                    {</div>
+<div class="line"><span class="lineno">  700</span>  std::vector&lt;FieldIntegrals&gt; downstreamField;</div>
+<div class="line"><span class="lineno">  701</span>  downstreamField.reserve(downstream.size());</div>
+<div class="line"><span class="lineno">  702</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; d : downstream) {</div>
+<div class="line"><span class="lineno">  703</span>    downstreamField.push_back(<a class="code hl_variable" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a>(d));</div>
+<div class="line"><span class="lineno">  704</span>  }</div>
+<div class="line"><span class="lineno">  705</span>  std::vector&lt;TrackCandidate&gt; pairs;</div>
+<div class="line"><span class="lineno">  706</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; u : upstream) {</div>
+<div class="line"><span class="lineno">  707</span>    <span class="keyword">const</span> FieldIntegrals upstreamField = <a class="code hl_variable" href="#ae24d85c6d66979e6134534ceeed29688">m_fieldAlong</a>(u);</div>
+<div class="line"><span class="lineno">  708</span>    <span class="keywordflow">for</span> (std::size_t k = 0; <a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a> &lt; downstream.size(); ++<a class="code hl_variable" href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">k</a>) {</div>
+<div class="line"><span class="lineno">  709</span>      <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a> = <a class="code hl_function" href="#a3fe9b7c05ddd8b16cd9736612b8fcfe2">match</a>(u, downstream[k],</div>
+<div class="line"><span class="lineno">  710</span>                             <a class="code hl_function" href="#ab463b011c37a6d4f56cdbc9d6616f795">averageField</a>(upstreamField, downstreamField[k]));</div>
+<div class="line"><span class="lineno">  711</span>      <span class="keywordflow">if</span> (candidate &amp;&amp;</div>
+<div class="line"><span class="lineno">  712</span>          (<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;matchChi2 &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxMatchChi2 ||</div>
+<div class="line"><span class="lineno">  713</span>           (<a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;momentum &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.lowMomentum &amp;&amp;</div>
+<div class="line"><span class="lineno">  714</span>            <a class="code hl_variable" href="namespaceeventDisplay.html#a73fd0f3a2dae7cace5750a4973039f53">candidate</a>-&gt;matchChi2 &lt; <a class="code hl_variable" href="#aae69474e6cd65c481a589ccec73f00d3">m_cfg</a>.maxLowMomentumMatchChi2))) {</div>
+<div class="line"><span class="lineno">  715</span>        pairs.push_back(std::move(*candidate));</div>
+<div class="line"><span class="lineno">  716</span>      }</div>
+<div class="line"><span class="lineno">  717</span>    }</div>
+<div class="line"><span class="lineno">  718</span>  }</div>
+<div class="line"><span class="lineno">  719</span>  <span class="comment">// Every pair is a candidate, best match first: the best match of a segment</span></div>
+<div class="line"><span class="lineno">  720</span>  <span class="comment">// is often not its track, and the fit of the whole track resolves the</span></div>
+<div class="line"><span class="lineno">  721</span>  <span class="comment">// candidates sharing a segment</span></div>
+<div class="line"><span class="lineno">  722</span>  std::sort(pairs.begin(), pairs.end(), [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; a, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; b) {</div>
+<div class="line"><span class="lineno">  723</span>    return a.matchChi2 &lt; b.matchChi2;</div>
+<div class="line"><span class="lineno">  724</span>  });</div>
+<div class="line"><span class="lineno">  725</span>  <span class="keywordflow">return</span> pairs;</div>
+<div class="line"><span class="lineno">  726</span>}</div>
+<div class="ttc" id="anamespacerunPythia8_html_a4cd74a33c53eaeef70fcb6b448b9b285"><div class="ttname"><a href="namespacerunPythia8.html#a4cd74a33c53eaeef70fcb6b448b9b285">runPythia8.k</a></div><div class="ttdeci">int k</div><div class="ttdef"><b>Definition</b> <a href="runPythia8_8py_source.html#l00168">runPythia8.py:168</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a5a85781d3cca4fc410dbf9831b678c4e" name="a5a85781d3cca4fc410dbf9831b678c4e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a85781d3cca4fc410dbf9831b678c4e">&#9670;&#160;</a></span>m_bendingZ</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double SHiP::StrawPatRec::m_bendingZ</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00118">118</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-
-</div>
-</div>
 <a id="aae69474e6cd65c481a589ccec73f00d3" name="aae69474e6cd65c481a589ccec73f00d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae69474e6cd65c481a589ccec73f00d3">&#9670;&#160;</a></span>m_cfg</h2>
 
@@ -586,12 +696,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00117">117</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00162">162</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a43e107f7824bbbfd09140bcc3aa917ca" name="a43e107f7824bbbfd09140bcc3aa917ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43e107f7824bbbfd09140bcc3aa917ca">&#9670;&#160;</a></span>m_fieldIntegral</h2>
+<a id="ae24d85c6d66979e6134534ceeed29688" name="ae24d85c6d66979e6134534ceeed29688"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae24d85c6d66979e6134534ceeed29688">&#9670;&#160;</a></span>m_fieldAlong</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -600,7 +710,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double SHiP::StrawPatRec::m_fieldIntegral</td>
+          <td class="memname"><a class="el" href="#a456c21c749dd922877d2b5ff4c265eba">FieldAlong</a> SHiP::StrawPatRec::m_fieldAlong</td>
         </tr>
       </table>
   </td>
@@ -610,7 +720,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00119">119</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00163">163</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
 
 </div>
 </div>

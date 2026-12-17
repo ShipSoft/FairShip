@@ -61,6 +61,8 @@ var searchData=
   ['build_20system_20and_20dependencies_58',['Build System and Dependencies',['../md_CHANGELOG.html#autotoc_md84',1,'']]],
   ['buildtrajectory_59',['BuildTrajectory',['../classMagneticTrackPropagator.html#abcb13114ed52704c5cef5dd945d020ff',1,'MagneticTrackPropagator']]],
   ['built_20package_60',['Using the pre-built package',['../md_README.html#autotoc_md135',1,'']]],
-  ['by_5fntracks_61',['by_nTracks',['../namespacerun__tracking__scan.html#a7dae627e651fe3403db67ef0b7fafb6d',1,'run_tracking_scan']]],
-  ['by_5ftheta_62',['by_theta',['../namespacerun__tracking__scan.html#a6e4c94ffbbf35a49bcd16198b68facbe',1,'run_tracking_scan']]]
+  ['bx_61',['bx',['../structSHiP_1_1FieldIntegrals.html#a1a89e70ec8af7e7517f98820a420ee2b',1,'SHiP::FieldIntegrals']]],
+  ['by_62',['by',['../structSHiP_1_1FieldIntegrals.html#a893f1f00cddf4fdedd1e10b329ab6ab6',1,'SHiP::FieldIntegrals']]],
+  ['by_5fntracks_63',['by_nTracks',['../namespacerun__tracking__scan.html#a7dae627e651fe3403db67ef0b7fafb6d',1,'run_tracking_scan']]],
+  ['by_5ftheta_64',['by_theta',['../namespacerun__tracking__scan.html#a6e4c94ffbbf35a49bcd16198b68facbe',1,'run_tracking_scan']]]
 ];

@@ -1,5 +1,13 @@
 var NAVTREEINDEX9 =
 {
+"classShipBFieldMap.html#a5cf3d9cf22af3b789ec42a2f475bf241":[6,0,69,59],
+"classShipBFieldMap.html#a64e079a1e18b8eac08a3f671e43d2804":[6,0,69,40],
+"classShipBFieldMap.html#a686affa4758dc834602d7274f111fa76":[6,0,69,73],
+"classShipBFieldMap.html#a6ef8935a084b7e803008a5cd379118b5":[6,0,69,9],
+"classShipBFieldMap.html#a71e32d01e93ebca9882ad005615567cd":[6,0,69,38],
+"classShipBFieldMap.html#a729b3a8deda9f39b0ca6c68d0f8d9930":[6,0,69,51],
+"classShipBFieldMap.html#a72df0806957e6ea25563ba34f1738a81":[6,0,69,20],
+"classShipBFieldMap.html#a861764baf5e15176bc69c9942c2a9c65":[6,0,69,2],
 "classShipBFieldMap.html#a861764baf5e15176bc69c9942c2a9c65a2a92b59da7fcc9aa9e15dcd556326087":[6,0,69,2,1],
 "classShipBFieldMap.html#a861764baf5e15176bc69c9942c2a9c65a8723e07c5d5678d97a2107bae653579b":[6,0,69,2,2],
 "classShipBFieldMap.html#a861764baf5e15176bc69c9942c2a9c65ad5cd59e6ead2d6f825344e8cbf5bc68e":[6,0,69,2,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX9 =
 "classShipGeoConfig_1_1AttrDict.html":[6,0,18,0],
 "classShipGeoConfig_1_1AttrDict.html#a182758a263c758b983298db05a4c49bf":[5,0,99,0,0],
 "classShipGeoConfig_1_1AttrDict.html#a182758a263c758b983298db05a4c49bf":[6,0,18,0,0],
-"classShipGeoConfig_1_1AttrDict.html#a22cf739bf276a6e78feb236937ab8c31":[5,0,99,0,2],
-"classShipGeoConfig_1_1AttrDict.html#a22cf739bf276a6e78feb236937ab8c31":[6,0,18,0,2],
-"classShipGeoConfig_1_1AttrDict.html#a78d12223b401ef316d0dbfed4d54df54":[5,0,99,0,1],
-"classShipGeoConfig_1_1AttrDict.html#a78d12223b401ef316d0dbfed4d54df54":[6,0,18,0,1],
-"classShipGeoConfig_1_1AttrDict.html#a8092333f2810a6d595c74fa4426faa41":[5,0,99,0,4],
-"classShipGeoConfig_1_1AttrDict.html#a8092333f2810a6d595c74fa4426faa41":[6,0,18,0,4],
-"classShipGeoConfig_1_1AttrDict.html#aabd385878a8d60e297add055b289d59b":[5,0,99,0,3],
-"classShipGeoConfig_1_1AttrDict.html#aabd385878a8d60e297add055b289d59b":[6,0,18,0,3],
-"classShipGeoConfig_1_1Config.html":[5,0,99,1]
+"classShipGeoConfig_1_1AttrDict.html#a22cf739bf276a6e78feb236937ab8c31":[5,0,99,0,2]
 };

@@ -1,5 +1,13 @@
 var NAVTREEINDEX11 =
 {
+"classShipTAUMagneticSpectrometer.html#ac506d476916c75ea7ef7fdadee216ed7":[6,0,86,6],
+"classShipTAUMagneticSpectrometer.html#ae44cea024ab6f01cd6dd6290251465eb":[6,0,86,12],
+"classShipTargetStation.html":[6,0,85],
+"classShipTargetStation.html#a0509cef9c2f15cfbb1bedbc5f44acbb4":[6,0,85,4],
+"classShipTargetStation.html#a061b1217a49b1fb03ccb7616f1b30ab2":[6,0,85,8],
+"classShipTargetStation.html#a0e1b60ca70359f0b94fd134fc388278a":[6,0,85,15],
+"classShipTargetStation.html#a1455c5ae3381aec144ffe1d5852fc17e":[6,0,85,2],
+"classShipTargetStation.html#a247d6a2364996a905de352a9c2c3d482":[6,0,85,7],
 "classShipTargetStation.html#a27b9a06c074203ec75764462804a826e":[6,0,85,3],
 "classShipTargetStation.html#a3538a6ede26033854a2bcabac64796a6":[6,0,85,9],
 "classShipTargetStation.html#a38b696b90fc44f42819bd27e387cad49":[6,0,85,16],
@@ -241,13 +249,5 @@ var NAVTREEINDEX11 =
 "classTimeDet.html#ab5f5ee63688c31a54ed561286b0a9821":[6,0,98,3],
 "classTimeDet.html#abac4b43478433fb22a3d343e9cec5bd5":[6,0,98,23],
 "classTimeDet.html#abef730f3f10809e953b551ce5df7a9a0":[6,0,98,15],
-"classTimeDet.html#ace48977a22839fc670d6822cdf89495c":[6,0,98,20],
-"classTimeDet.html#ada0b01fc94a765915fc8ec21b2fc6b07":[6,0,98,19],
-"classTimeDet.html#adea48348d5b84f2767fd2579294eab8f":[6,0,98,1],
-"classTimeDet.html#ae149ae55e83d3ac0c946700be84b2ac4":[6,0,98,10],
-"classTimeDet.html#af87399a7b5bcd1abc6cad4d78beb6c38":[6,0,98,30],
-"classTimeDet.html#affcd8cbcaca2c4d7dccdca8cae05a487":[6,0,98,14],
-"classTimeDetHit.html":[6,0,99],
-"classTimeDetHit.html#a054e5bd0e78b68ab2cb9b0dbeafe196d":[6,0,99,3],
-"classTimeDetHit.html#a06c1fddb5db9a73cb25634e03172ace8":[6,0,99,1]
+"classTimeDet.html#ace48977a22839fc670d6822cdf89495c":[6,0,98,20]
 };

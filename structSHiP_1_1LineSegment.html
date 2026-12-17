@@ -103,6 +103,9 @@ $(function(){initNavTree('structSHiP_1_1LineSegment.html','','structSHiP_1_1Line
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa84609c7a50b5e879c3ef3a16ded1621" id="r_aa84609c7a50b5e879c3ef3a16ded1621"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa84609c7a50b5e879c3ef3a16ded1621">x</a> (double z) const</td></tr>
 <tr class="memitem:a682afebfd3b1e9b173a5c457b9bdd053" id="r_a682afebfd3b1e9b173a5c457b9bdd053"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a682afebfd3b1e9b173a5c457b9bdd053">y</a> (double z) const</td></tr>
+<tr class="memitem:a841faa58316950d5010b28794d67318b" id="r_a841faa58316950d5010b28794d67318b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a841faa58316950d5010b28794d67318b">varX</a> (double z) const</td></tr>
+<tr class="memdesc:a841faa58316950d5010b28794d67318b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Variance of x(z) and y(z) from the fit.  <br /></td></tr>
+<tr class="memitem:a27a303b5733d7aca06995d047dc2c188" id="r_a27a303b5733d7aca06995d047dc2c188"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27a303b5733d7aca06995d047dc2c188">varY</a> (double z) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -116,12 +119,90 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a070a0e7268ec86d76b147669c9b4468d" id="r_a070a0e7268ec86d76b147669c9b4468d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a070a0e7268ec86d76b147669c9b4468d">signs</a></td></tr>
 <tr class="memdesc:a070a0e7268ec86d76b147669c9b4468d"><td class="mdescLeft">&#160;</td><td class="mdescRight">signed drift distance = sign * drift  <br /></td></tr>
 <tr class="memitem:ab2ff5bcba7b56436f8d70310b1b304f5" id="r_ab2ff5bcba7b56436f8d70310b1b304f5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2ff5bcba7b56436f8d70310b1b304f5">chi2</a> {0.}</td></tr>
+<tr class="memitem:a429d7ff356e7946aa0b82358ba0b8c18" id="r_a429d7ff356e7946aa0b82358ba0b8c18"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a429d7ff356e7946aa0b82358ba0b8c18">varX0</a> {0.}</td></tr>
+<tr class="memitem:a04d21d3439aff6176ec24efb88a838dc" id="r_a04d21d3439aff6176ec24efb88a838dc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04d21d3439aff6176ec24efb88a838dc">covX0Tx</a> {0.}</td></tr>
+<tr class="memitem:ad0976206656355b3c242e7eba1048938" id="r_ad0976206656355b3c242e7eba1048938"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0976206656355b3c242e7eba1048938">varTx</a> {0.}</td></tr>
+<tr class="memitem:a633f47b9bae7201488f4b9b950fcfe45" id="r_a633f47b9bae7201488f4b9b950fcfe45"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a633f47b9bae7201488f4b9b950fcfe45">varY0</a> {0.}</td></tr>
+<tr class="memitem:a2f55401ae0645fd71a81fe4c6df19f40" id="r_a2f55401ae0645fd71a81fe4c6df19f40"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f55401ae0645fd71a81fe4c6df19f40">covY0Ty</a> {0.}</td></tr>
+<tr class="memitem:a863da7838659012ba97b31fff2cd5dbe" id="r_a863da7838659012ba97b31fff2cd5dbe"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a863da7838659012ba97b31fff2cd5dbe">varTy</a> {0.}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A straight line x = x0 + tx (z - z0), y = y0 + ty (z - z0) in the <a class="el" href="namespaceSHiP.html">SHiP</a> frame (cm), with the hits on it and the side of the wire each passed on. </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00026">26</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00027">27</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a841faa58316950d5010b28794d67318b" name="a841faa58316950d5010b28794d67318b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a841faa58316950d5010b28794d67318b">&#9670;&#160;</a></span>varX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varX </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>z</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Variance of x(z) and y(z) from the fit. </p>
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00044">44</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   44</span>                              {</div>
+<div class="line"><span class="lineno">   45</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> dz = <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>;</div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a429d7ff356e7946aa0b82358ba0b8c18">varX0</a> + 2. * dz * <a class="code hl_variable" href="#a04d21d3439aff6176ec24efb88a838dc">covX0Tx</a> + dz * dz * <a class="code hl_variable" href="#ad0976206656355b3c242e7eba1048938">varTx</a>;</div>
+<div class="line"><span class="lineno">   47</span>  }</div>
+<div class="ttc" id="anamespacerun__simScript_html_a90c25390918b8dd5a6f17d8efa00c9ed"><div class="ttname"><a href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">run_simScript.z</a></div><div class="ttdeci">z</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00820">run_simScript.py:820</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a04d21d3439aff6176ec24efb88a838dc"><div class="ttname"><a href="#a04d21d3439aff6176ec24efb88a838dc">SHiP::LineSegment::covX0Tx</a></div><div class="ttdeci">double covX0Tx</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00038">StrawPatRec.hpp:38</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a22a06282920a31aacc9e4ab3ad286d76"><div class="ttname"><a href="#a22a06282920a31aacc9e4ab3ad286d76">SHiP::LineSegment::z0</a></div><div class="ttdeci">double z0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00028">StrawPatRec.hpp:28</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a429d7ff356e7946aa0b82358ba0b8c18"><div class="ttname"><a href="#a429d7ff356e7946aa0b82358ba0b8c18">SHiP::LineSegment::varX0</a></div><div class="ttdeci">double varX0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00038">StrawPatRec.hpp:38</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_ad0976206656355b3c242e7eba1048938"><div class="ttname"><a href="#ad0976206656355b3c242e7eba1048938">SHiP::LineSegment::varTx</a></div><div class="ttdeci">double varTx</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00038">StrawPatRec.hpp:38</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a27a303b5733d7aca06995d047dc2c188" name="a27a303b5733d7aca06995d047dc2c188"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27a303b5733d7aca06995d047dc2c188">&#9670;&#160;</a></span>varY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varY </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>z</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00048">48</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>                              {</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> dz = <a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>;</div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a633f47b9bae7201488f4b9b950fcfe45">varY0</a> + 2. * dz * <a class="code hl_variable" href="#a2f55401ae0645fd71a81fe4c6df19f40">covY0Ty</a> + dz * dz * <a class="code hl_variable" href="#a863da7838659012ba97b31fff2cd5dbe">varTy</a>;</div>
+<div class="line"><span class="lineno">   51</span>  }</div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a2f55401ae0645fd71a81fe4c6df19f40"><div class="ttname"><a href="#a2f55401ae0645fd71a81fe4c6df19f40">SHiP::LineSegment::covY0Ty</a></div><div class="ttdeci">double covY0Ty</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00039">StrawPatRec.hpp:39</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a633f47b9bae7201488f4b9b950fcfe45"><div class="ttname"><a href="#a633f47b9bae7201488f4b9b950fcfe45">SHiP::LineSegment::varY0</a></div><div class="ttdeci">double varY0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00039">StrawPatRec.hpp:39</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a863da7838659012ba97b31fff2cd5dbe"><div class="ttname"><a href="#a863da7838659012ba97b31fff2cd5dbe">SHiP::LineSegment::varTy</a></div><div class="ttdeci">double varTy</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00039">StrawPatRec.hpp:39</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="aa84609c7a50b5e879c3ef3a16ded1621" name="aa84609c7a50b5e879c3ef3a16ded1621"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa84609c7a50b5e879c3ef3a16ded1621">&#9670;&#160;</a></span>x()</h2>
 
@@ -145,12 +226,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00036">36</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   36</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ae2f6e047f75ee79840ed130d8640c7ef">x0</a> + <a class="code hl_variable" href="#aff572e371d9f065ebcbd92240799b2c7">tx</a> * (<a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>); }</div>
-<div class="ttc" id="anamespacerun__simScript_html_a90c25390918b8dd5a6f17d8efa00c9ed"><div class="ttname"><a href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">run_simScript.z</a></div><div class="ttdeci">z</div><div class="ttdef"><b>Definition</b> <a href="run__simScript_8py_source.html#l00820">run_simScript.py:820</a></div></div>
-<div class="ttc" id="astructSHiP_1_1LineSegment_html_a22a06282920a31aacc9e4ab3ad286d76"><div class="ttname"><a href="#a22a06282920a31aacc9e4ab3ad286d76">SHiP::LineSegment::z0</a></div><div class="ttdeci">double z0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00027">StrawPatRec.hpp:27</a></div></div>
-<div class="ttc" id="astructSHiP_1_1LineSegment_html_ae2f6e047f75ee79840ed130d8640c7ef"><div class="ttname"><a href="#ae2f6e047f75ee79840ed130d8640c7ef">SHiP::LineSegment::x0</a></div><div class="ttdeci">double x0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00028">StrawPatRec.hpp:28</a></div></div>
-<div class="ttc" id="astructSHiP_1_1LineSegment_html_aff572e371d9f065ebcbd92240799b2c7"><div class="ttname"><a href="#aff572e371d9f065ebcbd92240799b2c7">SHiP::LineSegment::tx</a></div><div class="ttdeci">double tx</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00029">StrawPatRec.hpp:29</a></div></div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00041">41</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   41</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ae2f6e047f75ee79840ed130d8640c7ef">x0</a> + <a class="code hl_variable" href="#aff572e371d9f065ebcbd92240799b2c7">tx</a> * (<a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>); }</div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_ae2f6e047f75ee79840ed130d8640c7ef"><div class="ttname"><a href="#ae2f6e047f75ee79840ed130d8640c7ef">SHiP::LineSegment::x0</a></div><div class="ttdeci">double x0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00029">StrawPatRec.hpp:29</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_aff572e371d9f065ebcbd92240799b2c7"><div class="ttname"><a href="#aff572e371d9f065ebcbd92240799b2c7">SHiP::LineSegment::tx</a></div><div class="ttdeci">double tx</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00030">StrawPatRec.hpp:30</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -177,10 +256,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00037">37</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   37</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a0cfb009144a5f48515e59b2762b22f7d">y0</a> + <a class="code hl_variable" href="#aadbb3a55a1c0124a2ce2a045c84f4e3e">ty</a> * (<a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>); }</div>
-<div class="ttc" id="astructSHiP_1_1LineSegment_html_a0cfb009144a5f48515e59b2762b22f7d"><div class="ttname"><a href="#a0cfb009144a5f48515e59b2762b22f7d">SHiP::LineSegment::y0</a></div><div class="ttdeci">double y0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00030">StrawPatRec.hpp:30</a></div></div>
-<div class="ttc" id="astructSHiP_1_1LineSegment_html_aadbb3a55a1c0124a2ce2a045c84f4e3e"><div class="ttname"><a href="#aadbb3a55a1c0124a2ce2a045c84f4e3e">SHiP::LineSegment::ty</a></div><div class="ttdeci">double ty</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00031">StrawPatRec.hpp:31</a></div></div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00042">42</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   42</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a0cfb009144a5f48515e59b2762b22f7d">y0</a> + <a class="code hl_variable" href="#aadbb3a55a1c0124a2ce2a045c84f4e3e">ty</a> * (<a class="code hl_variable" href="namespacerun__simScript.html#a90c25390918b8dd5a6f17d8efa00c9ed">z</a> - <a class="code hl_variable" href="#a22a06282920a31aacc9e4ab3ad286d76">z0</a>); }</div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_a0cfb009144a5f48515e59b2762b22f7d"><div class="ttname"><a href="#a0cfb009144a5f48515e59b2762b22f7d">SHiP::LineSegment::y0</a></div><div class="ttdeci">double y0</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00031">StrawPatRec.hpp:31</a></div></div>
+<div class="ttc" id="astructSHiP_1_1LineSegment_html_aadbb3a55a1c0124a2ce2a045c84f4e3e"><div class="ttname"><a href="#aadbb3a55a1c0124a2ce2a045c84f4e3e">SHiP::LineSegment::ty</a></div><div class="ttdeci">double ty</div><div class="ttdef"><b>Definition</b> <a href="StrawPatRec_8hpp_source.html#l00032">StrawPatRec.hpp:32</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -197,8 +276,42 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00034">34</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   34</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00035">35</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   35</span>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a04d21d3439aff6176ec24efb88a838dc" name="a04d21d3439aff6176ec24efb88a838dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04d21d3439aff6176ec24efb88a838dc">&#9670;&#160;</a></span>covX0Tx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::covX0Tx {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00038">38</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>{0.}, <a class="code hl_variable" href="#a04d21d3439aff6176ec24efb88a838dc">covX0Tx</a>{0.}, <a class="code hl_variable" href="#ad0976206656355b3c242e7eba1048938">varTx</a>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a2f55401ae0645fd71a81fe4c6df19f40" name="a2f55401ae0645fd71a81fe4c6df19f40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f55401ae0645fd71a81fe4c6df19f40">&#9670;&#160;</a></span>covY0Ty</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::covY0Ty {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00039">39</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>{0.}, <a class="code hl_variable" href="#a2f55401ae0645fd71a81fe4c6df19f40">covY0Ty</a>{0.}, <a class="code hl_variable" href="#a863da7838659012ba97b31fff2cd5dbe">varTy</a>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -216,7 +329,7 @@ Public Attributes</h2></td></tr>
 
 <p>positions in the hit list </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00032">32</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00033">33</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
 
 </div>
 </div>
@@ -234,7 +347,7 @@ Public Attributes</h2></td></tr>
 
 <p>signed drift distance = sign * drift </p>
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00033">33</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00034">34</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
 
 </div>
 </div>
@@ -250,8 +363,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00029">29</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   29</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00030">30</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   30</span>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -267,8 +380,77 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00031">31</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   31</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00032">32</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   32</span>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad0976206656355b3c242e7eba1048938" name="ad0976206656355b3c242e7eba1048938"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0976206656355b3c242e7eba1048938">&#9670;&#160;</a></span>varTx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varTx {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00038">38</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>{0.}, <a class="code hl_variable" href="#a04d21d3439aff6176ec24efb88a838dc">covX0Tx</a>{0.}, <a class="code hl_variable" href="#ad0976206656355b3c242e7eba1048938">varTx</a>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a863da7838659012ba97b31fff2cd5dbe" name="a863da7838659012ba97b31fff2cd5dbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a863da7838659012ba97b31fff2cd5dbe">&#9670;&#160;</a></span>varTy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varTy {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00039">39</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>{0.}, <a class="code hl_variable" href="#a2f55401ae0645fd71a81fe4c6df19f40">covY0Ty</a>{0.}, <a class="code hl_variable" href="#a863da7838659012ba97b31fff2cd5dbe">varTy</a>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a429d7ff356e7946aa0b82358ba0b8c18" name="a429d7ff356e7946aa0b82358ba0b8c18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a429d7ff356e7946aa0b82358ba0b8c18">&#9670;&#160;</a></span>varX0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varX0 {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Covariance of the fitted (x0, tx) and (y0, ty) at z0, from the hit uncertainties </p>
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00038">38</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>{0.}, <a class="code hl_variable" href="#a04d21d3439aff6176ec24efb88a838dc">covX0Tx</a>{0.}, <a class="code hl_variable" href="#ad0976206656355b3c242e7eba1048938">varTx</a>{0.};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a633f47b9bae7201488f4b9b950fcfe45" name="a633f47b9bae7201488f4b9b950fcfe45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633f47b9bae7201488f4b9b950fcfe45">&#9670;&#160;</a></span>varY0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SHiP::LineSegment::varY0 {0.}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00039">39</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>{0.}, <a class="code hl_variable" href="#a2f55401ae0645fd71a81fe4c6df19f40">covY0Ty</a>{0.}, <a class="code hl_variable" href="#a863da7838659012ba97b31fff2cd5dbe">varTy</a>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -284,8 +466,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00028">28</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   28</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00029">29</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   29</span>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -301,8 +483,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00030">30</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   30</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00031">31</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   31</span>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -318,8 +500,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00027">27</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   27</span>{0.};</div>
+<p class="definition">Definition at line <a class="el" href="StrawPatRec_8hpp_source.html#l00028">28</a> of file <a class="el" href="StrawPatRec_8hpp_source.html">StrawPatRec.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   28</span>{0.};</div>
 </div><!-- fragment -->
 </div>
 </div>

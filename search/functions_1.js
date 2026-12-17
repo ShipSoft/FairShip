@@ -51,5 +51,6 @@ var searchData=
   ['artificial_5fretina_5fpattern_5frecognition_48',['artificial_retina_pattern_recognition',['../namespaceshipPatRec.html#aaed2c3b80a8c779802840a527d840b5c',1,'shipPatRec']]],
   ['assignclonesarrayitem_49',['assignClonesArrayItem',['../namespacerootUtils.html#ae9fb99014f636adbd119f23c5eaf6b5f',1,'rootUtils']]],
   ['at_50',['At',['../classCaloScoringPlanePID.html#a720cba26d76c2ff9d1c442175f0faa42',1,'CaloScoringPlanePID']]],
-  ['axis_5fvalues_51',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
+  ['averagefield_51',['averageField',['../classSHiP_1_1StrawPatRec.html#ab463b011c37a6d4f56cdbc9d6616f795',1,'SHiP::StrawPatRec']]],
+  ['axis_5fvalues_52',['axis_values',['../classfieldMapTools_1_1MapRange.html#a0d328eafba8806fac186f243f4c6e30f',1,'fieldMapTools::MapRange']]]
 ];

@@ -30,6 +30,8 @@ var searchData=
   ['bricky_27',['BrickY',['../classTarget.html#a10300065b8275b5fb309f97c56797aa5',1,'Target']]],
   ['brickz_28',['BrickZ',['../classTarget.html#acb46fe7bb033e087857ba6316c45e016',1,'Target']]],
   ['buffers_29',['buffers',['../classmakeCascadePythia8_1_1SignalEvents.html#a5c7dc66c39220c9dba263fdae01ac454',1,'makeCascadePythia8::SignalEvents']]],
-  ['by_5fntracks_30',['by_nTracks',['../namespacerun__tracking__scan.html#a7dae627e651fe3403db67ef0b7fafb6d',1,'run_tracking_scan']]],
-  ['by_5ftheta_31',['by_theta',['../namespacerun__tracking__scan.html#a6e4c94ffbbf35a49bcd16198b68facbe',1,'run_tracking_scan']]]
+  ['bx_30',['bx',['../structSHiP_1_1FieldIntegrals.html#a1a89e70ec8af7e7517f98820a420ee2b',1,'SHiP::FieldIntegrals']]],
+  ['by_31',['by',['../structSHiP_1_1FieldIntegrals.html#a893f1f00cddf4fdedd1e10b329ab6ab6',1,'SHiP::FieldIntegrals']]],
+  ['by_5fntracks_32',['by_nTracks',['../namespacerun__tracking__scan.html#a7dae627e651fe3403db67ef0b7fafb6d',1,'run_tracking_scan']]],
+  ['by_5ftheta_33',['by_theta',['../namespacerun__tracking__scan.html#a6e4c94ffbbf35a49bcd16198b68facbe',1,'run_tracking_scan']]]
 ];

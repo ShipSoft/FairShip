@@ -9,7 +9,7 @@ var searchData=
   ['fiducialchecksignal_6',['fiducialCheckSignal',['../classshipVeto_1_1Task.html#a27a8c5f0f3e3fcc646cf2112f7f5d886',1,'shipVeto::Task']]],
   ['field_7',['Field',['../classShipBFieldMap.html#a6ef8935a084b7e803008a5cd379118b5',1,'ShipBFieldMap::Field()'],['../classShipCompField.html#aeba8bafd6d805b8666cb072c463fba6b',1,'ShipCompField::Field()']]],
   ['fieldinfo_8',['fieldInfo',['../structShipFieldMaker_1_1fieldInfo.html#a816598a56ecb7f46b26bc348734290da',1,'ShipFieldMaker::fieldInfo::fieldInfo()'],['../structShipFieldMaker_1_1fieldInfo.html#aa63ca69b924db536e0c7e0da19e5e02e',1,'ShipFieldMaker::fieldInfo::fieldInfo(const TString &amp;volName, const TString &amp;fieldName, Double_t scale=1.0)']]],
-  ['fieldintegral_9',['fieldIntegral',['../structSHiP_1_1ActsStrawTracker_1_1Impl.html#a1c46bbe3e642b143cd377c09e8096759',1,'SHiP::ActsStrawTracker::Impl']]],
+  ['fieldintegrals_9',['fieldIntegrals',['../structSHiP_1_1ActsStrawTracker_1_1Impl.html#a5d993efac24ed3b74759c79928fa1f3c',1,'SHiP::ActsStrawTracker::Impl']]],
   ['file_5fis_5fbeauty_10',['file_is_beauty',['../namespaceheavyFlavourScaling.html#a9b067251c8ba8c07197f3daabd95d5c0',1,'heavyFlavourScaling']]],
   ['fill_11',['Fill',['../classEventHistogram.html#a32d6420371c3d6e31cbc7b90700686ab',1,'EventHistogram']]],
   ['fill_12',['fill',['../classBaseDetector_1_1BaseDetector.html#afb98baebfbe6b254b26fbab440e0e9a9',1,'BaseDetector.BaseDetector.fill()'],['../classevent__histogram_1_1EventHistogram.html#aa46719cf192f6484b0a8f9448317b552',1,'event_histogram.EventHistogram.fill()'],['../namespacetest__event__histogram.html#a36f39f9bf878fdda6f0624b6c1b106a7',1,'test_event_histogram.fill(h, events, run=1)']]],

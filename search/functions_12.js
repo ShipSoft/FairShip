@@ -268,7 +268,7 @@ var searchData=
   ['storesecondaries_265',['StoreSecondaries',['../classShipStack.html#a5c50e960fb20579bb8f220220610ec77',1,'ShipStack']]],
   ['strawdecode_266',['StrawDecode',['../classstrawtubes.html#ae3e906a77fed45747cf8fd6084b571b5',1,'strawtubes']]],
   ['strawendpoints_267',['StrawEndPoints',['../classstrawtubes.html#a072fc478125d996e5bcb30c5b1ae5acb',1,'strawtubes']]],
-  ['strawpatrec_268',['StrawPatRec',['../classSHiP_1_1StrawPatRec.html#add361583be222c67a66cc805ba799b9b',1,'SHiP::StrawPatRec']]],
+  ['strawpatrec_268',['StrawPatRec',['../classSHiP_1_1StrawPatRec.html#a9938ceb8a26a0913430ab98e8dc5494e',1,'SHiP::StrawPatRec::StrawPatRec(const Config &amp;config, FieldAlong fieldAlong)'],['../classSHiP_1_1StrawPatRec.html#add361583be222c67a66cc805ba799b9b',1,'SHiP::StrawPatRec::StrawPatRec(const Config &amp;config, double bendingZ, double fieldIntegral)']]],
   ['strawsigmaspatial_269',['StrawSigmaSpatial',['../classstrawtubes.html#a486c78280bb67cf8e38dd3079e841723',1,'strawtubes']]],
   ['strawtubes_270',['strawtubes',['../classstrawtubes.html#ad43527fbd6a42b9b35113435219caf0f',1,'strawtubes::strawtubes(const char *Name, Bool_t Active)'],['../classstrawtubes.html#a23ed2c046613502278cc4c2a2441582a',1,'strawtubes::strawtubes(std::string medium)'],['../classstrawtubes.html#a62363a63aad6039db2047531cf8ae0cf',1,'strawtubes::strawtubes()'],['../classstrawtubes.html#a017929be84b88aabc9776863254cec34',1,'strawtubes::strawtubes(const strawtubes &amp;)=delete']]],
   ['strawtubescontfact_271',['strawtubesContFact',['../classstrawtubesContFact.html#ad8a71a67999fa501039ef0a1791e953a',1,'strawtubesContFact']]],

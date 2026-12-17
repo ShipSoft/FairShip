@@ -1,15 +1,18 @@
 <map id="ActsTracking/StrawPatRec.hpp" name="ActsTracking/StrawPatRec.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="26,5,243,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,80,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,36,72,73,69,69,119,31"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="103,81,166,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,31,137,66,132,65,133,36"/>
-<area shape="rect" id="Node000004" href="$ActsStrawGeometry_8hpp.html" title=" " alt="" coords="190,81,367,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,31,242,73,237,75,160,36"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="116,157,193,184"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="259,109,191,151,189,146,254,110"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="217,157,340,184"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="280,107,281,142,276,139,277,111"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="365,157,555,184"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="311,107,416,150,411,151,310,112"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="82,5,298,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,92,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,36,89,76,86,71,166,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="115,81,190,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,32,168,69,164,66,181,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="196,157,258,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,31,223,142,218,141,191,35"/>
+<area shape="rect" id="Node000005" href="$ActsStrawGeometry_8hpp.html" title=" " alt="" coords="265,81,442,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="219,31,313,74,308,75,219,36"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="334,109,263,151,261,146,329,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="282,157,359,184"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="350,108,334,145,331,141,346,111"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="383,157,506,184"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="371,107,419,147,414,146,369,112"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="531,157,721,184"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="403,107,565,152,560,152,402,112"/>
 </map>

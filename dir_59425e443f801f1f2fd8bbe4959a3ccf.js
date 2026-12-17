@@ -3,6 +3,7 @@ var dir_59425e443f801f1f2fd8bbe4959a3ccf =
     [ "data", "dir_a5de59bb3ce2e2eb34fbfb710b8b1200.html", "dir_a5de59bb3ce2e2eb34fbfb710b8b1200" ],
     [ "check_muonback_plane.py", "check__muonback__plane_8py.html", "check__muonback__plane_8py" ],
     [ "conftest.py", "conftest_8py.html", "conftest_8py" ],
+    [ "test_acts_material.cxx", "test__acts__material_8cxx.html", "test__acts__material_8cxx" ],
     [ "test_acts_straw_geometry.cxx", "test__acts__straw__geometry_8cxx.html", "test__acts__straw__geometry_8cxx" ],
     [ "test_acts_track_fit.cxx", "test__acts__track__fit_8cxx.html", "test__acts__track__fit_8cxx" ],
     [ "test_analysis_toolkit.py", "test__analysis__toolkit_8py.html", "test__analysis__toolkit_8py" ],
