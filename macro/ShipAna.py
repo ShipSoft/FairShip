@@ -770,10 +770,11 @@ def myEventLoop(n: int) -> None:
             newPosDir[t1] = {"position": rep1.getPos(state1), "direction": rep1.getDir(state1), "momentum": mom1}
             newPosDir[t2] = {"position": rep2.getPos(state2), "direction": rep2.getDir(state2), "momentum": mom2}
             momenta = [mom1, mom2]
-        if any(m is None or not m.Mag() > 0 for m in momenta):
+        valid = [m for m in momenta if m is not None and m.Mag() > 0]
+        if len(valid) < len(momenta):
             continue
         # The widest opening angle between two daughters
-        oa = min(a.Dot(b) / (a.Mag() * b.Mag()) for a, b in itertools.combinations(momenta, 2))
+        oa = min(a.Dot(b) / (a.Mag() * b.Mag()) for a, b in itertools.combinations(valid, 2))
         h["oa"].Fill(oa)
         #
         covX = HNL.GetCovV()

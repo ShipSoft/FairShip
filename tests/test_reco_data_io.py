@@ -108,8 +108,11 @@ def test_vertex_daughter_momenta(root_with_shipdata):
     vertices = [first, second]
 
     moms = vertex_daughter_momenta(vertices, [2, 3])
+    assert moms is not None
     assert sorted(moms) == [2, 3]
     assert moms[2].Z() == pytest.approx(22.0)
     assert moms[3].Z() == pytest.approx(23.0)
-    assert sorted(vertex_daughter_momenta(vertices, [0, 1, 2, 3])) == [0, 1, 2, 3]
+    all_moms = vertex_daughter_momenta(vertices, [0, 1, 2, 3])
+    assert all_moms is not None
+    assert sorted(all_moms) == [0, 1, 2, 3]
     assert vertex_daughter_momenta(vertices, [0, 1]) is None
