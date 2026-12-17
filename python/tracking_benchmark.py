@@ -302,11 +302,12 @@ class TrackingBenchmark:
             # candidates that are not a distinct true vertex: fakes and
             # duplicates, such as two pairs of tracks of one vertex
             "fake_rate": self._fraction(stats["n_candidates"] - stats["n_found_vertices"], stats["n_candidates"]),
-            # daughters of matched candidates that come from the matched vertex
+            # daughters of matched candidates that come from the matched
+            # vertex, reconstructible or not
             "daughter_purity": self._fraction(stats["n_true_daughters"], stats["n_daughters"]),
             # reconstructible tracks of found vertices that are daughters of the
             # matched candidate
-            "vertex_track_efficiency": self._fraction(stats["n_true_daughters"], stats["n_vertex_tracks"]),
+            "vertex_track_efficiency": self._fraction(stats["n_found_vertex_tracks"], stats["n_vertex_tracks"]),
             "vertex_dx_width": self._width(stats["h_vtx_dx"]),
             "vertex_dy_width": self._width(stats["h_vtx_dy"]),
             "vertex_dz_width": self._width(stats["h_vtx_dz"]),
@@ -328,10 +329,13 @@ class TrackingBenchmark:
         """
         groups: dict[tuple, list[int]] = defaultdict(list)
         for mc_id in reconstructible_ids:
-            mc = self.sim_tree.MCTrack[mc_id]
-            key = (round(mc.GetStartX(), 3), round(mc.GetStartY(), 3), round(mc.GetStartZ(), 3))
-            groups[key].append(mc_id)
+            groups[self._production_vertex(mc_id)].append(mc_id)
         return {key: ids for key, ids in groups.items() if self._opposite_pairs(ids)}
+
+    def _production_vertex(self, mc_id: int) -> tuple:
+        """Production vertex of an MC track, rounded so that its daughters share it."""
+        mc = self.sim_tree.MCTrack[mc_id]
+        return (round(mc.GetStartX(), 3), round(mc.GetStartY(), 3), round(mc.GetStartZ(), 3))
 
     def _opposite_pairs(self, mc_ids: list[int]) -> list[tuple[int, int]]:
         return [(a, b) for a, b in combinations(mc_ids, 2) if self._truth_charge(a) * self._truth_charge(b) < 0]
@@ -345,7 +349,9 @@ class TrackingBenchmark:
         come, the one with the most if there are several. Only the first
         candidate matched to a truth vertex counts as found; the others are
         duplicates, but the pairs of reconstructible tracks they contain still
-        count as found. Updates the counters and histograms in ``stats``.
+        count as found. A daughter is pure if it comes from the matched
+        vertex, whether or not its MC track is reconstructible. Updates the
+        counters and histograms in ``stats``.
         """
         truth = self._truth_vertices(reconstructible_ids)
         vertex_of = {mc_id: key for key, ids in truth.items() for mc_id in ids}
@@ -374,8 +380,10 @@ class TrackingBenchmark:
             if key in found_vertices:
                 continue
             found_vertices.add(key)
+            from_vertex = [mc_id for mc_id in mc_ids if self._production_vertex(mc_id) == key]
             stats["n_daughters"] += len(daughters)
-            stats["n_true_daughters"] += len(from_key)
+            stats["n_true_daughters"] += len(from_vertex)
+            stats["n_found_vertex_tracks"] += len(from_key)
             stats["n_vertex_tracks"] += len(truth[key])
 
             vertex = ROOT.TLorentzVector()
@@ -387,10 +395,10 @@ class TrackingBenchmark:
             # Mass with the masses the reconstruction assumed, against the
             # true mass of the matched daughters, if they are all from the
             # vertex
-            if len(from_key) == len(daughters):
+            if len(from_vertex) == len(daughters):
                 p_reco = particle.GetMomentum()
                 p_true = ROOT.TLorentzVector()
-                for mc_id in from_key:
+                for mc_id in from_vertex:
                     mc_p = ROOT.TLorentzVector()
                     self.sim_tree.MCTrack[mc_id].Get4Momentum(mc_p)
                     p_true += mc_p
