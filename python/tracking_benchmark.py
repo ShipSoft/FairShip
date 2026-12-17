@@ -303,7 +303,8 @@ class TrackingBenchmark:
             # duplicates, such as two pairs of tracks of one vertex
             "fake_rate": self._fraction(stats["n_candidates"] - stats["n_found_vertices"], stats["n_candidates"]),
             # daughters of matched candidates that come from the matched
-            # vertex, reconstructible or not
+            # vertex, reconstructible or not; a clone (a second daughter of
+            # the same MC track) counts as impure
             "daughter_purity": self._fraction(stats["n_true_daughters"], stats["n_daughters"]),
             # reconstructible tracks of found vertices that are daughters of the
             # matched candidate
@@ -350,8 +351,11 @@ class TrackingBenchmark:
         candidate matched to a truth vertex counts as found; the others are
         duplicates, but the pairs of reconstructible tracks they contain still
         count as found. A daughter is pure if it comes from the matched
-        vertex, whether or not its MC track is reconstructible. Updates the
-        counters and histograms in ``stats``.
+        vertex, whether or not its MC track is reconstructible. Each MC track
+        counts once, so a clone (a second daughter of the same MC track)
+        counts as impure: it is a defect of the candidate that the other
+        vertex metrics do not show. Updates the counters and histograms in
+        ``stats``.
         """
         truth = self._truth_vertices(reconstructible_ids)
         vertex_of = {mc_id: key for key, ids in truth.items() for mc_id in ids}
