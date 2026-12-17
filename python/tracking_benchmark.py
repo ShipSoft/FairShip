@@ -296,7 +296,8 @@ class TrackingBenchmark:
             # truth vertices with at least one matched candidate
             "vertex_efficiency": self._fraction(stats["n_found_vertices"], stats["n_truth_vertices"]),
             # opposite-charge pairs of reconstructible tracks that are both
-            # daughters of a candidate matched to their vertex
+            # daughters of a candidate matched to their vertex, duplicates
+            # included
             "pair_efficiency": self._fraction(stats["n_found_pairs"], stats["n_findable_pairs"]),
             # candidates that are not a distinct true vertex: fakes and
             # duplicates, such as two pairs of tracks of one vertex
@@ -343,7 +344,8 @@ class TrackingBenchmark:
         truth vertex from which at least two different of these MC tracks
         come, the one with the most if there are several. Only the first
         candidate matched to a truth vertex counts as found; the others are
-        duplicates. Updates the counters and histograms in ``stats``.
+        duplicates, but the pairs of reconstructible tracks they contain still
+        count as found. Updates the counters and histograms in ``stats``.
         """
         truth = self._truth_vertices(reconstructible_ids)
         vertex_of = {mc_id: key for key, ids in truth.items() for mc_id in ids}
@@ -365,11 +367,13 @@ class TrackingBenchmark:
             if not by_vertex:
                 continue
             key, n_from_key = by_vertex.most_common(1)[0]
-            if n_from_key < 2 or key in found_vertices:
+            if n_from_key < 2:
                 continue
-            found_vertices.add(key)
             from_key = [mc_id for mc_id in mc_ids if vertex_of.get(mc_id) == key]
             found_pairs.update(frozenset(pair) for pair in self._opposite_pairs(from_key))
+            if key in found_vertices:
+                continue
+            found_vertices.add(key)
             stats["n_daughters"] += len(daughters)
             stats["n_true_daughters"] += len(from_key)
             stats["n_vertex_tracks"] += len(truth[key])
