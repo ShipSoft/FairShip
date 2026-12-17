@@ -16,6 +16,7 @@ it in future.
 
 * Some extra fields added to the ACTS `RecoTrack`. These are the smoothed hit positions on the track, track length and extrapolation of the track to the UBT and timing detector planes. The `RecoTrack` class version number has been incremented. #1537
 * `ShipReco.py --vertexAllTracks` (with `--trackFitter acts`) also fits one vertex from all good tracks of each event with at least two of them and stores it in `RecoVertices`, for studies of samples whose tracks share one vertex. On helium samples of N muons from a common vertex, the impact parameter of the vertex candidate to the target is known to σ68 = 0.69, 0.57, 0.47, 0.39 and 0.29 cm for N = 2, 4, 8, 12 and 20. No such vertex is stored when the fit fails, or for two good tracks whose two-track vertex was already fitted. A same-charge pair gets a vertex in `RecoVertices` but no entry in `Particles`. A vertex of more than two tracks has no fit quality yet, so its chi2 and nDoF are both 0.
+* `macro/time_window_display.py` draws the straw tube hits of the time windows built by `macro/make_time_window.py`, colouring them by sub-event (`ShipMCTrack::GetEventID`) in z-x, z-y and x-y views, with the hit count per sub-event in a legend. Windows with straw hits go to a PDF, which is not written if no window has any; `--event` shows one window interactively.
 
 ### Changed
 
@@ -49,6 +50,7 @@ it in future.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
 * `DPPythia8Generator` in QCD mode (`-A qcd`) places the decay vertex along the dark photon copy that decays. Pythia's record holds the dark photon two or more times there, and one of the copies was picked at random (#1153), so in about 70 % of the events the vertex was on the beam axis and the decay products did not point back to it. The vessel acceptance now rejects about 50 % (2 GeV) and 37 % (4 GeV) of the Pythia events in QCD mode, where it rejected none. For anyone normalising QCD samples: `nrOfGeoRejections()` is no longer 0, and `nrOfDP()` now counts dark photons rather than copies. The stored mother of the dark photon in QCD mode is now the incoming parton, so each event holds one dark photon track.
 * The ACTS track finding kept the first-pass fits of all candidates in memory until the ambiguity resolution. A neutrino DIS event with thousands of candidates took 8 GB, and 14 GB with the passive material. The fits are now dropped as they are made, and the same event needs 1.6 GB, with the same tracks.
+* `macro/make_time_window.py` no longer shifts negative point track IDs (`-2` for tracks dropped from `MCTrack`) by the track offset of their sub-event. Such points used to point at a track of an earlier sub-event in the window.
 
 ## 26.11 - 2026-11-26
 
