@@ -29,6 +29,7 @@
 #include "ShipGeoUtil.h"
 #include "ShipStack.h"
 #include "TClonesArray.h"
+#include "TGeoArb8.h"
 #include "TGeoBBox.h"
 #include "TGeoCompositeShape.h"
 #include "TGeoManager.h"
@@ -369,13 +370,27 @@ void strawtubes::ConstructGeometry() {
 
       if (with_plate) {
         // Support plate at the centre of the view, between its two layers,
-        // as wide and high as the layer boxes; thinner by eps/2 to clear them
-        auto* plate_box = new TGeoBBox(
-            "plate box", straw_length + eps / 4,
-            f_aperture_height + stereo_growth * 2 + offset_layer + eps / 4,
-            f_plate_thickness / 2. - eps / 4);
+        // thinner than their gap by eps/2 to clear them. Its face is the
+        // parallelogram the tilted straws cover: with a positive angle they
+        // reach from -low to high at x = +L and from -high to low at x = -L.
+        // A negative angle mirrors this in x. Vertices go clockwise, at -dz
+        // (0-3) and +dz (4-7).
+        const Double_t high =
+            f_aperture_height + stereo_growth * 2 + offset_layer;
+        const Double_t low = f_aperture_height + offset_layer;
+        const bool positive = angle >= 0;
+        const Double_t right_top = positive ? high : low;
+        const Double_t right_bottom = positive ? -low : -high;
+        auto* plate_shape =
+            new TGeoArb8("plate shape", f_plate_thickness / 2. - eps / 4);
+        for (const Int_t first : {0, 4}) {
+          plate_shape->SetVertex(first + 0, straw_length, right_top);
+          plate_shape->SetVertex(first + 1, straw_length, right_bottom);
+          plate_shape->SetVertex(first + 2, -straw_length, -right_top);
+          plate_shape->SetVertex(first + 3, -straw_length, -right_bottom);
+        }
         auto* plate =
-            new TGeoVolume(nmview + "_plate", plate_box, plate_medium);
+            new TGeoVolume(nmview + "_plate", plate_shape, plate_medium);
         plate->SetLineColor(kGray);
         vol->AddNode(plate, statnb * 1e6 + vnb * 1e5 + 5e4,
                      new TGeoTranslation(0, -floor_offset / 2.,
