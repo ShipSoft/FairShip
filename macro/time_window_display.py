@@ -4,9 +4,9 @@
 
 """Event display for time window straw tracker hits.
 
-Reads time_windows.root (output of make_time_window.py) and produces
-scatter plots of straw tube hits colored by sub-event.  Three views
-per time window: Z-X, Z-Y, and X-Y.
+Reads the ROOT output file of macro make_time_window.py (typically named time_windows.root)
+and produces scatter plots of straw tube hits colored by sub-event.
+Three views per time window: Z-X, Z-Y, and X-Y.
 """
 
 import argparse
@@ -19,10 +19,23 @@ import ROOT
 from matplotlib.backends.backend_pdf import PdfPages
 
 
-def read_window(tree, meta_tree, event_num):
+def read_window(
+    tree: ROOT.TTree, meta_tree: ROOT.TTree, event_num: int
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray] | None:
     """Read straw hits and sub-event mapping for one time window.
 
-    Returns arrays (x, y, z, sub_event) or None if no straw hits.
+    Args:
+        tree: The ``cbmsim`` tree of the time window file, with one entry
+            per time window holding the ``MCTrack`` and ``strawtubesPoint``
+            branches.
+        meta_tree: The ``timewindow_meta`` tree of the same file, with one
+            entry per time window.
+        event_num: Entry number of the time window to read.
+
+    Returns:
+        Arrays (x, y, z, sub_event) with one element per straw hit, where
+        sub_event is the event ID of the hit's MC track, or -1 if the hit
+        has no valid track. None if the window has no straw hits.
     """
     tree.GetEntry(event_num)
     meta_tree.GetEntry(event_num)
@@ -51,8 +64,24 @@ def read_window(tree, meta_tree, event_num):
     return x, y, z, sub_event
 
 
-def plot_window(fig, x, y, z, sub_event, event_num, n_overlaid):
-    """Draw three views of straw hits colored by sub-event."""
+def plot_window(
+    fig: plt.Figure,
+    x: np.ndarray,
+    y: np.ndarray,
+    z: np.ndarray,
+    sub_event: np.ndarray,
+    event_num: int,
+    n_overlaid: int,
+) -> None:
+    """Draw three views of straw hits colored by sub-event.
+
+    Args:
+        fig: Figure to draw into; it is cleared first.
+        x, y, z: Hit positions, as returned by read_window.
+        sub_event: Sub-event of each hit, as returned by read_window.
+        event_num: Entry number of the time window, for the title.
+        n_overlaid: Number of sub-events in the window, for the title.
+    """
     fig.clf()
     fig.suptitle(f"Time window {event_num} ({n_overlaid} sub-events, {len(x)} straw hits)")
 
