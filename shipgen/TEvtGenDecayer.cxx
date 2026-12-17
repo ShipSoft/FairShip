@@ -11,6 +11,7 @@
 #include "TParticle.h"
 #include "TRandom.h"
 #include "TSystem.h"
+#include "TVirtualMC.h"
 
 // Pythia8 includes
 #include "Pythia8/Pythia.h"
@@ -54,6 +55,30 @@ TEvtGenDecayer::TEvtGenDecayer()
   fEvtGenProducts = new TClonesArray("TParticle");
   // Decays only: no hard process, no beams.
   fPythia->readString("ProcessLevel:all = off");
+}
+
+//_____________________________________________________________________________
+TEvtGenDecayer* TEvtGenDecayer::InstallExternalDecayer(bool withEvtGen) {
+  if (!gMC) {
+    LOG(fatal) << "TEvtGenDecayer: no transport to install the decayer in";
+  }
+  // The transport keeps the decayer until the end of the job.
+  auto* decayer = new TEvtGenDecayer();
+  if (withEvtGen) {
+    const TString data = gSystem->Getenv("EVTGENDATA");
+    if (data.IsNull()) {
+      LOG(fatal) << "TEvtGenDecayer: EVTGENDATA is not set";
+    }
+    decayer->SetEvtGenDecayFile((data + "/DECAY.DEC").Data());
+    decayer->SetEvtGenParticleFile((data + "/evt.pdl").Data());
+    decayer->AddEvtGenParticle(443);  // J/psi
+    decayer->AddEvtGenParticle(553);  // Upsilon(1S)
+  }
+  decayer->Init();
+  gMC->SetExternalDecayer(decayer);
+  gMC->SetUserDecay(15);   // tau-
+  gMC->SetUserDecay(-15);  // tau+
+  return decayer;
 }
 
 //_____________________________________________________________________________
