@@ -222,6 +222,17 @@ def main():
     for value in (args.detector_z, args.field_z, args.muon_shield_field_z):
         if value is not None and not math.isfinite(value):
             parser.error("Detector and field z positions must be finite")
+    for option, value in (
+        ("--field-map", args.field_map),
+        ("--muon-shield-field-map", args.muon_shield_field_map),
+    ):
+        if value and is_url(value):
+            parser.error(f"{option} must be a local file: ShipFieldMaker cannot read URLs")
+    # Check remote inputs before the geometry and field setup, so that a wrong
+    # URL fails straight away.
+    for name in args.inputfile:
+        if is_url(name) and not can_open(name):
+            parser.error(f"Cannot open input: {name}")
     auxiliary_paths = {
         Path(p).expanduser().resolve()
         for p in (args.geoFile, args.field_map, args.muon_shield_field_map)
@@ -267,8 +278,6 @@ def main():
         # Remote files (e.g. root://) are opened by ROOT. Directories can only
         # be searched on a local filesystem.
         if is_url(name):
-            if not can_open(name):
-                parser.error(f"Cannot open input: {name}")
             if name == args.outputfile:
                 parser.error(f"Output file is also an input: {name}")
             if name not in seen:

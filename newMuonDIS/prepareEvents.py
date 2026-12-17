@@ -71,6 +71,34 @@ parser.add_argument(
 args = parser.parse_args()
 if not math.isfinite(args.poca_jump_threshold) or args.poca_jump_threshold < 0:
     parser.error("--poca-jump-threshold must be finite and nonnegative")
+if args.muon_shield_field_map and is_url(args.muon_shield_field_map):
+    parser.error("--muon-shield-field-map must be a local file: ShipFieldMaker cannot read URLs")
+
+# Find the inputs before the geometry and field setup, so that a wrong path
+# or URL fails straight away. Remote files (e.g. root://) are opened by ROOT.
+# Directories can only be searched on a local filesystem.
+p = Path(args.inputfile)
+if is_url(args.inputfile):
+    if not can_open(args.inputfile):
+        print(f"Cannot open input: {args.inputfile}")
+        sys.exit(1)
+    inputs = args.inputfile
+elif p.is_file():
+    inputs = args.inputfile
+elif p.is_dir():
+    pattern = "sim_"
+
+    inputs = [str(path) for path in p.rglob("*") if path.is_file() and pattern in path.name and ".root" in path.name]
+
+    print(f"Found {len(inputs)} files:")
+    if len(inputs) < 1:
+        print("No input file found in path.")
+        sys.exit(1)
+    for f in inputs:
+        print(f)
+else:
+    print("Inputfile string does not exist")
+    sys.exit(1)
 
 if args.debug == 0:
     r.gErrorIgnoreLevel = r.kWarning
@@ -128,34 +156,4 @@ if not ok:
     print("Invalid initialisation. Doing nothing.")
     sys.exit(1)
 
-p = Path(args.inputfile)
-
-# Remote files (e.g. root://) are opened by ROOT. Directories can only be
-# searched on a local filesystem.
-if is_url(args.inputfile):
-    if not can_open(args.inputfile):
-        print(f"Cannot open input: {args.inputfile}")
-        sys.exit(1)
-    muDis.process_file(args.inputfile, args.outputfile)
-
-elif p.is_file():
-    muDis.process_file(args.inputfile, args.outputfile)
-
-elif p.is_dir():
-    pattern = "sim_"
-
-    matching_files = [
-        str(path) for path in p.rglob("*") if path.is_file() and pattern in path.name and ".root" in path.name
-    ]
-
-    print(f"Found {len(matching_files)} files:")
-    if len(matching_files) < 1:
-        print("No input file found in path.")
-        sys.exit(1)
-    for f in matching_files:
-        print(f)
-
-    muDis.process_file(matching_files, args.outputfile)
-else:
-    print("Inputfile string does not exist")
-    sys.exit(1)
+muDis.process_file(inputs, args.outputfile)
