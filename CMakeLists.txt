@@ -164,8 +164,9 @@ find_package(genfit2 REQUIRED)
 find_package(ROOTEGPythia6 REQUIRED)
 
 # ACTS is optional; without it the default ACTS track fitter (ShipReco.py
-# --trackFitter acts) is not built.
-find_package(Acts 48 CONFIG COMPONENTS Core)
+# --trackFitter acts) is not built. The ROOT plugin builds the tracking
+# geometry from TGeo.
+find_package(Acts 48 CONFIG COMPONENTS Core PluginRoot)
 
 # set a variable which should be used in all CMakeLists.txt Defines all basic
 # include directories from fairbase
