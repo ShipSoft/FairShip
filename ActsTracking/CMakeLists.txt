@@ -14,7 +14,11 @@ target_sources(
     PRIVATE
         ActsShipField.cpp
         ActsStrawGeometry.cpp
+        ActsTrackingGeometry.cpp
         ActsVertexing.cpp
         StrawPatRec.cpp
 )
-target_link_libraries(ShipActsTracking PRIVATE Acts::Core ROOT::Geom)
+target_link_libraries(
+    ShipActsTracking
+    PRIVATE Acts::Core Acts::PluginRoot ROOT::Geom
+)
