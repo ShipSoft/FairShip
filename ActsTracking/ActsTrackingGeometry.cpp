@@ -21,6 +21,8 @@
 #include "Acts/Geometry/LayerBlueprintNode.hpp"
 #include "Acts/Geometry/Polyhedron.hpp"
 #include "Acts/Material/HomogeneousSurfaceMaterial.hpp"
+#include "Acts/Surfaces/PlaneSurface.hpp"
+#include "Acts/Surfaces/RectangleBounds.hpp"
 #include "Acts/Utilities/AxisDefinitions.hpp"
 #include "Acts/Utilities/Logger.hpp"
 #include "ActsFrame.hpp"
@@ -87,7 +89,8 @@ Acts::ExtentEnvelope centredEnvelope(
 
 }  // namespace
 
-ActsTrackingGeometry::ActsTrackingGeometry(const TGeoManager& geometry) {
+ActsTrackingGeometry::ActsTrackingGeometry(
+    const TGeoManager& geometry, const std::vector<PassivePlane>& passive) {
   if (geometry.GetTopNode() == nullptr) {
     throw std::invalid_argument("ActsTrackingGeometry: no geometry loaded");
   }
@@ -161,7 +164,77 @@ ActsTrackingGeometry::ActsTrackingGeometry(const TGeoManager& geometry) {
         "ActsTrackingGeometry: no straw layers in the geometry");
   }
 
-  // The beam is along x in the ACTS frame, so everything stacks along x
+  // One layer per view, and the extent of each station and of all straws
+  struct Station {
+    std::string name;
+    std::vector<std::shared_ptr<Acts::LayerBlueprintNode>> views;
+    Acts::Extent extent;
+  };
+  std::vector<Station> layers;
+  Acts::Extent strawExtent;
+  for (const auto& [station, views] : stations) {
+    Station& entry = layers.emplace_back();
+    entry.name = "Tr" + std::to_string(station);
+    for (const auto& [view, viewLayers] : views) {
+      std::vector<Backend::Element> sensitives;
+      for (const auto& layer : viewLayers) {
+        const auto straws = builder.resolveSensitives(layer);
+        sensitives.insert(sensitives.end(), straws.begin(), straws.end());
+      }
+      Backend::LayerSpec spec;
+      spec.axes = kSensorAxes;
+      spec.layerName = entry.name + "_" + std::string(kViewNames.at(view));
+      auto node = builder.makeLayer(sensitives, spec);
+      node->setLayerType(Acts::LayerBlueprintNode::LayerType::Plane);
+      node->setUseCenterOfGravity(true, false, false);
+      node->setEnvelope(centredEnvelope(node->surfaces(), gctx));
+      for (const auto& surface : node->surfaces()) {
+        const Acts::Extent extent =
+            surface->polyhedronRepresentation(gctx, 1).extent();
+        entry.extent.extend(extent);
+        strawExtent.extend(extent);
+      }
+      entry.views.push_back(std::move(node));
+    }
+  }
+
+  // The passive planes between the stations, which the direct fit puts
+  // between its measurements, become planes across the straws. Planes
+  // upstream of the first station and downstream of the last are left out:
+  // the fit starts and ends at a measurement.
+  const double halfY = std::max(-strawExtent.min(Acts::AxisDirection::AxisY),
+                                strawExtent.max(Acts::AxisDirection::AxisY));
+  const double halfZ = std::max(-strawExtent.min(Acts::AxisDirection::AxisZ),
+                                strawExtent.max(Acts::AxisDirection::AxisZ));
+  const auto planeBounds =
+      std::make_shared<const Acts::RectangleBounds>(halfY, halfZ);
+  // Planes in the gap after each station
+  std::vector<std::vector<std::shared_ptr<Acts::Surface>>> gaps(layers.size());
+  for (const PassivePlane& plane : passive) {
+    const double x = ActsFrame::positionToActs(0., 0., plane.z).x();
+    if (x <= layers.front().extent.min(Acts::AxisDirection::AxisX) ||
+        x >= layers.back().extent.max(Acts::AxisDirection::AxisX)) {
+      continue;
+    }
+    const auto gap = std::find_if(
+        layers.begin(), layers.end() - 1, [x](const Station& station) {
+          return x <= station.extent.min(Acts::AxisDirection::AxisX);
+        });
+    if (gap == layers.begin() ||
+        x <= (gap - 1)->extent.max(Acts::AxisDirection::AxisX) ||
+        x >= gap->extent.min(Acts::AxisDirection::AxisX)) {
+      throw std::runtime_error("ActsTrackingGeometry: passive plane at z = " +
+                               std::to_string(plane.z) +
+                               " cm inside a station");
+    }
+    auto surface = Acts::Surface::makeShared<Acts::PlaneSurface>(
+        plane.surface->localToGlobalTransform(gctx), planeBounds);
+    surface->assignSurfaceMaterial(plane.surface->surfaceMaterialSharedPtr());
+    gaps[gap - layers.begin() - 1].push_back(std::move(surface));
+  }
+
+  // The beam is along x in the ACTS frame, so everything stacks along x:
+  // each station, then the passive planes up to the next
   Acts::Blueprint root{{.envelope = Acts::ExtentEnvelope{{
                             .x = {10. * u::mm, 10. * u::mm},
                             .y = {10. * u::mm, 10. * u::mm},
@@ -169,25 +242,24 @@ ActsTrackingGeometry::ActsTrackingGeometry(const TGeoManager& geometry) {
                         }}}};
   auto& spectrometer =
       root.addCuboidContainer("Spectrometer", Acts::AxisDirection::AxisX);
-  for (const auto& [station, views] : stations) {
-    const std::string stationName = "Tr" + std::to_string(station);
+  for (std::size_t i = 0; i < layers.size(); ++i) {
     auto& container = spectrometer.addCuboidContainer(
-        stationName, Acts::AxisDirection::AxisX);
-    for (const auto& [view, layers] : views) {
-      std::vector<Backend::Element> sensitives;
-      for (const auto& layer : layers) {
-        const auto straws = builder.resolveSensitives(layer);
-        sensitives.insert(sensitives.end(), straws.begin(), straws.end());
-      }
-      Backend::LayerSpec spec;
-      spec.axes = kSensorAxes;
-      spec.layerName = stationName + "_" + std::string(kViewNames.at(view));
-      auto node = builder.makeLayer(sensitives, spec);
-      node->setLayerType(Acts::LayerBlueprintNode::LayerType::Plane);
-      node->setUseCenterOfGravity(true, false, false);
-      node->setEnvelope(centredEnvelope(node->surfaces(), gctx));
+        layers[i].name, Acts::AxisDirection::AxisX);
+    for (const auto& node : layers[i].views) {
       container.addChild(node);
     }
+    if (gaps[i].empty()) {
+      continue;
+    }
+    auto node = std::make_shared<Acts::LayerBlueprintNode>(
+        layers[i].name + "_" + layers[i + 1].name + "_passive");
+    node->setSurfaces(gaps[i]);
+    node->setLayerType(Acts::LayerBlueprintNode::LayerType::Plane);
+    node->setUseCenterOfGravity(true, false, false);
+    Acts::ExtentEnvelope envelope = centredEnvelope(gaps[i], gctx);
+    envelope[Acts::AxisDirection::AxisX] = {kLayerMargin, kLayerMargin};
+    node->setEnvelope(envelope);
+    spectrometer.addChild(node);
   }
 
   m_trackingGeometry = root.construct({}, gctx, *logger);

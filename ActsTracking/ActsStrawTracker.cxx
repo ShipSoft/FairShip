@@ -227,7 +227,7 @@ struct ActsStrawTracker::Impl {
         &smoother);
 
     if (useTrackingGeometry) {
-      trackingGeometry.emplace(geometry);
+      trackingGeometry.emplace(geometry, straws.passivePlanes());
       Acts::Navigator::Config navigatorConfig;
       navigatorConfig.trackingGeometry =
           trackingGeometry->sharedTrackingGeometry();

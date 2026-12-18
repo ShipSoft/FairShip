@@ -20,15 +20,22 @@ class TGeoDetectorElement;
 
 namespace SHiP {
 
+struct PassivePlane;
+
 /// ACTS (Gen 3) tracking geometry of the strawtubes spectrometer.
 ///
 /// Built from the loaded TGeo geometry with the ACTS ROOT plugin: one layer
 /// volume per stereo view (its two close-packed straw layers), stacked along
 /// the beam in one container per station. The geometry is in the ACTS frame of
 /// ActsFrame.hpp, and each straw is looked up by its strawtubes detector ID.
+///
+/// The passive material between the stations is carried by the passive
+/// planes of the direct geometry (ActsStrawGeometry::passivePlanes), copied
+/// into one layer volume per gap with bounds across the straws.
 class ActsTrackingGeometry {
  public:
-  explicit ActsTrackingGeometry(const TGeoManager& geometry);
+  ActsTrackingGeometry(const TGeoManager& geometry,
+                       const std::vector<PassivePlane>& passive);
   ~ActsTrackingGeometry();
 
   const Acts::TrackingGeometry& trackingGeometry() const {
