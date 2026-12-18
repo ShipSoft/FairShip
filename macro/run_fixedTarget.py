@@ -245,6 +245,61 @@ ap.add_argument(
 ap.add_argument(
     "--beam-smear", type=float, dest="beam_smear", default=16.0, help="beam smearing for the FixedTargetGenerator [mm]"
 )
+
+ap.add_argument(
+    "--beam-angle",
+    choices=["none", "lever", "optics"],
+    default="none",
+    help="beam angle model: none; lever = one lever arm L for the whole offset (--beam-lever-arm); "
+    "optics = extraction optics (--sweep-lever-arm-x/-y, --div-lever-arm-x/-y)",
+)
+ap.add_argument(
+    "--beam-lever-arm",
+    type=float,
+    dest="beam_lever_arm",
+    default=100.0,
+    help="beam lever arm length for the beam angle [m] (--beam-angle lever)",
+)
+
+# Beam tilt from the extraction optics (linear optics, target front face; F. Stummer, Dec 2026).
+# Reference: beam distribution at the BDF target, EDMS 3374114 v3.0, https://edms.cern.ch/document/3374114/3.0
+# (beam files with dilution on, e.g. 2026-11-25-p42-postls3-ship-v23-sps-beam-full-collimation-with-dilution.root).
+# The numbers below are implicit in those beam files; an explicit description is to be added to the document.
+# Model:
+#   x' = x_c / L_sweep,x + (x - x_c) / L_div,x, same for y,
+# (x_c, y_c) on the painting circle, (x - x_c) the Gaussian smearing. Defaults: dilution sweep of
+# +-0.414 mrad (x) and +-0.438 mrad (y) at the 50 mm sweep radius; divergence 0.145 / 0.110 mrad rms
+# fully correlated with the offset from the spot centre (16 mm rms): L_div = 16 mm / divergence rms.
+# All lever arms in m; --beam-angle lever is the special case L_sweep = L_div = L.
+ap.add_argument(
+    "--sweep-lever-arm-x",
+    type=float,
+    dest="sweep_lever_arm_x",
+    default=120.77,
+    help="distance of the horizontal dilution dipoles from the target front face [m] (--beam-angle optics)",
+)
+ap.add_argument(
+    "--sweep-lever-arm-y",
+    type=float,
+    dest="sweep_lever_arm_y",
+    default=114.16,
+    help="distance of the vertical dilution dipoles from the target front face [m] (--beam-angle optics)",
+)
+ap.add_argument(
+    "--div-lever-arm-x",
+    type=float,
+    dest="div_lever_arm_x",
+    default=16.0 / 0.145,
+    help="spot rms / divergence rms in x [m], inf for no correlated divergence (--beam-angle optics)",
+)
+ap.add_argument(
+    "--div-lever-arm-y",
+    type=float,
+    dest="div_lever_arm_y",
+    default=16.0 / 0.110,
+    help="spot rms / divergence rms in y [m], inf for no correlated divergence (--beam-angle optics)",
+)
+
 ap.add_argument(
     "--beam-paint",
     type=float,
@@ -522,6 +577,19 @@ P8gen.SetXoffset(args.x_offset * u.mm)
 P8gen.SetYoffset(args.y_offset * u.mm)
 P8gen.SetSmearBeam(args.beam_smear * u.mm)
 P8gen.SetPaintRadius(args.beam_paint * u.mm)
+if args.beam_angle == "lever":
+    if args.beam_lever_arm <= 0:
+        ap.error(f"--beam-lever-arm must be > 0, got {args.beam_lever_arm}")
+    P8gen.SetBeamLeverArm(args.beam_lever_arm * u.m)
+elif args.beam_angle == "optics":
+    if min(args.sweep_lever_arm_x, args.sweep_lever_arm_y, args.div_lever_arm_x, args.div_lever_arm_y) <= 0:
+        ap.error("--sweep-lever-arm-x/-y and --div-lever-arm-x/-y must be > 0")
+    P8gen.SetBeamOptics(
+        args.sweep_lever_arm_x * u.m,
+        args.sweep_lever_arm_y * u.m,
+        args.div_lever_arm_x * u.m,
+        args.div_lever_arm_y * u.m,
+    )
 # Use geometry constants instead of fragile TGeo navigation
 P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
 P8gen.SetMom(400.0 * u.GeV)

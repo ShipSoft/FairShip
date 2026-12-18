@@ -44,6 +44,35 @@ class FixedTargetGenerator : public SHiP::Generator {
                               Double_t npots = 5E13, Int_t nStart = 0);
 
   void SetMom(Double_t mom) { fMom = mom; };
+  /// Beam tilt with one lever arm L for everything (PR #1572 model): the
+  /// proton passes through its offset (dx, dy) with slopes (dx, dy) / L.
+  void SetBeamLeverArm(Double_t beamLeverArm) {
+    if (beamLeverArm <= 0.0) {
+      LOG(fatal) << "FixedTargetGenerator: beam lever arm must be > 0, got "
+                 << beamLeverArm;
+    }
+    SetBeamOptics(beamLeverArm, beamLeverArm, beamLeverArm, beamLeverArm);
+  };
+  /// Beam tilt from the extraction optics at the target front face:
+  ///   x' = x_c / sweepLeverArmX + (x - x_c) / divLeverArmX   (same for y)
+  /// (x_c, y_c) is the dilution sweep centre on the painting circle, (x - x_c)
+  /// the Gaussian smearing around it. sweepLeverArm = distance of the dilution
+  /// dipoles; divLeverArm = spot rms / divergence rms (divergence fully
+  /// correlated with position; infinity switches it off). All lengths [cm].
+  void SetBeamOptics(Double_t sweepLeverArmX, Double_t sweepLeverArmY,
+                     Double_t divLeverArmX, Double_t divLeverArmY) {
+    if (sweepLeverArmX <= 0.0 || sweepLeverArmY <= 0.0 || divLeverArmX <= 0.0 ||
+        divLeverArmY <= 0.0) {
+      LOG(fatal) << "FixedTargetGenerator: beam lever arms must be > 0, got "
+                 << sweepLeverArmX << ", " << sweepLeverArmY << ", "
+                 << divLeverArmX << ", " << divLeverArmY;
+    }
+    fBeamTilt = kTRUE;
+    fSweepLeverArmX = sweepLeverArmX;
+    fSweepLeverArmY = sweepLeverArmY;
+    fDivSlopeX = 1. / divLeverArmX;
+    fDivSlopeY = 1. / divLeverArmY;
+  };
   void UseRandom1() {
     fUseRandom1 = kTRUE;
     fUseRandom3 = kFALSE;
@@ -111,11 +140,19 @@ class FixedTargetGenerator : public SHiP::Generator {
 
  private:
   std::shared_ptr<Pythia8::RndmEngine> fRandomEngine;  //!
+  // unit vector of the current event's beam proton, read by the Pythia8
+  // BeamShape (set in ReadEvent before Pythia generates the event)
+  Double_t fBeamDir[3] = {0., 0., 1.};  //!
 
  protected:
-  Double_t fMom;       // proton momentum
-  Bool_t fUseRandom1;  // flag to use TRandom1
-  Bool_t fUseRandom3;  // flag to use TRandom3 (default)
+  Double_t fMom;                  // proton momentum
+  Bool_t fBeamTilt = kFALSE;      // tilt the beam proton (see SetBeamOptics)
+  Double_t fSweepLeverArmX = 0.;  // [cm]
+  Double_t fSweepLeverArmY = 0.;  // [cm]
+  Double_t fDivSlopeX = 0.;       // [rad/cm]
+  Double_t fDivSlopeY = 0.;       // [rad/cm]
+  Bool_t fUseRandom1;             // flag to use TRandom1
+  Bool_t fUseRandom3;             // flag to use TRandom3 (default)
   Double_t fSeed, EMax, fBoost, chicc, chibb, wspill, nrpotspill;
   Double_t pot;  // proton-on-target counter, incremented by 0.5 per signal
   Int_t nEvents, nEntry, nDsprim, ntotprim;
