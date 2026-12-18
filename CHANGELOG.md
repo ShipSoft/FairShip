@@ -51,6 +51,7 @@ it in future.
 * `analysis_toolkit.dist_to_innerwall` returns 0 for vertices outside the decay volume, as documented. The preselection was not affected.
 * `DPPythia8Generator` in QCD mode (`-A qcd`) places the decay vertex along the dark photon copy that decays. Pythia's record holds the dark photon two or more times there, and one of the copies was picked at random (#1153), so in about 70 % of the events the vertex was on the beam axis and the decay products did not point back to it. The vessel acceptance now rejects about 50 % (2 GeV) and 37 % (4 GeV) of the Pythia events in QCD mode, where it rejected none. For anyone normalising QCD samples: `nrOfGeoRejections()` is no longer 0, and `nrOfDP()` now counts dark photons rather than copies. The stored mother of the dark photon in QCD mode is now the incoming parton, so each event holds one dark photon track.
 * The ACTS track finding kept the first-pass fits of all candidates in memory until the ambiguity resolution. A neutrino DIS event with thousands of candidates took 8 GB, and 14 GB with the passive material. The fits are now dropped as they are made, and the same event needs 1.6 GB, with the same tracks.
+* `exitHadronAbsorber` checks that the volumes it looks up by path exist. In a geometry without them it used the previous navigator state or a null node; now it logs an error and skips only the sensitive plane or the kaon and pion per-step splitting setup that needs the missing volume. A missing hadron absorber stays fatal when the plane position comes from it.
 
 ## 26.11 - 2026-11-26
 
