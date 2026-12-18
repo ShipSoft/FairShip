@@ -14,6 +14,7 @@ it in future.
 
 ### Added
 
+* Add `MuonShieldScoringPlane`: optional 6 m x 6 m scoring plane that records tracks entering it in the `MuonShieldScoringPoint` branch. `run_simScript.py --MuonShieldScoringPlane Z` places it at z = Z cm, and `--MuonShieldScoringPlane shield` after the muon shield.
 * Some extra fields added to the ACTS `RecoTrack`. These are the smoothed hit positions on the track, track length and extrapolation of the track to the UBT and timing detector planes. The `RecoTrack` class version number has been incremented. #1537
 
 ### Changed
