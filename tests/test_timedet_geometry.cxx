@@ -115,7 +115,7 @@ int main() {
 
   if (!ok) return 1;
 
-  std::cout << "Timing detector geometry matches ShipSoft/Geometry: "
+  std::cout << "Timing detector geometry matches ShipSoft/Timber: "
             << "3 columns x 110 rows, 1400 x 60 x 10 mm bars, "
             << "5.5 mm vertical overlap, and " << number_of_placements
             << " placements" << std::endl;
