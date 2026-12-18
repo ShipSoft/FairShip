@@ -172,26 +172,26 @@ Bool_t MuDISProcessor::InitFiles(const std::vector<std::string>& fileNames,
   return kFALSE;
 }
 
-void MuDISProcessor::process_file(const std::string& input,
+bool MuDISProcessor::process_file(const std::string& input,
                                   const std::string& output) {
   std::vector<std::string> fileNames = {input};
   return process_file(fileNames, output);
 }
 
-void MuDISProcessor::process_file(const std::vector<std::string>& input,
+bool MuDISProcessor::process_file(const std::vector<std::string>& input,
                                   const std::string& output) {
   Bool_t treeOK = InitFiles(input);
 
   if (!treeOK) {
     LOG(error) << " -- Error reading input files: n=" << input.size();
     if (input.size() > 0) LOG(error) << " first file: " << input[0];
-    return;
+    return false;
   }
 
   TFile* outfile = TFile::Open(output.c_str(), "RECREATE");
   if (!outfile) {
     LOG(error) << " -- Error creating outputfile: " << output;
-    return;
+    return false;
   }
   outfile->cd();
   fouttree = new TTree(
@@ -210,6 +210,7 @@ void MuDISProcessor::process_file(const std::vector<std::string>& input,
   outfile->Close();
 
   fGeoProcessor.PrintVolumes();
+  return true;
 }
 
 void MuDISProcessor::initEvent() {
@@ -340,6 +341,7 @@ void MuDISProcessor::generateDISevents(const std::string& tType,
     lastxs = fPythia->GetPARI(1);      // in mb
     aDISBr.DISxsec.push_back(lastxs);  // in mb
     aDISBr.DIStarget.push_back(isProton);
+    aDISBr.DISgenIndex.push_back(aDISBr.nDISevts - 1);
 
     aDISBr.DISvz.push_back(realz);
     aDISBr.DISvx.push_back(aPath.GetX(realz, slice));
@@ -497,6 +499,15 @@ void MuDISProcessor::ProcessMuons() {
     }
 
     initEvent();
+    foutEv.source.file = ftree->GetTreeNumber();
+    foutEv.source.entry = iEvent - ftree->GetChainOffset();
+    foutEv.source.trackID = muIdx;
+    if (finEv.HasHeader()) {
+      foutEv.source.runID = finEv.header->GetRunID();
+      foutEv.source.eventID = finEv.header->GetEventID();
+    }
+    foutEv.source.potRunID = finEv.muBackRunID;
+    foutEv.source.potEventID = finEv.muBackEventID;
     fillMCTracks(muIdx);
     fillUBTHits(muIdx);
     fillSBTHits(muIdx);
