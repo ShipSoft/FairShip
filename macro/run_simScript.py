@@ -591,6 +591,7 @@ if (options.ntuple or options.muonback) and defaultInputFile:
     print("input file required if simEngine = Ntuple or MuonBack")
     print(" for example -f $EOSSHIP/eos/experiment/ship/data/Mbias/pythia8_Geant4-withCharm_onlyMuons_4magTarget.root")
     sys.exit(1)
+
 # PYTHIA8 requires Random:seed to be in range [0, 900000000]
 # When theSeed=0, ROOT generates a seed from system time which can exceed this limit
 seed = options.theSeed
@@ -736,7 +737,17 @@ if options.pythia8:
         if inputFile:
             useInputFile(inputFile)
             # read from external file
-            P8gen.UseExternalFile(inputFile, options.firstEvent)
+            # The Pythia8 HNL/RPVSUSY generators read a single input file.
+            if isinstance(inputFile, list):
+                if len(inputFile) > 1:
+                    parser.error(
+                        f"this generator reads a single input file, but {len(inputFile)} were given: "
+                        "merge them with hadd first"
+                    )
+                _inputFile = inputFile[0]
+            else:
+                _inputFile = inputFile
+            P8gen.UseExternalFile(_inputFile, options.firstEvent)
     if options.DarkPhoton:
         P8gen = ROOT.DPPythia8Generator()
         if inclusive == "qcd":
@@ -776,7 +787,17 @@ if options.pythia8:
             )  # Uniform distribution in x/y on the target (0.5 cm of margin at both sides)
             primGen.SmearVertexXY(True)
         P8gen = ROOT.Pythia8Generator()
-        P8gen.UseExternalFile(inputFile, options.firstEvent)
+
+        if isinstance(inputFile, list):
+            if len(inputFile) > 1:
+                parser.error(
+                    f"this generator reads a single input file, but {len(inputFile)} were given: "
+                    "merge them with hadd first"
+                )
+            _inputFile = inputFile[0]
+        else:
+            _inputFile = inputFile
+        P8gen.UseExternalFile(_inputFile, options.firstEvent)
         # Use geometry constants instead of fragile TGeo navigation
         P8gen.SetTargetCoordinates(ship_geo.target.z0, ship_geo.target.z0 + ship_geo.target.length)
     # pion on proton 500GeV
