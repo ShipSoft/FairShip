@@ -103,11 +103,8 @@ const TGeoNode* strawComponent(const TGeoVolume& volume,
   return nullptr;
 }
 
-/// Material of a straw for a track at normal incidence, from the straw
-/// volumes of the geometry: the wall, the gas and, if there is one, the wire.
-/// Each contributes its mean path over where the track crosses the straw,
-/// i.e. its cross-section divided by the straw diameter. The straws of a layer
-/// touch, so this is also the mean material per layer.
+}  // namespace
+
 std::shared_ptr<const Acts::HomogeneousSurfaceMaterial> strawMaterial(
     const TGeoVolume& volume) {
   double diameter = 0.;
@@ -143,6 +140,8 @@ std::shared_ptr<const Acts::HomogeneousSurfaceMaterial> strawMaterial(
   return std::make_shared<Acts::HomogeneousSurfaceMaterial>(
       Acts::MaterialSlab::combineLayers(slabs));
 }
+
+namespace {
 
 Acts::Transform3 toTransform(const TGeoHMatrix& matrix) {
   const Double_t* r = matrix.GetRotationMatrix();
