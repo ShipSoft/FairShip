@@ -17,6 +17,10 @@
 // All materials are almost massless, so that the tracks go straight outside
 // the field and the hits can be computed exactly; the pulls then only
 // reflect the hit resolution.
+//
+// The fits run once with the direct geometry and once through the tracking
+// geometry built from TGeo (--actsGeometry gen3), which starts its
+// navigating fits from a direct fit with an inflated covariance.
 
 #include <algorithm>
 #include <cmath>
@@ -66,6 +70,8 @@ constexpr double kFieldTesla = 1.;
 constexpr double kResolution = 0.012;
 /// Density of every material (g/cm3): almost no scattering or energy loss
 constexpr double kDensity = 1e-8;
+/// Half size across the beam of the boxes holding the straws of a layer
+constexpr double kLayerHalfWidth = 300.;
 
 /// Uniform Bx in a box between stations 2 and 3, none elsewhere
 class BoxField : public TVirtualMagField {
@@ -110,6 +116,9 @@ TGeoManager* buildGeometry() {
       thin);
   auto* gas = new TGeoVolume(
       "gas", new TGeoTube("gas", 0., kInnerRadius, kHalfLength), thin);
+  // Each layer in a box named and numbered as in strawtubes, so that the
+  // tracking geometry finds it
+  const char* viewNames[4] = {"y1", "u", "v", "y2"};
   for (int station = 1; station <= 4; ++station) {
     for (int view = 0; view < 4; ++view) {
       // Wires along (cos a, sin a, 0): local z to the wire, local y to the
@@ -120,14 +129,20 @@ TGeoManager* buildGeometry() {
       auto* matrix = new TGeoRotation();
       matrix->SetMatrix(rotation);
       for (int layer = 0; layer < 2; ++layer) {
-        const double z = viewZ(station, view, layer);
+        const std::string name = "Tr" + std::to_string(station) + "_" +
+                                 viewNames[view] + "_layer_" +
+                                 std::to_string(layer);
+        TGeoVolume* box = manager->MakeBox(name.c_str(), thin, kLayerHalfWidth,
+                                           kLayerHalfWidth, kOuterRadius);
+        top->AddNode(box, station * 1000000 + view * 100000 + layer * 10000,
+                     new TGeoTranslation(0., 0., viewZ(station, view, layer)));
         for (int n = 0; n < kStrawsPerLayer; ++n) {
           const double offset = strawOffset(layer, n);
           const int id = detectorId(station, view, layer, n);
           auto* placement =
-              new TGeoCombiTrans(-s * offset, c * offset, z, matrix);
-          top->AddNode(straw, id - 1000, placement);
-          top->AddNode(gas, id, placement);
+              new TGeoCombiTrans(-s * offset, c * offset, 0., matrix);
+          box->AddNode(straw, id - 1000, placement);
+          box->AddNode(gas, id, placement);
         }
       }
     }
@@ -253,12 +268,15 @@ bool momentumPositiveDefinite(const std::vector<Double_t>& upper) {
 
 }  // namespace
 
-int main() {
-  TGeoManager* manager = buildGeometry();
+/// Fit the same tracks with the direct geometry or the tracking geometry
+void fitTracks(TGeoManager* manager, bool trackingGeometry) {
+  const std::string mode = trackingGeometry ? "gen3: " : "direct: ";
+  std::cout << (trackingGeometry ? "Tracking geometry" : "Direct geometry")
+            << std::endl;
   BoxField field;
-  SHiP::ActsStrawTracker tracker(manager, &field);
+  SHiP::ActsStrawTracker tracker(manager, &field, trackingGeometry);
   check(tracker.GetNStraws() == 4 * 4 * 2 * kStrawsPerLayer,
-        "all straws found");
+        mode + "all straws found");
 
   std::mt19937 rng(20261121);
   std::uniform_real_distribution<double> slope(-0.03, 0.03);
@@ -301,9 +319,9 @@ int main() {
             << notPositiveDefinite
             << " with a momentum covariance that is not positive definite"
             << std::endl;
-  check(fitted >= 0.99 * kTracks, "at least 99% of the tracks fitted");
+  check(fitted >= 0.99 * kTracks, mode + "at least 99% of the tracks fitted");
   check(notPositiveDefinite == 0,
-        "every momentum covariance positive definite");
+        mode + "every momentum covariance positive definite");
   const char* names[3] = {"px", "py", "pz"};
   for (int k = 0; k < 3; ++k) {
     if (pulls[k].empty()) {
@@ -315,9 +333,15 @@ int main() {
               << " (N = " << pulls[k].size() << ")" << std::endl;
     if (k < 2) {
       check(width > 0.8 && width < 1.25,
-            std::string(names[k]) + " pull width between 0.8 and 1.25");
+            mode + names[k] + " pull width between 0.8 and 1.25");
     }
   }
+}
+
+int main() {
+  TGeoManager* manager = buildGeometry();
+  fitTracks(manager, false);
+  fitTracks(manager, true);
 
   if (failures > 0) {
     std::cout << failures << " checks failed" << std::endl;

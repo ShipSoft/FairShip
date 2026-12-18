@@ -81,6 +81,14 @@ constexpr double kSeedRelativeSigmaP = 0.3;
 constexpr int kMaxRefits = 3;
 /// Hits further than this many sigma from the fitted track are dropped
 constexpr double kOutlierPull = 5.;
+/// Factor on the covariance of the previous fit that a navigating fit starts
+/// from. The seed uncertainties would let the momentum drift before the
+/// magnet, where the stations barely constrain it, and the predicted track
+/// would then pass behind the measured straws downstream and miss them.
+/// Inflating instead of keeping the covariance limits how much the previous
+/// fit, which used the same measurements, pulls the result; a factor 10
+/// gives the chi2/ndf spread of the direct fit.
+constexpr double kNavigationCovarianceInflation = 10.;
 /// Step of the field integration along the track (cm)
 constexpr double kFieldStep = 5.;
 /// Fewest measurements a fitted track may keep
@@ -305,9 +313,22 @@ struct ActsStrawTracker::Impl {
   /// outliers; returns the track index or -1
   Int_t fit(const TrackCandidate& candidate,
             const std::vector<PatRecHit>& hits);
-  /// One Kalman fit of the given measurements, appended to the tracks
+  /// One Kalman fit of the given measurements, appended to the tracks.
+  /// Navigates the tracking geometry if there is one, unless `direct`.
   std::optional<std::size_t> fitOnce(const std::vector<Int_t>& indices,
-                                     const Acts::BoundTrackParameters& start);
+                                     const Acts::BoundTrackParameters& start,
+                                     bool direct = false);
+  /// Start of a navigating fit from a previous fit of the same track: its
+  /// parameters at the reference surface, with the covariance inflated by
+  /// kNavigationCovarianceInflation
+  template <typename track_proxy_t>
+  Acts::BoundTrackParameters navigationStart(const track_proxy_t& track) const {
+    const auto params = track.createParametersAtReference();
+    return Acts::BoundTrackParameters(
+        params.referenceSurface().getSharedPtr(), params.parameters(),
+        params.covariance().value() * kNavigationCovarianceInflation,
+        params.particleHypothesis());
+  }
 
   /// Integrals of Bx and By along a straight line through the magnet
   FieldIntegrals fieldIntegrals(const LineSegment& line) const {
@@ -592,8 +613,8 @@ Acts::BoundTrackParameters ActsStrawTracker::Impl::seed(
 }
 
 std::optional<std::size_t> ActsStrawTracker::Impl::fitOnce(
-    const std::vector<Int_t>& indices,
-    const Acts::BoundTrackParameters& start) {
+    const std::vector<Int_t>& indices, const Acts::BoundTrackParameters& start,
+    bool direct) {
   std::vector<Acts::SourceLink> sourceLinks;
   // The measurement surfaces, with the passive material between them, in z
   std::vector<const Acts::Surface*> surfaces;
@@ -621,7 +642,7 @@ std::optional<std::size_t> ActsStrawTracker::Impl::fitOnce(
   // The navigating fitter finds the surfaces itself, the direct one follows
   // the measured straws
   auto result =
-      navigatingFitter
+      navigatingFitter && !direct
           ? navigatingFitter->fit(sourceLinks.begin(), sourceLinks.end(), start,
                                   options, tracks)
           : fitter.fit(sourceLinks.begin(), sourceLinks.end(), start, options,
@@ -659,6 +680,16 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
   // The pattern recognition gives the momentum and charge from the kink
   Acts::BoundTrackParameters start =
       seed(candidate, measurements[indices.front()]);
+
+  // A navigating fit only reaches the measured straws its predicted track
+  // passes in front of, so a poor seed loses whole stations behind the
+  // magnet. Start it from a direct fit, which visits every measured straw.
+  if (navigatingFitter) {
+    if (const auto track = fitOnce(indices, start, true)) {
+      start = navigationStart(tracks.getTrack(*track));
+      tracks.removeTrack(*track);
+    }
+  }
 
   for (int refit = 0;; ++refit) {
     if (static_cast<int>(indices.size()) < kMinFitMeasurements) {
@@ -702,12 +733,17 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
       return static_cast<Int_t>(*track);
     }
     // Refit from the fitted parameters, with the seed uncertainties so the
-    // previous fit does not bias the next
-    auto params = proxy.createParametersAtReference();
-    start = Acts::BoundTrackParameters(
-        params.referenceSurface().getSharedPtr(), params.parameters(),
-        seed(candidate, measurements[indices.front()]).covariance(),
-        params.particleHypothesis());
+    // previous fit does not bias the next. A navigating fit needs more to
+    // reach the measured straws, see navigationStart().
+    if (navigatingFitter) {
+      start = navigationStart(proxy);
+    } else {
+      auto params = proxy.createParametersAtReference();
+      start = Acts::BoundTrackParameters(
+          params.referenceSurface().getSharedPtr(), params.parameters(),
+          seed(candidate, measurements[indices.front()]).covariance(),
+          params.particleHypothesis());
+    }
     tracks.removeTrack(*track);
     std::sort(kept.begin(), kept.end());
     indices.clear();
