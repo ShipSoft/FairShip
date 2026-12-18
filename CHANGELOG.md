@@ -31,6 +31,7 @@ it in future.
 
 ### Removed
 
+* Removed `run_prod.py` as it is not used anymore
 * The unused copy of `makeProd` in `muonShieldOptimization/ana_ShipMuon.py`; `run_prod.makeProd` is the maintained one.
 
 ### Removed
