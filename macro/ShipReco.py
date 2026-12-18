@@ -83,6 +83,16 @@ parser.add_argument(
     choices=["genfit", "acts"],
     default="acts",
 )
+parser.add_argument(
+    "--actsGeometry",
+    dest="actsGeometry",
+    help="Geometry the ACTS fit propagates through. \n\
+           direct (default)          : only the straws of the track candidate.\n\
+           gen3                      : ACTS tracking geometry built from the geofile.",
+    required=False,
+    choices=["direct", "gen3"],
+    default="direct",
+)
 parser.add_argument("-dy", dest="dy", help="Max height of tank", required=False, default=None, type=int)
 parser.add_argument("--Debug", dest="Debug", help="Switch on debugging", required=False, action="store_true")
 parser.add_argument(
@@ -118,6 +128,8 @@ if options.patRec in ("FH", "AR", "TemplateMatching"):
     )
 if options.patRec in ("Truth", "Segments") and options.trackFitter != "acts":
     parser.error(f"--patRec {options.patRec} requires --trackFitter acts")
+if options.actsGeometry != "direct" and options.trackFitter != "acts":
+    parser.error(f"--actsGeometry {options.actsGeometry} requires --trackFitter acts")
 vertexing = not options.noVertexing
 
 
@@ -204,6 +216,7 @@ global_variables.fieldMaker = fieldMaker
 global_variables.withT0 = options.withT0
 global_variables.patRec = options.patRec
 global_variables.trackFitter = options.trackFitter
+global_variables.actsGeometry = options.actsGeometry
 global_variables.vertexing = vertexing
 global_variables.ShipGeo = ShipGeo
 global_variables.modules = modules

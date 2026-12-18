@@ -28,6 +28,7 @@
 #include "Acts/Propagator/DirectNavigator.hpp"
 #include "Acts/Propagator/EigenStepper.hpp"
 #include "Acts/Propagator/MaterialInteractor.hpp"
+#include "Acts/Propagator/Navigator.hpp"
 #include "Acts/Propagator/Propagator.hpp"
 #include "Acts/Propagator/VoidNavigator.hpp"
 #include "Acts/Surfaces/PlaneSurface.hpp"
@@ -40,6 +41,7 @@
 #include "ActsFrame.hpp"
 #include "ActsShipField.hpp"
 #include "ActsStrawGeometry.hpp"
+#include "ActsTrackingGeometry.hpp"
 #include "ActsVertexGeometry.hpp"
 #include "ActsVertexing.hpp"
 #include "StrawPatRec.hpp"
@@ -64,6 +66,9 @@ using TrackContainer = Acts::TrackContainer<Acts::VectorTrackContainer,
 using Stepper = Acts::EigenStepper<>;
 using DirectPropagator = Acts::Propagator<Stepper, Acts::DirectNavigator>;
 using KalmanFitter = Acts::KalmanFitter<DirectPropagator, Trajectory>;
+using NavigatingPropagator = Acts::Propagator<Stepper, Acts::Navigator>;
+using NavigatingKalmanFitter =
+    Acts::KalmanFitter<NavigatingPropagator, Trajectory>;
 using Extrapolator = Acts::Propagator<Stepper, Acts::VoidNavigator>;
 
 /// Seed uncertainties of the track fit, for a seed from the straight-line
@@ -197,7 +202,8 @@ Acts::SquareMatrix3 shipMomentumCovariance(
 }  // namespace
 
 struct ActsStrawTracker::Impl {
-  Impl(const TGeoManager& geometry, TVirtualMagField* magField)
+  Impl(const TGeoManager& geometry, TVirtualMagField* magField,
+       bool useTrackingGeometry)
       : straws(geometry),
         shipField(magField),
         field(std::make_shared<ActsShipField>(magField)),
@@ -219,6 +225,21 @@ struct ActsStrawTracker::Impl {
         .connect<&Acts::GainMatrixUpdater::operator()<Trajectory>>(&updater);
     extensions.smoother.connect<&Acts::MbfSmoother::operator()<Trajectory>>(
         &smoother);
+
+    if (useTrackingGeometry) {
+      trackingGeometry.emplace(geometry);
+      Acts::Navigator::Config navigatorConfig;
+      navigatorConfig.trackingGeometry =
+          trackingGeometry->sharedTrackingGeometry();
+      navigatingFitter.emplace(
+          NavigatingPropagator(
+              Stepper(field),
+              Acts::Navigator(
+                  navigatorConfig,
+                  Acts::getDefaultLogger("Navigator", Acts::Logging::WARNING)),
+              Acts::getDefaultLogger("Propagator", Acts::Logging::WARNING)),
+          Acts::getDefaultLogger("KalmanFitter", Acts::Logging::WARNING));
+    }
 
     // The magnet sits between stations 2 and 3
     for (const auto& [id, wire] : straws.wires()) {
@@ -437,13 +458,23 @@ struct ActsStrawTracker::Impl {
     return std::nullopt;
   }
 
+  /// The straw surface of a detector ID: from the tracking geometry when
+  /// the fit navigates it, since the navigator only knows those surfaces
+  const Acts::Surface* surface(int detectorId) const {
+    return trackingGeometry ? trackingGeometry->surface(detectorId)
+                            : straws.surface(detectorId);
+  }
+
   ActsStrawGeometry straws;
+  std::optional<ActsTrackingGeometry> trackingGeometry;
   TVirtualMagField* shipField;
   std::shared_ptr<const ActsShipField> field;
   double magnetStart = -std::numeric_limits<double>::infinity();
   double magnetEnd = std::numeric_limits<double>::infinity();
   std::optional<StrawPatRec> patRec;
   KalmanFitter fitter;
+  /// Fitter navigating the tracking geometry, if it is used
+  std::optional<NavigatingKalmanFitter> navigatingFitter;
   Extrapolator extrapolator;
   /// Through the passive material, for the extrapolation to vertices
   DirectPropagator materialExtrapolator;
@@ -477,11 +508,12 @@ struct ActsStrawTracker::Impl {
 };
 
 ActsStrawTracker::ActsStrawTracker(const TGeoManager* geometry,
-                                   TVirtualMagField* field) {
+                                   TVirtualMagField* field,
+                                   Bool_t useTrackingGeometry) {
   if (geometry == nullptr) {
     throw std::invalid_argument("ActsStrawTracker: geometry is null");
   }
-  fImpl = std::make_unique<Impl>(*geometry, field);
+  fImpl = std::make_unique<Impl>(*geometry, field, useTrackingGeometry);
 }
 
 ActsStrawTracker::~ActsStrawTracker() = default;
@@ -495,7 +527,7 @@ void ActsStrawTracker::ClearEvent() {
 
 Int_t ActsStrawTracker::AddMeasurement(Int_t detectorId, Double_t driftRadius,
                                        Double_t resolution) {
-  const Acts::Surface* surface = fImpl->straws.surface(detectorId);
+  const Acts::Surface* surface = fImpl->surface(detectorId);
   const StrawWire* wire = fImpl->straws.wire(detectorId);
   if (surface == nullptr || wire == nullptr) {
     return -1;
@@ -586,8 +618,14 @@ std::optional<std::size_t> ActsStrawTracker::Impl::fitOnce(
   options.referenceSurfaceStrategy = Acts::TrackExtrapolationStrategy::first;
 
   const std::size_t nTracksBefore = tracks.size();
-  auto result = fitter.fit(sourceLinks.begin(), sourceLinks.end(), start,
-                           options, surfaces, tracks);
+  // The navigating fitter finds the surfaces itself, the direct one follows
+  // the measured straws
+  auto result =
+      navigatingFitter
+          ? navigatingFitter->fit(sourceLinks.begin(), sourceLinks.end(), start,
+                                  options, tracks)
+          : fitter.fit(sourceLinks.begin(), sourceLinks.end(), start, options,
+                       surfaces, tracks);
   if (!result.ok() || !result.value().hasReferenceSurface()) {
     // A failed fit may leave a partial track behind. Drop it, so that track
     // indices stay contiguous.

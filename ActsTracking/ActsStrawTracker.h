@@ -34,8 +34,11 @@ class ActsStrawTracker {
  public:
   /// Build the straw surfaces from `geometry` and use `field` for the fit.
   ///
+  /// With `useTrackingGeometry`, the fit navigates an ACTS tracking geometry
+  /// built from `geometry` instead of following the measured straws only.
   /// Neither is owned; both must outlive the tracker.
-  ActsStrawTracker(const TGeoManager* geometry, TVirtualMagField* field);
+  ActsStrawTracker(const TGeoManager* geometry, TVirtualMagField* field,
+                   Bool_t useTrackingGeometry = false);
   ~ActsStrawTracker();
   ActsStrawTracker(const ActsStrawTracker&) = delete;
   ActsStrawTracker& operator=(const ActsStrawTracker&) = delete;

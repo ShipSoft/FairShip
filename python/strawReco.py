@@ -50,12 +50,20 @@ class StrawHit:
         return (self.station, self.view, self.layer)
 
 
-def make_tracker(geometry, field):
-    """Create the ACTS straw tracker for the loaded geometry and field."""
+def make_tracker(geometry, field, use_tracking_geometry=False):
+    """Create the ACTS straw tracker for the loaded geometry and field.
+
+    With ``use_tracking_geometry``, the fit navigates an ACTS tracking geometry
+    built from ``geometry`` instead of only the straws of each candidate.
+    """
     if not hasattr(ROOT.SHiP, "ActsStrawTracker"):
         raise RuntimeError("FairShip was built without ACTS, so the ACTS track fitter is not available")
-    tracker = ROOT.SHiP.ActsStrawTracker(geometry, field)
-    logger.info("ACTS straw tracker built with %d straws", tracker.GetNStraws())
+    tracker = ROOT.SHiP.ActsStrawTracker(geometry, field, use_tracking_geometry)
+    logger.info(
+        "ACTS straw tracker built with %d straws%s",
+        tracker.GetNStraws(),
+        " and a tracking geometry" if use_tracking_geometry else "",
+    )
     return tracker
 
 

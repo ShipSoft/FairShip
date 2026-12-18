@@ -137,7 +137,11 @@ class ShipDigiReco:
         #
         if self.trackFitter == "acts":
             # straw surfaces from the loaded geometry, and the simulation field
-            self.actsTracker = make_tracker(ROOT.gGeoManager, global_variables.fieldMaker.getGlobalField())
+            self.actsTracker = make_tracker(
+                ROOT.gGeoManager,
+                global_variables.fieldMaker.getGlobalField(),
+                use_tracking_geometry=getattr(global_variables, "actsGeometry", "direct") == "gen3",
+            )
             # Planes the fitted tracks are extrapolated to and stored at:
             # the UBT and timing-detector z of the geometry, or None (not
             # stored) for a detector that is not in it
