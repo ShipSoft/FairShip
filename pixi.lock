@@ -2,7 +2,7 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0=0
+  - __unix=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
@@ -81,7 +81,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/gdk-pixbuf-2.44.8-he37c42e_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/geant4-11.5.0-qt_e9fb815_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/geant4-qt-mutex-11.5.0-qt_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/geant4-vmc-6.8.0-h7b544f3_5.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/geant4-vmc-6.8.0-h6e9759d_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/gettext-1.0-h0e23cf9_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/gettext-tools-1.0-h3f4dcc1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/giflib-6.1.3-hebe6cf0_2.conda
@@ -245,8 +245,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/turbohtml-1.17.4-py313hd42f317_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/vdt-0.4.4-h59595ed_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/vector-classes-1.4.5-hb700be7_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/vgm-5.5-h8aaaf85_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/vmc-2.2-h3805e9e_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/vgm-5.5-h24e6db6_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/vmc-2.2-h172700c_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/wayland-1.26.0-hc1c935e_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/wcwidth-0.9.6-py311hd139983_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/xcb-util-0.4.1-hb83e432_3.conda
@@ -401,7 +401,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/rfc3339-validator-0.1.4-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rfc3986-validator-0.1.1-pyh9f0ad1d_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/rfc3987-syntax-1.1.0-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/root_cxx_standard-20-20.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/root_cxx_standard-23-23.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/send2trash-2.2.0-pyh4a3486f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/soupsieve-4.1.5-pyhd8ed1ab_0.conda
@@ -422,14 +422,14 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/fairroot-19.0.1-hc59a703_31.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/geant3-4.5-hf85b193_10.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/genfit-2.3.0-h18d1abb_19.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/genie-3.06.02-pythia8_e50125d_12.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/fairroot-19.0.1-h068aa2d_31.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/geant3-4.5-h03f39e9_10.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/genfit-2.3.0-h88d25f5_19.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/genie-3.06.02-pythia8_3937f17_12.conda
       - conda: https://prefix.dev/ship-experiment/stable/linux-64/pythia6-6.4.28-h80bbdca_10.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/root-6.40.04-py313hac3855e_3.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/root_base-6.40.04-cxx20_h6bafb48_3.conda
-      - conda: https://prefix.dev/ship-experiment/stable/linux-64/rootegpythia6-0.1-h18d1abb_13.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/root-6.40.04-py313h9b52d04_3.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/root_base-6.40.04-cxx23_h749aa43_3.conda
+      - conda: https://prefix.dev/ship-experiment/stable/linux-64/rootegpythia6-0.1-h88d25f5_13.conda
       - conda: https://prefix.dev/ship-experiment/stable/noarch/genie-data-3.06.02-h4616a5c_0.conda
       - conda: https://prefix.dev/ship-experiment/stable/noarch/ship-ci-metrics-0.1.0-pyh4616a5c_0.conda
       - pypi: https://files.pythonhosted.org/packages/c9/2e/d210f13b876f9331754decc79737795a9079dfc5e57ed186ea7a63885302/pyrefly-1.5.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
@@ -1701,7 +1701,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/debugpy?source=compressed-mapping
+  - pkg:pypi/debugpy?source=hash-mapping
   run_exports: {}
   size: 2844460
   timestamp: 1793558452448
@@ -2085,28 +2085,6 @@ packages:
     - geant4-vmc >=6.8.0,<6.9.0a0
   size: 5259146
   timestamp: 1797459907224
-- conda: https://conda.anaconda.org/conda-forge/linux-64/geant4-vmc-6.8.0-h7b544f3_5.conda
-  sha256: 347817c595ffa5064edbee11c2acad1f3bac8a670238aff015c5493ae74f0ec2
-  md5: 79dd606c514af706613f34a2b7d40458
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=15
-  - libgcc >=15
-  - vmc >=2.2,<2.3.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - geant4 >=11.5.0,<11.5.1.0a0
-  - geant4-qt-mutex * qt_*
-  - vgm >=5.5,<5.6.0a0
-  - root_cxx_standard ==20
-  - clhep >=2.4.7.2,<2.4.7.3.0a0
-  license: GPL-3.0-only
-  license_family: GPL
-  purls: []
-  run_exports:
-    weak:
-    - geant4-vmc >=6.8.0,<6.9.0a0
-  size: 5259012
-  timestamp: 1797459899840
 - conda: https://conda.anaconda.org/conda-forge/linux-64/gettext-1.0-h0e23cf9_1.conda
   sha256: af35dca39ae914512e4ed060891d41c767faf9addcb08e6d69922d85f47ca007
   md5: 76769773c7560283f7e3288201e505a9
@@ -5055,27 +5033,6 @@ packages:
     - vgm >=5.5,<5.6.0a0
   size: 644369
   timestamp: 1796920069867
-- conda: https://conda.anaconda.org/conda-forge/linux-64/vgm-5.5-h8aaaf85_2.conda
-  sha256: 4259ea3bbfc1ce310f78681b5f3e655edf72564b002d27b04fdd27d7db80055e
-  md5: 6382beace062b0d941fefdb1d373a782
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=15
-  - libgcc >=15
-  - clhep >=2.4.7.2,<2.4.7.3.0a0
-  - root_cxx_standard ==20
-  - geant4 >=11.5.0,<11.5.1.0a0
-  - geant4-qt-mutex * qt_*
-  - libexpat >=2.11.0,<3.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  license: GPL-3.0-only
-  license_family: GPL
-  purls: []
-  run_exports:
-    weak:
-    - vgm >=5.5,<5.6.0a0
-  size: 644358
-  timestamp: 1796920067529
 - conda: https://conda.anaconda.org/conda-forge/linux-64/vmc-2.2-h172700c_4.conda
   sha256: b246c4fa6764dce15daa529391d379f4aaebfaa10f37bfb5f9bf82da8fd3953a
   md5: 354142ba1b68c5215c01d4ca650ca915
@@ -5093,23 +5050,6 @@ packages:
     - vmc >=2.2,<2.3.0a0
   size: 156348
   timestamp: 1789838345959
-- conda: https://conda.anaconda.org/conda-forge/linux-64/vmc-2.2-h3805e9e_4.conda
-  sha256: 9a47571473020920ae42159dbc7f2250adab0abdc6b3ef7f81aa338abb1e6374
-  md5: 944724576bcae4aea995c49d7842f157
-  depends:
-  - libstdcxx >=15
-  - libgcc >=15
-  - __glibc >=2.17,<3.0.a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - root_cxx_standard ==20
-  license: GPL-3.0-only
-  license_family: GPL
-  purls: []
-  run_exports:
-    weak:
-    - vmc >=2.2,<2.3.0a0
-  size: 156306
-  timestamp: 1789838344122
 - conda: https://conda.anaconda.org/conda-forge/linux-64/wayland-1.26.0-hc1c935e_2.conda
   sha256: df65b987979e6d7f88e756494da5a230d4f2d08d17437d04eecd35559c3a04e4
   md5: 88a47e22b53e50865b1cabe2eb648352
@@ -5791,7 +5731,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/anyio?source=compressed-mapping
+  - pkg:pypi/anyio?source=hash-mapping
   run_exports: {}
   size: 186057
   timestamp: 1793540058382
@@ -7166,7 +7106,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/nbclient?source=hash-mapping
+  - pkg:pypi/nbclient?source=compressed-mapping
   run_exports: {}
   size: 29971
   timestamp: 1788212974885
@@ -7238,7 +7178,7 @@ packages:
   license: BSD-2-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/nest-asyncio2?source=compressed-mapping
+  - pkg:pypi/nest-asyncio2?source=hash-mapping
   run_exports: {}
   size: 16323
   timestamp: 1793096318209
@@ -7812,19 +7752,6 @@ packages:
   run_exports: {}
   size: 22913
   timestamp: 1752876729969
-- conda: https://conda.anaconda.org/conda-forge/noarch/root_cxx_standard-20-20.conda
-  build_number: 0
-  sha256: c34c98c30315633577d6635427ea10931e9cd1ea5a7db1bb380f84a7a46722b8
-  md5: 93120b8f5ad0e2a6bc7680155b88e67c
-  constrains:
-  - root_base >=6.36.8
-  license: LGPL-2.1-only
-  purls: []
-  run_exports:
-    weak:
-    - root_cxx_standard ==20
-  size: 24200
-  timestamp: 1771356420794
 - conda: https://conda.anaconda.org/conda-forge/noarch/root_cxx_standard-23-23.conda
   build_number: 0
   sha256: 582d4bd67e405c7ed802f9048ed2e375e96b53f0426d359e1c3d906257cbf738
@@ -8192,37 +8119,6 @@ packages:
     - fairroot >=19.0.1,<19.1.0a0
   size: 1888258
   timestamp: 1796998698690
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/fairroot-19.0.1-hc59a703_31.conda
-  sha256: 2bc84081a509124c2738e5750e5f35c14e6d89a6b10f9f92c8c5702ccdef87aa
-  md5: e443459b47795d1526df36db3ccb6181
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=15
-  - libgcc >=15
-  - libgfortran5 >=15.3.0
-  - libgfortran
-  - evtgen >=3.1.0,<3.2.0a0
-  - yaml-cpp >=0.8.0,<0.9.0a0
-  - fairlogger >=2.3.2,<2.4.0a0
-  - geant4 >=11.5.0,<11.5.1.0a0
-  - geant4-qt-mutex * qt_*
-  - geant4-vmc >=6.8.0,<6.9.0a0
-  - vmc >=2.2,<2.3.0a0
-  - libboost >=1.90.0,<1.91.0a0
-  - gsl >=2.8,<2.9.0a0
-  - xerces-c >=3.3.0,<3.4.0a0
-  - pythia6 >=6.4.28,<6.5.0a0
-  - geant3 >=4.5,<4.6.0a0
-  - root_cxx_standard ==20
-  - pythia8 >=8.318,<8.319.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - hepmc2 >=2.6.11,<2.7.0a0
-  license: LGPL-3.0-or-later
-  run_exports:
-    weak:
-    - fairroot >=19.0.1,<19.1.0a0
-  size: 1887581
-  timestamp: 1796998698690
 - conda: https://prefix.dev/ship-experiment/stable/linux-64/geant3-4.5-h03f39e9_10.conda
   sha256: 7f1ee1eb9ee654ba453224d325a731d6a9cde5d93611960e84af74ed4f1a24d3
   md5: 4fcba6a4440aaead2f8c911fac52970b
@@ -8241,39 +8137,6 @@ packages:
     - geant3 >=4.5,<4.6.0a0
   size: 16108755
   timestamp: 1792194150304
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/geant3-4.5-hf85b193_10.conda
-  sha256: 61d28cfb77b89db6d3a52fbc37e87709a347d8aec0a0bd1dac1c69865068d371
-  md5: eadf7cfc7b21a830baaa939faecfadfb
-  depends:
-  - libstdcxx >=15
-  - libgcc >=15
-  - __glibc >=2.17,<3.0.a0
-  - libgfortran5 >=15.3.0
-  - libgfortran
-  - vmc >=2.2,<2.3.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - root_cxx_standard ==20
-  license: GPL-3.0-or-later
-  run_exports:
-    weak:
-    - geant3 >=4.5,<4.6.0a0
-  size: 16108709
-  timestamp: 1792194150304
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/genfit-2.3.0-h18d1abb_19.conda
-  sha256: 1977e05af25b3e7f37e5536a3917027623af6b5cef78470b5b050b3f5d395db8
-  md5: 558c198bc0f870244180afee64b964a8
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=15
-  - libgcc >=15
-  - root_cxx_standard ==20
-  - root_base >=6.40.4,<6.40.5.0a0
-  license: LGPL-3.0-or-later
-  run_exports:
-    weak:
-    - genfit >=2.3.0,<2.4.0a0
-  size: 777383
-  timestamp: 1792194367347
 - conda: https://prefix.dev/ship-experiment/stable/linux-64/genfit-2.3.0-h88d25f5_19.conda
   sha256: 4823baaf653d90f072a2a103191e718c8bc98f1df922afe91e542d1ff4e14608
   md5: a6228729f94441551167b622bb6f8936
@@ -8312,29 +8175,6 @@ packages:
     - genie >=3.6.2,<3.7.0a0
   size: 4498485
   timestamp: 1796918212824
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/genie-3.06.02-pythia8_e50125d_12.conda
-  sha256: 35bf5ce2459313a08acaea861dfd19b3f0e2fc98141988d829030f3069aa3a40
-  md5: 4a476a7af3830172be87366ff6f8a505
-  depends:
-  - genie-data ==3.6.2
-  - libnsl
-  - libstdcxx >=15
-  - libgcc >=15
-  - __glibc >=2.17,<3.0.a0
-  - pythia8 >=8.318,<8.319.0a0
-  - gsl >=2.8,<2.9.0a0
-  - log4cpp >=1.1.4,<1.2.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - libxml2
-  - libxml2-16 >=2.15.4
-  - lhapdf >=6.5.6,<6.6.0a0
-  - root_cxx_standard ==20
-  license: GPL-3.0-or-later
-  run_exports:
-    weak:
-    - genie >=3.6.2,<3.7.0a0
-  size: 4498070
-  timestamp: 1796918212824
 - conda: https://prefix.dev/ship-experiment/stable/linux-64/pythia6-6.4.28-h80bbdca_10.conda
   sha256: 6b984b4dc8d252e82391ecab0757e532bb66bccb13a2a2448e11da3730147fde
   md5: 1353002e2d6087f79b4171e4e25089f4
@@ -8367,110 +8207,6 @@ packages:
   run_exports: {}
   size: 50497
   timestamp: 1796854527029
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/root-6.40.04-py313hac3855e_3.conda
-  sha256: e7cd3a6287428df7d438f5c840103879a5c750742e5caebaf3e8c654f5347c66
-  md5: b4d25615ad35c76df15c1581ee7d6722
-  depends:
-  - root_base ==6.40.4 cxx20_h6bafb48_3
-  - root_cxx_standard ==20
-  - python
-  - metakernel
-  - ipython
-  - notebook
-  - numba
-  - root_base >=6.40.4,<6.40.5.0a0
-  - python_abi 3.13.* *_cp313
-  license: LGPL-2.1-only
-  run_exports: {}
-  size: 50490
-  timestamp: 1796853675678
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/root_base-6.40.04-cxx20_h6bafb48_3.conda
-  sha256: 4babc0b564cc8de1dd1a262b253b3fded7466b9fbcf5261da4dcec220e3b100b
-  md5: 2fbaf757176f83c7eb2bac60a09ab947
-  depends:
-  - root_cxx_standard ==20
-  - python
-  - libpython
-  - numpy
-  - libgcc-devel_linux-64 *
-  - libstdcxx-devel_linux-64 *
-  - sysroot_linux-64 2.17.*
-  - gxx_impl_linux-64
-  - xxhash >=0.8.3,<0.8.4.0a0
-  - nlohmann_json >=3.12.0,<3.12.1.0a0
-  - cffi
-  - graphviz
-  - xorg-xorgproto
-  - xorg-libx11
-  - xorg-libxext
-  - xorg-libxpm
-  - xorg-libxft
-  - libglu
-  - libstdcxx >=16
-  - libgcc >=16
-  - __glibc >=2.17,<3.0.a0
-  - llvm-openmp >=20.1.8
-  - _openmp_mutex >=4.5
-  - _openmp_mutex * *_llvm
-  - xorg-libxpm >=3.5.20,<4.0a0
-  - xorg-libxfixes >=6.0.2,<7.0a0
-  - openssl >=3.5.10,<4.0a0
-  - zeromq >=4.3.5,<4.3.6.0a0
-  - zeromq * drafts_*
-  - gdk-pixbuf >=2.44.8,<3.0a0
-  - cfitsio >=4.7.0,<4.7.1.0a0
-  - xorg-libxft >=2.3.9,<3.0a0
-  - libpng >=1.6.59,<1.7.0a0
-  - vdt >=0.4.4,<0.4.5.0a0
-  - libfreetype >=2.15.0
-  - libfreetype6 >=2.15.0
-  - xorg-libxcursor >=1.2.3,<2.0a0
-  - ftgl >=2.4.0,<2.4.1.0a0
-  - gl2ps >=1.4.3,<1.4.4.0a0
-  - gsl >=2.8,<2.9.0a0
-  - pythia8 >=8.318,<8.319.0a0
-  - fftw >=3.3.11,<4.0a0
-  - libxrootd >=6.2.2,<7.0a0
-  - xorg-libxext >=1.3.7,<2.0a0
-  - xorg-libxau >=1.0.12,<2.0a0
-  - libpython >=3.13,<4.0a0
-  - vector-classes >=1.4.5,<1.4.6.0a0
-  - lz4-c >=1.10.0,<1.11.0a0
-  - libzlib >=1.3.2,<2.0a0
-  - tbb >=2023.2.0
-  - librsvg >=2.62.4,<3.0a0
-  - libllvm20 >=20.1.8,<20.2.0a0
-  - glew >=2.3.0,<2.4.0a0
-  - libglib >=2.90.2,<3.0a0
-  - graphviz >=14.1.2,<15.0a0
-  - libtiff >=4.7.2,<4.8.0a0
-  - xorg-libx11 >=1.8.14,<2.0a0
-  - python_abi 3.13.* *_cp313
-  - davix >=0.8.10,<0.9.0a0
-  - liblzma >=5.8.5,<6.0a0
-  - libsqlite >=3.54.1,<4.0a0
-  - libcblas >=3.9.0,<4.0a0
-  - numpy >=1.25,<3
-  - libgl >=1.7.0,<2.0a0
-  - giflib >=6.1.3,<6.2.0a0
-  - libxml2
-  - libxml2-16 >=2.15.4
-  - libblas >=3.9.0,<4.0a0
-  - zstd >=1.5.7,<1.6.0a0
-  - pcre >=8.45,<9.0a0
-  - libglu >=9.0.3,<9.1.0a0
-  - gtest >=1.17.0,<1.17.1.0a0
-  constrains:
-  - numba >=0.52
-  - cling ==9999
-  - root5 ==9999
-  - afterimage ==9999
-  license: LGPL-2.1-only
-  run_exports:
-    weak:
-    - root_base >=6.40.4,<6.40.5.0a0
-  size: 255974020
-  timestamp: 1796853675678
 - conda: https://prefix.dev/ship-experiment/stable/linux-64/root_base-6.40.04-cxx23_h749aa43_3.conda
   sha256: c5932e315da100b0fabad9facba5328680c58980fcbb3b8d01d3d6275e7b3bdc
   md5: 67e8f428bf8cd53ade8bd81df9f89664
@@ -8560,22 +8296,6 @@ packages:
     - root_base >=6.40.4,<6.40.5.0a0
   size: 268523807
   timestamp: 1796854527029
-- conda: https://prefix.dev/ship-experiment/stable/linux-64/rootegpythia6-0.1-h18d1abb_13.conda
-  sha256: bf98f5d98d54181a328d62ef0fa4735b779bd199a72ec416ab173383a580ce77
-  md5: 6f6b773ef300c58ebc074b3b0c267173
-  depends:
-  - libstdcxx >=15
-  - libgcc >=15
-  - __glibc >=2.17,<3.0.a0
-  - pythia6 >=6.4.28,<6.5.0a0
-  - root_base >=6.40.4,<6.40.5.0a0
-  - root_cxx_standard ==20
-  license: GPL-3.0-or-later
-  run_exports:
-    weak:
-    - rootegpythia6 >=0.1,<0.2.0a0
-  size: 81127
-  timestamp: 1795802290313
 - conda: https://prefix.dev/ship-experiment/stable/linux-64/rootegpythia6-0.1-h88d25f5_13.conda
   sha256: 175a8920481bb11c94f0c31a7350554d9eac40741a89af936b063abbae55a6b0
   md5: 2b54e08a4ceb9208f97b007f3e3736c7
