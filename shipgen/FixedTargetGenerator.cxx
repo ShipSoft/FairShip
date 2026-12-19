@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "BeamSmearingUtils.h"
@@ -55,6 +56,56 @@ void SetDsToTauNuBR(Pythia8::Pythia* pythia, double br) {
   for (int i = 0; i < entry->sizeChannels(); ++i) {
     auto& ch = entry->channel(i);
     ch.bRatio(i == iTauNu ? br : ch.bRatio() * scale);
+  }
+}
+
+// Light mesons with rare di-muon decays to boost: eta, omega, rho0, eta', phi
+constexpr std::array<int, 5> kDimuonMesons = {221, 223, 113, 331, 333};
+
+// Sum of branching fractions of open decay channels, and of the open
+// channels with a mu+ mu- pair
+std::pair<double, double> SumOpenAndDimuonBRs(
+    Pythia8::ParticleDataEntry& entry) {
+  double brOpen = 0.;
+  double brMuMu = 0.;
+  for (int i = 0; i < entry.sizeChannels(); ++i) {
+    const auto& ch = entry.channel(i);
+    if (ch.onMode() > 0) {
+      brOpen += ch.bRatio();
+      if (ch.contains(13, -13)) {
+        brMuMu += ch.bRatio();
+      }
+    }
+  }
+  return {brOpen, brMuMu};
+}
+
+// Multiply di-muon branching fractions of the light mesons by boost and
+// rescale other open channels
+void BoostDimuonBRs(Pythia8::Pythia* pythia, double boost) {
+  if (!(boost > 0.)) {
+    LOG(fatal) << "BoostDimuonBRs: boost must be positive, got " << boost;
+  }
+  for (const int pdg : kDimuonMesons) {
+    auto entry = pythia->particleData.particleDataEntryPtr(pdg);
+    if (!entry) {
+      LOG(fatal) << "BoostDimuonBRs: unknown PDG code " << pdg;
+    }
+    const auto [brOpen, brMuMu] = SumOpenAndDimuonBRs(*entry);
+    if (brMuMu == 0.) {
+      continue;
+    }
+    if (boost * brMuMu >= brOpen) {
+      LOG(fatal) << "BoostDimuonBRs: boosted di-muon BR exceeds total BR for "
+                 << pdg;
+    }
+    const double scale = (brOpen - boost * brMuMu) / (brOpen - brMuMu);
+    for (int i = 0; i < entry->sizeChannels(); ++i) {
+      auto& ch = entry->channel(i);
+      if (ch.onMode() > 0) {
+        ch.bRatio(ch.bRatio() * (ch.contains(13, -13) ? boost : scale));
+      }
+    }
   }
 }
 }  // namespace
@@ -269,8 +320,6 @@ Bool_t FixedTargetGenerator::Init() {
   }
   if (fUseRandom1) fRandomEngine = std::make_shared<PyTr1Rng>();
   if (fUseRandom3) fRandomEngine = std::make_shared<PyTr3Rng>();
-  std::vector<int> r = {221, 221, 223, 223, 113, 331, 333};
-  std::vector<int> c = {6, 7, 5, 7, 5, 6, 9};  // decay channel mumu mumuX
 
   // FTFT tune (arXiv:2608.29076), shared with makeCascadePythia8.py
   TString ftftTuneFile = getenv("FAIRSHIP");
@@ -374,27 +423,9 @@ Bool_t FixedTargetGenerator::Init() {
       }
     }
     // boost branching fraction of rare di-muon decays
-    //                       eta  omega rho0  eta' phi
     if (fBoost != 1.) {
       LOG(info) << "Rescale BRs of dimuon decays in Pythia: " << fBoost;
-      for (unsigned int i = 0; i < r.size(); ++i) {
-        std::shared_ptr<Pythia8::ParticleDataEntry> V =
-            fPythia->particleData.particleDataEntryPtr(r[i]);
-        Pythia8::DecayChannel ch = V->channel(c[i]);
-        if (TMath::Abs(ch.product(0)) != 13 ||
-            TMath::Abs(ch.product(1)) != 13) {
-          LOG(info) << "this is not the right decay channel: " << r[i] << " "
-                    << c[i];
-        } else {
-          TString tmp = "";
-          tmp += r[i];
-          tmp += ":";
-          tmp += c[i];
-          tmp += ":bRatio =";
-          tmp += fBoost * ch.bRatio();
-          fPythia->readString(tmp.Data());
-        }
-      }
+      BoostDimuonBRs(fPythia, fBoost);
     }
     fPythia->init();
   }
