@@ -18,6 +18,7 @@ it in future.
 
 ### Changed
 
+* FairShip compiles with the C++ standard its ROOT was built with, unless `CMAKE_CXX_STANDARD` is set, and needs at least C++20. A C++20 ROOT, as in the CVMFS releases, gives a C++20 build. The pixi environment now uses the C++23 ROOT build, so it compiles as C++23. #1600
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. #1537
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280).
 * With `--MuonBackFromOrigin`, `FollowAllParticles()` no longer restarts the scored tracks where they left the scoring plane: like the muons, they start again at their production vertex. Starting at the plane is what the default `--MuonBack` replay does.
