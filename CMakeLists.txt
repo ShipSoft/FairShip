@@ -42,8 +42,7 @@ include(GNUInstallDirs)
 # aliBuild modulefile expects libraries in lib/, not lib64/
 set(CMAKE_INSTALL_LIBDIR lib)
 
-# C++20: the conda-forge ROOT build FairShip links against is cxx20.
-set(CMAKE_CXX_STANDARD 20)
+# The C++ standard is chosen after the ROOT lookup below.
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -123,6 +122,23 @@ endif()
 find_package(FairCMakeModules 1.0 REQUIRED)
 include(FairFindPackage2)
 find_package2(PUBLIC ROOT 6.36 REQUIRED)
+# Build with the C++ standard ROOT was built with, unless one is given with
+# -DCMAKE_CXX_STANDARD: ROOT does not support mixing standards.
+# FairShip needs at least C++20.
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+    if(DEFINED ROOT_CXX_STANDARD)
+        set(CMAKE_CXX_STANDARD ${ROOT_CXX_STANDARD})
+    else()
+        set(CMAKE_CXX_STANDARD 20)
+    endif()
+endif()
+if(CMAKE_CXX_STANDARD STREQUAL "98" OR CMAKE_CXX_STANDARD LESS 20)
+    message(
+        FATAL_ERROR
+        "FairShip needs C++20 or later, but CMAKE_CXX_STANDARD is ${CMAKE_CXX_STANDARD}."
+    )
+endif()
+message(STATUS "C++ standard: ${CMAKE_CXX_STANDARD}")
 include(ROOTMacros)
 include(ShipMacros)
 find_package2(PUBLIC Pythia8 REQUIRED)
