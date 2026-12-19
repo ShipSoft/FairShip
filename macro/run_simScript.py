@@ -374,11 +374,11 @@ parser.add_argument(
     help="Transport particles through the geometry stored in this geometry file, written by an earlier"
     " run_simScript.py, instead of the one the current code builds. The geometry configuration stored in the file is"
     " used, so geometry options (-Y, --strawDesign, --shieldName, --helium, --vacuums, --SND, --noSND, --SND_design,"
-    " --target-yaml) cannot be given. The stored geometry may differ from the one the current code builds, e.g. in"
-    " its passive volumes, but must have every volume with a magnetic field that the current code builds; other"
-    " differences, such as missing sensitive volumes, which then record no hits, are printed as a warning. A"
-    " detector that the current code cannot build from the stored configuration (e.g. the UBT of a file from before"
-    " the scintillator tiles) is left out, with a warning.",
+    " --target-yaml, --strawtubes-yaml) cannot be given. The stored geometry may differ from the one the current"
+    " code builds, e.g. in its passive volumes, but must have every volume with a magnetic field that the current"
+    " code builds; other differences, such as missing sensitive volumes, which then record no hits, are printed as"
+    " a warning. A detector that the current code cannot build from the stored configuration (e.g. the UBT of a"
+    " file from before the scintillator tiles) is left out, with a warning.",
     default=None,
 )
 parser.add_argument("-o", "--output", dest="outputDir", help="Output directory", default=".")
@@ -472,6 +472,11 @@ parser.add_argument(
     default=os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml"),
 )
 parser.add_argument(
+    "--strawtubes-yaml",
+    help="Path to the yaml strawtubes config file",
+    default=os.path.expandvars("$FAIRSHIP/geometry/strawtubes_config.yaml"),
+)
+parser.add_argument(
     "--tag", dest="output_tag", help="Custom tag for output files instead of auto-generated UUID", default=None
 )
 parser.add_argument(
@@ -559,7 +564,16 @@ if options.geofile:
     # The geometry and its configuration both come from the geometry file.
     # Parse again with these options already set to None: argparse then leaves
     # them alone unless they are given on the command line.
-    geometry_options = ["dy", "strawDesign", "shieldName", "decayVolMed", "SND", "SND_design", "target_yaml"]
+    geometry_options = [
+        "dy",
+        "strawDesign",
+        "shieldName",
+        "decayVolMed",
+        "SND",
+        "SND_design",
+        "target_yaml",
+        "strawtubes_yaml",
+    ]
     probe = parser.parse_args(namespace=Namespace(**dict.fromkeys(geometry_options)))
     given = [
         "/".join(flag for action in parser._actions if action.dest == dest for flag in action.option_strings)
@@ -631,6 +645,7 @@ else:
         SND=options.SND,
         SND_design=options.SND_design,
         TARGET_YAML=options.target_yaml,
+        STRAWTUBES_YAML=options.strawtubes_yaml,
     )
 
 if not options.command:

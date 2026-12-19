@@ -29,6 +29,7 @@
 #include "ShipGeoUtil.h"
 #include "ShipStack.h"
 #include "TClonesArray.h"
+#include "TGeoArb8.h"
 #include "TGeoBBox.h"
 #include "TGeoCompositeShape.h"
 #include "TGeoManager.h"
@@ -186,6 +187,11 @@ void strawtubes::SetStationEnvelope(Double_t x, Double_t y, Double_t z) {
   f_station_length = z;  //!  Station envelope length (z)
 }
 
+void strawtubes::SetSupportPlate(Double_t thickness, TString material) {
+  f_plate_thickness = thickness;           //!  Support plate thickness (z)
+  f_plate_material = std::move(material);  //!  Support plate material
+}
+
 void strawtubes::ConstructGeometry() {
   /** If you are using the standard ASCII input for the geometry
       just copy this and use it for your detector, otherwise you can
@@ -208,6 +214,20 @@ void strawtubes::ConstructGeometry() {
 
   // Epsilon to avoid overlapping volumes
   Double_t eps = 0.0001;
+
+  const bool with_plate = f_plate_thickness > 0.;
+  TGeoMedium* plate_medium = nullptr;
+  if (with_plate) {
+    if (f_delta_z_layer < f_outer_straw_diameter + f_plate_thickness - eps) {
+      LOG(fatal) << "strawtubes: the layers of a view are " << f_delta_z_layer
+                 << " cm apart, too close for straws of "
+                 << f_outer_straw_diameter << " cm on a support plate of "
+                 << f_plate_thickness << " cm";
+    }
+    ShipGeo::InitMedium(f_plate_material);
+    plate_medium = gGeoManager->GetMedium(f_plate_material);
+  }
+
   // Straw (half) length
   Double_t straw_length = f_aperture_width + 2. * eps;
   // Width of frame: standard HEA 500 I-beam width
@@ -347,6 +367,35 @@ void strawtubes::ConstructGeometry() {
           f_offset_layer / TMath::Cos(TMath::Abs(angle) * TMath::Pi() / 180.0);
       const Int_t straws_per_layer =
           std::ceil(2 * (f_aperture_height + stereo_growth) / stereo_pitch);
+
+      if (with_plate) {
+        // Support plate at the centre of the view, between its two layers,
+        // thinner than their gap by eps/2 to clear them. Its face is the
+        // parallelogram the tilted straws cover: with a positive angle they
+        // reach from -low to high at x = +L and from -high to low at x = -L.
+        // A negative angle mirrors this in x. Vertices go clockwise, at -dz
+        // (0-3) and +dz (4-7).
+        const Double_t high =
+            f_aperture_height + stereo_growth * 2 + offset_layer;
+        const Double_t low = f_aperture_height + offset_layer;
+        const bool positive = angle >= 0;
+        const Double_t right_top = positive ? high : low;
+        const Double_t right_bottom = positive ? -low : -high;
+        auto* plate_shape =
+            new TGeoArb8("plate shape", f_plate_thickness / 2. - eps / 4);
+        for (const Int_t first : {0, 4}) {
+          plate_shape->SetVertex(first + 0, straw_length, right_top);
+          plate_shape->SetVertex(first + 1, straw_length, right_bottom);
+          plate_shape->SetVertex(first + 2, -straw_length, -right_top);
+          plate_shape->SetVertex(first + 3, -straw_length, -right_bottom);
+        }
+        auto* plate =
+            new TGeoVolume(nmview + "_plate", plate_shape, plate_medium);
+        plate->SetLineColor(kGray);
+        vol->AddNode(plate, statnb * 1e6 + vnb * 1e5 + 5e4,
+                     new TGeoTranslation(0, -floor_offset / 2.,
+                                         (vnb - 3. / 2.) * f_delta_z_view));
+      }
 
       for (Int_t lnb = 0; lnb < 2; lnb++) {
         // Layer loop
