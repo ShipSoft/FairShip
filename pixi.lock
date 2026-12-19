@@ -875,11 +875,11 @@ environments:
       - conda: https://prefix.dev/ship-experiment/stable/linux-64/rootegpythia6-0.1-h88d25f5_13.conda
       - conda: https://prefix.dev/ship-experiment/stable/noarch/genie-data-3.06.02-h4616a5c_0.conda
       - conda: https://prefix.dev/ship-experiment/stable/noarch/ship-ci-metrics-0.1.0-pyh4616a5c_0.conda
-      - pypi: https://files.pythonhosted.org/packages/3b/c7/f6461fe5fd173fe40798b20cf47dae1e102bfea6a55dcf045898f41effe4/gersemi-0.29.2-cp313-cp313-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/66/65/08d3a5039b565231c501b31d1a973d4222e9803c03b2c31a9c08bdec3e30/cpplint-2.0.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6b/03/de5533123901f62a4aa68a93c07c205020d439682b7721086895fc12271b/types_tabulate-0.10.0.20261217-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/94/59/bbfe6fc3205ac9bdd33ccf4814ad076e756aedd603bb9bf3454db4c32cfe/types_pyyaml-6.0.12.20261217-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c9/2e/d210f13b876f9331754decc79737795a9079dfc5e57ed186ea7a63885302/pyrefly-1.5.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/ec/57/f858f30ddaf5e56f1ef790b60f063170c2c85910ab99a6397ff5b861a4e9/gersemi-0.30.0-cp313-cp313-manylinux_2_28_x86_64.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
   build_number: 8
@@ -8610,13 +8610,6 @@ packages:
   run_exports: {}
   size: 22612
   timestamp: 1783114107455
-- pypi: https://files.pythonhosted.org/packages/3b/c7/f6461fe5fd173fe40798b20cf47dae1e102bfea6a55dcf045898f41effe4/gersemi-0.29.2-cp313-cp313-manylinux_2_28_x86_64.whl
-  name: gersemi
-  version: 0.29.2
-  sha256: 6a13296e33c027b4e438ec20602594b4ce36774712ba99a4ea23fcf47fd5e973
-  requires_dist:
-  - pyyaml>=5,<7
-  requires_python: '>=3.8'
 - pypi: https://files.pythonhosted.org/packages/66/65/08d3a5039b565231c501b31d1a973d4222e9803c03b2c31a9c08bdec3e30/cpplint-2.0.2-py3-none-any.whl
   name: cpplint
   version: 2.0.2
@@ -8645,3 +8638,10 @@ packages:
   version: 1.5.3
   sha256: 207bd2875664e8c124c6dad1d1b5dbba2455b5a3e66a88aa615ff80ef7d22ed6
   requires_python: '>=3.8'
+- pypi: https://files.pythonhosted.org/packages/ec/57/f858f30ddaf5e56f1ef790b60f063170c2c85910ab99a6397ff5b861a4e9/gersemi-0.30.0-cp313-cp313-manylinux_2_28_x86_64.whl
+  name: gersemi
+  version: 0.30.0
+  sha256: d0a04fc72e015580026d5af16aba36dcf162f2c729a3768ab1a6606bb6a01c32
+  requires_dist:
+  - pyyaml>=5,<7
+  requires_python: '>=3.9'
