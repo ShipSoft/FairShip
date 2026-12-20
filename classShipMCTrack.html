@@ -238,26 +238,26 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Default constructor </p>
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00016">16</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   17</span>    : TObject(),</div>
-<div class="line"><span class="lineno">   18</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(0),</div>
-<div class="line"><span class="lineno">   19</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(-1),</div>
-<div class="line"><span class="lineno">   20</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(0.),</div>
-<div class="line"><span class="lineno">   21</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(0.),</div>
-<div class="line"><span class="lineno">   22</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(0.),</div>
-<div class="line"><span class="lineno">   23</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(-1.),</div>
-<div class="line"><span class="lineno">   24</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(0.),</div>
-<div class="line"><span class="lineno">   25</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(0.),</div>
-<div class="line"><span class="lineno">   26</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(0.),</div>
-<div class="line"><span class="lineno">   27</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(0.),</div>
-<div class="line"><span class="lineno">   28</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(1.),</div>
-<div class="line"><span class="lineno">   29</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(44),</div>
-<div class="line"><span class="lineno">   30</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(0),</div>
-<div class="line"><span class="lineno">   31</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(0),</div>
-<div class="line"><span class="lineno">   32</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(0),</div>
-<div class="line"><span class="lineno">   33</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
-<div class="line"><span class="lineno">   34</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
-<div class="line"><span class="lineno">   35</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00025">25</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   26</span>    : TObject(),</div>
+<div class="line"><span class="lineno">   27</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(0),</div>
+<div class="line"><span class="lineno">   28</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(-1),</div>
+<div class="line"><span class="lineno">   29</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(0.),</div>
+<div class="line"><span class="lineno">   30</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(0.),</div>
+<div class="line"><span class="lineno">   31</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(0.),</div>
+<div class="line"><span class="lineno">   32</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(kMassNotStored),</div>
+<div class="line"><span class="lineno">   33</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(0.),</div>
+<div class="line"><span class="lineno">   34</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(0.),</div>
+<div class="line"><span class="lineno">   35</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(0.),</div>
+<div class="line"><span class="lineno">   36</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(0.),</div>
+<div class="line"><span class="lineno">   37</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(1.),</div>
+<div class="line"><span class="lineno">   38</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(44),</div>
+<div class="line"><span class="lineno">   39</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(0),</div>
+<div class="line"><span class="lineno">   40</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(0),</div>
+<div class="line"><span class="lineno">   41</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(0),</div>
+<div class="line"><span class="lineno">   42</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
+<div class="line"><span class="lineno">   43</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
+<div class="line"><span class="lineno">   44</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
 <div class="ttc" id="aclassShipMCTrack_html_a114a5d4e29259c565c9aedc205f5a65e"><div class="ttname"><a href="#a114a5d4e29259c565c9aedc205f5a65e">ShipMCTrack::fProcID</a></div><div class="ttdeci">Int_t fProcID</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8h_source.html#l00136">ShipMCTrack.h:136</a></div></div>
 <div class="ttc" id="aclassShipMCTrack_html_a246968245bcba8db4632b4a70d1f7db5"><div class="ttname"><a href="#a246968245bcba8db4632b4a70d1f7db5">ShipMCTrack::fPy</a></div><div class="ttdeci">Double32_t fPy</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8h_source.html#l00127">ShipMCTrack.h:127</a></div></div>
 <div class="ttc" id="aclassShipMCTrack_html_a24af2e872912d8eb9e257500ca6c4950"><div class="ttname"><a href="#a24af2e872912d8eb9e257500ca6c4950">ShipMCTrack::fEventID</a></div><div class="ttdeci">Int_t fEventID</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8h_source.html#l00156">ShipMCTrack.h:156</a></div></div>
@@ -367,26 +367,26 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Standard constructor </p>
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00039">39</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   43</span>    : TObject(),</div>
-<div class="line"><span class="lineno">   44</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(pdgCode),</div>
-<div class="line"><span class="lineno">   45</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(motherId),</div>
-<div class="line"><span class="lineno">   46</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(px),</div>
-<div class="line"><span class="lineno">   47</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(py),</div>
-<div class="line"><span class="lineno">   48</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(pz),</div>
-<div class="line"><span class="lineno">   49</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(M),</div>
-<div class="line"><span class="lineno">   50</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(x),</div>
-<div class="line"><span class="lineno">   51</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(y),</div>
-<div class="line"><span class="lineno">   52</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(z),</div>
-<div class="line"><span class="lineno">   53</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(t),</div>
-<div class="line"><span class="lineno">   54</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(w),</div>
-<div class="line"><span class="lineno">   55</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(44),</div>
-<div class="line"><span class="lineno">   56</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(nPoints),</div>
-<div class="line"><span class="lineno">   57</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(eventID),</div>
-<div class="line"><span class="lineno">   58</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(trackID),</div>
-<div class="line"><span class="lineno">   59</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
-<div class="line"><span class="lineno">   60</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
-<div class="line"><span class="lineno">   61</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00048">48</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   52</span>    : TObject(),</div>
+<div class="line"><span class="lineno">   53</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(pdgCode),</div>
+<div class="line"><span class="lineno">   54</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(motherId),</div>
+<div class="line"><span class="lineno">   55</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(px),</div>
+<div class="line"><span class="lineno">   56</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(py),</div>
+<div class="line"><span class="lineno">   57</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(pz),</div>
+<div class="line"><span class="lineno">   58</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(M),</div>
+<div class="line"><span class="lineno">   59</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(x),</div>
+<div class="line"><span class="lineno">   60</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(y),</div>
+<div class="line"><span class="lineno">   61</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(z),</div>
+<div class="line"><span class="lineno">   62</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(t),</div>
+<div class="line"><span class="lineno">   63</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(w),</div>
+<div class="line"><span class="lineno">   64</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(44),</div>
+<div class="line"><span class="lineno">   65</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(nPoints),</div>
+<div class="line"><span class="lineno">   66</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(eventID),</div>
+<div class="line"><span class="lineno">   67</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(trackID),</div>
+<div class="line"><span class="lineno">   68</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
+<div class="line"><span class="lineno">   69</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
+<div class="line"><span class="lineno">   70</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -406,27 +406,27 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Copy constructor </p>
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00065">65</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   66</span>    : TObject(track),</div>
-<div class="line"><span class="lineno">   67</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(track.<a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>),</div>
-<div class="line"><span class="lineno">   68</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(track.<a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>),</div>
-<div class="line"><span class="lineno">   69</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(track.<a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>),</div>
-<div class="line"><span class="lineno">   70</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(track.<a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>),</div>
-<div class="line"><span class="lineno">   71</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(track.<a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>),</div>
-<div class="line"><span class="lineno">   72</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(track.<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>),</div>
-<div class="line"><span class="lineno">   73</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(track.<a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>),</div>
-<div class="line"><span class="lineno">   74</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(track.<a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>),</div>
-<div class="line"><span class="lineno">   75</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(track.<a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>),</div>
-<div class="line"><span class="lineno">   76</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(track.<a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>),</div>
-<div class="line"><span class="lineno">   77</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(track.<a class="code hl_function" href="#a059ad30bfc90c14f4fe8de00f41f0db0">GetWeight</a>()),</div>
-<div class="line"><span class="lineno">   78</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(track.<a class="code hl_function" href="#a9337ed07e8ed54cd2dabc6bb086b268b">GetProcID</a>()),</div>
-<div class="line"><span class="lineno">   79</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(track.<a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>),</div>
-<div class="line"><span class="lineno">   80</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(track.<a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>),</div>
-<div class="line"><span class="lineno">   81</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(track.<a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>),</div>
-<div class="line"><span class="lineno">   82</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(track.<a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>),</div>
-<div class="line"><span class="lineno">   83</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(track.<a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>),</div>
-<div class="line"><span class="lineno">   84</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(track.<a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>) {}</div>
-<div class="ttc" id="aclassShipMCTrack_html_a059ad30bfc90c14f4fe8de00f41f0db0"><div class="ttname"><a href="#a059ad30bfc90c14f4fe8de00f41f0db0">ShipMCTrack::GetWeight</a></div><div class="ttdeci">Double_t GetWeight() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00159">ShipMCTrack.cxx:159</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00074">74</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   75</span>    : TObject(track),</div>
+<div class="line"><span class="lineno">   76</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(track.<a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>),</div>
+<div class="line"><span class="lineno">   77</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(track.<a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>),</div>
+<div class="line"><span class="lineno">   78</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(track.<a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>),</div>
+<div class="line"><span class="lineno">   79</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(track.<a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>),</div>
+<div class="line"><span class="lineno">   80</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(track.<a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>),</div>
+<div class="line"><span class="lineno">   81</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>(track.<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>),</div>
+<div class="line"><span class="lineno">   82</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(track.<a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>),</div>
+<div class="line"><span class="lineno">   83</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(track.<a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>),</div>
+<div class="line"><span class="lineno">   84</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(track.<a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>),</div>
+<div class="line"><span class="lineno">   85</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(track.<a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>),</div>
+<div class="line"><span class="lineno">   86</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(track.<a class="code hl_function" href="#a059ad30bfc90c14f4fe8de00f41f0db0">GetWeight</a>()),</div>
+<div class="line"><span class="lineno">   87</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(track.<a class="code hl_function" href="#a9337ed07e8ed54cd2dabc6bb086b268b">GetProcID</a>()),</div>
+<div class="line"><span class="lineno">   88</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(track.<a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>),</div>
+<div class="line"><span class="lineno">   89</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(track.<a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>),</div>
+<div class="line"><span class="lineno">   90</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(track.<a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>),</div>
+<div class="line"><span class="lineno">   91</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(track.<a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>),</div>
+<div class="line"><span class="lineno">   92</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(track.<a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>),</div>
+<div class="line"><span class="lineno">   93</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(track.<a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>) {}</div>
+<div class="ttc" id="aclassShipMCTrack_html_a059ad30bfc90c14f4fe8de00f41f0db0"><div class="ttname"><a href="#a059ad30bfc90c14f4fe8de00f41f0db0">ShipMCTrack::GetWeight</a></div><div class="ttdeci">Double_t GetWeight() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00167">ShipMCTrack.cxx:167</a></div></div>
 <div class="ttc" id="aclassShipMCTrack_html_a9337ed07e8ed54cd2dabc6bb086b268b"><div class="ttname"><a href="#a9337ed07e8ed54cd2dabc6bb086b268b">ShipMCTrack::GetProcID</a></div><div class="ttdeci">Int_t GetProcID() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8h_source.html#l00071">ShipMCTrack.h:71</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -455,35 +455,35 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Constructor from TParticle </p>
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00088">88</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   89</span>    : TObject(),</div>
-<div class="line"><span class="lineno">   90</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetPdgCode()),</div>
-<div class="line"><span class="lineno">   91</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetMother(0)),</div>
-<div class="line"><span class="lineno">   92</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Px()),</div>
-<div class="line"><span class="lineno">   93</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Py()),</div>
-<div class="line"><span class="lineno">   94</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Pz()),</div>
-<div class="line"><span class="lineno">   95</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>([](<span class="keyword">const</span> TParticle* p) {</div>
-<div class="line"><span class="lineno">   96</span>        Double_t <a class="code hl_variable" href="namespacehepunit.html#af26e93903ffa36a310c86d6e54d36c26">m2</a> = <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() - <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;P() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;P();</div>
-<div class="line"><span class="lineno">   97</span>        <span class="keywordflow">if</span> (m2 &gt;= 0.) <span class="keywordflow">return</span> TMath::Sqrt(m2);</div>
-<div class="line"><span class="lineno">   98</span>        <span class="comment">// Tiny negative: numerical noise for on-shell massless particle</span></div>
-<div class="line"><span class="lineno">   99</span>        Double_t e2 = <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy();</div>
-<div class="line"><span class="lineno">  100</span>        <span class="keywordflow">if</span> (-m2 &lt; 1e-10 * e2) <span class="keywordflow">return</span> 0.;</div>
-<div class="line"><span class="lineno">  101</span>        <span class="comment">// Genuinely spacelike (virtual photon): store negative mass (ROOT</span></div>
-<div class="line"><span class="lineno">  102</span>        <span class="comment">// convention)</span></div>
-<div class="line"><span class="lineno">  103</span>        <span class="keywordflow">return</span> -TMath::Sqrt(-m2);</div>
-<div class="line"><span class="lineno">  104</span>      }(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>)),</div>
-<div class="line"><span class="lineno">  105</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vx()),</div>
-<div class="line"><span class="lineno">  106</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vy()),</div>
-<div class="line"><span class="lineno">  107</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vz()),</div>
-<div class="line"><span class="lineno">  108</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;T() * 1e09),</div>
-<div class="line"><span class="lineno">  109</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetWeight()),</div>
-<div class="line"><span class="lineno">  110</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetUniqueID()),</div>
-<div class="line"><span class="lineno">  111</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(0),</div>
-<div class="line"><span class="lineno">  112</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(0),</div>
-<div class="line"><span class="lineno">  113</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(0),</div>
-<div class="line"><span class="lineno">  114</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
-<div class="line"><span class="lineno">  115</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
-<div class="line"><span class="lineno">  116</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00097">97</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   98</span>    : TObject(),</div>
+<div class="line"><span class="lineno">   99</span>      <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetPdgCode()),</div>
+<div class="line"><span class="lineno">  100</span>      <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetMother(0)),</div>
+<div class="line"><span class="lineno">  101</span>      <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Px()),</div>
+<div class="line"><span class="lineno">  102</span>      <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Py()),</div>
+<div class="line"><span class="lineno">  103</span>      <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Pz()),</div>
+<div class="line"><span class="lineno">  104</span>      <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>([](<span class="keyword">const</span> TParticle* p) {</div>
+<div class="line"><span class="lineno">  105</span>        Double_t <a class="code hl_variable" href="namespacehepunit.html#af26e93903ffa36a310c86d6e54d36c26">m2</a> = <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() - <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;P() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;P();</div>
+<div class="line"><span class="lineno">  106</span>        <span class="keywordflow">if</span> (m2 &gt;= 0.) <span class="keywordflow">return</span> TMath::Sqrt(m2);</div>
+<div class="line"><span class="lineno">  107</span>        <span class="comment">// Tiny negative: numerical noise for on-shell massless particle</span></div>
+<div class="line"><span class="lineno">  108</span>        Double_t e2 = <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy() * <a class="code hl_variable" href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">p</a>-&gt;Energy();</div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">if</span> (-m2 &lt; 1e-10 * e2) <span class="keywordflow">return</span> 0.;</div>
+<div class="line"><span class="lineno">  110</span>        <span class="comment">// Genuinely spacelike (virtual photon): store negative mass (ROOT</span></div>
+<div class="line"><span class="lineno">  111</span>        <span class="comment">// convention)</span></div>
+<div class="line"><span class="lineno">  112</span>        <span class="keywordflow">return</span> -TMath::Sqrt(-m2);</div>
+<div class="line"><span class="lineno">  113</span>      }(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>)),</div>
+<div class="line"><span class="lineno">  114</span>      <a class="code hl_variable" href="#a8e9a775a443f48db3e47ab5dbb96eaab">fStartX</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vx()),</div>
+<div class="line"><span class="lineno">  115</span>      <a class="code hl_variable" href="#aab7748567142d33360a6eab4238513ac">fStartY</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vy()),</div>
+<div class="line"><span class="lineno">  116</span>      <a class="code hl_variable" href="#aa9a28d7cd9d9572ee8379e6a8d173176">fStartZ</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;Vz()),</div>
+<div class="line"><span class="lineno">  117</span>      <a class="code hl_variable" href="#ac389707c308b9b548b247f8d7b9c4b6f">fStartT</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;T() * 1e09),</div>
+<div class="line"><span class="lineno">  118</span>      <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetWeight()),</div>
+<div class="line"><span class="lineno">  119</span>      <a class="code hl_variable" href="#a114a5d4e29259c565c9aedc205f5a65e">fProcID</a>(<a class="code hl_variable" href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">part</a>-&gt;GetUniqueID()),</div>
+<div class="line"><span class="lineno">  120</span>      <a class="code hl_variable" href="#a34a60e5b3993f16432183b67bf9d0dfa">fNPoints</a>(0),</div>
+<div class="line"><span class="lineno">  121</span>      <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a>(0),</div>
+<div class="line"><span class="lineno">  122</span>      <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a>(0),</div>
+<div class="line"><span class="lineno">  123</span>      <a class="code hl_variable" href="#ac428d110d20ce96539701eb8891aa670">fSplitSet</a>(-1),</div>
+<div class="line"><span class="lineno">  124</span>      <a class="code hl_variable" href="#ad12bb035f5c88078a22065ac11bd07f4">fSplitRole</a>(<a class="code hl_enumvalue" href="#aed4f0b4662fb4e25e3d7f989b80bb66ca9580c6ab5bd0a0224ac936ba18f29fb9">kNotSplit</a>),</div>
+<div class="line"><span class="lineno">  125</span>      <a class="code hl_variable" href="#abf97b0af4e09e4894c7907f0c0f48899">fSplitWeight</a>(0.) {}</div>
 <div class="ttc" id="anamespacehepunit_html_af26e93903ffa36a310c86d6e54d36c26"><div class="ttname"><a href="namespacehepunit.html#af26e93903ffa36a310c86d6e54d36c26">hepunit.m2</a></div><div class="ttdeci">float m2</div><div class="ttdef"><b>Definition</b> <a href="hepunit_8py_source.html#l00058">hepunit.py:58</a></div></div>
 <div class="ttc" id="anamespacemakeDecay_html_a9c90b95001a4909a6c5383da1b3066d9"><div class="ttname"><a href="namespacemakeDecay.html#a9c90b95001a4909a6c5383da1b3066d9">makeDecay.p</a></div><div class="ttdeci">p</div><div class="ttdef"><b>Definition</b> <a href="makeDecay_8py_source.html#l00092">makeDecay.py:92</a></div></div>
 <div class="ttc" id="anamespacemakeMuonEM_html_ade078eb3a164b74694c2f6d5e568565e"><div class="ttname"><a href="namespacemakeMuonEM.html#ade078eb3a164b74694c2f6d5e568565e">makeMuonEM.part</a></div><div class="ttdeci">part</div><div class="ttdef"><b>Definition</b> <a href="makeMuonEM_8py_source.html#l00059">makeMuonEM.py:59</a></div></div>
@@ -573,7 +573,7 @@ Private Attributes</h2></td></tr>
 <div class="fragment"><div class="line"><span class="lineno">  179</span>                                                              {</div>
 <div class="line"><span class="lineno">  180</span>  momentum.SetXYZT(<a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a>, <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a>, <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>, <a class="code hl_function" href="#ac4b4c0f50b9c27f9bb6f64d37c3eef9f">GetEnergy</a>());</div>
 <div class="line"><span class="lineno">  181</span>}</div>
-<div class="ttc" id="aclassShipMCTrack_html_ac4b4c0f50b9c27f9bb6f64d37c3eef9f"><div class="ttname"><a href="#ac4b4c0f50b9c27f9bb6f64d37c3eef9f">ShipMCTrack::GetEnergy</a></div><div class="ttdeci">Double_t GetEnergy() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00132">ShipMCTrack.cxx:132</a></div></div>
+<div class="ttc" id="aclassShipMCTrack_html_ac4b4c0f50b9c27f9bb6f64d37c3eef9f"><div class="ttname"><a href="#ac4b4c0f50b9c27f9bb6f64d37c3eef9f">ShipMCTrack::GetEnergy</a></div><div class="ttdeci">Double_t GetEnergy() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00141">ShipMCTrack.cxx:141</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -592,17 +592,16 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00132">132</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  132</span>                                      {</div>
-<div class="line"><span class="lineno">  133</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a> &lt; 0) {</div>
-<div class="line"><span class="lineno">  134</span>    <span class="comment">// older data, mass not made persistent</span></div>
-<div class="line"><span class="lineno">  135</span>    Double_t <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> = <a class="code hl_function" href="#a4f78386cc84b97d0bb9936d1df4d53df">GetMass</a>();</div>
-<div class="line"><span class="lineno">  136</span>    <span class="keywordflow">return</span> TMath::Sqrt(mass * mass + <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> * <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> + <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> * <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> + <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a> * <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>);</div>
-<div class="line"><span class="lineno">  137</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  138</span>    <span class="keywordflow">return</span> TMath::Sqrt(<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a> * <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a> + <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> * <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> + <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> * <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> + <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a> * <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>);</div>
-<div class="line"><span class="lineno">  139</span>  }</div>
-<div class="line"><span class="lineno">  140</span>}</div>
-<div class="ttc" id="aclassShipMCTrack_html_a4f78386cc84b97d0bb9936d1df4d53df"><div class="ttname"><a href="#a4f78386cc84b97d0bb9936d1df4d53df">ShipMCTrack::GetMass</a></div><div class="ttdeci">Double_t GetMass() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00142">ShipMCTrack.cxx:142</a></div></div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00141">141</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  141</span>                                      {</div>
+<div class="line"><span class="lineno">  142</span>  <span class="keyword">const</span> Double_t <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> = <a class="code hl_function" href="#a4f78386cc84b97d0bb9936d1df4d53df">GetMass</a>();</div>
+<div class="line"><span class="lineno">  143</span>  <span class="comment">// a negative mass is spacelike: m^2 = -mass^2 (ROOT convention)</span></div>
+<div class="line"><span class="lineno">  144</span>  <span class="keyword">const</span> Double_t <a class="code hl_variable" href="namespacehepunit.html#af26e93903ffa36a310c86d6e54d36c26">m2</a> = <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> &gt;= 0 ? <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> * <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> : -<a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a> * <a class="code hl_function" href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">mass</a>;</div>
+<div class="line"><span class="lineno">  145</span>  <span class="comment">// E = 0 makes the sum cancel exactly, and rounding (or the Double32_t</span></div>
+<div class="line"><span class="lineno">  146</span>  <span class="comment">// round trip of a file) can leave it just below 0</span></div>
+<div class="line"><span class="lineno">  147</span>  <span class="keywordflow">return</span> TMath::Sqrt(std::max(0., m2 + <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> * <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> + <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> * <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> + <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a> * <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>));</div>
+<div class="line"><span class="lineno">  148</span>}</div>
+<div class="ttc" id="aclassShipMCTrack_html_a4f78386cc84b97d0bb9936d1df4d53df"><div class="ttname"><a href="#a4f78386cc84b97d0bb9936d1df4d53df">ShipMCTrack::GetMass</a></div><div class="ttdeci">Double_t GetMass() const</div><div class="ttdef"><b>Definition</b> <a href="ShipMCTrack_8cxx_source.html#l00150">ShipMCTrack.cxx:150</a></div></div>
 <div class="ttc" id="anamespacemakeCascadePythia8_html_a6ce03a4ad799da04993110e6c76ed006"><div class="ttname"><a href="namespacemakeCascadePythia8.html#a6ce03a4ad799da04993110e6c76ed006">makeCascadePythia8.mass</a></div><div class="ttdeci">mass(pdg_id)</div><div class="ttdef"><b>Definition</b> <a href="makeCascadePythia8_8py_source.html#l00197">makeCascadePythia8.py:197</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -650,21 +649,21 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00142">142</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  142</span>                                    {</div>
-<div class="line"><span class="lineno">  143</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a> &lt; 0) {</div>
-<div class="line"><span class="lineno">  144</span>    <span class="comment">// older data, mass not made persistent</span></div>
-<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">if</span> (TDatabasePDG::Instance()) {</div>
-<div class="line"><span class="lineno">  146</span>      TParticlePDG* particle = TDatabasePDG::Instance()-&gt;GetParticle(<a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>);</div>
-<div class="line"><span class="lineno">  147</span>      <span class="keywordflow">if</span> (particle) {</div>
-<div class="line"><span class="lineno">  148</span>        <span class="keywordflow">return</span> particle-&gt;Mass();</div>
-<div class="line"><span class="lineno">  149</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  150</span>        <span class="keywordflow">return</span> 0.;</div>
-<div class="line"><span class="lineno">  151</span>      }</div>
-<div class="line"><span class="lineno">  152</span>    }</div>
-<div class="line"><span class="lineno">  153</span>  }</div>
-<div class="line"><span class="lineno">  154</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>;</div>
-<div class="line"><span class="lineno">  155</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00150">150</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  150</span>                                    {</div>
+<div class="line"><span class="lineno">  151</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a> == kMassNotStored) {</div>
+<div class="line"><span class="lineno">  152</span>    <span class="comment">// older data, mass not made persistent</span></div>
+<div class="line"><span class="lineno">  153</span>    <span class="keywordflow">if</span> (TDatabasePDG::Instance()) {</div>
+<div class="line"><span class="lineno">  154</span>      TParticlePDG* particle = TDatabasePDG::Instance()-&gt;GetParticle(<a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a>);</div>
+<div class="line"><span class="lineno">  155</span>      <span class="keywordflow">if</span> (particle) {</div>
+<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">return</span> particle-&gt;Mass();</div>
+<div class="line"><span class="lineno">  157</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">return</span> 0.;</div>
+<div class="line"><span class="lineno">  159</span>      }</div>
+<div class="line"><span class="lineno">  160</span>    }</div>
+<div class="line"><span class="lineno">  161</span>  }</div>
+<div class="line"><span class="lineno">  162</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#aaaf9a08283bf2954a3c4970d14026689">fM</a>;</div>
+<div class="line"><span class="lineno">  163</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -968,12 +967,12 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00163">163</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  163</span>                                        {</div>
-<div class="line"><span class="lineno">  164</span>  Double_t e = <a class="code hl_function" href="#ac4b4c0f50b9c27f9bb6f64d37c3eef9f">GetEnergy</a>();</div>
-<div class="line"><span class="lineno">  165</span>  Double_t <a class="code hl_variable" href="namespacerun__tracking__scan.html#a60149f5e9c7fe53ba27d5ee50faa64de">y</a> = 0.5 * TMath::Log((e + <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>) / (e - <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>));</div>
-<div class="line"><span class="lineno">  166</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#a60149f5e9c7fe53ba27d5ee50faa64de">y</a>;</div>
-<div class="line"><span class="lineno">  167</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00171">171</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  171</span>                                        {</div>
+<div class="line"><span class="lineno">  172</span>  Double_t e = <a class="code hl_function" href="#ac4b4c0f50b9c27f9bb6f64d37c3eef9f">GetEnergy</a>();</div>
+<div class="line"><span class="lineno">  173</span>  Double_t <a class="code hl_variable" href="namespacerun__tracking__scan.html#a60149f5e9c7fe53ba27d5ee50faa64de">y</a> = 0.5 * TMath::Log((e + <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>) / (e - <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a>));</div>
+<div class="line"><span class="lineno">  174</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacerun__tracking__scan.html#a60149f5e9c7fe53ba27d5ee50faa64de">y</a>;</div>
+<div class="line"><span class="lineno">  175</span>}</div>
 <div class="ttc" id="anamespacerun__tracking__scan_html_a60149f5e9c7fe53ba27d5ee50faa64de"><div class="ttname"><a href="namespacerun__tracking__scan.html#a60149f5e9c7fe53ba27d5ee50faa64de">run_tracking_scan.y</a></div><div class="ttdeci">y</div><div class="ttdef"><b>Definition</b> <a href="run__tracking__scan_8py_source.html#l00327">run_tracking_scan.py:327</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -1221,8 +1220,8 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00159">159</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  159</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00167">167</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  167</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a97300077414765ee8233a65cf5a8ab47">fW</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1326,12 +1325,12 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00124">124</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  124</span>                                           {</div>
-<div class="line"><span class="lineno">  125</span>  LOG(<a class="code hl_variable" href="DPPythia8Generator_8cxx.html#a07cdd66ebb44c854868e1f85a375ac1e">debug</a>) &lt;&lt; <span class="stringliteral">&quot;Track &quot;</span> &lt;&lt; trackId &lt;&lt; <span class="stringliteral">&quot;, mother : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a> &lt;&lt; <span class="stringliteral">&quot;, Type &quot;</span></div>
-<div class="line"><span class="lineno">  126</span>             &lt;&lt; <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a> &lt;&lt; <span class="stringliteral">&quot;, momentum (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a></div>
-<div class="line"><span class="lineno">  127</span>             &lt;&lt; <span class="stringliteral">&quot;) GeV&quot;</span>;</div>
-<div class="line"><span class="lineno">  128</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00133">133</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  133</span>                                           {</div>
+<div class="line"><span class="lineno">  134</span>  LOG(<a class="code hl_variable" href="DPPythia8Generator_8cxx.html#a07cdd66ebb44c854868e1f85a375ac1e">debug</a>) &lt;&lt; <span class="stringliteral">&quot;Track &quot;</span> &lt;&lt; trackId &lt;&lt; <span class="stringliteral">&quot;, mother : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ad7463e52adca1897421b260e1c562595">fMotherId</a> &lt;&lt; <span class="stringliteral">&quot;, Type &quot;</span></div>
+<div class="line"><span class="lineno">  135</span>             &lt;&lt; <a class="code hl_variable" href="#a42a2dc6cfca7d9f1ca600d77e6aa8bb6">fPdgCode</a> &lt;&lt; <span class="stringliteral">&quot;, momentum (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#aecc08672823ccbcc4293fe13588dcff1">fPx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a246968245bcba8db4632b4a70d1f7db5">fPy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ae8b36ccecd131c72aac5ef7938e9b438">fPz</a></div>
+<div class="line"><span class="lineno">  136</span>             &lt;&lt; <span class="stringliteral">&quot;) GeV&quot;</span>;</div>
+<div class="line"><span class="lineno">  137</span>}</div>
 <div class="ttc" id="aDPPythia8Generator_8cxx_html_a07cdd66ebb44c854868e1f85a375ac1e"><div class="ttname"><a href="DPPythia8Generator_8cxx.html#a07cdd66ebb44c854868e1f85a375ac1e">debug</a></div><div class="ttdeci">const Int_t debug</div><div class="ttdef"><b>Definition</b> <a href="DPPythia8Generator_8cxx_source.html#l00023">DPPythia8Generator.cxx:23</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -1351,8 +1350,8 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00170">170</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  170</span>{ <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a> = eventID; }</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00178">178</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  178</span>{ <a class="code hl_variable" href="#a24af2e872912d8eb9e257500ca6c4950">fEventID</a> = eventID; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1500,8 +1499,8 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00172">172</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  172</span>{ <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a> = trackID; }</div>
+<p class="definition">Definition at line <a class="el" href="ShipMCTrack_8cxx_source.html#l00180">180</a> of file <a class="el" href="ShipMCTrack_8cxx_source.html">ShipMCTrack.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  180</span>{ <a class="code hl_variable" href="#a8e7ecc840188c616acd9ac6da13904b3">fTrackID</a> = trackID; }</div>
 </div><!-- fragment -->
 </div>
 </div>

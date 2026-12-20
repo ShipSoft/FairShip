@@ -1,10 +1,13 @@
 var NAVTREEINDEX32 =
 {
-"test__straw__reco_8py.html":[7,0,18,25],
-"test__straw__reco_8py_source.html":[7,0,18,25],
-"test__timedet__geometry_8cxx.html":[7,0,18,26],
-"test__timedet__geometry_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[7,0,18,26,0],
-"test__timedet__geometry_8cxx_source.html":[7,0,18,26],
+"test__straw__patrec_8cxx.html":[7,0,18,25],
+"test__straw__patrec_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[7,0,18,25,0],
+"test__straw__patrec_8cxx_source.html":[7,0,18,25],
+"test__straw__reco_8py.html":[7,0,18,26],
+"test__straw__reco_8py_source.html":[7,0,18,26],
+"test__timedet__geometry_8cxx.html":[7,0,18,27],
+"test__timedet__geometry_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[7,0,18,27,0],
+"test__timedet__geometry_8cxx_source.html":[7,0,18,27],
 "timeDetector_8py.html":[7,0,13,0,5],
 "timeDetector_8py_source.html":[7,0,13,0,5],
 "tracking__benchmark_8py.html":[7,0,13,48],

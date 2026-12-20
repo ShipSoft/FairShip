@@ -823,8 +823,9 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ShipParticle_8cxx_source.html#l00150">150</a> of file <a class="el" href="ShipParticle_8cxx_source.html">ShipParticle.cxx</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  150</span>                                     {</div>
-<div class="line"><span class="lineno">  151</span>  <span class="keywordflow">return</span> TMath::Sqrt(<a class="code hl_variable" href="#a0dd9530159d6bcadbcc6768c282b14bb">fE</a> * <a class="code hl_variable" href="#a0dd9530159d6bcadbcc6768c282b14bb">fE</a> - <a class="code hl_variable" href="#a2c31648b5db06515fd5b7ee5098e0e35">fPx</a> * <a class="code hl_variable" href="#a2c31648b5db06515fd5b7ee5098e0e35">fPx</a> - <a class="code hl_variable" href="#ab639806e90588591e8f42746b8604a6f">fPy</a> * <a class="code hl_variable" href="#ab639806e90588591e8f42746b8604a6f">fPy</a> - <a class="code hl_variable" href="#a5d53f1ab1fe1343c85a97e179124a5e7">fPz</a> * <a class="code hl_variable" href="#a5d53f1ab1fe1343c85a97e179124a5e7">fPz</a>);</div>
-<div class="line"><span class="lineno">  152</span>}</div>
+<div class="line"><span class="lineno">  151</span>  <span class="comment">// TLorentzVector::M() returns -sqrt(-m^2) when rounding makes m^2 &lt; 0</span></div>
+<div class="line"><span class="lineno">  152</span>  <span class="keywordflow">return</span> TLorentzVector(<a class="code hl_variable" href="#a2c31648b5db06515fd5b7ee5098e0e35">fPx</a>, <a class="code hl_variable" href="#ab639806e90588591e8f42746b8604a6f">fPy</a>, <a class="code hl_variable" href="#a5d53f1ab1fe1343c85a97e179124a5e7">fPz</a>, <a class="code hl_variable" href="#a0dd9530159d6bcadbcc6768c282b14bb">fE</a>).M();</div>
+<div class="line"><span class="lineno">  153</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -932,15 +933,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipParticle_8cxx_source.html#l00173">173</a> of file <a class="el" href="ShipParticle_8cxx_source.html">ShipParticle.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  173</span>                                        {</div>
-<div class="line"><span class="lineno">  174</span>  <span class="comment">// Return particle name based on PDG code</span></div>
-<div class="line"><span class="lineno">  175</span>  TParticlePDG* particle = TDatabasePDG::Instance()-&gt;GetParticle(<a class="code hl_variable" href="#ab0a121d8d0dfc641d384d789cdf82bce">fPdgCode</a>);</div>
-<div class="line"><span class="lineno">  176</span>  <span class="keywordflow">if</span> (particle) {</div>
-<div class="line"><span class="lineno">  177</span>    <span class="keywordflow">return</span> particle-&gt;GetName();</div>
-<div class="line"><span class="lineno">  178</span>  }</div>
-<div class="line"><span class="lineno">  179</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown&quot;</span>;</div>
-<div class="line"><span class="lineno">  180</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ShipParticle_8cxx_source.html#l00174">174</a> of file <a class="el" href="ShipParticle_8cxx_source.html">ShipParticle.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  174</span>                                        {</div>
+<div class="line"><span class="lineno">  175</span>  <span class="comment">// Return particle name based on PDG code</span></div>
+<div class="line"><span class="lineno">  176</span>  TParticlePDG* particle = TDatabasePDG::Instance()-&gt;GetParticle(<a class="code hl_variable" href="#ab0a121d8d0dfc641d384d789cdf82bce">fPdgCode</a>);</div>
+<div class="line"><span class="lineno">  177</span>  <span class="keywordflow">if</span> (particle) {</div>
+<div class="line"><span class="lineno">  178</span>    <span class="keywordflow">return</span> particle-&gt;GetName();</div>
+<div class="line"><span class="lineno">  179</span>  }</div>
+<div class="line"><span class="lineno">  180</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown&quot;</span>;</div>
+<div class="line"><span class="lineno">  181</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1205,22 +1206,22 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ShipParticle_8cxx_source.html#l00156">156</a> of file <a class="el" href="ShipParticle_8cxx_source.html">ShipParticle.cxx</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  156</span>                                           {</div>
-<div class="line"><span class="lineno">  157</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;ShipParticle &quot;</span> &lt;&lt; iTrack &lt;&lt; <span class="stringliteral">&quot;:&quot;</span>;</div>
-<div class="line"><span class="lineno">  158</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  PDG code: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ab0a121d8d0dfc641d384d789cdf82bce">fPdgCode</a> &lt;&lt; <span class="stringliteral">&quot;, Status: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a534be257b5fe9e43b950e775a3d8b089">fStatusCode</a>;</div>
-<div class="line"><span class="lineno">  159</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Mothers: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a95d79fee3c2a6991f5fe4794f8c22ecb">fMother</a>[0] &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a95d79fee3c2a6991f5fe4794f8c22ecb">fMother</a>[1];</div>
-<div class="line"><span class="lineno">  160</span>  std::ostringstream daughters;</div>
-<div class="line"><span class="lineno">  161</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t daughter : <a class="code hl_variable" href="#aafc12e7e0f1bf2ab0361400639b508d9">fDaughters</a>) {</div>
-<div class="line"><span class="lineno">  162</span>    daughters &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; daughter;</div>
-<div class="line"><span class="lineno">  163</span>  }</div>
-<div class="line"><span class="lineno">  164</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Daughters:&quot;</span> &lt;&lt; daughters.str();</div>
-<div class="line"><span class="lineno">  165</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Momentum (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#a2c31648b5db06515fd5b7ee5098e0e35">fPx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ab639806e90588591e8f42746b8604a6f">fPy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a5d53f1ab1fe1343c85a97e179124a5e7">fPz</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a0dd9530159d6bcadbcc6768c282b14bb">fE</a></div>
-<div class="line"><span class="lineno">  166</span>            &lt;&lt; <span class="stringliteral">&quot;) GeV&quot;</span>;</div>
-<div class="line"><span class="lineno">  167</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Vertex (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#aa3fa9003c2d98d862b9d8a7c95ad6dc0">fVx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a4c48779f5b3158a908beb1103f1b784a">fVy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a2f713a20eebd18c823c79d626d7dc20d">fVz</a></div>
-<div class="line"><span class="lineno">  168</span>            &lt;&lt; <span class="stringliteral">&quot;) cm, t = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ac8cc0750b2dbf8b51f1767c8f111f037">fVt</a> &lt;&lt; <span class="stringliteral">&quot; ns&quot;</span>;</div>
-<div class="line"><span class="lineno">  169</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  DOCA: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a9941b4a04c22dfca915d05d774036cd4">fDoca</a> &lt;&lt; <span class="stringliteral">&quot; cm&quot;</span>;</div>
-<div class="line"><span class="lineno">  170</span>}</div>
+<p class="definition">Definition at line <a class="el" href="ShipParticle_8cxx_source.html#l00157">157</a> of file <a class="el" href="ShipParticle_8cxx_source.html">ShipParticle.cxx</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  157</span>                                           {</div>
+<div class="line"><span class="lineno">  158</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;ShipParticle &quot;</span> &lt;&lt; iTrack &lt;&lt; <span class="stringliteral">&quot;:&quot;</span>;</div>
+<div class="line"><span class="lineno">  159</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  PDG code: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ab0a121d8d0dfc641d384d789cdf82bce">fPdgCode</a> &lt;&lt; <span class="stringliteral">&quot;, Status: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a534be257b5fe9e43b950e775a3d8b089">fStatusCode</a>;</div>
+<div class="line"><span class="lineno">  160</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Mothers: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a95d79fee3c2a6991f5fe4794f8c22ecb">fMother</a>[0] &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a95d79fee3c2a6991f5fe4794f8c22ecb">fMother</a>[1];</div>
+<div class="line"><span class="lineno">  161</span>  std::ostringstream daughters;</div>
+<div class="line"><span class="lineno">  162</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> Int_t daughter : <a class="code hl_variable" href="#aafc12e7e0f1bf2ab0361400639b508d9">fDaughters</a>) {</div>
+<div class="line"><span class="lineno">  163</span>    daughters &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; daughter;</div>
+<div class="line"><span class="lineno">  164</span>  }</div>
+<div class="line"><span class="lineno">  165</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Daughters:&quot;</span> &lt;&lt; daughters.str();</div>
+<div class="line"><span class="lineno">  166</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Momentum (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#a2c31648b5db06515fd5b7ee5098e0e35">fPx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ab639806e90588591e8f42746b8604a6f">fPy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a5d53f1ab1fe1343c85a97e179124a5e7">fPz</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a0dd9530159d6bcadbcc6768c282b14bb">fE</a></div>
+<div class="line"><span class="lineno">  167</span>            &lt;&lt; <span class="stringliteral">&quot;) GeV&quot;</span>;</div>
+<div class="line"><span class="lineno">  168</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  Vertex (&quot;</span> &lt;&lt; <a class="code hl_variable" href="#aa3fa9003c2d98d862b9d8a7c95ad6dc0">fVx</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a4c48779f5b3158a908beb1103f1b784a">fVy</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a2f713a20eebd18c823c79d626d7dc20d">fVz</a></div>
+<div class="line"><span class="lineno">  169</span>            &lt;&lt; <span class="stringliteral">&quot;) cm, t = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ac8cc0750b2dbf8b51f1767c8f111f037">fVt</a> &lt;&lt; <span class="stringliteral">&quot; ns&quot;</span>;</div>
+<div class="line"><span class="lineno">  170</span>  LOG(info) &lt;&lt; <span class="stringliteral">&quot;  DOCA: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a9941b4a04c22dfca915d05d774036cd4">fDoca</a> &lt;&lt; <span class="stringliteral">&quot; cm&quot;</span>;</div>
+<div class="line"><span class="lineno">  171</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

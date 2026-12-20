@@ -257,7 +257,7 @@ var NAVTREEINDEX =
 "namespacevalidationTools.html#aa3a432b4c6cf9c4f852a0ebedb223642",
 "structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae4cd2b6c155291f303d66f196bb2dcda",
 "structShipMuDIS_1_1MuonBranches.html",
-"test__straw__reco_8py.html"
+"test__straw__patrec_8cxx.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
