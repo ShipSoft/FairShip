@@ -196,7 +196,7 @@ cmd = "bash -c 'set -o pipefail; echo $CPP_FILES | xargs -P $(nproc) -n 4 clang-
 # everywhere (including NixOS). See .pre-commit-config.yaml. This is separate
 # from the build env so CI lint runs install only these lightweight tools.
 [feature.lint.dependencies]
-prek = "*"
+prek = ">=0.5.11"
 python = ">=3.11"
 ruff = "*"
 clang-format = "23.*"
@@ -224,11 +224,13 @@ lint = "prek run --all-files"
 # Install the git hooks and route them through `pixi run` so the conda-provided
 # hook tools are on PATH at commit time (required on NixOS, where the tools are
 # not runnable without pixi activation).
+# --git-dir makes prek write hook files. Otherwise it registers the hooks in the
+# git config if the git in this environment is 2.54 or later, and an older git
+# outside it ignores them.
 install-hooks = '''
-prek install --hook-type pre-commit --hook-type commit-msg
-hooks=$(git rev-parse --git-path hooks)
-sed -i 's#"$PREK" hook-impl#pixi run -e lint prek hook-impl#' "$hooks/pre-commit"
-sed -i 's#"$PREK" hook-impl#pixi run -e lint prek hook-impl#' "$hooks/commit-msg"
+prek install --hook-type pre-commit --hook-type commit-msg \
+  --hook-command 'pixi run -e lint prek' \
+  --git-dir "$(git rev-parse --git-common-dir)"
 '''
 
 [environments]
