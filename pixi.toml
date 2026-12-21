@@ -226,8 +226,13 @@ lint = "prek run --all-files"
 # not runnable without pixi activation).
 # --git-dir makes prek write hook files. Otherwise it registers the hooks in the
 # git config if the git in this environment is 2.54 or later, and an older git
-# outside it ignores them.
+# outside it ignores them. It also bypasses core.hooksPath, so stop if that points
+# elsewhere, and first remove hooks registered in the git config, which prek
+# refuses to install over.
 install-hooks = '''
+test "$(git rev-parse --path-format=absolute --git-path hooks)" = "$(git rev-parse --path-format=absolute --git-common-dir)/hooks" ||
+  (echo "core.hooksPath points outside this repository's hooks directory; unset it first" >&2 && exit 1) &&
+prek uninstall --scope repo --hook-type pre-commit --hook-type commit-msg &&
 prek install --hook-type pre-commit --hook-type commit-msg \
   --hook-command 'pixi run -e lint prek' \
   --git-dir "$(git rev-parse --git-common-dir)"
