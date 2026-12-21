@@ -1,0 +1,885 @@
+{
+  "timestamp": "2026-12-21T10:09:20.259268Z",
+  "configuration": "",
+  "files": {
+    "sim_ci-test.root": {
+      "file_size": 1676311,
+      "trees": {
+        "cbmsim": {
+          "entries": {
+            "value": 100,
+            "compare": "exact"
+          },
+          "branches": {
+            "value": 12,
+            "compare": "exact"
+          }
+        }
+      },
+      "histograms": {}
+    },
+    "sim_ci-test_rec.root": {
+      "file_size": 357799,
+      "trees": {
+        "ship_reco_sim": {
+          "entries": {
+            "value": 100,
+            "compare": "exact"
+          },
+          "branches": {
+            "value": 19,
+            "compare": "exact"
+          }
+        }
+      },
+      "histograms": {}
+    },
+    "sim_ci-test_ana.root": {
+      "file_size": 49779,
+      "trees": {},
+      "histograms": {
+        "chi2": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.8550229195880432,
+            "uncertainty": 0.023504060630102436,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.219068910492432,
+            "uncertainty": 0.01661988065696519,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 0.0027720943280655774,
+            "compare": "float"
+          }
+        },
+        "prob": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.6804723581280813,
+            "uncertainty": 0.023246026127150293,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.25358420683038274,
+            "uncertainty": 0.01643742271014763,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        },
+        "IP": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.6841574537475467,
+            "uncertainty": 0.08943818710428002,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9756554351755151,
+            "uncertainty": 0.06324234859846763,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        },
+        "Vzresol": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -2.614025521325478,
+            "uncertainty": 1.836864488965081,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 11.021186933790485,
+            "uncertainty": 1.298859336267971,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 36.0,
+            "compare": "float"
+          }
+        },
+        "Vxresol": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.06055072412022541,
+            "uncertainty": 0.05517133077135786,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.33559410356270475,
+            "uncertainty": 0.039012022115513176,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "Vyresol": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.22130942095646794,
+            "uncertainty": 0.21264253454475948,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 1.2934540414765077,
+            "uncertainty": 0.1503609781452941,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "Vzpull": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.21278525539688847,
+            "uncertainty": 0.21345839740184025,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 1.2628369094018708,
+            "uncertainty": 0.15093788030405417,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 35.0,
+            "compare": "float"
+          }
+        },
+        "Vxpull": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.03203922664467464,
+            "uncertainty": 0.1608970338598993,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9653822031593959,
+            "uncertainty": 0.11377138371513636,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 36.0,
+            "compare": "float"
+          }
+        },
+        "Vypull": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.09897119553397367,
+            "uncertainty": 0.1989242473816347,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 1.1935454842898081,
+            "uncertainty": 0.14066068426598421,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 36.0,
+            "compare": "float"
+          }
+        },
+        "Doca": {
+          "entries": {
+            "value": 38.0,
+            "uncertainty": 6.164414002968976,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.3930322661692211,
+            "uncertainty": 0.08415627424597126,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.5187741153995626,
+            "uncertainty": 0.05950747219872108,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 38.0,
+            "compare": "float"
+          }
+        },
+        "IP0": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 1.8956685388465981,
+            "uncertainty": 0.5749850238557153,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 3.4974973585921725,
+            "uncertainty": 0.40657580944908506,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "IP0x": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.17034277221173294,
+            "uncertainty": 0.2562071644391028,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 1.558447339844129,
+            "uncertainty": 0.18116582336346645,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "IP0y": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.608906234117639,
+            "uncertainty": 0.5926841595759815,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 3.605156998170071,
+            "uncertainty": 0.4190909883380264,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "HNL": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.9803426658443551,
+            "uncertainty": 0.00476900291800769,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.029008712256540052,
+            "uncertainty": 0.0033721943028216707,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          },
+          "fit": {
+            "type": {
+              "value": "myGauss_HNL",
+              "compare": "exact"
+            },
+            "parameters": {
+              "Signal": {
+                "value": 19.098498836732926,
+                "uncertainty": 7.337683827108547,
+                "compare": "statistical"
+              },
+              "Mean": {
+                "value": 0.9886709077301624,
+                "uncertainty": 0.002206693457310325,
+                "compare": "statistical"
+              },
+              "Sigma": {
+                "value": 0.006537036742870052,
+                "uncertainty": 0.002641504990358627,
+                "compare": "statistical"
+              },
+              "bckgr": {
+                "value": 1.198655040204612,
+                "uncertainty": 0.5577875820841081,
+                "compare": "statistical"
+              }
+            }
+          }
+        },
+        "HNLw": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.9828481235550459,
+            "uncertainty": 0.005143367777897642,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.02641588329588582,
+            "uncertainty": 0.0036369102338878073,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 0.0007298516738956096,
+            "compare": "float"
+          }
+        },
+        "meas": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 31.57983193277311,
+            "uncertainty": 0.09166661294453525,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9999646911356747,
+            "uncertainty": 0.06481808362148343,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        },
+        "meas2": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 31.57983193277311,
+            "uncertainty": 0.09166661294453525,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9999646911356747,
+            "uncertainty": 0.06481808362148343,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        },
+        "distu": {
+          "entries": {
+            "value": 1998.0,
+            "uncertainty": 44.69899327725402,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.49988972303272966,
+            "uncertainty": 0.0063924870538950365,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.2857377358469876,
+            "uncertainty": 0.0045201709444563955,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 1998.0,
+            "compare": "float"
+          }
+        },
+        "distv": {
+          "entries": {
+            "value": 1885.0,
+            "uncertainty": 43.41658669218482,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.4943716036234483,
+            "uncertainty": 0.0065785473455763485,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.28561807113785787,
+            "uncertainty": 0.004651735438413798,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 1885.0,
+            "compare": "float"
+          }
+        },
+        "disty": {
+          "entries": {
+            "value": 970.0,
+            "uncertainty": 31.144823004794873,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.5053102368570055,
+            "uncertainty": 0.009352741710797863,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.2912894851923618,
+            "uncertainty": 0.006613387086391439,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 970.0,
+            "compare": "float"
+          }
+        },
+        "meanhits": {
+          "entries": {
+            "value": 163.0,
+            "uncertainty": 12.767145334803704,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 27.312883435582823,
+            "uncertainty": 0.6274200148799036,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 8.010362515936432,
+            "uncertainty": 0.44365294717374437,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 163.0,
+            "compare": "float"
+          }
+        },
+        "extrapTimeDetX": {
+          "entries": {
+            "value": 300.0,
+            "uncertainty": 17.320508075688775,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.006861484046101913,
+            "uncertainty": 0.17320724353298178,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 2.2113620512263172,
+            "uncertainty": 0.12247601645280119,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 163.0,
+            "compare": "float"
+          }
+        },
+        "extrapTimeDetY": {
+          "entries": {
+            "value": 300.0,
+            "uncertainty": 17.320508075688775,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.37522873199126644,
+            "uncertainty": 0.5347197527108305,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 5.400404783142782,
+            "uncertainty": 0.37810396317622197,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 102.0,
+            "compare": "float"
+          }
+        },
+        "oa": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.9994858932997941,
+            "uncertainty": 5.84851808017247e-05,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.00024114057797885712,
+            "uncertainty": 4.135526794382082e-05,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 17.0,
+            "compare": "float"
+          }
+        },
+        "nrtracks": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 2.0,
+            "uncertainty": 0.0,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.0,
+            "uncertainty": 0.0,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "nrSBT": {
+          "entries": {
+            "value": 37.0,
+            "uncertainty": 6.082762530298219,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.0,
+            "uncertainty": 0.0,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.0,
+            "uncertainty": 0.0,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 37.0,
+            "compare": "float"
+          }
+        },
+        "delPOverPz_py": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.0003721712056454948,
+            "uncertainty": 0.0010993415595664223,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.01199240058896475,
+            "uncertainty": 0.0007773518716096121,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          },
+          "fit": {
+            "type": {
+              "value": "gaus",
+              "compare": "exact"
+            },
+            "parameters": {
+              "Constant": {
+                "value": 46.93906731328439,
+                "uncertainty": 6.35163682961915,
+                "compare": "statistical"
+              },
+              "Mean": {
+                "value": -0.00045298604785058016,
+                "uncertainty": 0.0009410826108928322,
+                "compare": "statistical"
+              },
+              "Sigma": {
+                "value": 0.009512040179700657,
+                "uncertainty": 0.0009276154564079259,
+                "compare": "statistical"
+              }
+            }
+          }
+        },
+        "delPOverP2z_py": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.0003721712056454948,
+            "uncertainty": 0.0010993415595664223,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.01199240058896475,
+            "uncertainty": 0.0007773518716096121,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          },
+          "fit": {
+            "type": {
+              "value": "myGauss_delPOverP2z_proj",
+              "compare": "exact"
+            },
+            "parameters": {
+              "Signal": {
+                "value": 105.79354762318037,
+                "uncertainty": 10.954154737097776,
+                "compare": "statistical"
+              },
+              "Mean": {
+                "value": -0.00033865874694077354,
+                "uncertainty": 0.0009542476110133248,
+                "compare": "statistical"
+              },
+              "Sigma": {
+                "value": 0.008768992157521418,
+                "uncertainty": 0.0008886775182369016,
+                "compare": "statistical"
+              },
+              "bckgr": {
+                "value": 1.16208298523437,
+                "uncertainty": 0.5503488112696194,
+                "compare": "statistical"
+              }
+            }
+          }
+        },
+        "pullPOverPx_py": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.04179487179487173,
+            "uncertainty": 0.08485355545352342,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9178315352793173,
+            "uncertainty": 0.06000052446897517,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 117.0,
+            "compare": "float"
+          }
+        },
+        "pullPOverPy_py": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": -0.05237288135593233,
+            "uncertainty": 0.08258540259116505,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.8971071001252234,
+            "uncertainty": 0.058396698199233876,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 118.0,
+            "compare": "float"
+          }
+        },
+        "pullPOverPz_py": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.07717948717948718,
+            "uncertainty": 0.08723023880159221,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9435392963103276,
+            "uncertainty": 0.06168109338112776,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 117.0,
+            "compare": "float"
+          }
+        }
+      }
+    },
+    "recohists.root": {
+      "file_size": 5396,
+      "trees": {},
+      "histograms": {
+        "distu": {
+          "entries": {
+            "value": 1960.0,
+            "uncertainty": 44.27188724235731,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.49695061676210545,
+            "uncertainty": 0.006459315799106471,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.2859661007208188,
+            "uncertainty": 0.004567426003373588,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 1960.0,
+            "compare": "float"
+          }
+        },
+        "distv": {
+          "entries": {
+            "value": 1866.0,
+            "uncertainty": 43.197222132910355,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.4949876409114873,
+            "uncertainty": 0.006602677097175585,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.28521730923857347,
+            "uncertainty": 0.004668797749397965,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 1866.0,
+            "compare": "float"
+          }
+        },
+        "disty": {
+          "entries": {
+            "value": 957.0,
+            "uncertainty": 30.93541659651604,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.5040325037295864,
+            "uncertainty": 0.009397692297587332,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.2907215262717341,
+            "uncertainty": 0.006645171951128587,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 957.0,
+            "compare": "float"
+          }
+        },
+        "nmeas": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 31.57983193277311,
+            "uncertainty": 0.09166661294453525,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.9999646911356747,
+            "uncertainty": 0.06481808362148343,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        },
+        "chi2": {
+          "entries": {
+            "value": 119.0,
+            "uncertainty": 10.908712114635714,
+            "compare": "statistical"
+          },
+          "mean": {
+            "value": 0.8524687336414024,
+            "uncertainty": 0.021052908309764123,
+            "compare": "statistical"
+          },
+          "rms": {
+            "value": 0.22966011592703878,
+            "uncertainty": 0.014886654229532826,
+            "compare": "statistical"
+          },
+          "integral": {
+            "value": 119.0,
+            "compare": "float"
+          }
+        }
+      }
+    }
+  }
+}
