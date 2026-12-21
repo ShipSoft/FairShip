@@ -1221,6 +1221,8 @@ if not options.reproducible:
     print("Real time ", rtime, " s, CPU time ", ctime, "s")
 
 
+n_generated: int | None = None
+
 # remove empty events
 if options.muonback:
     tmpFile = outFile + "tmp"
@@ -1366,7 +1368,7 @@ print("[INFO]: Saving FileSummary")
 # than were generated, e.g. MuonBack with -i close to the end of its input.
 # Count the stored events instead; the muon background counted them above,
 # before it dropped the empty ones.
-if not options.muonback:
+if n_generated is None:
     with ROOT.TFile.Open(outFile, "READ") as f_output:
         n_generated = f_output["cbmsim"].GetEntries()
 # Keeps the input files and their own summaries, so that the provenance of the
