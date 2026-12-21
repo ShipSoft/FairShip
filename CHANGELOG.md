@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Added
+
+* `ShipReco.py --actsGeometry gen3` makes the ACTS track fit navigate an ACTS tracking geometry instead of following the measured straws with the direct navigator (`direct`, still the default). The geometry is built from the TGeo geometry with the ACTS ROOT plugin (the new `acts-plugin-root` dependency): one layer volume per stereo view, and between the stations the passive material of the direct fit. The navigating fit starts from a direct fit with its covariance inflated tenfold, so that a poorly seeded low-momentum track still reaches the straws behind the magnet. On 50 000 HNL events (about 66 000 tracks, truth pattern recognition) the momentum resolution (68% half-width) is 1.162 ± 0.005% against 1.169 ± 0.005% for the direct fit, a paired difference of −0.007 ± 0.002%, with the same tails; with `--patRec Segments` the reconstruction takes about two thirds longer.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
