@@ -514,7 +514,7 @@ struct ActsStrawTracker::Impl {
   std::vector<StrawMeasurement> measurements;
   TrackContainer tracks;
   /// Measurements given to the final fit of each track, ordered in z. The
-  /// ambiguity resolution in FindTracks counts and compares these.
+  /// ambiguity resolution in FindTracks compares these.
   std::vector<std::vector<Int_t>> trackMeasurements;
   /// Measurements of the fitted states of each track, ordered along it: those
   /// of trackMeasurements less any surface the fit skipped
@@ -728,8 +728,14 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
       kept.emplace_back(m.wire->z, index);
     }
     if (!changed || refit == kMaxRefits) {
+      // The fit may have skipped some of the measurements it was given
+      auto fittedIndices = fittedMeasurements(*track);
+      if (static_cast<int>(fittedIndices.size()) < kMinFitMeasurements) {
+        tracks.removeTrack(*track);
+        return -1;
+      }
       trackMeasurements.push_back(indices);
-      fittedTrackMeasurements.push_back(fittedMeasurements(*track));
+      fittedTrackMeasurements.push_back(std::move(fittedIndices));
       return static_cast<Int_t>(*track);
     }
     // Refit from the fitted parameters, with the seed uncertainties so the
@@ -766,6 +772,11 @@ Int_t ActsStrawTracker::FindTracks() {
   struct Fitted {
     std::size_t candidate;
     double chi2PerNdf;
+    /// Number of measurements the fit reached
+    std::size_t nFitted;
+    /// Measurements given to the fit. Shared hits are counted among these: a
+    /// hit the fit skipped still belongs to the candidate, and another
+    /// candidate made of such hits is most likely the same particle.
     std::vector<Int_t> measurements;
   };
   std::vector<Fitted> fitted;
@@ -774,8 +785,9 @@ Int_t ActsStrawTracker::FindTracks() {
     if (track >= 0) {
       const auto proxy = impl.tracks.getTrack(track);
       if (proxy.nDoF() > 0) {
-        fitted.push_back(
-            {i, proxy.chi2() / proxy.nDoF(), impl.trackMeasurements[track]});
+        fitted.push_back({i, proxy.chi2() / proxy.nDoF(),
+                          impl.fittedTrackMeasurements[track].size(),
+                          impl.trackMeasurements[track]});
       }
     }
     // Only the fit quality and the hits are needed here, and the accepted
@@ -783,17 +795,16 @@ Int_t ActsStrawTracker::FindTracks() {
     // a busy event has thousands of candidates
     impl.tracks.clear();
     impl.trackMeasurements.clear();
+    impl.fittedTrackMeasurements.clear();
   }
   const auto rank = [](const Fitted& f) {
-    return f.chi2PerNdf -
-           kTrackHitWeight * static_cast<double>(f.measurements.size());
+    return f.chi2PerNdf - kTrackHitWeight * static_cast<double>(f.nFitted);
   };
   std::sort(fitted.begin(), fitted.end(),
             [&](const auto& a, const auto& b) { return rank(a) < rank(b); });
   std::vector<const Fitted*> accepted;
   for (const auto& f : fitted) {
-    if (f.chi2PerNdf > kMaxTrackChi2PerNdf ||
-        f.measurements.size() < kMinTrackHits) {
+    if (f.chi2PerNdf > kMaxTrackChi2PerNdf || f.nFitted < kMinTrackHits) {
       continue;
     }
     const bool conflict =
