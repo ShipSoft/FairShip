@@ -432,6 +432,7 @@ jobs:
     concurrency:
       group: gh-pages-deploy
       cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
       pull-requests: write

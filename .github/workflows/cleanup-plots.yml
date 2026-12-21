@@ -6,6 +6,7 @@ on:
 concurrency:
   group: gh-pages-deploy
   cancel-in-progress: false
+  queue: max
 jobs:
   cleanup:
     name: Clean up old plots
