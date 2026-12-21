@@ -32,10 +32,9 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     needs: [prek, commit-check]
+    permissions:
+      actions: read # check-jobs lists this run's jobs
     steps:
-      - name: Check status of all jobs
-        run: |
-          if [[ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" == "true" ]]; then
-            echo "One or more jobs failed or were cancelled"
-            exit 1
-          fi
+      - uses: ShipSoft/.github/actions/check-jobs@main
+        with:
+          needs: ${{ toJSON(needs) }}
