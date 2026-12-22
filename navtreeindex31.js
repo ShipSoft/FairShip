@@ -1,5 +1,6 @@
 var NAVTREEINDEX31 =
 {
+"structShipMuDIS_1_1CBMSimBranches.html#ae574d3a82a0b1f1d280d23b1bd9c8bc7":[6,0,19,2,10],
 "structShipMuDIS_1_1MuonBranches.html":[5,0,100,1],
 "structShipMuDIS_1_1MuonBranches.html":[6,0,19,1],
 "structShipMuDIS_1_1MuonBranches.html#a096366dc10209a043d5c49a633c4d478":[5,0,100,1,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX31 =
 "test__split__provenance_8py.html":[7,0,18,23],
 "test__split__provenance_8py_source.html":[7,0,18,23],
 "test__split__set_8cxx.html":[7,0,18,24],
-"test__split__set_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627":[7,0,18,24,0],
-"test__split__set_8cxx_source.html":[7,0,18,24]
+"test__split__set_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627":[7,0,18,24,0]
 };

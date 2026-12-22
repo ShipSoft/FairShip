@@ -5,6 +5,7 @@ var run__simScript_8py =
     [ "run_simScript.mergeFileSummary", "namespacerun__simScript.html#a8a27be77ce4bc3992b3ba49d15d925b6", null ],
     [ "run_simScript.useInputFile", "namespacerun__simScript.html#ae07723b016830ea988bc9eb4ee9e2fcc", null ],
     [ "run_simScript.visualizeMagFields", "namespacerun__simScript.html#a0d8a3c689350819a350b633286a36197", null ],
+    [ "run_simScript._inputFile", "namespacerun__simScript.html#aa1ea6dd5f48d2f116e8141db1e49c66d", null ],
     [ "run_simScript.action", "namespacerun__simScript.html#a6056f7d17a9444f227c9edf13d243928", null ],
     [ "run_simScript.available_events", "namespacerun__simScript.html#a31e30e449e80f6ec8f193f2548f111b1", null ],
     [ "run_simScript.available_snd_designs", "namespacerun__simScript.html#a09a47a1444f396ea256094d6dce75404", null ],
