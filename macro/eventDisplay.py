@@ -1280,7 +1280,7 @@ if hasattr(ShipGeo, "Bfield"):
         bfield = ROOT.genfit.FairShipFields()
         bfield.setField(fieldMaker.getGlobalField())
     else:
-        bellField = ROOT.ShipBellField("bellfield", ShipGeo.Bfield.max, ShipGeo.Bfield.z, 2, ShipGeo.Bfield.y / 2.0)
+        bellField = ROOT.ShipBellField("bellfield", ShipGeo.Bfield.max, ShipGeo.Bfield.z, 2, ShipGeo.Bfield.y)
         compField = ROOT.ShipCompField("compfield", bellField)
         bfield = ROOT.genfit.FairShipFields()
         bfield.setField(compField)
