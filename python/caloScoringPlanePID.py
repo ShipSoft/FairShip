@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import yaml
+from yaml.constructor import ConstructorError
 from yaml.error import YAMLError
 
 # Order of CaloScoringPlanePID::Species (kElectron = 0, kHadron = 1, kMuon = 2).
@@ -30,6 +31,36 @@ _KEYS = {"species", "interpolation", "points", "pdg_overrides"}
 
 class PIDConfigError(ValueError):
     """The PID file is malformed; the message names the file and the entry."""
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects a key repeated in one mapping.
+
+    PyYAML keeps the last value, so `211: hadron` followed by `211: muon` (or
+    `+211: muon`, which is the same integer) would silently win. Keys pulled in
+    by a `<<` merge may still be overridden by explicit keys.
+    """
+
+    def construct_mapping(self, node, deep=False):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for key_node, _ in node.value:
+                if key_node.tag == "tag:yaml.org,2002:merge":
+                    continue
+                key = self.construct_object(key_node, deep=True)
+                try:
+                    repeated = key in seen
+                except TypeError:  # unhashable; the base class reports it
+                    continue
+                if repeated:
+                    raise ConstructorError(
+                        "while constructing a mapping",
+                        node.start_mark,
+                        f"found duplicate key {key}",
+                        key_node.start_mark,
+                    )
+                seen.add(key)
+        return super().construct_mapping(node, deep)
 
 
 @dataclass
@@ -108,7 +139,7 @@ def load(path: str) -> PIDModel:
     expanded = os.path.expanduser(os.path.expandvars(path))
     try:
         with open(expanded) as f:
-            config = yaml.safe_load(f)
+            config = yaml.load(f, Loader=_UniqueKeyLoader)
     except OSError as error:
         raise PIDConfigError(f"cannot read the PID file {expanded}: {error.strerror}") from error
     except YAMLError as error:

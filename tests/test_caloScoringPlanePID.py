@@ -115,6 +115,30 @@ def test_invalid_yaml(tmp_path):
         load(str(path))
 
 
+@pytest.mark.parametrize(
+    ("text", "key"),
+    [
+        ("points: []\npdg_overrides:\n  211: hadron\n  211: muon\n", "211"),
+        ("points: []\npdg_overrides:\n  211: hadron\n  +211: muon\n", "211"),
+        ("points:\n  - energy: 1\n    energy: 2\n    matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\n", "energy"),
+        ("interpolation: log\ninterpolation: linear\npoints: []\n", "interpolation"),
+    ],
+)
+def test_duplicate_keys_are_rejected(tmp_path, text, key):
+    path = tmp_path / "pid.yaml"
+    path.write_text(text)
+    with pytest.raises(PIDConfigError, match=f"found duplicate key {key}\\b"):
+        load(str(path))
+
+
+def test_merged_keys_may_be_overridden(tmp_path):
+    path = tmp_path / "pid.yaml"
+    path.write_text(
+        "points:\n  - &first {energy: 1, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n  - {<<: *first, energy: 2}\n"
+    )
+    assert load(str(path)).energies == [1.0, 2.0]
+
+
 def test_environment_variables_are_expanded(tmp_path, monkeypatch):
     (tmp_path / "pid.yaml").write_text(yaml.safe_dump(config()))
     monkeypatch.setenv("PID_TEST_DIR", str(tmp_path))
