@@ -22,6 +22,8 @@ from typing import Any
 import yaml
 from yaml.constructor import ConstructorError
 from yaml.error import YAMLError
+from yaml.loader import SafeLoader
+from yaml.nodes import MappingNode
 
 # Order of CaloScoringPlanePID::Species (kElectron = 0, kHadron = 1, kMuon = 2).
 SPECIES = ("electron", "hadron", "muon")
@@ -33,7 +35,7 @@ class PIDConfigError(ValueError):
     """The PID file is malformed; the message names the file and the entry."""
 
 
-class _UniqueKeyLoader(yaml.SafeLoader):
+class _UniqueKeyLoader(SafeLoader):
     """SafeLoader that rejects a key repeated in one mapping.
 
     PyYAML keeps the last value, so `211: hadron` followed by `211: muon` (or
@@ -42,7 +44,7 @@ class _UniqueKeyLoader(yaml.SafeLoader):
     """
 
     def construct_mapping(self, node, deep=False):
-        if isinstance(node, yaml.MappingNode):
+        if isinstance(node, MappingNode):
             seen = set()
             for key_node, _ in node.value:
                 if key_node.tag == "tag:yaml.org,2002:merge":
