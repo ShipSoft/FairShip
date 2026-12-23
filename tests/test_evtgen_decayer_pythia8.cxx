@@ -246,7 +246,12 @@ int main() {
             auto* part = static_cast<TParticle*>(record.At(j));
             TLorentzVector p4;
             part->Momentum(p4);
-            if (part->GetFirstMother() == 0) direct += p4;
+            if (part->GetFirstMother() == 0) {
+              direct += p4;
+              Check(part->Vx() == 0. && part->Vy() == 0. && part->Vz() == 0. &&
+                        part->T() == 0.,
+                    "EvtGen direct products start at the origin at t = 0");
+            }
             if (part->GetStatusCode() == 0) {
               TLorentzVector products;
               for (int d = part->GetFirstDaughter();
