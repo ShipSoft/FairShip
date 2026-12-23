@@ -39,8 +39,8 @@ def use_external_decayer_for_heavy_flavour() -> list[int]:
     table = ROOT.G4ParticleTable.GetParticleTable()
     removed = []
     for pdg in [*ROOT.G4HadParticles.GetBCHadrons(), *QUARKONIA]:
-        particle = table.FindParticle(int(pdg))
+        particle = table.FindParticle(pdg)
         if particle and particle.GetDecayTable():
             particle.SetDecayTable(ROOT.nullptr)
-            removed.append(int(pdg))
+            removed.append(pdg)
     return removed
