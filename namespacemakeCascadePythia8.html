@@ -398,7 +398,7 @@ forced production has somewhat different x_F and pT^2 distributions. The normali
 <div class="line"><span class="lineno">  603</span>    <span class="comment"># cross section per nucleon [mb] this file was generated with, read back by run_fixedTarget.py to</span></div>
 <div class="line"><span class="lineno">  604</span>    <span class="comment"># scale chicc/chibb, so that the normalisation follows the beam energy, tune and target of the file</span></div>
 <div class="line"><span class="lineno">  605</span>    <span class="comment"># hadd adds TParameters by default; keep the value of the first file when cascade files are merged</span></div>
-<div class="line"><span class="lineno">  606</span>    sigma_parameter = ROOT.TParameter(<span class="stringliteral">&quot;double&quot;</span>)(<span class="stringliteral">&quot;sigma_QQ&quot;</span>, sigma_QQ)  <span class="comment"># type: ignore[missing-attribute]</span></div>
+<div class="line"><span class="lineno">  606</span>    sigma_parameter = ROOT.TParameter(<span class="stringliteral">&quot;double&quot;</span>)(<span class="stringliteral">&quot;sigma_QQ&quot;</span>, sigma_QQ)</div>
 <div class="line"><span class="lineno">  607</span>    sigma_parameter.SetMergeMode(<span class="stringliteral">&quot;f&quot;</span>)</div>
 <div class="line"><span class="lineno">  608</span>    sigma_parameter.Write()</div>
 <div class="line"><span class="lineno">  609</span> </div>
@@ -421,13 +421,13 @@ forced production has somewhat different x_F and pT^2 distributions. The normali
 <div class="line"><span class="lineno">  626</span>                    code, hadrons = inclusive_events.next(beam_id, i_nucleon, px, py, pz)</div>
 <div class="line"><span class="lineno">  627</span>                <span class="keywordflow">else</span>:</div>
 <div class="line"><span class="lineno">  628</span>                    code, hadrons = signal_events.next(beam_id, nucleon_id, p)</div>
-<div class="line"><span class="lineno">  629</span>                boost = (beam + ROOT.TLorentzVector(0, 0, 0, mass(nucleon_id))).BoostVector()  <span class="comment"># type: ignore[missing-attribute]</span></div>
+<div class="line"><span class="lineno">  629</span>                boost = (beam + ROOT.TLorentzVector(0, 0, 0, mass(nucleon_id))).BoostVector()</div>
 <div class="line"><span class="lineno">  630</span>                n_processes = min(depth - 1, 15)</div>
 <div class="line"><span class="lineno">  631</span>                <span class="keywordflow">for</span> hadron_id, *p4, hadron_mass <span class="keywordflow">in</span> hadrons:</div>
 <div class="line"><span class="lineno">  632</span>                    hadron = ROOT.TLorentzVector(*p4)</div>
 <div class="line"><span class="lineno">  633</span>                    <span class="keywordflow">if</span> inclusive_events <span class="keywordflow">is</span> <span class="keywordtype">None</span>:  <span class="comment"># forced events are generated in the CM frame</span></div>
-<div class="line"><span class="lineno">  634</span>                        hadron.RotateUz(beam.Vect().Unit())  <span class="comment"># type: ignore[missing-attribute]</span></div>
-<div class="line"><span class="lineno">  635</span>                        hadron.Boost(boost)  <span class="comment"># type: ignore[missing-attribute]</span></div>
+<div class="line"><span class="lineno">  634</span>                        hadron.RotateUz(beam.Vect().Unit())</div>
+<div class="line"><span class="lineno">  635</span>                        hadron.Boost(boost)</div>
 <div class="line"><span class="lineno">  636</span>                    row = [hadron_id, hadron.Px(), hadron.Py(), hadron.Pz(), hadron.E(), hadron_mass]</div>
 <div class="line"><span class="lineno">  637</span>                    row += [beam_id, px, py, pz, beam.E(), beam_mass, depth]</div>
 <div class="line"><span class="lineno">  638</span>                    row += ancestors[:16] + processes[:n_processes] + [code] + (15 - n_processes) * [0]</div>

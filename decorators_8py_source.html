@@ -222,19 +222,17 @@ $(function(){initNavTree('decorators_8py_source.html','',''); });
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="stringliteral">    Call this function after ROOT libraries are fully loaded to enable</span></div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="stringliteral">    enhanced string representations for ROOT objects.</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment"># Method-replacement is the whole point of this function; mypy flags</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment"># each line with [method-assign] regardless.</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    ROOT.FairMCPoint.__repr__ = MCPointPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    ROOT.ShipMCTrack.__repr__ = MCTrackPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    ROOT.genfit.Track.__repr__ = FitTrackPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    ROOT.TClonesArray.Dump = Dump  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    ROOT.TVector3.__repr__ = TVector3PrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    ROOT.TParticle.__repr__ = TParticlePrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    ROOT.ShipParticle.__repr__ = ShipParticlePrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    ROOT.TEvePointSet.__repr__ = TEvePointSetPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    ROOT.vetoHit.__repr__ = vetoHitPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    ROOT.TimeDetHit.__repr__ = TimeDetHitPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    ROOT.TLorentzVector.__repr__ = TLorentzVectorPrintOut  <span class="comment"># type: ignore[method-assign]</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    ROOT.FairMCPoint.__repr__ = MCPointPrintOut</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    ROOT.ShipMCTrack.__repr__ = MCTrackPrintOut</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    ROOT.genfit.Track.__repr__ = FitTrackPrintOut</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    ROOT.TClonesArray.Dump = Dump</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    ROOT.TVector3.__repr__ = TVector3PrintOut</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    ROOT.TParticle.__repr__ = TParticlePrintOut</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    ROOT.ShipParticle.__repr__ = ShipParticlePrintOut</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    ROOT.TEvePointSet.__repr__ = TEvePointSetPrintOut</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    ROOT.vetoHit.__repr__ = vetoHitPrintOut</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    ROOT.TimeDetHit.__repr__ = TimeDetHitPrintOut</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    ROOT.TLorentzVector.__repr__ = TLorentzVectorPrintOut</div>
 </div>
 <div class="ttc" id="anamespacedecorators_html_a1df8da2cd98ca2092730bcaf3b2838c6"><div class="ttname"><a href="namespacedecorators.html#a1df8da2cd98ca2092730bcaf3b2838c6">decorators.TVector3PrintOut</a></div><div class="ttdeci">str TVector3PrintOut(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00078">decorators.py:78</a></div></div>
 <div class="ttc" id="anamespacedecorators_html_a21a6b220ff0b18d1b67c52f822a5aec5"><div class="ttname"><a href="namespacedecorators.html#a21a6b220ff0b18d1b67c52f822a5aec5">decorators.ShipParticlePrintOut</a></div><div class="ttdeci">str ShipParticlePrintOut(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00066">decorators.py:66</a></div></div>

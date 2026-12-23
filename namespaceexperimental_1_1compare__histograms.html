@@ -200,8 +200,8 @@ overflow bins and works for 1/2/3-D histograms alike.
 <div class="line"><span class="lineno">   16</span><span class="stringliteral">    a content-based comparison is required. ``GetNcells`` covers the under- and</span></div>
 <div class="line"><span class="lineno">   17</span><span class="stringliteral">    overflow bins and works for 1/2/3-D histograms alike.</span></div>
 <div class="line"><span class="lineno">   18</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   19</span>    ncells = hist1.GetNcells()  <span class="comment"># type: ignore[attr-defined]</span></div>
-<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">if</span> ncells != hist2.GetNcells():  <span class="comment"># type: ignore[attr-defined]</span></div>
+<div class="line"><span class="lineno">   19</span>    ncells = hist1.GetNcells()</div>
+<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">if</span> ncells != hist2.GetNcells():</div>
 <div class="line"><span class="lineno">   21</span>        <span class="keywordflow">return</span> <span class="keyword">False</span></div>
 <div class="line"><span class="lineno">   22</span>    <span class="keywordflow">for</span> i <span class="keywordflow">in</span> range(ncells):</div>
 <div class="line"><span class="lineno">   23</span>        <span class="keywordflow">if</span> hist1.GetBinContent(i) != hist2.GetBinContent(i):</div>
