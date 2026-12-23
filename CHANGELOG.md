@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Changed
+
+* `CITATION.cff` cites the Zenodo concept DOI (10.5281/zenodo.18020628), so GitHub's "Cite this repository" box gives the DOI and not the repository URL.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
