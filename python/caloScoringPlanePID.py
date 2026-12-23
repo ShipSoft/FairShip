@@ -23,7 +23,7 @@ import yaml
 from yaml.constructor import ConstructorError
 from yaml.error import YAMLError
 from yaml.loader import SafeLoader
-from yaml.nodes import MappingNode
+from yaml.nodes import MappingNode, Node, ScalarNode, SequenceNode
 
 # Order of CaloScoringPlanePID::Species (kElectron = 0, kHadron = 1, kMuon = 2).
 SPECIES = ("electron", "hadron", "muon")
@@ -40,29 +40,55 @@ class _UniqueKeyLoader(SafeLoader):
 
     PyYAML keeps the last value, so `211: hadron` followed by `211: muon` (or
     `+211: muon`, which is the same integer) would silently win. Keys pulled in
-    by a `<<` merge may still be overridden by explicit keys.
+    by a `<<` merge may still be overridden by explicit keys, but a mapping may
+    have only one `<<` (which can list several sources).
+
+    The check runs on the node tree before anything is constructed. PyYAML
+    flattens merges into the mapping nodes in place while constructing, and
+    never constructs a merge source as a mapping of its own, so a check at
+    construction time would mistake merged keys for explicit ones and miss
+    repeats inside a merge source.
     """
 
-    def construct_mapping(self, node, deep=False):
-        if isinstance(node, MappingNode):
-            seen = set()
-            for key_node, _ in node.value:
-                if key_node.tag == "tag:yaml.org,2002:merge":
-                    continue
-                key = self.construct_object(key_node, deep=True)
-                try:
-                    repeated = key in seen
-                except TypeError:  # unhashable; the base class reports it
-                    continue
-                if repeated:
-                    raise ConstructorError(
-                        "while constructing a mapping",
-                        node.start_mark,
-                        f"found duplicate key {key}",
-                        key_node.start_mark,
-                    )
-                seen.add(key)
-        return super().construct_mapping(node, deep)
+    def construct_document(self, node):
+        self._check_unique_keys(node)
+        return super().construct_document(node)
+
+    def _check_unique_keys(self, root: Node) -> None:
+        visited: set[int] = set()
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if id(node) in visited:  # an alias of a node already checked
+                continue
+            visited.add(id(node))
+            if isinstance(node, SequenceNode):
+                stack.extend(node.value)
+            elif isinstance(node, MappingNode):
+                seen = set()
+                merges = 0
+                for key_node, value_node in node.value:
+                    stack.extend((key_node, value_node))
+                    if key_node.tag == "tag:yaml.org,2002:merge":
+                        merges += 1
+                        if merges > 1:
+                            self._duplicate(node, key_node, "<<")
+                        continue
+                    if not isinstance(key_node, ScalarNode):
+                        continue  # unhashable; the base class reports it
+                    key = self.construct_object(key_node)
+                    if key in seen:
+                        self._duplicate(node, key_node, key)
+                    seen.add(key)
+
+    @staticmethod
+    def _duplicate(node: Node, key_node: Node, key: Any) -> None:
+        raise ConstructorError(
+            "while constructing a mapping",
+            node.start_mark,
+            f"found duplicate key {key}",
+            key_node.start_mark,
+        )
 
 
 @dataclass
