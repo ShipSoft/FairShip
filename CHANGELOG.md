@@ -42,7 +42,7 @@ it in future.
 ### Fixed
 
 * FairShip builds against EvtGen 3 again. Pythia 8.318's `Pythia8Plugins/EvtGen.h`, used by `FixedTargetGenerator`, only builds against EvtGen 2; conda-forge's pythia8 8.318 has the fix from build 2 on.
-* Removed Mypy and made pyrefly the only type checker. It runs as a prek hook on every Python file, locally and in the Lint workflow. pyrefly has moved from the default pixi environment to the `lint` one, and the `ci-pyrefly` task and the pyrefly steps of the static-analysis jobs have been removed.
+* Removed Mypy and made pyrefly the only type checker. It runs as a prek hook on the staged Python and `.pyi` files at commit time, and on all of them in the Lint workflow. pyrefly has moved from the default pixi environment to the `lint` one, and the `ci-pyrefly` task and the pyrefly steps of the static-analysis jobs have been removed.
 
 ### Fixed
 
