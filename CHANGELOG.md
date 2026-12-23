@@ -39,6 +39,8 @@ it in future.
 
 * The obsolete muon shield study scripts `muonShieldOptimization/study_GammaConv.py`, `study_muMSC.py` and `study_thinTarget.py`.
 
+* Add concrete floor blocks under the muon shield magnets: `shield_db` lists `floor_blocks` as `[magnet row, floor gap]` pairs (M2 to M7 for `TRY_2026`). Each block has the magnet width and length and fills the space from the floor gap above the cavern floor to 30 cm below the magnet, split where the floor steps down from TCC8 to ECN3; no block is built over the stair step. M5 keeps 1 m of air above the ECN3 floor for electronics. The blocks are named `FloorBlock_M<n>_<i>`, without `Magn`, so newMuonDIS does not count them as muon shield. Geometry files made before it do not build them.
+
 ### Fixed
 
 * Use only one file with `UseExternalFile` in `run_simScript`
