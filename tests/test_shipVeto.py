@@ -103,6 +103,11 @@ def test_track_filters(veto, kwargs, sbt, ubt, tracks):
     assert veto.Track_decision(**kwargs)[2] == tracks
 
 
+def test_unfiltered_tracks_need_no_mc_link(veto):
+    del veto.sTree.fitTrack2MC
+    assert veto.Track_decision()[2] == 4
+
+
 def test_mcParticle_removed(veto):
     with pytest.raises(TypeError):
         veto.SBT_decision(5)

@@ -101,9 +101,12 @@ class Task:
         nMultCon = 0
         k = -1
         acts_tracks = uses_acts(self.sTree)
+        # Read fitTrack2MC only when filtering: unfiltered callers need not
+        # have it.
+        filtered = only_track is not None or exclude_track is not None
         for aTrack in get_tracks(self.sTree):
             k += 1
-            if self._skip((self.sTree.fitTrack2MC[k],), only_track, exclude_track):
+            if filtered and self._skip((self.sTree.fitTrack2MC[k],), only_track, exclude_track):
                 continue
             info = track_info(aTrack, acts_tracks)
             if not info.converged:
