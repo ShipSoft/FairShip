@@ -7,7 +7,7 @@ import json
 import os
 import sys
 import uuid
-from argparse import ArgumentParser, Namespace
+from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from array import array
 from datetime import datetime
 from typing import cast
@@ -54,6 +54,16 @@ defaultInputFile = True
 # FileSummary: inputFile above is a placeholder that survives untouched for
 # generators which need no input at all (particle gun, cosmics).
 usedInputFiles: list[str] = []
+
+
+def _scoring_plane_z(value: str) -> str | float:
+    """Position of the muon shield scoring plane: 'shield' or a z in cm."""
+    if value == "shield":
+        return value
+    try:
+        return float(value)
+    except ValueError:
+        raise ArgumentTypeError(f"expected a z position in cm or 'shield', got {value!r}") from None
 
 
 def useInputFile(paths):
@@ -455,7 +465,14 @@ parser.add_argument(
     const="vacuums",
     default="helium",
 )
-
+parser.add_argument(
+    "--MuonShieldScoringPlane",
+    dest="muonShieldScoringPlane",
+    type=_scoring_plane_z,
+    metavar="Z",
+    help="Add a 6 m x 6 m scoring plane at z = Z (cm), or with 'shield' right behind the muon shield "
+    "Use 3165 to compare with the CUDA muon samples",
+)
 parser.add_argument("--SND", dest="SND", help="Activate SND.", action="store_true")
 parser.add_argument(
     "--SND_design",
@@ -559,7 +576,16 @@ if options.geofile:
     # The geometry and its configuration both come from the geometry file.
     # Parse again with these options already set to None: argparse then leaves
     # them alone unless they are given on the command line.
-    geometry_options = ["dy", "strawDesign", "shieldName", "decayVolMed", "SND", "SND_design", "target_yaml"]
+    geometry_options = [
+        "dy",
+        "strawDesign",
+        "shieldName",
+        "decayVolMed",
+        "SND",
+        "SND_design",
+        "target_yaml",
+        "muonShieldScoringPlane",
+    ]
     probe = parser.parse_args(namespace=Namespace(**dict.fromkeys(geometry_options)))
     given = [
         "/".join(flag for action in parser._actions if action.dest == dest for flag in action.option_strings)
@@ -632,6 +658,7 @@ else:
         SND=options.SND,
         SND_design=options.SND_design,
         TARGET_YAML=options.target_yaml,
+        muonShieldScoringPlaneZ=options.muonShieldScoringPlane,
     )
 
 if not options.command:
@@ -1243,7 +1270,8 @@ if options.muonback:
             pointContainers.append(name)
 
     # The scoring planes record every crossing with no energy threshold, so on their own they
-    # must not make an event non-empty.
+    # must not make an event non-empty. The muon shield scoring plane is the exception: it is only
+    # added to record the crossings, so an event with one is kept.
     pointContainers = [n for n in pointContainers if n not in ("CaloScoringPlanePoint", "UpstreamTaggerScoringPoint")]
 
     # Filter out empty events (events with no hits in any Point container)
@@ -1275,6 +1303,7 @@ if options.muonback:
         "MCEventHeader",
         "UpstreamTaggerPoint",
         "UpstreamTaggerScoringPoint",
+        "MuonShieldScoringPoint",
         "MTCdetPoint",
         "SiliconTargetPoint",
         "sGeoTracks",

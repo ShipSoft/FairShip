@@ -722,6 +722,13 @@ def configure(run, ship_geo, geofile: str | None = None):
             )
         detectorList.append(ubt_scoring_plane)
 
+    if hasattr(ship_geo, "MuonShieldScoringPlane"):  # optional, see geometry_config.set_muon_shield_scoring_plane
+        msp = ship_geo.MuonShieldScoringPlane
+        muonShieldScoringPlane = ROOT.MuonShieldScoringPlane("MuonShieldScoringPlane", ROOT.kTRUE)
+        muonShieldScoringPlane.SetZposition(msp.z)
+        muonShieldScoringPlane.SetSize(msp.DX, msp.DY)
+        detectorList.append(muonShieldScoringPlane)
+
     timeDet = ROOT.TimeDet("TimeDet", ROOT.kTRUE)
     timeDet.SetZposition(ship_geo.TimeDet.z)
     timeDet.SetBarZspacing(ship_geo.TimeDet.dzBarRow, ship_geo.TimeDet.dzBarCol)

@@ -121,6 +121,18 @@ def set_upstream_tagger(c) -> None:
     ms.KeepTracks = True  # muons only: their points keep their tracks
 
 
+def set_muon_shield_scoring_plane(c, z) -> None:
+    """
+    Add optional muon shield scoring plane (c.MuonShieldScoringPlane).
+    """
+    c.MuonShieldScoringPlane = AttrDict()
+    c.MuonShieldScoringPlane.DX = 6.0 * u.m  # full width
+    c.MuonShieldScoringPlane.DY = 6.0 * u.m  # full height
+    if z == "shield":
+        z = c.muShield.z + c.muShield.length
+    c.MuonShieldScoringPlane.z = float(z)
+
+
 def create_config(
     DecayVolumeMedium: str = "helium",
     Yheight: float = 6.0,
@@ -130,6 +142,7 @@ def create_config(
     SND: bool = True,
     SND_design=None,
     TARGET_YAML=None,
+    muonShieldScoringPlaneZ=None,
 ):
     """
     Create geometry configuration with specified parameters.
@@ -143,7 +156,8 @@ def create_config(
         SND: Enable SND detector, default: True
         SND_design: SND design options (list of design numbers), default: [2]
         TARGET_YAML: Path to target YAML configuration file, default: "$FAIRSHIP/geometry/target_config.yaml"
-
+        muonShieldScoringPlaneZ: Global z (cm) of the muon shield scoring plane, or "shield" for after
+            the muon shield, default: None (no plane)
     Returns:
         Config: Geometry configuration object
     """
@@ -385,6 +399,9 @@ def create_config(
     c.tauMudet.zMudetC = c.muShield.z + c.muShield.length / 2.0 - c.tauMudet.Ztot / 2.0 - 70 * u.cm
 
     set_upstream_tagger(c)
+
+    if muonShieldScoringPlaneZ is not None:
+        set_muon_shield_scoring_plane(c, muonShieldScoringPlaneZ)
 
     # Store parameters that might be needed for reference
     c.nuTargetPassive = nuTargetPassive

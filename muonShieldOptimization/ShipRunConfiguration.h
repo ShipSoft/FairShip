@@ -11,7 +11,7 @@
 class G4Step;
 
 /// Stepping action that passes every Geant4 step to the per-step kaon/pion
-/// splitting of exitHadronAbsorber.
+/// splitting of exitHadronAbsorber and to the MuonShieldScoringPlane.
 ///
 /// FairRoot only calls a detector's ProcessHits() for steps it attributes to
 /// one of the detector's sensitive volumes, and a step that ends on a volume

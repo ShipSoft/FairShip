@@ -4,10 +4,12 @@
 
 #include "ShipRunConfiguration.h"
 
+#include "MuonShieldScoringPlane.h"
 #include "exitHadronAbsorber.h"
 
 void ShipSteppingAction::SteppingAction(const G4Step* step) {
   exitHadronAbsorber::SplitStepHook(step);
+  MuonShieldScoringPlane::StepHook(step);
 }
 
 TG4SteppingAction* ShipRunConfiguration::CreateSteppingAction() {

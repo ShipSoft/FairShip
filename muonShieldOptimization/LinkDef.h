@@ -12,4 +12,8 @@
 #pragma link C++ class  exitHadronAbsorber-;
 #pragma link C++ class  pyFairModule-;
 #pragma link C++ class  ShipRunConfiguration-;
+#pragma link C++ class  SHiP::Detector<MuonShieldScoringPoint>-;
+#pragma link C++ class  MuonShieldScoringPlane-;
+#pragma link C++ class  MuonShieldScoringPoint+;
+#pragma link C++ class  std::vector<MuonShieldScoringPoint>+;
 #endif

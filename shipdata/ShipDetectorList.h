@@ -37,6 +37,7 @@ enum DetectorId {
   kMuonTagger,
   kUpstreamTagger,
   kUpstreamTaggerScoringPlane,
+  kMuonShieldScoringPlane,
   kEndOfList
 };
 // last five for muonflux and Charm measurement
