@@ -3,7 +3,8 @@ message: "If you use this software, please cite it as below."
 title: "FairShip"
 version: 26.12
 date-released: 2026-12-23
-url: "https://github.com/ShipSoft/FairShip"
+doi: "10.5281/zenodo.18020628"
+url: "https://doi.org/10.5281/zenodo.18020628"
 repository-code: "https://github.com/ShipSoft/FairShip"
 type: software
 license: LGPL-3.0-or-later
