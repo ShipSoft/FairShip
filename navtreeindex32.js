@@ -1,6 +1,5 @@
 var NAVTREEINDEX32 =
 {
-"test__split__set_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627":[7,0,18,24,0],
 "test__split__set_8cxx_source.html":[7,0,18,24],
 "test__straw__patrec_8cxx.html":[7,0,18,25],
 "test__straw__patrec_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[7,0,18,25,0],

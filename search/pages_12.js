@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['quality_0',['Code Quality',['../md_CHANGELOG.html#autotoc_md95',1,'']]],
-  ['quality_20and_20maintenance_1',['Code Quality and Maintenance',['../md_CHANGELOG.html#autotoc_md86',1,'']]],
-  ['quick_20recipe_2',['Quick recipe',['../dir_c7af8ae1fa24dc0e27242ce21fb42ad9.html#autotoc_md126',1,'']]]
+  ['quality_0',['Code Quality',['../md_CHANGELOG.html#autotoc_md94',1,'']]],
+  ['quality_20and_20maintenance_1',['Code Quality and Maintenance',['../md_CHANGELOG.html#autotoc_md85',1,'']]],
+  ['quick_20recipe_2',['Quick recipe',['../dir_c7af8ae1fa24dc0e27242ce21fb42ad9.html#autotoc_md125',1,'']]]
 ];
