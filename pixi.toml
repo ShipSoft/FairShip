@@ -26,9 +26,11 @@ fairlogger = ">=2.3"
 # does not depend on it. acts-core's CMake config requires the Eigen it was
 # built against EXACTLY (5.0.1 for 48.2.0), so pin to that version.
 eigen = "==5.0.1"
-# Upstream ACTS (Core only) for the ACTS track fitter in ActsTracking/. CMake
-# requires the 48 major version.
-acts-core = "48.*"
+# Upstream ACTS for the ACTS track fitter in ActsTracking/: Core, and the ROOT
+# plugin that builds the tracking geometry from TGeo. CMake requires 48.5,
+# the first release with straws in the plugin, or a later 48 release.
+acts-core = ">=48.5,<49"
+acts-plugin-root = ">=48.5,<49"
 
 # Python (conda-forge)
 # Pinned to 3.13 for acts-ship, which is no longer used; relaxing the pin is a

@@ -237,4 +237,17 @@ if(TARGET ShipActsTracking)
         FairLogger::FairLogger
     )
     add_test(NAME ActsTrackFit COMMAND testActsTrackFit)
+
+    # ACTS tracking geometry from TGeo, against the straw surfaces
+    add_executable(testActsTrackingGeometry test_acts_tracking_geometry.cxx)
+    target_link_libraries(
+        testActsTrackingGeometry
+        ShipActsTracking
+        Acts::Core
+        ROOT::Geom
+        FairRoot::Base
+        genfit2
+        FairLogger::FairLogger
+    )
+    add_test(NAME ActsTrackingGeometry COMMAND testActsTrackingGeometry)
 endif()

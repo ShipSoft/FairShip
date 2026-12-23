@@ -14,7 +14,8 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h7e1debf_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h5df11b1_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-plugin-root-48.5.0-cxx23_haf8b76c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/alsa-lib-1.2.16.1-h7cc23a3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/argon2-cffi-bindings-26.2.0-py313h995f894_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/at-spi2-atk-2.38.0-h0630a04_3.tar.bz2
@@ -439,7 +440,8 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h7e1debf_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h5df11b1_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/acts-plugin-root-48.5.0-cxx23_haf8b76c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/alsa-lib-1.2.16.1-h7cc23a3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/argon2-cffi-bindings-26.2.0-py313h995f894_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/at-spi2-atk-2.38.0-h0630a04_3.tar.bz2
@@ -885,9 +887,9 @@ packages:
     - _openmp_mutex >=4.5
   size: 8050
   timestamp: 1788046427177
-- conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h7e1debf_2.conda
-  sha256: bcfe4b5508b0d82109be5fd9427d1a8145c2c14885c64ba2075f0a0ab243bc05
-  md5: 653893ef980f6e2aca3233e083676e64
+- conda: https://conda.anaconda.org/conda-forge/linux-64/acts-core-48.5.0-np2h5df11b1_1.conda
+  sha256: 11f90cb558e7179d057719facc1d6b715253215bcc3e823af659c93c69f46861
+  md5: 0124f9376b21efe571d5fea3ab98a995
   depends:
   - libstdcxx >=15
   - libgcc >=15
@@ -897,8 +899,25 @@ packages:
   license_family: MOZILLA
   purls: []
   run_exports: {}
-  size: 4178032
-  timestamp: 1797611156293
+  size: 4178180
+  timestamp: 1797558919638
+- conda: https://conda.anaconda.org/conda-forge/linux-64/acts-plugin-root-48.5.0-cxx23_haf8b76c_1.conda
+  sha256: af70cc9d8bb21e1d2c293d52bf50c282a0ae3aae0fc1e30c31e601898d88527b
+  md5: 23d56a13091803839b52eba6b45c6a7d
+  depends:
+  - acts-core ==48.5.0 np2h5df11b1_1
+  - libstdcxx >=15
+  - libgcc >=15
+  - __glibc >=2.17,<3.0.a0
+  - root_cxx_standard ==23
+  - root_base >=6.40.4,<6.40.5.0a0
+  - libboost >=1.90.0,<1.91.0a0
+  license: MPL-2.0
+  license_family: MOZILLA
+  purls: []
+  run_exports: {}
+  size: 396559
+  timestamp: 1797558919638
 - conda: https://conda.anaconda.org/conda-forge/linux-64/alsa-lib-1.2.16.1-h7cc23a3_1.conda
   sha256: a35bddac04be093769e81814465a537961c6ed0f8d3cc23d6dce6ecdfaf71821
   md5: 7094e0d8d14de0eff6d83f0d2f1f661e
@@ -7782,7 +7801,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/termcolor?source=compressed-mapping
+  - pkg:pypi/termcolor?source=hash-mapping
   run_exports: {}
   size: 18258
   timestamp: 1796992864918

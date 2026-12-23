@@ -28,6 +28,7 @@
 #include "Acts/Propagator/DirectNavigator.hpp"
 #include "Acts/Propagator/EigenStepper.hpp"
 #include "Acts/Propagator/MaterialInteractor.hpp"
+#include "Acts/Propagator/Navigator.hpp"
 #include "Acts/Propagator/Propagator.hpp"
 #include "Acts/Propagator/VoidNavigator.hpp"
 #include "Acts/Surfaces/PlaneSurface.hpp"
@@ -40,6 +41,7 @@
 #include "ActsFrame.hpp"
 #include "ActsShipField.hpp"
 #include "ActsStrawGeometry.hpp"
+#include "ActsTrackingGeometry.hpp"
 #include "ActsVertexGeometry.hpp"
 #include "ActsVertexing.hpp"
 #include "StrawPatRec.hpp"
@@ -64,6 +66,9 @@ using TrackContainer = Acts::TrackContainer<Acts::VectorTrackContainer,
 using Stepper = Acts::EigenStepper<>;
 using DirectPropagator = Acts::Propagator<Stepper, Acts::DirectNavigator>;
 using KalmanFitter = Acts::KalmanFitter<DirectPropagator, Trajectory>;
+using NavigatingPropagator = Acts::Propagator<Stepper, Acts::Navigator>;
+using NavigatingKalmanFitter =
+    Acts::KalmanFitter<NavigatingPropagator, Trajectory>;
 using Extrapolator = Acts::Propagator<Stepper, Acts::VoidNavigator>;
 
 /// Seed uncertainties of the track fit, for a seed from the straight-line
@@ -76,6 +81,14 @@ constexpr double kSeedRelativeSigmaP = 0.3;
 constexpr int kMaxRefits = 3;
 /// Hits further than this many sigma from the fitted track are dropped
 constexpr double kOutlierPull = 5.;
+/// Factor on the covariance of the previous fit that a navigating fit starts
+/// from. The seed uncertainties would let the momentum drift before the
+/// magnet, where the stations barely constrain it, and the predicted track
+/// would then pass behind the measured straws downstream and miss them.
+/// Inflating instead of keeping the covariance limits how much the previous
+/// fit, which used the same measurements, pulls the result; a factor 10
+/// gives the chi2/ndf spread of the direct fit.
+constexpr double kNavigationCovarianceInflation = 10.;
 /// Step of the field integration along the track (cm)
 constexpr double kFieldStep = 5.;
 /// Fewest measurements a fitted track may keep
@@ -197,7 +210,8 @@ Acts::SquareMatrix3 shipMomentumCovariance(
 }  // namespace
 
 struct ActsStrawTracker::Impl {
-  Impl(const TGeoManager& geometry, TVirtualMagField* magField)
+  Impl(const TGeoManager& geometry, TVirtualMagField* magField,
+       bool useTrackingGeometry)
       : straws(geometry),
         shipField(magField),
         field(std::make_shared<ActsShipField>(magField)),
@@ -219,6 +233,21 @@ struct ActsStrawTracker::Impl {
         .connect<&Acts::GainMatrixUpdater::operator()<Trajectory>>(&updater);
     extensions.smoother.connect<&Acts::MbfSmoother::operator()<Trajectory>>(
         &smoother);
+
+    if (useTrackingGeometry) {
+      trackingGeometry.emplace(geometry, straws.passivePlanes());
+      Acts::Navigator::Config navigatorConfig;
+      navigatorConfig.trackingGeometry =
+          trackingGeometry->sharedTrackingGeometry();
+      navigatingFitter.emplace(
+          NavigatingPropagator(
+              Stepper(field),
+              Acts::Navigator(
+                  navigatorConfig,
+                  Acts::getDefaultLogger("Navigator", Acts::Logging::WARNING)),
+              Acts::getDefaultLogger("Propagator", Acts::Logging::WARNING)),
+          Acts::getDefaultLogger("KalmanFitter", Acts::Logging::WARNING));
+    }
 
     // The magnet sits between stations 2 and 3
     for (const auto& [id, wire] : straws.wires()) {
@@ -284,9 +313,22 @@ struct ActsStrawTracker::Impl {
   /// outliers; returns the track index or -1
   Int_t fit(const TrackCandidate& candidate,
             const std::vector<PatRecHit>& hits);
-  /// One Kalman fit of the given measurements, appended to the tracks
+  /// One Kalman fit of the given measurements, appended to the tracks.
+  /// Navigates the tracking geometry if there is one, unless `direct`.
   std::optional<std::size_t> fitOnce(const std::vector<Int_t>& indices,
-                                     const Acts::BoundTrackParameters& start);
+                                     const Acts::BoundTrackParameters& start,
+                                     bool direct = false);
+  /// Start of a navigating fit from a previous fit of the same track: its
+  /// parameters at the reference surface, with the covariance inflated by
+  /// kNavigationCovarianceInflation
+  template <typename track_proxy_t>
+  Acts::BoundTrackParameters navigationStart(const track_proxy_t& track) const {
+    const auto params = track.createParametersAtReference();
+    return Acts::BoundTrackParameters(
+        params.referenceSurface().getSharedPtr(), params.parameters(),
+        params.covariance().value() * kNavigationCovarianceInflation,
+        params.particleHypothesis());
+  }
 
   /// Integrals of Bx and By along a straight line through the magnet
   FieldIntegrals fieldIntegrals(const LineSegment& line) const {
@@ -437,13 +479,23 @@ struct ActsStrawTracker::Impl {
     return std::nullopt;
   }
 
+  /// The straw surface of a detector ID: from the tracking geometry when
+  /// the fit navigates it, since the navigator only knows those surfaces
+  const Acts::Surface* surface(int detectorId) const {
+    return trackingGeometry ? trackingGeometry->surface(detectorId)
+                            : straws.surface(detectorId);
+  }
+
   ActsStrawGeometry straws;
+  std::optional<ActsTrackingGeometry> trackingGeometry;
   TVirtualMagField* shipField;
   std::shared_ptr<const ActsShipField> field;
   double magnetStart = -std::numeric_limits<double>::infinity();
   double magnetEnd = std::numeric_limits<double>::infinity();
   std::optional<StrawPatRec> patRec;
   KalmanFitter fitter;
+  /// Fitter navigating the tracking geometry, if it is used
+  std::optional<NavigatingKalmanFitter> navigatingFitter;
   Extrapolator extrapolator;
   /// Through the passive material, for the extrapolation to vertices
   DirectPropagator materialExtrapolator;
@@ -462,7 +514,7 @@ struct ActsStrawTracker::Impl {
   std::vector<StrawMeasurement> measurements;
   TrackContainer tracks;
   /// Measurements given to the final fit of each track, ordered in z. The
-  /// ambiguity resolution in FindTracks counts and compares these.
+  /// ambiguity resolution in FindTracks compares these.
   std::vector<std::vector<Int_t>> trackMeasurements;
   /// Measurements of the fitted states of each track, ordered along it: those
   /// of trackMeasurements less any surface the fit skipped
@@ -477,11 +529,12 @@ struct ActsStrawTracker::Impl {
 };
 
 ActsStrawTracker::ActsStrawTracker(const TGeoManager* geometry,
-                                   TVirtualMagField* field) {
+                                   TVirtualMagField* field,
+                                   Bool_t useTrackingGeometry) {
   if (geometry == nullptr) {
     throw std::invalid_argument("ActsStrawTracker: geometry is null");
   }
-  fImpl = std::make_unique<Impl>(*geometry, field);
+  fImpl = std::make_unique<Impl>(*geometry, field, useTrackingGeometry);
 }
 
 ActsStrawTracker::~ActsStrawTracker() = default;
@@ -495,7 +548,7 @@ void ActsStrawTracker::ClearEvent() {
 
 Int_t ActsStrawTracker::AddMeasurement(Int_t detectorId, Double_t driftRadius,
                                        Double_t resolution) {
-  const Acts::Surface* surface = fImpl->straws.surface(detectorId);
+  const Acts::Surface* surface = fImpl->surface(detectorId);
   const StrawWire* wire = fImpl->straws.wire(detectorId);
   if (surface == nullptr || wire == nullptr) {
     return -1;
@@ -560,8 +613,8 @@ Acts::BoundTrackParameters ActsStrawTracker::Impl::seed(
 }
 
 std::optional<std::size_t> ActsStrawTracker::Impl::fitOnce(
-    const std::vector<Int_t>& indices,
-    const Acts::BoundTrackParameters& start) {
+    const std::vector<Int_t>& indices, const Acts::BoundTrackParameters& start,
+    bool direct) {
   std::vector<Acts::SourceLink> sourceLinks;
   // The measurement surfaces, with the passive material between them, in z
   std::vector<const Acts::Surface*> surfaces;
@@ -586,8 +639,14 @@ std::optional<std::size_t> ActsStrawTracker::Impl::fitOnce(
   options.referenceSurfaceStrategy = Acts::TrackExtrapolationStrategy::first;
 
   const std::size_t nTracksBefore = tracks.size();
-  auto result = fitter.fit(sourceLinks.begin(), sourceLinks.end(), start,
-                           options, surfaces, tracks);
+  // The navigating fitter finds the surfaces itself, the direct one follows
+  // the measured straws
+  auto result =
+      navigatingFitter && !direct
+          ? navigatingFitter->fit(sourceLinks.begin(), sourceLinks.end(), start,
+                                  options, tracks)
+          : fitter.fit(sourceLinks.begin(), sourceLinks.end(), start, options,
+                       surfaces, tracks);
   if (!result.ok() || !result.value().hasReferenceSurface()) {
     // A failed fit may leave a partial track behind. Drop it, so that track
     // indices stay contiguous.
@@ -621,6 +680,16 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
   // The pattern recognition gives the momentum and charge from the kink
   Acts::BoundTrackParameters start =
       seed(candidate, measurements[indices.front()]);
+
+  // A navigating fit only reaches the measured straws its predicted track
+  // passes in front of, so a poor seed loses whole stations behind the
+  // magnet. Start it from a direct fit, which visits every measured straw.
+  if (navigatingFitter) {
+    if (const auto track = fitOnce(indices, start, true)) {
+      start = navigationStart(tracks.getTrack(*track));
+      tracks.removeTrack(*track);
+    }
+  }
 
   for (int refit = 0;; ++refit) {
     if (static_cast<int>(indices.size()) < kMinFitMeasurements) {
@@ -659,17 +728,28 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
       kept.emplace_back(m.wire->z, index);
     }
     if (!changed || refit == kMaxRefits) {
+      // The fit may have skipped some of the measurements it was given
+      auto fittedIndices = fittedMeasurements(*track);
+      if (static_cast<int>(fittedIndices.size()) < kMinFitMeasurements) {
+        tracks.removeTrack(*track);
+        return -1;
+      }
       trackMeasurements.push_back(indices);
-      fittedTrackMeasurements.push_back(fittedMeasurements(*track));
+      fittedTrackMeasurements.push_back(std::move(fittedIndices));
       return static_cast<Int_t>(*track);
     }
     // Refit from the fitted parameters, with the seed uncertainties so the
-    // previous fit does not bias the next
-    auto params = proxy.createParametersAtReference();
-    start = Acts::BoundTrackParameters(
-        params.referenceSurface().getSharedPtr(), params.parameters(),
-        seed(candidate, measurements[indices.front()]).covariance(),
-        params.particleHypothesis());
+    // previous fit does not bias the next. A navigating fit needs more to
+    // reach the measured straws, see navigationStart().
+    if (navigatingFitter) {
+      start = navigationStart(proxy);
+    } else {
+      auto params = proxy.createParametersAtReference();
+      start = Acts::BoundTrackParameters(
+          params.referenceSurface().getSharedPtr(), params.parameters(),
+          seed(candidate, measurements[indices.front()]).covariance(),
+          params.particleHypothesis());
+    }
     tracks.removeTrack(*track);
     std::sort(kept.begin(), kept.end());
     indices.clear();
@@ -692,6 +772,11 @@ Int_t ActsStrawTracker::FindTracks() {
   struct Fitted {
     std::size_t candidate;
     double chi2PerNdf;
+    /// Number of measurements the fit reached
+    std::size_t nFitted;
+    /// Measurements given to the fit. Shared hits are counted among these: a
+    /// hit the fit skipped still belongs to the candidate, and another
+    /// candidate made of such hits is most likely the same particle.
     std::vector<Int_t> measurements;
   };
   std::vector<Fitted> fitted;
@@ -700,8 +785,9 @@ Int_t ActsStrawTracker::FindTracks() {
     if (track >= 0) {
       const auto proxy = impl.tracks.getTrack(track);
       if (proxy.nDoF() > 0) {
-        fitted.push_back(
-            {i, proxy.chi2() / proxy.nDoF(), impl.trackMeasurements[track]});
+        fitted.push_back({i, proxy.chi2() / proxy.nDoF(),
+                          impl.fittedTrackMeasurements[track].size(),
+                          impl.trackMeasurements[track]});
       }
     }
     // Only the fit quality and the hits are needed here, and the accepted
@@ -709,17 +795,16 @@ Int_t ActsStrawTracker::FindTracks() {
     // a busy event has thousands of candidates
     impl.tracks.clear();
     impl.trackMeasurements.clear();
+    impl.fittedTrackMeasurements.clear();
   }
   const auto rank = [](const Fitted& f) {
-    return f.chi2PerNdf -
-           kTrackHitWeight * static_cast<double>(f.measurements.size());
+    return f.chi2PerNdf - kTrackHitWeight * static_cast<double>(f.nFitted);
   };
   std::sort(fitted.begin(), fitted.end(),
             [&](const auto& a, const auto& b) { return rank(a) < rank(b); });
   std::vector<const Fitted*> accepted;
   for (const auto& f : fitted) {
-    if (f.chi2PerNdf > kMaxTrackChi2PerNdf ||
-        f.measurements.size() < kMinTrackHits) {
+    if (f.chi2PerNdf > kMaxTrackChi2PerNdf || f.nFitted < kMinTrackHits) {
       continue;
     }
     const bool conflict =

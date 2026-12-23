@@ -12,8 +12,22 @@
 #include "Acts/Surfaces/Surface.hpp"
 
 class TGeoManager;
+class TGeoVolume;
+
+namespace Acts {
+class HomogeneousSurfaceMaterial;
+}
 
 namespace SHiP {
+
+/// Material of a straw for a track at normal incidence, from the straw
+/// volumes among the daughters of `volume` (the volume holding the straws):
+/// the wall, the gas and, if there is one, the wire. Each contributes its mean
+/// path over where the track crosses the straw, i.e. its cross-section divided
+/// by the straw diameter. The straws of a layer touch, so this is also the
+/// mean material per layer.
+std::shared_ptr<const Acts::HomogeneousSurfaceMaterial> strawMaterial(
+    const TGeoVolume& volume);
 
 /// A straw wire in the SHiP frame (cm), for pattern recognition
 struct StrawWire {
