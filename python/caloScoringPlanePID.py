@@ -20,7 +20,10 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import yaml
+from yaml.constructor import ConstructorError
 from yaml.error import YAMLError
+from yaml.loader import SafeLoader
+from yaml.nodes import MappingNode, Node, ScalarNode, SequenceNode
 
 # Order of CaloScoringPlanePID::Species (kElectron = 0, kHadron = 1, kMuon = 2).
 SPECIES = ("electron", "hadron", "muon")
@@ -30,6 +33,70 @@ _KEYS = {"species", "interpolation", "points", "pdg_overrides"}
 
 class PIDConfigError(ValueError):
     """The PID file is malformed; the message names the file and the entry."""
+
+
+class _UniqueKeyLoader(SafeLoader):
+    """SafeLoader that rejects a key repeated in one mapping.
+
+    PyYAML keeps the last value, so `211: hadron` followed by `211: muon` (or
+    `+211: muon`, which is the same integer) would silently win. Keys pulled in
+    by a `<<` merge may still be overridden by explicit keys, but a mapping may
+    have only one `<<` (which can list several sources).
+
+    The check runs on the node tree before anything is constructed. PyYAML
+    flattens merges into the mapping nodes in place while constructing, and
+    never constructs a merge source as a mapping of its own, so a check at
+    construction time would mistake merged keys for explicit ones and miss
+    repeats inside a merge source.
+    """
+
+    def construct_document(self, node):
+        self._check_unique_keys(node)
+        return super().construct_document(node)
+
+    def _check_unique_keys(self, root: Node) -> None:
+        visited: set[int] = set()
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if id(node) in visited:  # an alias of a node already checked
+                continue
+            visited.add(id(node))
+            if isinstance(node, SequenceNode):
+                stack.extend(node.value)
+            elif isinstance(node, MappingNode):
+                seen = set()
+                merges = 0
+                for key_node, value_node in node.value:
+                    stack.extend((key_node, value_node))
+                    if key_node.tag == "tag:yaml.org,2002:merge":
+                        merges += 1
+                        if merges > 1:
+                            self._duplicate(node, key_node, "<<")
+                        continue
+                    if not isinstance(key_node, ScalarNode):
+                        continue  # unhashable; the base class reports it
+                    if key_node.tag == "tag:yaml.org,2002:value":
+                        # SafeLoader reads a !!value key as a string.
+                        key = self.construct_scalar(key_node)
+                    else:
+                        key = self.construct_object(key_node)
+                    try:
+                        hash(key)
+                    except TypeError:
+                        continue  # unhashable; the base class reports it
+                    if key in seen:
+                        self._duplicate(node, key_node, key)
+                    seen.add(key)
+
+    @staticmethod
+    def _duplicate(node: Node, key_node: Node, key: Any) -> None:
+        raise ConstructorError(
+            "while constructing a mapping",
+            node.start_mark,
+            f"found duplicate key {key}",
+            key_node.start_mark,
+        )
 
 
 @dataclass
@@ -108,7 +175,7 @@ def load(path: str) -> PIDModel:
     expanded = os.path.expanduser(os.path.expandvars(path))
     try:
         with open(expanded) as f:
-            config = yaml.safe_load(f)
+            config = yaml.load(f, Loader=_UniqueKeyLoader)
     except OSError as error:
         raise PIDConfigError(f"cannot read the PID file {expanded}: {error.strerror}") from error
     except YAMLError as error:

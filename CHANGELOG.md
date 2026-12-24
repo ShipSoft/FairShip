@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* The CaloScoringPlane PID file is rejected if a mapping repeats a key. YAML kept the last value, so `211: hadron` followed by `211: muon` (or `+211: muon`) silently made every charged pion a muon. #1524
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive

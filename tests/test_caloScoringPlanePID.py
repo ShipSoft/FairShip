@@ -9,6 +9,7 @@ the tests at the end check that their errors reach Python with the file name.
 """
 
 import os
+import re
 
 import pytest
 import yaml
@@ -113,6 +114,77 @@ def test_invalid_yaml(tmp_path):
     path.write_text("points: [\n")
     with pytest.raises(PIDConfigError, match="not valid YAML"):
         load(str(path))
+
+
+@pytest.mark.parametrize(
+    ("text", "key"),
+    [
+        ("points: []\npdg_overrides:\n  211: hadron\n  211: muon\n", "211"),
+        ("points: []\npdg_overrides:\n  211: hadron\n  +211: muon\n", "211"),
+        ("points:\n  - energy: 1\n    energy: 2\n    matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\n", "energy"),
+        ("interpolation: log\ninterpolation: linear\npoints: []\n", "interpolation"),
+        # A repeat inside a merge source, alone or in a list of sources.
+        ("<<: {interpolation: log, interpolation: linear}\npoints: []\n", "interpolation"),
+        (
+            "<<: [{species: [electron, hadron, muon]}, {interpolation: log, interpolation: linear}]\npoints: []\n",
+            "interpolation",
+        ),
+        # Two merges in one mapping.
+        ("<<: {interpolation: log}\n<<: {interpolation: linear}\npoints: []\n", "<<"),
+    ],
+)
+def test_duplicate_keys_are_rejected(tmp_path, text, key):
+    path = tmp_path / "pid.yaml"
+    path.write_text(text)
+    with pytest.raises(PIDConfigError, match=f"found duplicate key {re.escape(key)}(?!\\w)"):
+        load(str(path))
+
+
+def test_value_tagged_key_is_a_string(tmp_path):
+    # SafeLoader turns a !!value key into a string; the duplicate check must
+    # not reject it first.
+    path = tmp_path / "pid.yaml"
+    path.write_text("!!value points:\n  - {energy: 1, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n")
+    assert load(str(path)).energies == [1.0]
+
+
+def test_unhashable_key_is_a_config_error(tmp_path):
+    path = tmp_path / "pid.yaml"
+    path.write_text("!!seq x: ignored\npoints: []\n")
+    with pytest.raises(PIDConfigError):
+        load(str(path))
+
+
+def test_merged_keys_may_be_overridden(tmp_path):
+    path = tmp_path / "pid.yaml"
+    path.write_text(
+        "points:\n  - &first {energy: 1, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n  - {<<: *first, energy: 2}\n"
+    )
+    assert load(str(path)).energies == [1.0, 2.0]
+
+
+def test_anchored_merge_source_used_twice(tmp_path):
+    # Constructing the first point flattens the anchored mapping in place; its
+    # merged energy must not then count as repeated when it is used again.
+    path = tmp_path / "pid.yaml"
+    path.write_text(
+        "points:\n"
+        "  - <<: &base\n"
+        "      <<: {energy: 0, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n"
+        "      energy: 2\n"
+        "    energy: 1\n"
+        "  - *base\n"
+    )
+    assert load(str(path)).energies == [1.0, 2.0]
+
+
+def test_one_merge_may_list_several_sources(tmp_path):
+    path = tmp_path / "pid.yaml"
+    path.write_text(
+        "<<: [{interpolation: log}, {species: [electron, hadron, muon]}]\n"
+        "points:\n  - {energy: 1, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n"
+    )
+    assert load(str(path)).log_interpolation
 
 
 def test_environment_variables_are_expanded(tmp_path, monkeypatch):
