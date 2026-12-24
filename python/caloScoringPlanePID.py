@@ -76,7 +76,15 @@ class _UniqueKeyLoader(SafeLoader):
                         continue
                     if not isinstance(key_node, ScalarNode):
                         continue  # unhashable; the base class reports it
-                    key = self.construct_object(key_node)
+                    if key_node.tag == "tag:yaml.org,2002:value":
+                        # SafeLoader reads a !!value key as a string.
+                        key = self.construct_scalar(key_node)
+                    else:
+                        key = self.construct_object(key_node)
+                    try:
+                        hash(key)
+                    except TypeError:
+                        continue  # unhashable; the base class reports it
                     if key in seen:
                         self._duplicate(node, key_node, key)
                     seen.add(key)

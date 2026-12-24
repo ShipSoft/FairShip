@@ -140,6 +140,21 @@ def test_duplicate_keys_are_rejected(tmp_path, text, key):
         load(str(path))
 
 
+def test_value_tagged_key_is_a_string(tmp_path):
+    # SafeLoader turns a !!value key into a string; the duplicate check must
+    # not reject it first.
+    path = tmp_path / "pid.yaml"
+    path.write_text("!!value points:\n  - {energy: 1, matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}\n")
+    assert load(str(path)).energies == [1.0]
+
+
+def test_unhashable_key_is_a_config_error(tmp_path):
+    path = tmp_path / "pid.yaml"
+    path.write_text("!!seq x: ignored\npoints: []\n")
+    with pytest.raises(PIDConfigError):
+        load(str(path))
+
+
 def test_merged_keys_may_be_overridden(tmp_path):
     path = tmp_path / "pid.yaml"
     path.write_text(
