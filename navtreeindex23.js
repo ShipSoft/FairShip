@@ -1,6 +1,5 @@
 var NAVTREEINDEX23 =
 {
-"namespacehepunit.html#abd7b9dc4bb5790f8fabf3e88c795eb40":[5,0,49,87],
 "namespacehepunit.html#abd940e9c9439887c5ae143a234e89fe7":[5,0,49,93],
 "namespacehepunit.html#abecff3ba0de21d701152ff9a3ab8fab4":[5,0,49,21],
 "namespacehepunit.html#ac05e0c73ef63320e4b4ed9413941a362":[5,0,49,0],
@@ -249,5 +248,6 @@ var NAVTREEINDEX23 =
 "namespacemakeMuonEM.html#a1ffa96feb5a37585a673c5a9d5bb7aa2":[5,0,62,2],
 "namespacemakeMuonEM.html#a2f541edec5da16cf64dcce3ea03d80c8":[5,0,62,4],
 "namespacemakeMuonEM.html#a3604e3063985ec5f0cc8636c5c9e2b8b":[5,0,62,10],
-"namespacemakeMuonEM.html#a60d6f22c97137e52694045555ca0b5e9":[5,0,62,24]
+"namespacemakeMuonEM.html#a60d6f22c97137e52694045555ca0b5e9":[5,0,62,24],
+"namespacemakeMuonEM.html#a622d501e573a35cf9e01929c1cdbf4da":[5,0,62,15]
 };

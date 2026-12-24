@@ -28,162 +28,160 @@ var NAVTREE =
     [ "FairShip documentation", "index.html", null ],
     [ "AI Policy", "md_AI__POLICY.html", null ],
     [ "Changelog", "md_CHANGELOG.html", [
-      [ "Unreleased", "md_CHANGELOG.html#autotoc_md8", [
-        [ "Changed", "md_CHANGELOG.html#autotoc_md9", null ]
+      [ "Unreleased", "md_CHANGELOG.html#autotoc_md8", null ],
+      [ "26.12 - 2026-12-23", "md_CHANGELOG.html#autotoc_md9", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md10", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md11", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md12", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md13", null ]
       ] ],
-      [ "26.12 - 2026-12-23", "md_CHANGELOG.html#autotoc_md10", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md11", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md12", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md13", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md14", null ]
+      [ "26.11 - 2026-11-26", "md_CHANGELOG.html#autotoc_md14", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md15", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md16", null ],
+        [ "Deprecated", "md_CHANGELOG.html#autotoc_md17", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md18", null ]
       ] ],
-      [ "26.11 - 2026-11-26", "md_CHANGELOG.html#autotoc_md15", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md16", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md17", null ],
-        [ "Deprecated", "md_CHANGELOG.html#autotoc_md18", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md19", null ]
+      [ "26.10 - 2026-10-28", "md_CHANGELOG.html#autotoc_md19", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md20", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md21", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md22", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md23", null ]
       ] ],
-      [ "26.10 - 2026-10-28", "md_CHANGELOG.html#autotoc_md20", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md21", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md22", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md23", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md24", null ]
-      ] ],
-      [ "26.09 - 2026-09-15", "md_CHANGELOG.html#autotoc_md25", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md26", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md27", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md28", [
-          [ "Magnetic field", "md_CHANGELOG.html#autotoc_md29", null ],
-          [ "Generators and decays", "md_CHANGELOG.html#autotoc_md30", null ],
-          [ "Geometry and digitisation", "md_CHANGELOG.html#autotoc_md31", null ],
-          [ "Reconstruction and analysis", "md_CHANGELOG.html#autotoc_md32", null ],
-          [ "Veto and decay vessel", "md_CHANGELOG.html#autotoc_md33", null ],
-          [ "Muon DIS and muon-shield studies", "md_CHANGELOG.html#autotoc_md34", null ],
-          [ "Macros and simulation driver", "md_CHANGELOG.html#autotoc_md35", null ],
-          [ "Python helpers and type checking", "md_CHANGELOG.html#autotoc_md36", null ]
+      [ "26.09 - 2026-09-15", "md_CHANGELOG.html#autotoc_md24", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md25", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md26", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md27", [
+          [ "Magnetic field", "md_CHANGELOG.html#autotoc_md28", null ],
+          [ "Generators and decays", "md_CHANGELOG.html#autotoc_md29", null ],
+          [ "Geometry and digitisation", "md_CHANGELOG.html#autotoc_md30", null ],
+          [ "Reconstruction and analysis", "md_CHANGELOG.html#autotoc_md31", null ],
+          [ "Veto and decay vessel", "md_CHANGELOG.html#autotoc_md32", null ],
+          [ "Muon DIS and muon-shield studies", "md_CHANGELOG.html#autotoc_md33", null ],
+          [ "Macros and simulation driver", "md_CHANGELOG.html#autotoc_md34", null ],
+          [ "Python helpers and type checking", "md_CHANGELOG.html#autotoc_md35", null ]
         ] ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md37", null ]
+        [ "Removed", "md_CHANGELOG.html#autotoc_md36", null ]
       ] ],
-      [ "26.07 - 2026-07-21", "md_CHANGELOG.html#autotoc_md38", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md39", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md40", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md41", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md42", null ]
+      [ "26.07 - 2026-07-21", "md_CHANGELOG.html#autotoc_md37", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md38", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md39", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md40", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md41", null ]
       ] ],
-      [ "26.06 - 2026-06-18", "md_CHANGELOG.html#autotoc_md43", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md44", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md45", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md46", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md47", null ]
+      [ "26.06 - 2026-06-18", "md_CHANGELOG.html#autotoc_md42", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md43", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md44", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md45", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md46", null ]
       ] ],
-      [ "26.05 - 2026-05-25", "md_CHANGELOG.html#autotoc_md48", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md49", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md50", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md51", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md52", null ]
+      [ "26.05 - 2026-05-25", "md_CHANGELOG.html#autotoc_md47", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md48", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md49", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md50", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md51", null ]
       ] ],
-      [ "26.04 - 2026-04-30", "md_CHANGELOG.html#autotoc_md53", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md54", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md55", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md56", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md57", null ]
+      [ "26.04 - 2026-04-30", "md_CHANGELOG.html#autotoc_md52", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md53", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md54", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md55", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md56", null ]
       ] ],
-      [ "26.03 - 2026-03-31", "md_CHANGELOG.html#autotoc_md58", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md59", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md60", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md61", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md62", null ]
+      [ "26.03 - 2026-03-31", "md_CHANGELOG.html#autotoc_md57", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md58", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md59", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md60", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md61", null ]
       ] ],
-      [ "25.12 - 2025-12-22", "md_CHANGELOG.html#autotoc_md63", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md64", [
-          [ "Physics and Simulation", "md_CHANGELOG.html#autotoc_md65", null ],
-          [ "SND Detector System", "md_CHANGELOG.html#autotoc_md66", null ],
-          [ "Geometry and Target Station", "md_CHANGELOG.html#autotoc_md67", null ],
-          [ "Data Classes and I/O", "md_CHANGELOG.html#autotoc_md68", null ],
-          [ "Tools and Utilities", "md_CHANGELOG.html#autotoc_md69", null ],
-          [ "Detector Improvements", "md_CHANGELOG.html#autotoc_md70", null ],
-          [ "Reconstruction", "md_CHANGELOG.html#autotoc_md71", null ]
+      [ "25.12 - 2025-12-22", "md_CHANGELOG.html#autotoc_md62", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md63", [
+          [ "Physics and Simulation", "md_CHANGELOG.html#autotoc_md64", null ],
+          [ "SND Detector System", "md_CHANGELOG.html#autotoc_md65", null ],
+          [ "Geometry and Target Station", "md_CHANGELOG.html#autotoc_md66", null ],
+          [ "Data Classes and I/O", "md_CHANGELOG.html#autotoc_md67", null ],
+          [ "Tools and Utilities", "md_CHANGELOG.html#autotoc_md68", null ],
+          [ "Detector Improvements", "md_CHANGELOG.html#autotoc_md69", null ],
+          [ "Reconstruction", "md_CHANGELOG.html#autotoc_md70", null ]
         ] ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md72", [
-          [ "Data Structure Modernization", "md_CHANGELOG.html#autotoc_md73", null ],
-          [ "Physics and Simulation", "md_CHANGELOG.html#autotoc_md74", null ],
-          [ "Target Station Geometry", "md_CHANGELOG.html#autotoc_md75", null ],
-          [ "Digitisation Framework", "md_CHANGELOG.html#autotoc_md76", null ],
-          [ "Geometry Configuration System", "md_CHANGELOG.html#autotoc_md77", null ],
-          [ "Muon Shield and Field Maps", "md_CHANGELOG.html#autotoc_md78", null ],
-          [ "Detector Geometry Updates", "md_CHANGELOG.html#autotoc_md79", null ],
-          [ "Strawtubes and SST", "md_CHANGELOG.html#autotoc_md80", null ],
-          [ "SND and MTC", "md_CHANGELOG.html#autotoc_md81", null ],
-          [ "Generators", "md_CHANGELOG.html#autotoc_md82", null ],
-          [ "Reconstruction", "md_CHANGELOG.html#autotoc_md83", null ],
-          [ "Data Classes", "md_CHANGELOG.html#autotoc_md84", null ],
-          [ "Build System and Dependencies", "md_CHANGELOG.html#autotoc_md85", null ],
-          [ "Code Quality and Maintenance", "md_CHANGELOG.html#autotoc_md86", null ]
+        [ "Changed", "md_CHANGELOG.html#autotoc_md71", [
+          [ "Data Structure Modernization", "md_CHANGELOG.html#autotoc_md72", null ],
+          [ "Physics and Simulation", "md_CHANGELOG.html#autotoc_md73", null ],
+          [ "Target Station Geometry", "md_CHANGELOG.html#autotoc_md74", null ],
+          [ "Digitisation Framework", "md_CHANGELOG.html#autotoc_md75", null ],
+          [ "Geometry Configuration System", "md_CHANGELOG.html#autotoc_md76", null ],
+          [ "Muon Shield and Field Maps", "md_CHANGELOG.html#autotoc_md77", null ],
+          [ "Detector Geometry Updates", "md_CHANGELOG.html#autotoc_md78", null ],
+          [ "Strawtubes and SST", "md_CHANGELOG.html#autotoc_md79", null ],
+          [ "SND and MTC", "md_CHANGELOG.html#autotoc_md80", null ],
+          [ "Generators", "md_CHANGELOG.html#autotoc_md81", null ],
+          [ "Reconstruction", "md_CHANGELOG.html#autotoc_md82", null ],
+          [ "Data Classes", "md_CHANGELOG.html#autotoc_md83", null ],
+          [ "Build System and Dependencies", "md_CHANGELOG.html#autotoc_md84", null ],
+          [ "Code Quality and Maintenance", "md_CHANGELOG.html#autotoc_md85", null ]
         ] ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md87", [
-          [ "Geometry", "md_CHANGELOG.html#autotoc_md88", null ],
-          [ "Simulation and Generators", "md_CHANGELOG.html#autotoc_md89", null ],
-          [ "MTC and SND", "md_CHANGELOG.html#autotoc_md90", null ],
-          [ "Muon Shield and Field", "md_CHANGELOG.html#autotoc_md91", null ],
-          [ "Data Classes and I/O", "md_CHANGELOG.html#autotoc_md92", null ],
-          [ "Event Display and Reconstruction", "md_CHANGELOG.html#autotoc_md93", null ],
-          [ "Build System", "md_CHANGELOG.html#autotoc_md94", null ],
-          [ "Code Quality", "md_CHANGELOG.html#autotoc_md95", null ]
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md86", [
+          [ "Geometry", "md_CHANGELOG.html#autotoc_md87", null ],
+          [ "Simulation and Generators", "md_CHANGELOG.html#autotoc_md88", null ],
+          [ "MTC and SND", "md_CHANGELOG.html#autotoc_md89", null ],
+          [ "Muon Shield and Field", "md_CHANGELOG.html#autotoc_md90", null ],
+          [ "Data Classes and I/O", "md_CHANGELOG.html#autotoc_md91", null ],
+          [ "Event Display and Reconstruction", "md_CHANGELOG.html#autotoc_md92", null ],
+          [ "Build System", "md_CHANGELOG.html#autotoc_md93", null ],
+          [ "Code Quality", "md_CHANGELOG.html#autotoc_md94", null ]
         ] ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md96", [
-          [ "Custom Utilities", "md_CHANGELOG.html#autotoc_md97", null ],
-          [ "Build System", "md_CHANGELOG.html#autotoc_md98", null ],
-          [ "Obsolete Detector Configurations", "md_CHANGELOG.html#autotoc_md99", null ],
-          [ "Muon Shield", "md_CHANGELOG.html#autotoc_md100", null ],
-          [ "Detector Components", "md_CHANGELOG.html#autotoc_md101", null ],
-          [ "Obsolete Code", "md_CHANGELOG.html#autotoc_md102", null ],
-          [ "Build System", "md_CHANGELOG.html#autotoc_md103", null ]
+        [ "Removed", "md_CHANGELOG.html#autotoc_md95", [
+          [ "Custom Utilities", "md_CHANGELOG.html#autotoc_md96", null ],
+          [ "Build System", "md_CHANGELOG.html#autotoc_md97", null ],
+          [ "Obsolete Detector Configurations", "md_CHANGELOG.html#autotoc_md98", null ],
+          [ "Muon Shield", "md_CHANGELOG.html#autotoc_md99", null ],
+          [ "Detector Components", "md_CHANGELOG.html#autotoc_md100", null ],
+          [ "Obsolete Code", "md_CHANGELOG.html#autotoc_md101", null ],
+          [ "Build System", "md_CHANGELOG.html#autotoc_md102", null ]
         ] ]
       ] ],
-      [ "25.01", "md_CHANGELOG.html#autotoc_md104", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md105", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md106", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md107", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md108", null ]
+      [ "25.01", "md_CHANGELOG.html#autotoc_md103", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md104", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md105", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md106", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md107", null ]
       ] ],
-      [ "24.11", "md_CHANGELOG.html#autotoc_md109", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md110", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md111", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md112", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md113", null ]
+      [ "24.11", "md_CHANGELOG.html#autotoc_md108", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md109", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md110", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md111", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md112", null ]
       ] ],
-      [ "24.10 - Freiburg", "md_CHANGELOG.html#autotoc_md114", [
-        [ "Added", "md_CHANGELOG.html#autotoc_md115", null ],
-        [ "Changed", "md_CHANGELOG.html#autotoc_md116", null ],
-        [ "Fixed", "md_CHANGELOG.html#autotoc_md117", null ],
-        [ "Removed", "md_CHANGELOG.html#autotoc_md118", null ]
+      [ "24.10 - Freiburg", "md_CHANGELOG.html#autotoc_md113", [
+        [ "Added", "md_CHANGELOG.html#autotoc_md114", null ],
+        [ "Changed", "md_CHANGELOG.html#autotoc_md115", null ],
+        [ "Fixed", "md_CHANGELOG.html#autotoc_md116", null ],
+        [ "Removed", "md_CHANGELOG.html#autotoc_md117", null ]
       ] ]
     ] ],
     [ "README.filter", "md_newMuonDIS_2README_8filter.html", [
-      [ "Filtering prepared DIS events", "md_newMuonDIS_2README_8filter.html#autotoc_md120", [
-        [ "Custom selections", "md_newMuonDIS_2README_8filter.html#autotoc_md121", null ],
-        [ "Reusable magnetic propagation", "md_newMuonDIS_2README_8filter.html#autotoc_md122", null ],
-        [ "Input branches in a chain", "md_newMuonDIS_2README_8filter.html#autotoc_md123", null ]
+      [ "Filtering prepared DIS events", "md_newMuonDIS_2README_8filter.html#autotoc_md119", [
+        [ "Custom selections", "md_newMuonDIS_2README_8filter.html#autotoc_md120", null ],
+        [ "Reusable magnetic propagation", "md_newMuonDIS_2README_8filter.html#autotoc_md121", null ],
+        [ "Input branches in a chain", "md_newMuonDIS_2README_8filter.html#autotoc_md122", null ]
       ] ]
     ] ],
     [ "FairShip", "md_README.html", [
-      [ "Introduction", "md_README.html#autotoc_md132", [
-        [ "Branches", "md_README.html#autotoc_md133", null ]
+      [ "Introduction", "md_README.html#autotoc_md131", [
+        [ "Branches", "md_README.html#autotoc_md132", null ]
       ] ],
-      [ "Using pixi", "md_README.html#autotoc_md134", [
-        [ "Build from source (recommended)", "md_README.html#autotoc_md135", null ],
-        [ "Using the pre-built package", "md_README.html#autotoc_md136", null ],
-        [ "On lxplus (AFS)", "md_README.html#autotoc_md137", null ]
+      [ "Using pixi", "md_README.html#autotoc_md133", [
+        [ "Build from source (recommended)", "md_README.html#autotoc_md134", null ],
+        [ "Using the pre-built package", "md_README.html#autotoc_md135", null ],
+        [ "On lxplus (AFS)", "md_README.html#autotoc_md136", null ]
       ] ],
-      [ "Run instructions", "md_README.html#autotoc_md138", null ],
-      [ "Docker instructions", "md_README.html#autotoc_md139", null ],
-      [ "Troubleshooting information", "md_README.html#autotoc_md140", null ],
-      [ "Documentation", "md_README.html#autotoc_md141", null ],
-      [ "License", "md_README.html#autotoc_md142", null ],
-      [ "Contributing code", "md_README.html#autotoc_md143", null ],
-      [ "Legacy releases (CVMFS + aliBuild)", "md_README.html#autotoc_md144", [
-        [ "With CVMFS (lxplus and similar)", "md_README.html#autotoc_md145", null ],
-        [ "Without CVMFS", "md_README.html#autotoc_md146", null ]
+      [ "Run instructions", "md_README.html#autotoc_md137", null ],
+      [ "Docker instructions", "md_README.html#autotoc_md138", null ],
+      [ "Troubleshooting information", "md_README.html#autotoc_md139", null ],
+      [ "Documentation", "md_README.html#autotoc_md140", null ],
+      [ "License", "md_README.html#autotoc_md141", null ],
+      [ "Contributing code", "md_README.html#autotoc_md142", null ],
+      [ "Legacy releases (CVMFS + aliBuild)", "md_README.html#autotoc_md143", [
+        [ "With CVMFS (lxplus and similar)", "md_README.html#autotoc_md144", null ],
+        [ "Without CVMFS", "md_README.html#autotoc_md145", null ]
       ] ]
     ] ],
     [ "Namespaces", "namespaces.html", [
@@ -247,19 +245,19 @@ var NAVTREEINDEX =
 "classtest__signal__particle_1_1FakeTrack.html#a810de63f6a357e63b44f25477b3ce609",
 "classvetoHitOnTrack.html#a907d5e8db4a2750e8da70c658c52f0cb",
 "md_CHANGELOG.html",
-"namespaceShipAna.html#aa40bbd5f8f4f0e62f249be88720f8de6",
-"namespacecheckMagFields.html",
-"namespaceextractMuonsAndUpdateWeight.html#a3f79ff95efd1d3efedf51ce041ba3275",
-"namespacehepunit.html#abd7b9dc4bb5790f8fabf3e88c795eb40",
-"namespacemakeMuonEM.html#a622d501e573a35cf9e01929c1cdbf4da",
-"namespacemergeMbias.html#a80871c00ceb9b82d45566f3b00b15e2a",
-"namespacerun__fixedTarget.html#a60ef0017045966c045e13d04288ad621",
-"namespacerun__tracking__scan.html",
-"namespaceshipunit.html#aa62ac0c99e7c2da91583fe3bd439d2e1",
-"namespacevalidationTools.html#a9044712c4318a73364d1f78580c4ec5a",
-"structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae0359b799333bd339dd50efc414f9d53",
+"namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3",
+"namespacecheckMagFields.html#a65e69e17f1b05eb283a8bb6d5d695249",
+"namespaceextractMuonsAndUpdateWeight.html#a3fb8815e9900666740bca8a1de5ff952",
+"namespacehepunit.html#abd940e9c9439887c5ae143a234e89fe7",
+"namespacemakeMuonEM.html#a63f3cff550cbaaf04db6ad994cf105f6",
+"namespacemergeMbias.html#a80ba3e6e28a4b92b65d779e31c6ed424",
+"namespacerun__fixedTarget.html#a615d4ec228616ed5ef67a86a38b42088",
+"namespacerun__tracking__scan.html#a004845ad931ee55e7b2676252752214e",
+"namespaceshipunit.html#aa6736d10edaca0ef4ad534fbee02869b",
+"namespacevalidationTools.html#a91e349526672a4da7a7d81a9d74e0081",
+"structSHiP_1_1ActsStrawTracker_1_1Impl.html#ae4cd2b6c155291f303d66f196bb2dcda",
 "structShipMuDIS_1_1CBMSimBranches.html#ae574d3a82a0b1f1d280d23b1bd9c8bc7",
-"test__split__set_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627"
+"test__split__set_8cxx_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

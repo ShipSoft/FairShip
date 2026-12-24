@@ -1,6 +1,5 @@
 var NAVTREEINDEX20 =
 {
-"namespaceShipAna.html#aa40bbd5f8f4f0e62f249be88720f8de6":[5,0,93,42],
 "namespaceShipAna.html#aa4bf87f4d17f9d38b1d8f4d009bb54b3":[5,0,93,36],
 "namespaceShipAna.html#aa4c23cfad61e9ccae6f79cbe3a4952e4":[5,0,93,53],
 "namespaceShipAna.html#aa726b955ef95f4acb56fa79e3f976d2f":[5,0,93,14],
@@ -249,5 +248,6 @@ var NAVTREEINDEX20 =
 "namespacecanonicaliseFieldMap.html#a9bc5008d10df5cb547815292de620073":[5,0,9,1],
 "namespacecanonicaliseFieldMap.html#a9d9f2eeb3d9dde2f6351198f2d830a32":[5,0,9,3],
 "namespacecanonicaliseFieldMap.html#aee39c64be201696ec81ad442db44ea4d":[5,0,9,4],
-"namespacecanonicaliseFieldMap.html#af0e2677b8c4e0ac366726b6d940dd0d6":[5,0,9,0]
+"namespacecanonicaliseFieldMap.html#af0e2677b8c4e0ac366726b6d940dd0d6":[5,0,9,0],
+"namespacecheckMagFields.html":[5,0,11]
 };

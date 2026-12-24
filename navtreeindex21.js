@@ -1,6 +1,5 @@
 var NAVTREEINDEX21 =
 {
-"namespacecheckMagFields.html":[5,0,11],
 "namespacecheckMagFields.html#a65e69e17f1b05eb283a8bb6d5d695249":[5,0,11,0],
 "namespacecheckZpositions.html":[5,0,12],
 "namespacecheckZpositions.html#a0070d4bd74e3b9a7ed335c4abcff51ef":[5,0,12,8],
@@ -249,5 +248,6 @@ var NAVTREEINDEX21 =
 "namespaceextractMuonsAndUpdateWeight.html":[5,0,36],
 "namespaceextractMuonsAndUpdateWeight.html#a34812acc3cdb30f7c9a2d5c5963d5d20":[5,0,36,2],
 "namespaceextractMuonsAndUpdateWeight.html#a3540e4762b6a0339d1c923d86bd5314a":[5,0,36,11],
-"namespaceextractMuonsAndUpdateWeight.html#a3ee737d91956d07c94601d0781b01ba5":[5,0,36,10]
+"namespaceextractMuonsAndUpdateWeight.html#a3ee737d91956d07c94601d0781b01ba5":[5,0,36,10],
+"namespaceextractMuonsAndUpdateWeight.html#a3f79ff95efd1d3efedf51ce041ba3275":[5,0,36,0]
 };
