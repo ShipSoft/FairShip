@@ -12,10 +12,6 @@ it in future.
 
 ## Unreleased
 
-### Changed
-
-* `CITATION.cff` cites the Zenodo concept DOI (10.5281/zenodo.18020628), so GitHub's "Cite this repository" box gives the DOI and not the repository URL.
-
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
@@ -23,10 +19,10 @@ multi-vertex finder, so vertices and particles can have any number of tracks.
 The ACTS fit now goes through the passive material between the straws, which
 brings its pulls close to 1, and `--patRec Segments` finds more tracks in busy
 events and at large angles, in minutes where it took hours. The pixi
-environment moves to Geant4 11.5 and EvtGen 3, the helium of the decay volume
-is slightly less dense, and dark photon decays in QCD mode are placed along
-the dark photon that decays, so simulation and reco output differ from those
-of 26.11.
+environment moves to Geant4 11.5, EvtGen 3 and conda-forge's ROOT 6.40.06, the
+helium of the decay volume is slightly less dense, and dark photon decays in
+QCD mode are placed along the dark photon that decays, so simulation and reco
+output differ from those of 26.11.
 
 Breaking changes: `ShipParticle` (version 4), `RecoTrack` (version 2) and
 `RecoVertex` (version 2) have new class versions, and
@@ -45,6 +41,7 @@ built with C++20 or later. Developers need prek 0.6.1 or later and should run
 
 * FairShip compiles with the C++ standard its ROOT was built with, unless `CMAKE_CXX_STANDARD` is set, and needs at least C++20. A C++20 ROOT, as in the CVMFS releases, gives a C++20 build. The pixi environment now uses the C++23 ROOT build, so it compiles as C++23. (#1600)
 * The pixi environment uses Geant4 11.5.0 instead of 11.4.3, and EvtGen 3.1.0 instead of 2.2.3. With Geant4 11.5, geant4-vmc 6.8.0 crashes at the end of every simulation unless it is build 5 or later of the conda-forge package (conda-forge/geant4-vmc-feedstock#6), which the pixi environment uses. (#1586)
+* The pixi environment uses conda-forge's ROOT 6.40.06 instead of the ship channel's 6.40.04, with the ship packages that link ROOT rebuilt against it. conda-forge's ROOT is now built against Pythia 8.318. The ship channel's ROOT builds have been removed, so the lock file of the first 26.12 tag can no longer be installed. (#1610)
 * The helium of the decay volume (`helium` in `geometry/media.geo`) has the density at 1 atm and 20 °C, 1.664e-4 g/cm3, instead of that at 1.02 bar, 1.675e-4 g/cm3. (#1577)
 * The hit lists in `Tracklets` and `fitTrack2MC` now come from fitted states. They therefore leave out any surface that ACTS skipped. (#1537)
 * The on/off flags of `run_fixedTarget.py` and `makeCascade.py` that default to off are now plain switches (`store_true`), so their `--no-` forms (`--no-charm`, `--no-G4only`, `--no-AddMuonShield`, ...) are gone. Leaving the flag out does the same. `--AddHadronAbsorberOnly` and `--AddMuonShieldField`, which default to on, keep `--no-AddHadronAbsorberOnly` and `--no-AddMuonShieldField` (#1280, #1490).
@@ -58,6 +55,7 @@ built with C++20 or later. Developers need prek 0.6.1 or later and should run
 * The tracking benchmark also reports the purity of the daughters of a candidate and the fraction of the tracks of a vertex that are its daughters. A candidate is matched to the truth vertex from which at least two of its daughters come, and a second candidate of the same vertex counts as fake. (#1540)
 * pyrefly replaces mypy as the type checker. It runs as a prek hook on the staged Python and `.pyi` files at commit time, and on all of them in the Lint workflow. pyrefly has moved from the default pixi environment to the `lint` one, and the `ci-pyrefly` task and the pyrefly steps of the static-analysis jobs have been removed. (#1578)
 * `pixi run install-hooks` works with prek 0.6, which registers hooks in the git config instead of writing hook files, and the `lint` environment needs prek 0.6.1 or later. If you installed the hooks with the old task, run `pixi run install-hooks` again. (#1603)
+* `CITATION.cff` cites the Zenodo concept DOI (10.5281/zenodo.18020628), so GitHub's "Cite this repository" box gives the DOI and not the repository URL. (#1609)
 
 ### Removed
 
