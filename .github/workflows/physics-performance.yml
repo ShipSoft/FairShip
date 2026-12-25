@@ -1,0 +1,118 @@
+name: Physics performance
+on:
+  schedule:
+    - cron: 0 4 * * 0 # Weekly, Sunday 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      n_events:
+        description: Events per scan point
+        default: '500'
+        type: string
+concurrency:
+  group: physics-performance-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build
+    # Our own runner, as the scan takes hours. The scan reuses this build
+    # directory, which holds absolute paths, so both jobs run in the same
+    # container.
+    runs-on: self-hosted
+    container:
+      image: registry.cern.ch/ship/gha-runner:latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+      - name: Configure
+        run: pixi run --locked configure
+      - name: Build
+        run: pixi run --locked build
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: build/
+          retention-days: 1
+  tracking-scan:
+    name: Tracking scan (${{ matrix.mode }})
+    needs: build
+    runs-on: self-hosted
+    container:
+      image: registry.cern.ch/ship/gha-runner:latest
+    # The scan points run one after the other, so this can take a while.
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The scan points themselves are pinned in the pixi tasks.
+          - mode: theta
+            task: ci-tracking-scan-theta
+          - mode: nTracks
+            task: ci-tracking-scan-ntracks
+    env:
+      QT_QPA_PLATFORM: offscreen
+      n_events: ${{ inputs.n_events || '500' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: build/
+      - name: Run tracking scan
+        run: pixi run --locked ${{ matrix.task }} "$n_events"
+      # run_tracking_scan.py skips failed points and still exits 0, so check
+      # that the results cover the whole grid.
+      - name: Check all scan points succeeded
+        env:
+          results: tracking_${{ matrix.mode }}_scan/scan_results.json
+        run: |
+          jq -e '
+            (if .scan_config.scan_mode == "theta" then .scan_config.thetas else .scan_config.nTracksList end | length) as $expected
+            | (.scan_results | length) as $got
+            | if $got == $expected then true
+              else "\($expected - $got) of \($expected) scan points failed\n" | halt_error(1) end
+          ' "$results"
+      - name: Write the results to the run summary
+        if: always()
+        env:
+          results: tracking_${{ matrix.mode }}_scan/scan_results.json
+          mode: ${{ matrix.mode }}
+        run: |
+          if [ ! -f "$results" ]; then
+            echo "No $results to summarise" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          jq -r --arg mode "$mode" '
+            def fmt: if .value == null then "n/a" else "\(.value) ± \(.uncertainty)" end;
+            "### Tracking scan (\($mode))", "",
+            "| \($mode) | efficiency | ghost rate | clone rate | Δp/p σ | charge ID efficiency |",
+            "|--:|--:|--:|--:|--:|--:|",
+            (.scan_results[] | (if $mode == "theta" then .theta else .nTracks end) as $point
+              | .metrics
+              | "| \($point) | \(.efficiency | fmt) | \(.ghost_rate | fmt) | \(.clone_rate | fmt) | \(.dp_over_p_sigma | fmt) | \(.charge_id_efficiency | fmt) |")
+          ' "$results" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tracking-scan-${{ matrix.mode }}
+          path: |
+            tracking_${{ matrix.mode }}_scan/scan_results.json
+            tracking_${{ matrix.mode }}_scan/scan_summary.root
+            tracking_${{ matrix.mode }}_scan/scan_*.png
+            tracking_${{ matrix.mode }}_scan/scan_*.pdf

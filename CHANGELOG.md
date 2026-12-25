@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Added
+
+* A weekly `Physics performance` workflow (`workflow_dispatch` too) runs `macro/run_tracking_scan.py` in the pixi environment on our self-hosted runner, scanning tracking performance against polar angle and against track multiplicity. The scan points are pinned in the `ci-tracking-scan-theta` and `ci-tracking-scan-ntracks` pixi tasks rather than left to the script's defaults, so results stay comparable across runs and the scans can be rerun locally; the events per point are an input. Each scan writes a table of efficiency, ghost and clone rates, Δp/p resolution and charge-ID efficiency per scan point to the run summary, and uploads `scan_results.json`, `scan_summary.root` and the scan plots.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
