@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* `run_fixedTarget.py` resolves relative `--TARGET_YAML` and `-I/--InputFile` paths against the directory it was started from. The script changes into its work directory before it reads the target configuration or opens the cascade input file, so a relative path such as `geometry/target_config.yaml` was not found. URLs given to `-I`, such as `root://` paths on EOS, are left as they are (#1360).
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive

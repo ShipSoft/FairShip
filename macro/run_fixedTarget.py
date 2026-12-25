@@ -53,6 +53,27 @@ def get_work_dir(run_number, tag: str | None = None) -> str:
     return out_dir
 
 
+def local_abspath(path: str) -> str:
+    """Anchor a local path to the start directory, so it survives the chdir into the work directory.
+
+    The path is otherwise taken as it is, as Python's open() would: `--TARGET_YAML` is opened by
+    Python. `..` stays in the path, so it still goes up from a symlink's target.
+    """
+    return os.path.join(os.getcwd(), path)
+
+
+def input_path(path: str) -> str:
+    """Anchor an input file for ROOT, which expands `~` and environment variables itself.
+
+    Expand them first, as ROOT would, then leave URLs (also from variables) alone and anchor
+    local paths like local_abspath.
+    """
+    expanded = os.path.expanduser(os.path.expandvars(path))
+    if "://" in expanded:
+        return expanded
+    return local_abspath(expanded)
+
+
 logger.info("SHiP proton-on-taget simulator (C) Thomas Ruf, 2017")
 
 ap = argparse.ArgumentParser(description='Run SHiP "pot" simulation')
@@ -191,7 +212,7 @@ ap.add_argument("-S", "--nStart", type=int, help="first event of input file to s
 ap.add_argument(
     "-I",
     "--InputFile",
-    type=str,
+    type=input_path,
     dest="charmInputFile",
     default=ROOT.gSystem.Getenv("EOSSHIP")
     + "/eos/experiment/ship/data/Charm/Cascade-parp16-MSTP82-1-MSEL4-76Mpot_1.root",
@@ -255,6 +276,7 @@ ap.add_argument(
 ap.add_argument(
     "--TARGET_YAML",
     dest="TARGET_YAML",
+    type=local_abspath,
     help="File for target configuration",
     default=os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml"),
 )
