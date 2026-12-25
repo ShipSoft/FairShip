@@ -186,10 +186,12 @@ Bool_t EvtCalcGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
 
   Ndau = GetNdaughters(fTree);
   // Vertex coordinates in the SHiP reference frame. EventCalc writes them in
-  // [m]; convert to FairShip length units [cm].
+  // [m]; convert to FairShip length units [cm]. EventCalc measures z from the
+  // front face of the target, as FairShip does (target.z0 = 0), so only the
+  // unit changes.
   Double_t vx_transf = GetVx(fTree) * ShipUnit::m;
   Double_t vy_transf = GetVy(fTree) * ShipUnit::m;
-  Double_t vz_transf = GetVz(fTree) * ShipUnit::m + ztarget;
+  Double_t vz_transf = GetVz(fTree) * ShipUnit::m;
 
   // Time of flight from the origin, passed on in [s]
   Double_t tof = TMath::Sqrt(vx_transf * vx_transf + vy_transf * vy_transf +
