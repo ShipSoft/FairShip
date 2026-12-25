@@ -3,15 +3,14 @@
 # SPDX-FileCopyrightText: Copyright CERN for the benefit of the SHiP Collaboration
 
 import glob
-import json
 import os
 import sys
 import uuid
 from argparse import ArgumentParser, Namespace
 from array import array
-from datetime import datetime
 from typing import cast
 
+import file_summary
 import geometry_config
 import geometry_from_file
 import ROOT
@@ -985,6 +984,7 @@ if options.ntuple:
     options.nEvents = Ntuplegen.GetNevents() if options.nEvents == -1 else min(options.nEvents, Ntuplegen.GetNevents())
     print("Process ", options.nEvents, " from input file")
 #
+MuonBackgen = None
 if options.muonback:
     # reading muon tracks from previous Pythia8/Geant4 simulation with charm replaced by cascade production
     useInputFile(inputFile)
@@ -1109,6 +1109,10 @@ if options.newmudis:
     assert isinstance(DISgen, ROOT.NewMuDISGenerator)
     if not DISgen.RegisterOutputBranches(sink.GetOutTree()):
         raise RuntimeError("Failed to register the MuDIS output branches")
+if options.muonback:
+    assert isinstance(MuonBackgen, ROOT.MuonBackGenerator)
+    if not MuonBackgen.RegisterOutputBranches(sink.GetOutTree()):
+        raise RuntimeError("Failed to register the MuonBack output branches")
 gMC = ROOT.TVirtualMC.GetMC()
 fStack = gMC.GetStack()
 
@@ -1217,6 +1221,8 @@ if not options.reproducible:
     print("Real time ", rtime, " s, CPU time ", ctime, "s")
 
 
+n_generated: int | None = None
+
 # remove empty events
 if options.muonback:
     tmpFile = outFile + "tmp"
@@ -1229,6 +1235,7 @@ if options.muonback:
     if fin is None:
         fin = ROOT.TFile.Open(outFile)
     t = fin["cbmsim"]
+    n_generated = t.GetEntries()
     fout = ROOT.TFile(tmpFile, "recreate")
     fSink = ROOT.FairRootFileSink(fout)
     ROOT.SetOwnership(fout, False)  # FairRootFileSink's unique_ptr now owns fout
@@ -1357,63 +1364,20 @@ if options.run_number is not None:
             print("WARNING: FileHeader not found in simulation output; skipped FileHeader RunID update")
 
 print("[INFO]: Saving FileSummary")
-
-
-def mergeFileSummary(inFiles: list[str] | str) -> dict:
-    """
-    Make a file summary for the output.
-    Keeps a list of the input files so that the total
-    provenance of the events can be traced back to the sim files.
-    """
-    if isinstance(inFiles, str):
-        inFiles = [inFiles]
-
-    energyCuts = []
-    prodSites = []
-    poTperFile = []
-    mergedFSR: dict = {
-        "PoT": 0,
-        "EnergyCut": [],
-        "prodSite": [],
-        "inputFiles": [],
-        "PoTperFile": [],
-        "date": datetime.today().strftime("%Y-%m-%d"),
-    }
-    for _f in inFiles:
-        mergedFSR["inputFiles"].append(_f)
-        # The recorded path keeps any $EOSSHIP/$FAIRSHIP prefix for portability,
-        # but ROOT needs it expanded to open the file.
-        path = os.path.expandvars(_f)
-        try:
-            with ROOT.TFile.Open(path, "READ") as _of:
-                key_names = [_k.GetName() for _k in _of.GetListOfKeys()]
-                if "FileSummary" in key_names:
-                    fsr = json.loads(str(_of.Get("FileSummary")))
-                    # Only merged productions have these; the summary of a
-                    # raw run_fixedTarget.py output records its arguments.
-                    if not all(k in fsr for k in ("PoT", "EnergyCut", "prodSite")):
-                        print(f"[WARNING] No PoT, EnergyCut or prodSite in the FileSummary of {_f}")
-                        continue
-                    mergedFSR["PoT"] += fsr["PoT"]
-                    energyCuts.append(fsr["EnergyCut"])
-                    prodSites.append(fsr["prodSite"])
-                    poTperFile.append(fsr["PoT"])
-                else:
-                    print(f"[WARNING] No FileSummary in {_f}")
-        except OSError:
-            # PyROOT raises instead of returning a null file. A summary is not
-            # worth losing a simulation that has already run to completion.
-            print(f"[WARNING] Could not open {path} to read its FileSummary")
-
-    mergedFSR["EnergyCut"] = list(set(energyCuts))  # Just get unique values
-    mergedFSR["prodSite"] = list(set(prodSites))
-    mergedFSR["PoTperFile"] = list(set(poTperFile))
-    return mergedFSR
-
-
-newFileSummary = mergeFileSummary(usedInputFiles)
-with ROOT.TFile.Open(outFile, "UPDATE") as _of:
-    _of.WriteObject(ROOT.TString(json.dumps(newFileSummary)), "FileSummary")
+# run.Run() stops early when the input runs out, so options.nEvents can be more
+# than were generated, e.g. MuonBack with -i close to the end of its input.
+# Count the stored events instead; the muon background counted them above,
+# before it dropped the empty ones.
+if n_generated is None:
+    with ROOT.TFile.Open(outFile, "READ") as f_output:
+        n_generated = f_output["cbmsim"].GetEntries()
+# Keeps the input files and their own summaries, so that the provenance of the
+# events can be traced back through the simulation chain. The recorded paths
+# keep any $EOSSHIP/$FAIRSHIP prefix for portability. A missing or unreadable
+# input summary only warns: it is not worth losing a completed simulation.
+newFileSummary = file_summary.merge_file_summaries(usedInputFiles)
+newFileSummary.update(seed=seed, firstEvent=options.firstEvent, nEvents=n_generated)
+file_summary.write_file_summary(outFile, newFileSummary)
 
 print("=" * 72)
 print("Simulation finished successfully")
