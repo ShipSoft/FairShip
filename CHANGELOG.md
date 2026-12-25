@@ -12,6 +12,11 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* `newMuonDIS/prepareEvents.py` exits with an error when it can't read its input or create its output file, instead of finishing with exit code 0 and no output. `MuDISProcessor::process_file` throws in these cases, as `MuDISFilter::process_file` already did, and a file without a `cbmsim` tree is now reported as such. It also throws on an I/O error while reading an entry, where it used to skip the entry and write a partial output.
+* `newMuonDIS/prepareEvents.py` and `filterEvents.py` accept input files given as URLs, such as `root://eospublic.cern.ch//eos/...`, instead of rejecting them because they are not local files. ROOT opens them directly. A directory input still has to be on a local or mounted filesystem. Field maps still have to be local files, and a URL given for one now stops the script with a message saying so.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
