@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "BeamSmearingUtils.h"
@@ -28,6 +29,31 @@
 #include "TMCProcess.h"
 #include "TMath.h"
 #include "TROOT.h"
+#include "TVector3.h"
+
+struct BeamTilt {
+  Double_t xp = 0.0;  // slopes dx/dz, dy/dz of the beam proton
+  Double_t yp = 0.0;
+  Double_t dxAtZ = 0.0;  // offset at the interaction point
+  Double_t dyAtZ = 0.0;
+  TVector3 dir{0., 0., 1.};
+
+  // rotate a vector given along the beam axis onto the beam proton direction
+  // (minimal rotation, no twist about the beam axis)
+  template <typename T>
+  void RotateMomentum(T& px, T& py, T& pz) const {
+    if (xp == 0.0 && yp == 0.0) return;
+    TVector3 p(px, py, pz);
+    // TVector3::RotateUz is Rz(phi)Ry(theta): it also turns the vector by the azimuth phi about the beam axis.
+    // Rotate instead about the axis z x dir by the polar angle of dir (Rz(phi)Ry(theta)Rz(-phi)).
+    const TVector3 axis = TVector3(0., 0., 1.).Cross(dir);
+    const Double_t s = axis.Mag();
+    if (s > 0.) p.Rotate(std::atan2(s, dir.Z()), axis);
+    px = static_cast<T>(p.X());
+    py = static_cast<T>(p.Y());
+    pz = static_cast<T>(p.Z());
+  }
+};
 
 namespace {
 // B(D_s+ -> tau+ nu_tau), world average (PDG 2024)
@@ -257,6 +283,61 @@ Bool_t FixedTargetGenerator::InitForCharmOrBeauty(const TString& fInName,
 
   return kTRUE;
 }
+
+// Pythia8 beam shape: gives beam A the direction of the current event's proton
+// (|p| unchanged). The vertex is left at the origin; ReadEvent places it.
+class ShipBeamShape : public Pythia8::BeamShape {
+ public:
+  ShipBeamShape(const Double_t* dir, Double_t mom) : fDir(dir), fMom(mom) {}
+
+  void pick() override {
+    deltaPxA = fMom * fDir[0];
+    deltaPyA = fMom * fDir[1];
+    deltaPzA = fMom * (fDir[2] - 1.0);
+    deltaPxB = deltaPyB = deltaPzB = 0.0;
+    vertexX = vertexY = vertexZ = vertexT = 0.0;
+  }
+
+ private:
+  const Double_t* fDir;
+  Double_t fMom;
+};
+
+namespace {
+// Beam offset split into the dilution sweep centre (painting circle) and the
+// Gaussian smearing around it. Draws the random numbers in the same order as
+// CalculateBeamOffset, so the offsets equal those of a run without tilt.
+struct BeamOffset {
+  Double_t cx = 0., cy = 0.;  // sweep centre
+  Double_t gx = 0., gy = 0.;  // smearing
+};
+BeamOffset SampleBeamOffset(Double_t smearBeam, Double_t paintBeam) {
+  BeamOffset o;
+  if (smearBeam > 0) {
+    o.gx = gRandom->Gaus(0, smearBeam);
+    o.gy = gRandom->Gaus(0, smearBeam);
+  }
+  if (paintBeam > 0) {
+    Double_t phi = gRandom->Uniform(0., 2 * TMath::Pi());
+    o.cx = paintBeam * TMath::Cos(phi);
+    o.cy = paintBeam * TMath::Sin(phi);
+  }
+  return o;
+}
+}  // namespace
+
+BeamTilt ComputeBeamTilt(const BeamOffset& o, Double_t z, Double_t zStart,
+                         Double_t sweepLX, Double_t sweepLY, Double_t kx,
+                         Double_t ky) {
+  BeamTilt tilt;
+  tilt.xp = (sweepLX > 0 ? o.cx / sweepLX : 0.) + kx * o.gx;
+  tilt.yp = (sweepLY > 0 ? o.cy / sweepLY : 0.) + ky * o.gy;
+  tilt.dir = TVector3(tilt.xp, tilt.yp, 1.).Unit();
+  // (dx, dy) is the offset at the target front face zStart
+  tilt.dxAtZ = o.cx + o.gx + tilt.xp * (z - zStart);
+  tilt.dyAtZ = o.cy + o.gy + tilt.yp * (z - zStart);
+  return tilt;
+}
 // -----   Default Init   -------------------------------------------
 Bool_t FixedTargetGenerator::Init() {
   fPythiaP =
@@ -315,6 +396,16 @@ Bool_t FixedTargetGenerator::Init() {
         }
         LOG(info) << "FixedTargetGenerator: using Pythia8 tune "
                   << fTune.Data();
+      }
+
+      if (fBeamTilt) {
+        fPythia->readString("Beams:allowMomentumSpread = on");
+        fPythia->setBeamShapePtr(
+            std::make_shared<ShipBeamShape>(fBeamDir, fMom));
+        LOG(info) << "FixedTargetGenerator: beam tilt on, sweep lever arms "
+                  << fSweepLeverArmX << ", " << fSweepLeverArmY
+                  << " cm, divergence slopes " << fDivSlopeX << ", "
+                  << fDivSlopeY << " rad/cm";
       }
     }
     if (JpsiMainly) {
@@ -487,7 +578,15 @@ FixedTargetGenerator::~FixedTargetGenerator() = default;
 // -----   Passing the event   ---------------------------------------------
 Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
   // Calculate beam smearing and painting
-  auto [dx, dy] = CalculateBeamOffset(fsmearBeam, fPaintBeam);
+  Double_t dx, dy;
+  BeamOffset offset;
+  if (fBeamTilt) {
+    offset = SampleBeamOffset(fsmearBeam, fPaintBeam);
+    dx = offset.cx + offset.gx;
+    dy = offset.cy + offset.gy;
+  } else {
+    std::tie(dx, dy) = CalculateBeamOffset(fsmearBeam, fPaintBeam);
+  }
 
   if (G4only) {
     // Geant4 determines the primary interaction point, so skip the expensive
@@ -495,8 +594,19 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     IncrementCounter("generated_events");
     IncrementCounter("g4only_events");
     IncrementCounter("stored_tracks");
-    cpg->AddTrack(2212, 0., 0., fMom, (xOff + dx) / cm, (yOff + dy) / cm,
-                  start[2], -1, kTRUE, -1., 0., 1.);
+
+    Double_t px = 0., py = 0., pz = fMom;
+    if (fBeamTilt) {
+      BeamTilt tilt =
+          ComputeBeamTilt(offset, start[2], start[2], fSweepLeverArmX,
+                          fSweepLeverArmY, fDivSlopeX, fDivSlopeY);
+      tilt.RotateMomentum(px, py, pz);
+      cpg->AddTrack(2212, px, py, pz, (xOff + tilt.dxAtZ) / cm,
+                    (yOff + tilt.dyAtZ) / cm, start[2], -1, kTRUE, -1., 0., 1.);
+    } else {
+      cpg->AddTrack(2212, px, py, pz, (xOff + dx) / cm, (yOff + dy) / cm,
+                    start[2], -1, kTRUE, -1., 0., 1.);
+    }
     return kTRUE;
   }
 
@@ -560,6 +670,15 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     }
     zinter = zinter * cm;
   }
+  BeamTilt tilt;
+  if (fBeamTilt) {
+    tilt = ComputeBeamTilt(offset, zinter, start[2], fSweepLeverArmX,
+                           fSweepLeverArmY, fDivSlopeX, fDivSlopeY);
+    fBeamDir[0] = tilt.dir.X();
+    fBeamDir[1] = tilt.dir.Y();
+    fBeamDir[2] = tilt.dir.Z();
+  }
+
   Pythia8::Pythia* fPythia;
   if (Option == "Primary") {
     constexpr int kMaxPythiaRetries = 100;
@@ -621,15 +740,27 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
     }
     fPythiaP->event.reset();
     Int_t nID1 = n_id;
+
+    if (fBeamTilt) {
+      tilt.RotateMomentum(n_px, n_py, n_pz);
+    }
+
     fPythiaP->event.append(static_cast<int>(n_id), 1, 0, 0, n_px, n_py, n_pz,
                            n_E, n_M, 0., 9.);
     TMCProcess procID = kPTransportation;
     if (isPrimary) {
       procID = kPPrimary;
     }
-    cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
-                  (xOff + dx) * cm, (yOff + dy) * cm, zinter * cm, -1, kFALSE,
-                  n_mE, 0., wspill, procID);
+    if (fBeamTilt) {
+      tilt.RotateMomentum(n_mpx, n_mpy, n_mpz);
+      cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
+                    (xOff + tilt.dxAtZ) * cm, (yOff + tilt.dyAtZ) * cm,
+                    zinter * cm, -1, kFALSE, n_mE, 0., wspill, procID);
+    } else {
+      cpg->AddTrack(static_cast<int>(n_mid), n_mpx, n_mpy, n_mpz,
+                    (xOff + dx) * cm, (yOff + dy) * cm, zinter * cm, -1, kFALSE,
+                    n_mE, 0., wspill, procID);
+    }
     IncrementCounter("stored_tracks");
     // the other heavy-flavour hadrons of the event
     for (Int_t iHadron = 1; iHadron < nHadrons; ++iHadron) {
@@ -639,6 +770,9 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
                   << n_id;
       }
       nEntry += 1;
+      if (fBeamTilt) {
+        tilt.RotateMomentum(n_px, n_py, n_pz);
+      }
       fPythiaP->event.append(static_cast<int>(n_id), 1, 0, 0, n_px, n_py, n_pz,
                              n_E, n_M, 0., 9.);
     }
@@ -668,8 +802,16 @@ Bool_t FixedTargetGenerator::ReadEvent(FairPrimaryGenerator* cpg) {
       }
     }
     Double_t z = fPythia->event[ii].zProd() * mm + zinter * cm;
-    Double_t x = fPythia->event[ii].xProd() * mm + xOff * cm + dx * cm;
-    Double_t y = fPythia->event[ii].yProd() * mm + yOff * cm + dy * cm;
+    Double_t x;
+    Double_t y;
+    if (fBeamTilt) {
+      x = fPythia->event[ii].xProd() * mm + xOff * cm + tilt.dxAtZ * cm;
+      y = fPythia->event[ii].yProd() * mm + yOff * cm + tilt.dyAtZ * cm;
+    } else {
+      x = fPythia->event[ii].xProd() * mm + xOff * cm + dx * cm;
+      y = fPythia->event[ii].yProd() * mm + yOff * cm + dy * cm;
+    }
+
     Double_t tof = PythiaTimeToS(fPythia->event[ii].tProd());
     Double_t px = fPythia->event[ii].px();
     Double_t py = fPythia->event[ii].py();
