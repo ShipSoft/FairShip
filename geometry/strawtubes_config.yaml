@@ -13,3 +13,5 @@ SST:
   station_width: 300 # (x) in cm (half length)
   station_height: 350 # (y) in cm (half length)
   station_length: 50 # (z) in cm (half length)
+  # Optional: support_plate_thickness (cm, 0 = none) and support_plate_material, see
+  # strawtubes_config_cfplate.yaml

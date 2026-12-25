@@ -121,6 +121,23 @@ def set_upstream_tagger(c) -> None:
     ms.KeepTracks = True  # muons only: their points keep their tracks
 
 
+def portable_config_path(path: str) -> str:
+    """The path to store for a configuration file that a later run reads again.
+
+    Expands environment variables and anchors a relative path at the current
+    directory, so that a run with -g from another directory still finds the
+    file. A file inside $FAIRSHIP is stored as $FAIRSHIP/..., so that a run in
+    another installation reads that installation's copy.
+    """
+    resolved = os.path.abspath(os.path.expandvars(path))
+    fairship = os.environ.get("FAIRSHIP")
+    if fairship:
+        root = os.path.abspath(fairship)
+        if os.path.commonpath([resolved, root]) == root:
+            return os.path.join("$FAIRSHIP", os.path.relpath(resolved, root))
+    return resolved
+
+
 def create_config(
     DecayVolumeMedium: str = "helium",
     Yheight: float = 6.0,
@@ -130,6 +147,7 @@ def create_config(
     SND: bool = True,
     SND_design=None,
     TARGET_YAML=None,
+    STRAWTUBES_YAML=None,
 ):
     """
     Create geometry configuration with specified parameters.
@@ -143,6 +161,8 @@ def create_config(
         SND: Enable SND detector, default: True
         SND_design: SND design options (list of design numbers), default: [2]
         TARGET_YAML: Path to target YAML configuration file, default: "$FAIRSHIP/geometry/target_config.yaml"
+        STRAWTUBES_YAML: Path to strawtubes YAML configuration file,
+            default: "$FAIRSHIP/geometry/strawtubes_config.yaml"
 
     Returns:
         Config: Geometry configuration object
@@ -152,6 +172,8 @@ def create_config(
         SND_design = [2]
     if TARGET_YAML is None:
         TARGET_YAML = os.path.expandvars("$FAIRSHIP/geometry/target_config.yaml")
+    if STRAWTUBES_YAML is None:
+        STRAWTUBES_YAML = "$FAIRSHIP/geometry/strawtubes_config.yaml"
 
     # Create configuration object
     c = Config()
@@ -163,6 +185,8 @@ def create_config(
     c.SND_design = SND_design
     c.target_yaml = TARGET_YAML
     print("Info: Target using configuration:", c.target_yaml)
+    # Stored in the geometry file and read again by runs with -g.
+    c.strawtubes_yaml = portable_config_path(STRAWTUBES_YAML)
 
     if not shieldName:
         raise ValueError("shieldName must not be empty!")
