@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* Compositions in `geometry/media.geo` where numbers of atoms were read as mass fractions or the other way round: `Concrete` (had 10 % hydrogen by mass, now 0.5 %), `G10`, `PlasticBase`, `PlasticFoam`, `Bakelite`, `steel`, `steel316L` and `ECALSteel`. The bromine fraction of `pcbmvd` was ten times too high.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
