@@ -248,6 +248,12 @@ int main() {
                 "Pythia8 record");
           TLorentzVector finalSum, direct, parent;
           static_cast<TParticle*>(record.At(0))->Momentum(parent);
+          // The sums below are taken against this parent, so it must be the
+          // one supplied, not one at rest. Only the 3-momentum: EvtGen's mass
+          // may differ from the nominal one the input energy was built from.
+          Check(std::abs(parent.Pz() - pz) < 1e-6 * (1. + pz) &&
+                    parent.Vect().Perp() < 1e-6,
+                "EvtGen parent keeps the supplied momentum");
           for (int j = 0; j < n; j++) {
             auto* part = static_cast<TParticle*>(record.At(j));
             TLorentzVector p4;
