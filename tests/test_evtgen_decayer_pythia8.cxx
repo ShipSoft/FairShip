@@ -240,6 +240,12 @@ int main() {
         for (int i = 0; i < nPerSample; i++) {
           const int n = DecayOnce(evtgen, record, pdg, pz);
           Check(n > 2, "EvtGen record has products");
+          // EvtGen stores the decaying particle without a mother; the
+          // Pythia8 fallback, used when EvtGen gives no products, with
+          // mother 0. Without this the section could test Pythia8 instead.
+          Check(static_cast<TParticle*>(record.At(0))->GetFirstMother() == -1,
+                "EvtGen record starts with the decaying particle, not a "
+                "Pythia8 record");
           TLorentzVector finalSum, direct, parent;
           static_cast<TParticle*>(record.At(0))->Momentum(parent);
           for (int j = 0; j < n; j++) {
