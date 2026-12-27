@@ -15,6 +15,7 @@ it in future.
 ### Fixed
 
 * FairShip builds against ROOT 6.42, whose headers no longer include `<iostream>` and whose `TPythia8.h` only forward-declares `Pythia8::Pythia`. `makeDecay.py` declares the Pythia header to PyROOT for the same reason.
+* Compositions in `geometry/media.geo` where numbers of atoms were read as mass fractions or the other way round: `Concrete` (had 10 % hydrogen by mass, now 0.5 %), `G10`, `PlasticBase`, `PlasticFoam`, `Bakelite`, `steel`, `steel316L` and `ECALSteel`. The bromine fraction of `pcbmvd` was ten times too high.
 
 ## 26.12 - 2026-12-23
 
