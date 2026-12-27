@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Changed
+
+* The pixi environment moves to conda-forge's ROOT 6.42.02, with FairRoot and the other ROOT-linked packages rebuilt against it.
+
 ### Fixed
 
 * FairShip builds against ROOT 6.42, whose headers no longer include `<iostream>` and whose `TPythia8.h` only forward-declares `Pythia8::Pythia`. `makeDecay.py` declares the Pythia header to PyROOT for the same reason.
