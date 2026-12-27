@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"namespaceextractMuonsAndUpdateWeight.html#a3f79ff95efd1d3efedf51ce041ba3275":[5,0,36,0],
 "namespaceextractMuonsAndUpdateWeight.html#a3fb8815e9900666740bca8a1de5ff952":[5,0,36,7],
 "namespaceextractMuonsAndUpdateWeight.html#a57763c60dba4b7e8637e1cb6b4d6b3f5":[5,0,36,3],
 "namespaceextractMuonsAndUpdateWeight.html#a58b5c8c3d5a08aa8a3a4c4b197c72517":[5,0,36,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "namespacehepunit.html#ab3e88da4302bb320dc0abdfb2fcdf4d2":[5,0,49,27],
 "namespacehepunit.html#ab49b77537f814507cb6228df65390d49":[5,0,49,80],
 "namespacehepunit.html#ab87a921c584f59dd9e2f56981d5fd315":[5,0,49,68],
-"namespacehepunit.html#ababa017aa8612fb9e862bcfa6a5939f8":[5,0,49,104],
-"namespacehepunit.html#abd7b9dc4bb5790f8fabf3e88c795eb40":[5,0,49,87]
+"namespacehepunit.html#ababa017aa8612fb9e862bcfa6a5939f8":[5,0,49,104]
 };
