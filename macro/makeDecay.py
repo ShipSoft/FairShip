@@ -81,6 +81,9 @@ print("Input file: ", FIN, " with ", nEvents, " entries, corresponding to nr-pot
 # nEvents=100
 print("Output ntuples written to: ", FOUT)
 
+# From ROOT 6.42.02, TPythia8.h only forward-declares Pythia8::Pythia, so
+# PyROOT needs the Pythia header to use the object Pythia8() returns.
+ROOT.gInterpreter.Declare('#include "Pythia8/Pythia.h"')
 P8gen = ROOT.TPythia8()
 P8 = P8gen.Pythia8()
 P8.readString("ProcessLevel:all = off")

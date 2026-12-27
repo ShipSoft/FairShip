@@ -5,6 +5,7 @@
 #include "TEvtGenDecayer.h"
 
 #include "FairLogger.h"
+#include "Pythia8/Pythia.h"
 #include "TClonesArray.h"
 #include "TLorentzVector.h"
 #include "TMCProcess.h"

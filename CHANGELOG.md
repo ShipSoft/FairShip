@@ -12,6 +12,10 @@ it in future.
 
 ## Unreleased
 
+### Fixed
+
+* FairShip builds against ROOT 6.42, whose headers no longer include `<iostream>` and whose `TPythia8.h` only forward-declares `Pythia8::Pythia`. `makeDecay.py` declares the Pythia header to PyROOT for the same reason.
+
 ## 26.12 - 2026-12-23
 
 This release replaces the pairwise ACTS vertexing by the ACTS adaptive
