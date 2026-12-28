@@ -28,7 +28,7 @@ fairlogger = ">=2.3"
 eigen = "==5.0.1"
 # Upstream ACTS (Core only) for the ACTS track fitter in ActsTracking/. CMake
 # requires the 48 major version.
-acts-core = "48.*"
+acts-core = "49.*"
 
 # Python (conda-forge)
 # Pinned to 3.13 for acts-ship, which is no longer used; relaxing the pin is a
