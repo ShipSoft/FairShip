@@ -216,7 +216,7 @@ commitizen = "*"
 #  - pyrefly was already a PyPI dependency before it moved to this feature.
 [feature.lint.pypi-dependencies]
 cpplint = "==2.0.2"
-gersemi = "==0.30.0"
+gersemi = "==0.30.3"
 pyrefly = "*"
 
 [feature.lint.tasks]
