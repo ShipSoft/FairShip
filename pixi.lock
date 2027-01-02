@@ -2,7 +2,7 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
@@ -865,7 +865,7 @@ environments:
       - conda: https://prefix.dev/ship-experiment/stable/noarch/ship-ci-metrics-0.1.0-pyh4616a5c_0.conda
       - pypi: https://files.pythonhosted.org/packages/66/65/08d3a5039b565231c501b31d1a973d4222e9803c03b2c31a9c08bdec3e30/cpplint-2.0.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c9/2e/d210f13b876f9331754decc79737795a9079dfc5e57ed186ea7a63885302/pyrefly-1.5.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/ec/57/f858f30ddaf5e56f1ef790b60f063170c2c85910ab99a6397ff5b861a4e9/gersemi-0.30.0-cp313-cp313-manylinux_2_28_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/e9/5a/431a5c6d609e8c7e4c61f2c69d199e03f4436b9181df6251d8a1ec61d232/gersemi-0.30.3-cp313-cp313-manylinux_2_28_x86_64.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -7813,7 +7813,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/termcolor?source=hash-mapping
+  - pkg:pypi/termcolor?source=compressed-mapping
   run_exports: {}
   size: 18258
   timestamp: 1796992864918
@@ -8178,10 +8178,10 @@ packages:
   version: 1.5.3
   sha256: 207bd2875664e8c124c6dad1d1b5dbba2455b5a3e66a88aa615ff80ef7d22ed6
   requires_python: '>=3.8'
-- pypi: https://files.pythonhosted.org/packages/ec/57/f858f30ddaf5e56f1ef790b60f063170c2c85910ab99a6397ff5b861a4e9/gersemi-0.30.0-cp313-cp313-manylinux_2_28_x86_64.whl
+- pypi: https://files.pythonhosted.org/packages/e9/5a/431a5c6d609e8c7e4c61f2c69d199e03f4436b9181df6251d8a1ec61d232/gersemi-0.30.3-cp313-cp313-manylinux_2_28_x86_64.whl
   name: gersemi
-  version: 0.30.0
-  sha256: d0a04fc72e015580026d5af16aba36dcf162f2c729a3768ab1a6606bb6a01c32
+  version: 0.30.3
+  sha256: d7014676f9f1ddbf6873c93c0c0403717c2fe42622cc3ae321aa916c24b44029
   requires_dist:
   - pyyaml>=5,<7
   requires_python: '>=3.9'
